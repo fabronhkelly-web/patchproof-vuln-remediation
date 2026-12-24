@@ -232,13 +232,25 @@ scan-wait)
   [ "${SCANNED:-0}" -ge "$N" ] || die "only ${SCANNED:-0} of $N resources scanned after $((SECONDS/60)) min"
   echo "Inspector time to full coverage: $((SECONDS/60)) min $((SECONDS%60)) s after scan-wait started"
   FN=$(tf fleet output -raw ingest_function | strip)
-  # Synchronous, ONE attempt, and a read timeout as long as the function's: the CLI's default
-  # 60 s timeout gave up early and its retries started two more backfills alongside the first.
-  SECONDS=0
-  c "AWS_MAX_ATTEMPTS=1 aws lambda invoke --function-name $FN --cli-read-timeout 910 --cli-binary-format raw-in-base64-out --payload '{\"backfill\": true}' $LOGDIR/p1-backfill-result.json --query '{status:StatusCode,error:FunctionError}' --output json && cat $LOGDIR/p1-backfill-result.json; echo" \
-    || die "backfill invoke failed"
-  grep -q '"mode": "backfill"' "$LOGDIR/p1-backfill-result.json" || die "backfill did not finish: see $LOGDIR/p1-backfill-result.json"
-  echo "Backfill took $((SECONDS/60)) min $((SECONDS%60)) s"
+  # Asynchronous: a 12-minute synchronous call lost its reply twice from this network (read
+  # timeout at 60 s, then at 910 s, with the function finishing fine). So start it, wait for the
+  # function's own result line in CloudWatch Logs, then reconcile.
+  T0=$(date +%s)
+  c "AWS_MAX_ATTEMPTS=1 aws lambda invoke --function-name $FN --invocation-type Event --cli-binary-format raw-in-base64-out --payload '{\"backfill\": true}' $LOGDIR/p1-backfill-invoke.json --query StatusCode --output json" \
+    || die "could not start the backfill"
+  echo "Backfill started (asynchronous; the function's limit is 900 s). Waiting for its result line..."
+  RESULT=""
+  for _ in $(seq 1 32); do
+    sleep 30
+    RESULT=$(aws logs filter-log-events --log-group-name "/aws/lambda/$FN" --start-time "$((T0 * 1000))" \
+      --filter-pattern '"\"mode\": \"backfill\""' --query 'events[0].message' --output json 2> /dev/null | strip)
+    [ -n "$RESULT" ] && [ "$RESULT" != null ] && break
+    printf '%s  +%4ds  backfill running\n' "$(date +%T)" "$(( $(date +%s) - T0 ))"
+  done
+  [ -n "$RESULT" ] && [ "$RESULT" != null ] || die "no backfill result after 16 min: check /aws/lambda/$FN"
+  # shellcheck disable=SC1003 # tr deletes the backslashes of the JSON-escaped log line
+  echo "Backfill result: $(grep -oE '\{[^{}]*\\"mode\\"[^{}]*\}' <<< "$RESULT" | tr -d '\\')"
+  echo "Backfill took $(( ($(date +%s) - T0) / 60 )) min $(( ($(date +%s) - T0) % 60 )) s (to within 30 s)"
   c "$PY scripts/report.py reconcile" || die "findings table does not match Inspector"
   ok "Every resource scanned; findings table matches Inspector"
   ;;
