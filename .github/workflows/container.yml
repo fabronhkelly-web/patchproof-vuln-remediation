@@ -45,9 +45,12 @@ jobs:
         id: meta
         run: echo "tag=${GITHUB_SHA::12}" >> "$GITHUB_OUTPUT"
 
+      # --provenance=false --sbom=false: push ONE image manifest. With Docker 29's defaults the
+      # tag pointed at an OCI index plus an attestation, which Inspector cannot scan
+      # (UNSUPPORTED_MEDIA_TYPE); the scanned image then had no tag. The SBOM is made by Syft below.
       - name: docker build
         run: |
-          docker build --pull \
+          docker build --pull --provenance=false --sbom=false \
             --build-arg APP_VERSION=${{ steps.meta.outputs.tag }} \
             -t "${IMAGE}:${{ steps.meta.outputs.tag }}" app/container
           docker image inspect "${IMAGE}:${{ steps.meta.outputs.tag }}" --format 'image id {{.Id}}  user {{.Config.User}}  size {{.Size}}'
