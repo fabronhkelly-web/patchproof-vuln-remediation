@@ -161,6 +161,12 @@ def compare_image(items, grype_path, tag):
     print("\nGrype-only CVEs by Grype severity / fix state:")
     print("  severity:", dict(Counter(g_sev[c] for c in only_g).most_common()))
     print("  fix state:", dict(Counter(g_fix[c] for c in only_g).most_common()))
+    g_pkg = {}
+    for m in grype["matches"]:
+        for cve in grype_cves(m):
+            g_pkg.setdefault(cve, f"{m['artifact'].get('type', '?')}:{m['artifact']['name']}")
+    fixed_only = Counter(g_pkg[c] for c in only_g if g_fix[c] == "fixed")
+    print("  'fixed' Grype-only CVEs by package:", dict(fixed_only.most_common()))
     print("Inspector-only CVEs by Inspector severity:", dict(Counter(i_sev[c] for c in only_i).most_common()))
     print("Grype severity of CVEs found by both:", dict(Counter(g_sev[c] for c in both).most_common()))
     agree = sum(1 for c in both if g_sev[c].upper() == i_sev[c])
@@ -186,6 +192,7 @@ def compare_image(items, grype_path, tag):
         "grype_only_by_severity": dict(Counter(g_sev[c] for c in only_g)),
         "grype_only_by_fix_state": dict(Counter(g_fix[c] for c in only_g)),
         "inspector_only_by_severity": dict(Counter(i_sev[c] for c in only_i)),
+        "grype_only_fixed_by_package": dict(fixed_only),
     }
 
 
@@ -216,7 +223,18 @@ def baseline(session, grype_path, tag, json_out):
     print(
         f"EPSS present on {len(epss)} of {len(by_finding)} findings; EPSS >= 0.1 on {sum(1 for e in epss if e >= 0.1)}"
     )
+    kern = [i for i in by_finding.values() if (i.get("package") or "").startswith(("linux-", "kernel", "python3-perf"))]
+    untr = [i for i in by_finding.values() if i["severity"] == "UNTRIAGED"]
+    top_untr = Counter(i.get("package") for i in untr).most_common(1)
+    share = 100 * len(kern) / max(1, len(by_finding))
+    print(f"Kernel packages: {len(kern)} of {len(by_finding)} open findings ({share:.1f}%)")
+    print(
+        f"UNTRIAGED: {len(untr)} findings, {sum(1 for i in untr if i.get('cvss'))} with a CVSS score; "
+        f"top package {top_untr[0] if top_untr else '-'}"
+    )
     summary.update(
+        kernel_findings=len(kern),
+        untriaged=len(untr),
         fix_available=dict(fix),
         exploit_available=exploit,
         epss_present=len(epss),
@@ -277,7 +295,7 @@ def baseline(session, grype_path, tag, json_out):
         rows.append(
             [
                 cve,
-                its[0]["severity"],
+                min((i["severity"] for i in its), key=lambda sv: SEV_RANK.get(sv, 9)),  # highest; vendors differ
                 max(num(i.get("cvss")) or 0 for i in its),
                 f"{max(num(i.get('epss')) or 0 for i in its):.4f}",
                 "YES" if any(i.get("exploit_available") == "YES" for i in its) else "NO",
