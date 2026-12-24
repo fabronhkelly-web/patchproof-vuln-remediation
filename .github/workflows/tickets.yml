@@ -1,0 +1,104 @@
+# Remediation units -> GitHub Issues (Phase 2).
+#
+# Reads units/latest.json from the intel bucket through a READ-ONLY role
+# (patchproof-github-tickets: s3:GetObject on units/* only, main branch only), then opens,
+# updates and closes issues with this workflow's own GITHUB_TOKEN. No token is stored.
+#
+# Daily at 07:30 UTC, after the 06:00 KEV/EPSS refresh and re-score; also on demand.
+# When the fleet is torn down (no intel bucket), it does nothing and says so.
+name: tickets
+
+on:
+  schedule:
+    - cron: "30 7 * * *"
+  workflow_dispatch: # checkov:skip=CKV_GHA_7:Not a build workflow (it builds nothing); the inputs only pick the mode and the close test
+    inputs:
+      mode:
+        description: "sync: open/update/close issues; teardown: label open issues lab-torn-down and close them"
+        type: choice
+        options: [sync, teardown]
+        default: sync
+      drop_unit:
+        description: "Close test: unit IDs (comma-separated) to treat as gone"
+        type: string
+        default: ""
+      max_writes:
+        description: "Most issue writes in this run"
+        type: string
+        default: "60"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tickets
+  cancel-in-progress: false
+
+jobs:
+  tickets:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      issues: write # the only write: issues in this repository
+      id-token: write # OIDC to AWS (read-only role)
+    env:
+      HAS_ROLE: ${{ secrets.AWS_TICKETS_ROLE_ARN != '' }}
+      MODE: ${{ inputs.mode || 'sync' }}
+      DROP: ${{ inputs.drop_unit || '' }}
+      MAX_WRITES: ${{ inputs.max_writes || '60' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
+      - name: No AWS role yet
+        if: env.HAS_ROLE != 'true'
+        run: |
+          echo "::notice::AWS_TICKETS_ROLE_ARN is not set (run scripts/p2.sh rebuild-apply), nothing to do"
+
+      - name: AWS credentials (OIDC, read-only role)
+        if: env.HAS_ROLE == 'true'
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ secrets.AWS_TICKETS_ROLE_ARN }}
+          aws-region: us-east-1
+          mask-aws-account-id: true
+
+      - name: Download the remediation units
+        id: units
+        if: env.HAS_ROLE == 'true'
+        run: |
+          acct=$(aws sts get-caller-identity --query Account --output text)
+          echo "::add-mask::$acct"
+          bucket="patchproof-intel-${acct}"
+          if ! aws s3api head-bucket --bucket "$bucket" 2> head.err; then
+            if grep -qE '404|Not Found|NoSuchBucket' head.err; then
+              echo "found=false" >> "$GITHUB_OUTPUT"
+              echo "::notice::No intel bucket: the fleet is torn down, so there are no units to sync"
+              exit 0
+            fi
+            cat head.err; exit 1
+          fi
+          if aws s3 cp "s3://${bucket}/units/latest.json" units.json --only-show-errors 2> cp.err; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+            python -c "import json; d=json.load(open('units.json')); print(d['generated_at'], d['rule_version'], len(d['units']), 'units')"
+          elif grep -qE '404|Not Found|NoSuchKey|does not exist' cp.err; then
+            echo "found=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::No units file yet: run scripts/p2.sh score first"
+          else
+            cat cp.err; exit 1
+          fi
+
+      - name: Sync GitHub Issues
+        if: steps.units.outputs.found == 'true' || env.MODE == 'teardown' # teardown needs no AWS access
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          args=(--mode "$MODE" --max-writes "$MAX_WRITES")
+          [ -f units.json ] && args+=(--units units.json)
+          [ -n "$DROP" ] && args+=(--drop "$DROP")
+          python scripts/tickets.py "${args[@]}"

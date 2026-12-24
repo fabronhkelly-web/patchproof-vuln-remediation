@@ -2,6 +2,7 @@
 # PatchProof bootstrap (run once, local state, kept between phases)
 #   1. KMS key + S3 bucket for the fleet stack's remote state (S3 native locking)
 #   2. GitHub Actions role for this one repository (OIDC, no stored keys)
+#   3. Phase 2: a second, READ-ONLY role for the tickets workflow (units file only)
 #
 # The GitHub OIDC provider already exists in the account and belongs to the
 # OrbitWatch bootstrap stack: it is read here with a data source, never created.
@@ -36,6 +37,7 @@ locals {
   account_id   = data.aws_caller_identity.current.account_id
   github_owner = split("/", var.github_repository)[0]
   github_repo  = split("/", var.github_repository)[1]
+  intel_bucket = "${var.intel_bucket_prefix}-${data.aws_caller_identity.current.account_id}"
 
   # GitHub sends the OIDC subject in one of two formats, depending on account settings:
   #   classic:       repo:<owner>/<repo>:ref:refs/heads/main
@@ -195,6 +197,55 @@ resource "aws_iam_role_policy" "github_ci_ecr" {
           "ecr:UploadLayerPart",
         ]
         Resource = "arn:${data.aws_partition.current.partition}:ecr:${var.region}:${local.account_id}:repository/${var.ecr_repository}"
+      },
+    ]
+  })
+}
+
+# --- Phase 2: tickets workflow role (read-only) -----------------------------------
+# tickets.yml reads the remediation units file and nothing else. It opens and closes
+# GitHub Issues with the workflow's own GITHUB_TOKEN, so there is no stored token.
+# Same trust as the CI role: main branch of this repository only.
+resource "aws_iam_role" "github_tickets" {
+  name        = "patchproof-github-tickets"
+  description = "GitHub Actions tickets workflow for ${var.github_repository} (main only): read units/ in the intel bucket"
+
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect    = "Allow"
+      Principal = { Federated = data.aws_iam_openid_connect_provider.github.arn }
+      Action    = "sts:AssumeRoleWithWebIdentity"
+      Condition = {
+        StringEquals = { "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com" }
+        StringLike   = { "token.actions.githubusercontent.com:sub" = local.push_subjects }
+      }
+    }]
+  })
+}
+
+# The intel bucket is made by the fleet stack and named by convention (like the ECR
+# repository above), so this policy does not depend on the fleet being up.
+resource "aws_iam_role_policy" "github_tickets_read" {
+  name = "read-remediation-units"
+  role = aws_iam_role.github_tickets.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Sid      = "ReadUnits"
+        Effect   = "Allow"
+        Action   = ["s3:GetObject"]
+        Resource = "arn:${data.aws_partition.current.partition}:s3:::${local.intel_bucket}/units/*"
+      },
+      {
+        # ListBucket on units/ only: a missing file then reads as 404, not AccessDenied
+        Sid       = "ListUnits"
+        Effect    = "Allow"
+        Action    = ["s3:ListBucket"]
+        Resource  = "arn:${data.aws_partition.current.partition}:s3:::${local.intel_bucket}"
+        Condition = { StringLike = { "s3:prefix" = ["units/*"] } }
       },
     ]
   })

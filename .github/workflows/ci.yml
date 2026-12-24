@@ -1,6 +1,6 @@
 # Code checks on every push and pull request: Python tests and lint, Terraform
-# fmt/validate, Checkov, shellcheck. No AWS access: plans and applies run from the
-# workstation (scripts/p1.sh) with SSO.
+# fmt/validate, Checkov, shellcheck, actionlint. No AWS access: plans and applies run
+# from the workstation (scripts/p1.sh, scripts/p2.sh) with SSO.
 name: ci
 
 on:
@@ -63,3 +63,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: shellcheck (preinstalled on the runner)
         run: shellcheck --version | head -2 && shellcheck scripts/*.sh
+
+  actionlint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: actionlint (workflow syntax, expressions, and shellcheck on run scripts)
+        run: |
+          docker run --rm -v "$PWD:/repo" -w /repo \
+            rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667 -no-color # 1.7.12

@@ -20,3 +20,9 @@ variable "ecr_repository" {
   type        = string
   default     = "patchproof-app"
 }
+
+variable "intel_bucket_prefix" {
+  description = "Prefix of the fleet stack's intel bucket (<prefix>-<account>); the tickets role may read its units/ files."
+  type        = string
+  default     = "patchproof-intel"
+}

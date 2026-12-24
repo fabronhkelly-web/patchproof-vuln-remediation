@@ -37,3 +37,15 @@ output "findings_table" {
 output "ingest_function" {
   value = aws_lambda_function.ingest.function_name
 }
+
+output "intel_bucket" {
+  value = aws_s3_bucket.intel.bucket
+}
+
+output "kev_table" {
+  value = aws_dynamodb_table.kev.name
+}
+
+output "feeds_function" {
+  value = aws_lambda_function.feeds.function_name
+}

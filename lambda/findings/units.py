@@ -1,0 +1,171 @@
+"""Remediation units (Phase 2): group open findings into the action that fixes them.
+
+A unit is (patch group or image) x platform x package family x fixable, so one kernel
+update on one patch group is one unit even when it closes thousands of findings.
+Pure functions: the findings Lambda writes the result to S3 (units/latest.json), the
+tickets workflow turns units into GitHub Issues, and report.py prints them.
+"""
+
+import hashlib
+import re
+
+from scoring import tier_rank
+
+# Packages that one kernel update (and reboot) replaces together
+KERNEL_PREFIXES = ("linux-", "kernel", "python3-perf", "bpftool", "perf")
+TOP_CVES = 20
+MAX_TARGETS = 10
+
+
+def family(package):
+    p = (package or "").lower()
+    if not p:
+        return "(no package)"
+    return "kernel" if p.startswith(KERNEL_PREFIXES) else p
+
+
+def fixable(item):
+    return bool(item.get("fixed_version")) or item.get("fix_available") in ("YES", "PARTIAL")
+
+
+def unit_key(item):
+    return (
+        item.get("patch_group") or "unknown",
+        (item.get("platform") or "unknown").lower(),
+        family(item.get("package")),
+        "fix" if fixable(item) else "nofix",
+    )
+
+
+def unit_id(key):
+    return "U-" + hashlib.sha256("|".join(key).encode()).hexdigest()[:10]
+
+
+def version_key(version):
+    """Natural sort for package versions: 6.1.10 > 6.1.9; good enough to pick a target."""
+    return [
+        (0, int(t), "") if t.isdigit() else (1, 0, t)
+        for t in re.split(r"[^0-9A-Za-z]+|(?<=\d)(?=\D)|(?<=\D)(?=\d)", str(version))
+        if t
+    ]
+
+
+def _num(x):
+    return None if x is None else float(x)
+
+
+class UnitBuilder:
+    """Feed scored items one at a time (add), then result(). Only OPEN items count."""
+
+    def __init__(self):
+        self.units = {}
+
+    def add(self, item):
+        if item.get("status") != "OPEN" or not item.get("risk_tier"):
+            return
+        key = unit_key(item)
+        u = self.units.get(key)
+        if u is None:
+            u = self.units[key] = {
+                "key": key,
+                "findings": set(),
+                "cves": {},
+                "resources": set(),
+                "packages": {},
+                "worst": None,
+                "earliest": None,
+            }
+        u["findings"].add(item.get("finding_arn") or item.get("finding_id"))
+        u["resources"].add(item.get("resource_name") or item.get("resource_id"))
+        pkg = item.get("package") or "(none)"
+        p = u["packages"].setdefault(pkg, {"findings": 0, "target": None})
+        p["findings"] += 1
+        fv = item.get("fixed_version")
+        if fv and (p["target"] is None or version_key(fv) > version_key(p["target"])):
+            p["target"] = fv
+
+        rank = (tier_rank(item["risk_tier"]), -int(item.get("risk_score") or 0), item.get("due_date") or "9999")
+        if u["worst"] is None or rank < u["worst"][0]:
+            u["worst"] = (rank, item)
+        if u["earliest"] is None or (item.get("due_date") or "9999") < u["earliest"]["due_date"]:
+            u["earliest"] = {"due_date": item.get("due_date"), "due_basis": item.get("due_basis")}
+
+        cve = item.get("cve")
+        c = u["cves"].get(cve)
+        if c is None or int(item.get("risk_score") or 0) > c["score"]:
+            u["cves"][cve] = {
+                "cve": cve,
+                "score": int(item.get("risk_score") or 0),
+                "tier": item["risk_tier"],
+                "severity": item.get("severity"),
+                "cvss": _num(item.get("cvss")),
+                "epss": _num(item.get("epss") if item.get("epss") is not None else item.get("epss_first")),
+                "epss_percentile": _num(item.get("epss_percentile")),
+                "kev": bool(item.get("kev")),
+                "kev_due_date": item.get("kev_due_date"),
+                "kev_ransomware": bool(item.get("kev_ransomware")),
+            }
+
+    def result(self):
+        out = [finish(u) for u in self.units.values()]
+        return sorted(out, key=lambda u: (tier_rank(u["tier"]), u["due_date"] or "9999", -u["score"], u["unit_id"]))
+
+
+def finish(u):
+    patch_group, platform, fam, fix = u["key"]
+    worst = u["worst"][1]
+    cves = sorted(u["cves"].values(), key=lambda c: (-c["score"], c["cve"]))
+    kev = [c for c in cves if c["kev"]]
+    pkgs = sorted(u["packages"].items(), key=lambda kv: (-kv[1]["findings"], kv[0]))
+    main_pkg, main = pkgs[0]
+    target = main["target"]
+    if fix == "nofix":
+        action = f"No vendor fix yet for {fam} on {patch_group} ({platform}): mitigate, or accept with a POA&M entry"
+    elif patch_group == "image-rebuild":
+        action = f"Rebuild the image on a base with {main_pkg} {target or '(latest)'}"
+    else:
+        action = f"Update {fam} to {target or 'the latest version'} on patch group {patch_group} ({platform})"
+    return {
+        "unit_id": unit_id(u["key"]),
+        "patch_group": patch_group,
+        "platform": platform,
+        "family": fam,
+        "fixable": fix == "fix",
+        "action": action,
+        "target_version": target,
+        "targets": {k: v["target"] for k, v in pkgs[:MAX_TARGETS]},
+        "packages": len(pkgs),
+        "tier": worst["risk_tier"],
+        "score": int(worst.get("risk_score") or 0),
+        "reason": worst.get("risk_reason"),
+        "due_date": u["earliest"]["due_date"],
+        "due_basis": u["earliest"]["due_basis"],
+        "findings": len(u["findings"]),
+        "cve_count": len(cves),
+        "kev_cves": [{k: c[k] for k in ("cve", "kev_due_date", "kev_ransomware", "severity")} for c in kev],
+        "resources": sorted(r for r in u["resources"] if r),
+        "top_cves": cves[:TOP_CVES],
+    }
+
+
+def build_units(items):
+    b = UnitBuilder()
+    for it in items:
+        b.add(it)
+    return b.result()
+
+
+def select_for_tickets(units, top_p3=25):
+    """Units that get a GitHub Issue: every P1 and P2, plus the top P3 units by score."""
+    p12 = [u for u in units if u["tier"] in ("P1", "P2")]
+    p3 = sorted((u for u in units if u["tier"] == "P3"), key=lambda u: (-u["score"], u["due_date"] or "", u["unit_id"]))
+    return p12 + p3[:top_p3]
+
+
+def tier_summary(units):
+    out = {}
+    for u in units:
+        t = out.setdefault(u["tier"], {"units": 0, "findings": 0})
+        t["units"] += 1
+        t["findings"] += u["findings"]
+    return out

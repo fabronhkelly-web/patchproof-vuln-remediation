@@ -39,9 +39,11 @@ resource "aws_dynamodb_table" "findings" {
 }
 
 # --- Lambda -----------------------------------------------------------------------
+# ingest.py plus the Phase 2 modules it imports (intel.py, scoring.py, units.py)
 data "archive_file" "ingest" {
   type        = "zip"
-  source_file = "${path.module}/../../lambda/findings/ingest.py"
+  source_dir  = "${path.module}/../../lambda/findings"
+  excludes    = ["__pycache__", "__pycache__/*", "**/*.pyc"]
   output_path = "${path.module}/build/findings-ingest.zip"
 }
 
@@ -71,10 +73,36 @@ resource "aws_iam_role_policy" "ingest" {
     Version = "2012-10-17"
     Statement = [
       {
+        # Scan: the Phase 2 enrich/score passes read every item
         Sid      = "WriteFindings"
         Effect   = "Allow"
-        Action   = ["dynamodb:UpdateItem", "dynamodb:DescribeTable"]
+        Action   = ["dynamodb:UpdateItem", "dynamodb:DescribeTable", "dynamodb:Scan"]
         Resource = aws_dynamodb_table.findings.arn
+      },
+      {
+        Sid      = "ReadKev"
+        Effect   = "Allow"
+        Action   = ["dynamodb:Scan", "dynamodb:GetItem"]
+        Resource = aws_dynamodb_table.kev.arn
+      },
+      {
+        Sid      = "ReadThreatData"
+        Effect   = "Allow"
+        Action   = ["s3:GetObject"]
+        Resource = ["${aws_s3_bucket.intel.arn}/kev/*", "${aws_s3_bucket.intel.arn}/epss/*"]
+      },
+      {
+        Sid       = "ListThreatData"
+        Effect    = "Allow"
+        Action    = ["s3:ListBucket"]
+        Resource  = aws_s3_bucket.intel.arn
+        Condition = { StringLike = { "s3:prefix" = ["kev/*", "epss/*"] } }
+      },
+      {
+        Sid      = "WriteUnits"
+        Effect   = "Allow"
+        Action   = ["s3:PutObject"]
+        Resource = "${aws_s3_bucket.intel.arn}/units/*"
       },
       {
         Sid      = "OwnLogs"
@@ -104,20 +132,25 @@ resource "aws_lambda_function" "ingest" {
   #checkov:skip=CKV_AWS_115:The account's Lambda concurrency limit is 10, so nothing can be reserved
   #checkov:skip=CKV_AWS_117:Calls only public AWS APIs; a VPC would need endpoints or a NAT gateway for no gain
   #checkov:skip=CKV_AWS_272:Code signing is out of scope for a one-file function deployed by Terraform
-  #checkov:skip=CKV_AWS_173:The only environment variable is the table name, which is not a secret
+  #checkov:skip=CKV_AWS_173:Environment variables are resource names, not secrets
   #checkov:skip=CKV_AWS_50:X-Ray tracing is not needed for a single-step function
   function_name    = "${var.name}-findings-ingest"
-  description      = "Normalize Amazon Inspector findings into ${aws_dynamodb_table.findings.name}"
+  description      = "Normalize, enrich and score Amazon Inspector findings in ${aws_dynamodb_table.findings.name}"
   role             = aws_iam_role.ingest.arn
   runtime          = "python3.13"
   handler          = "ingest.handler"
   filename         = data.archive_file.ingest.output_path
   source_code_hash = data.archive_file.ingest.output_base64sha256
   timeout          = 900 # Lambda's maximum: the backfill writes ~15,000 findings one by one
-  memory_size      = 256
+  memory_size      = 512 # the score pass holds the units of ~28,000 items; more memory also means more CPU
 
   environment {
-    variables = { TABLE_NAME = aws_dynamodb_table.findings.name }
+    variables = {
+      TABLE_NAME    = aws_dynamodb_table.findings.name
+      KEV_TABLE     = aws_dynamodb_table.kev.name
+      INTEL_BUCKET  = aws_s3_bucket.intel.bucket
+      WRITE_WORKERS = "16"
+    }
   }
 
   depends_on = [aws_cloudwatch_log_group.ingest, aws_iam_role_policy.ingest]

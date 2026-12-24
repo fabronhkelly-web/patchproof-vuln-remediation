@@ -290,10 +290,13 @@ def test_write_sets_attributes_and_never_replaces_the_item():
     assert all(not isinstance(v, float) for v in written.values())
 
 
-def test_handler_event_path():
+def test_handler_event_path(monkeypatch):
+    # No threat data stored yet (before the first feeds run): the finding is stored unscored
+    monkeypatch.setattr(ingest, "_event_intel", lambda s3, kev_table: None)
     table = FakeTable()
     out = ingest.handler(EC2_EVENT, None, table=table, lookup=ingest.TagLookup(ec2=FakeEc2(), ecr=FakeEcr()))
-    assert out == {"mode": "event", "findings": 1, "items": 1}
+    assert out == {"mode": "event", "findings": 1, "items": 1, "scored": False}
+    assert "risk_score" not in table.item()
 
 
 def test_handler_ignores_other_events():

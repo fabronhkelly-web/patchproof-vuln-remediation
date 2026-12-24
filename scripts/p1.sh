@@ -16,87 +16,25 @@
 #   leftovers         list everything this phase could have left; saved to ../.pp-logs/p1-teardown.txt
 set -uo pipefail
 
-export MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL='*'
-export AWS_PROFILE=${AWS_PROFILE:-aws-lab} AWS_REGION=us-east-1 AWS_DEFAULT_REGION=us-east-1 AWS_PAGER=""
 cd "$(dirname "$0")/.." || exit 1
+# shellcheck source=scripts/lib.sh
+. scripts/lib.sh
 
 STEP=${1:-}
 LOGDIR=../.pp-logs
 mkdir -p "$LOGDIR"
-LOG="$LOGDIR/p1-${STEP:-none}.log"
-# Keep earlier runs: a rerun renames the step's previous log (and plan/apply text) with its timestamp.
-keep() { local f; for f in "$@"; do [ -s "$f" ] && mv "$f" "${f%.*}.$(date -r "$f" +%Y%m%d-%H%M%S).${f##*.}"; done; return 0; }
+# p2.sh reuses these steps with PP_LOG_PREFIX=p2, so its logs are named p2-*
+P=${PP_LOG_PREFIX:-p1}
+PHASE_LABEL=${PP_PHASE_LABEL:-Phase 1}
+LOG="$LOGDIR/$P-${STEP:-none}.log"
 case $STEP in
-  bootstrap) keep "$LOG" "$LOGDIR/p1-bootstrap-plan.txt" ;;
-  plan) keep "$LOG" "$LOGDIR/p1-fleet-plan.txt" "$LOGDIR/p1-fleet-plan.json" ;;
-  apply) keep "$LOG" "$LOGDIR/p1-fleet-apply.txt" ;;
-  down) keep "$LOGDIR/p1-destroy-plan.txt" "$LOGDIR/p1-destroy.txt" ;;
+  bootstrap) keep "$LOG" "$LOGDIR/$P-bootstrap-plan.txt" ;;
+  plan) keep "$LOG" "$LOGDIR/$P-fleet-plan.txt" "$LOGDIR/$P-fleet-plan.json" ;;
+  apply) keep "$LOG" "$LOGDIR/$P-fleet-apply.txt" ;;
+  down) keep "$LOGDIR/$P-destroy-plan.txt" "$LOGDIR/$P-destroy.txt" ;;
   *) keep "$LOG" ;;
 esac
-REPO=fabronhkelly-web/patchproof-vuln-remediation
-PY=.venv/Scripts/python; [ -x "$PY" ] || PY=.venv/bin/python
 
-c() { printf '\n\033[1;36m$ %s\033[0m\n' "$*"; bash -o pipefail -c "$*"; }   # show, then run
-hdr() { printf '\n\033[1;33m===== PatchProof Phase 1 | %s | %s =====\033[0m\n' "$1" "$(date '+%F %T')"; }
-ok() { printf '\n\033[1;32m✔ %s\033[0m\n' "$*"; }
-die() { printf '\n\033[1;31m✘ %s\033[0m\n' "$*"; exit 1; }
-tf() { terraform -chdir=terraform/"$1" "${@:2}"; }
-strip() { tr -d '\r'; }
-
-# The CLI can still hold cached role credentials after the SSO token itself has expired, but
-# Terraform needs the token. So check the token's expiry (10 minutes margin), not just the CLI.
-sso_valid() {
-  python - << 'PYCHK'
-import datetime, glob, json, os, sys
-now = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(minutes=10)
-ok = False
-for f in glob.glob(os.path.expanduser("~/.aws/sso/cache/*.json")):
-    try:
-        d = json.load(open(f))
-        if "accessToken" in d and "expiresAt" in d:
-            exp = datetime.datetime.fromisoformat(d["expiresAt"].replace("Z", "+00:00"))
-            ok = ok or exp > now
-    except Exception:
-        pass
-sys.exit(0 if ok else 1)
-PYCHK
-}
-
-login() {
-  if ! sso_valid || ! aws sts get-caller-identity > /dev/null 2>&1; then
-    echo "SSO token expired or about to: aws sso login --sso-session portfolio (click Allow in the browser)"
-    aws sso login --sso-session portfolio || die "SSO login failed"
-  fi
-  aws sts get-caller-identity --query Arn --output text > /dev/null || die "AWS sign-in failed"
-}
-
-# Plan into $2 (plan file name) for stack $1, log to $3. A failed plan never leaves a plan file behind.
-tfplan() {
-  local stack=$1 out=$2 log=$3; shift 3
-  rm -f "terraform/$stack/$out"
-  printf '\n\033[1;36m$ terraform -chdir=terraform/%s plan -input=false -no-color %s-out=%s > %s 2>&1\033[0m\n' "$stack" "${*:+$* }" "$out" "$log"
-  terraform -chdir="terraform/$stack" plan -input=false -no-color "$@" -out="$out" > "$log" 2>&1
-  local rc=$?
-  grep -E '^Plan:|^No changes|^Error' "$log"
-  if [ $rc -ne 0 ] || grep -q '^Error' "$log"; then
-    rm -f "terraform/$stack/$out"
-    sed -n '/^Error/,+8p' "$log" | head -20
-    die "plan failed (exit $rc): nothing saved, see $log"
-  fi
-}
-
-venv() {  # pinned tools for the report scripts
-  [ -x "$PY" ] && return 0
-  c "python -m venv .venv && .venv/Scripts/python -m pip install -q -r requirements-dev.txt" || die "could not create .venv"
-}
-
-fleet_init() {
-  local b; b=$(tf bootstrap output -raw state_bucket 2> /dev/null) || die "run bootstrap and bootstrap-apply first"
-  c "terraform -chdir=terraform/fleet init -input=false -no-color -reconfigure -backend-config=bucket=$b | grep -E 'Successfully|Error|initialized'" \
-    || die "fleet init failed"
-}
-
-ids() { tf fleet output -json fleet 2> /dev/null | "$PY" -c 'import json,sys; print(" ".join(v["instance_id"] for v in json.load(sys.stdin).values()))'; }
 
 run() {
 case "$STEP" in
@@ -108,8 +46,8 @@ bootstrap)
   echo "GitHub OIDC provider exists -> read with a data source, not managed here"
   c "terraform -chdir=terraform/bootstrap init -input=false -no-color | grep -E 'Successfully|Error|initialized'" || die "init failed"
   c "terraform -chdir=terraform/bootstrap validate -no-color" || die "validate failed"
-  tfplan bootstrap tfplan "$LOGDIR/p1-bootstrap-plan.txt"
-  c "grep -E '^  # .* will be (created|updated|destroyed)' $LOGDIR/p1-bootstrap-plan.txt | sed -E 's/^  # //'"
+  tfplan bootstrap tfplan "$LOGDIR/$P-bootstrap-plan.txt"
+  c "grep -E '^  # .* will be (created|updated|destroyed)' $LOGDIR/$P-bootstrap-plan.txt | sed -E 's/^  # //'"
   ok "Bootstrap plan saved, NOT applied. Review the Plan line, then: bash scripts/p1.sh bootstrap-apply"
   ;;
 
@@ -124,19 +62,26 @@ bootstrap-apply)
   c "aws s3api get-bucket-encryption --bucket $B --query 'ServerSideEncryptionConfiguration.Rules[0].{sse:ApplyServerSideEncryptionByDefault.SSEAlgorithm,bucketKey:BucketKeyEnabled}' --output table"
   c "aws s3api get-public-access-block --bucket $B --query PublicAccessBlockConfiguration --output table"
   c "aws iam get-role --role-name patchproof-github-ci --query 'Role.AssumeRolePolicyDocument.Statement[0].Condition' --output json"
-  c "terraform -chdir=terraform/bootstrap output -raw github_ci_role_arn | gh secret set AWS_ROLE_ARN --repo $REPO && gh secret list --repo $REPO" \
+  c "terraform -chdir=terraform/bootstrap output -raw github_ci_role_arn | gh secret set AWS_ROLE_ARN --repo $REPO" \
     || die "could not set the AWS_ROLE_ARN secret"
-  ok "Bootstrap applied; CI can assume patchproof-github-ci from main"
+  # Phase 2: the tickets workflow's read-only role
+  if tf bootstrap output -raw github_tickets_role_arn > /dev/null 2>&1; then
+    c "aws iam get-role-policy --role-name patchproof-github-tickets --policy-name read-remediation-units --query PolicyDocument --output json"
+    c "terraform -chdir=terraform/bootstrap output -raw github_tickets_role_arn | gh secret set AWS_TICKETS_ROLE_ARN --repo $REPO" \
+      || die "could not set the AWS_TICKETS_ROLE_ARN secret"
+  fi
+  c "gh secret list --repo $REPO"
+  ok "Bootstrap applied; CI can assume patchproof-github-ci (and the tickets workflow patchproof-github-tickets) from main"
   ;;
 
 plan)
   hdr "fleet: plan"; login; venv; fleet_init
   c "terraform -chdir=terraform/fleet validate -no-color" || die "validate failed"
-  tfplan fleet tfplan "$LOGDIR/p1-fleet-plan.txt"
+  tfplan fleet tfplan "$LOGDIR/$P-fleet-plan.txt"
   echo; echo "Resources by type:"
-  c "grep -E '^  # .* will be created' $LOGDIR/p1-fleet-plan.txt | sed -E 's/^  # (data\\.)?([a-z0-9_]+)\\..*/\\2/' | sort | uniq -c | sort -rn"
+  c "grep -E '^  # .* will be created' $LOGDIR/$P-fleet-plan.txt | sed -E 's/^  # (data\\.)?([a-z0-9_]+)\\..*/\\2/' | sort | uniq -c | sort -rn"
   echo; echo "Fleet in this plan (name, OS, patch group, criticality, exposure, AMI date):"
-  c "terraform -chdir=terraform/fleet show -json tfplan > $LOGDIR/p1-fleet-plan.json && $PY scripts/report.py plan-fleet $LOGDIR/p1-fleet-plan.json"
+  c "terraform -chdir=terraform/fleet show -json tfplan > $LOGDIR/$P-fleet-plan.json && $PY scripts/report.py plan-fleet $LOGDIR/$P-fleet-plan.json"
   ok "Fleet plan saved, NOT applied. Review the Plan line, then: bash scripts/p1.sh apply"
   ;;
 
@@ -144,9 +89,9 @@ apply)
   hdr "fleet: apply the saved plan, then CI builds, scans and pushes the image"; login; venv
   [ -f terraform/fleet/tfplan ] || die "run plan first"
   SECONDS=0
-  c "terraform -chdir=terraform/fleet apply -input=false -no-color tfplan 2>&1 | tee $LOGDIR/p1-fleet-apply.txt | grep -E 'Creation complete|Error|Apply complete' | grep -vE 'iam_role_policy|lambda_permission|event_target' | tail -30"
+  c "terraform -chdir=terraform/fleet apply -input=false -no-color tfplan 2>&1 | tee $LOGDIR/$P-fleet-apply.txt | grep -E 'Creation complete|Error|Apply complete' | grep -vE 'iam_role_policy|lambda_permission|event_target' | tail -30"
   rm -f terraform/fleet/tfplan
-  grep -q 'Apply complete' "$LOGDIR/p1-fleet-apply.txt" || die "apply did not finish: see $LOGDIR/p1-fleet-apply.txt"
+  grep -q 'Apply complete' "$LOGDIR/$P-fleet-apply.txt" || die "apply did not finish: see $LOGDIR/$P-fleet-apply.txt"
   c "terraform -chdir=terraform/fleet output -no-color fleet"
   echo "Terraform elapsed: $((SECONDS/60)) min $((SECONDS%60)) s"
   # CI pushes the image: run the container workflow on main now that the repository exists.
@@ -245,7 +190,7 @@ scan-wait)
   # timeout at 60 s, then at 910 s, with the function finishing fine). So start it, wait for the
   # function's own result line in CloudWatch Logs, then reconcile.
   T0=$(date +%s)
-  c "AWS_MAX_ATTEMPTS=1 aws lambda invoke --function-name $FN --invocation-type Event --cli-binary-format raw-in-base64-out --payload '{\"backfill\": true}' $LOGDIR/p1-backfill-invoke.json --query StatusCode --output json" \
+  c "AWS_MAX_ATTEMPTS=1 aws lambda invoke --function-name $FN --invocation-type Event --cli-binary-format raw-in-base64-out --payload '{\"backfill\": true}' $LOGDIR/$P-backfill-invoke.json --query StatusCode --output json" \
     || die "could not start the backfill"
   echo "Backfill started (asynchronous; the function's limit is 900 s). Waiting for its result line..."
   RESULT=""
@@ -269,25 +214,25 @@ baseline)
   TAG=$(aws ecr describe-images --repository-name patchproof-app --query 'sort_by(imageDetails,&imagePushedAt)[-1].imageTags[0]' --output text | strip)
   rm -rf "$LOGDIR/scan-$TAG"
   c "gh run download --repo $REPO --name scan-$TAG --dir $LOGDIR/scan-$TAG && ls $LOGDIR/scan-$TAG" || echo "(no CI scan artifact for $TAG: the Grype comparison will be skipped)"
-  c "$PY scripts/report.py baseline --grype $LOGDIR/scan-$TAG/grype.json --image-tag $TAG --json-out $LOGDIR/p1-baseline.json"
-  ok "Baseline written to $LOGDIR/p1-baseline.json"
+  c "$PY scripts/report.py baseline --grype $LOGDIR/scan-$TAG/grype.json --image-tag $TAG --json-out $LOGDIR/$P-baseline.json"
+  ok "Baseline written to $LOGDIR/$P-baseline.json"
   ;;
 
 ui)
   hdr "console links for the screenshots (hide account IDs and IPs before sharing)"
   R=us-east-1; RID=$(gh run list --repo "$REPO" --workflow container.yml --branch main --limit 1 --json databaseId -q '.[0].databaseId')
   cat <<EOF
-00-bootstrap          terminal: bash scripts/p1.sh bootstrap-apply (log: $LOGDIR/p1-bootstrap-apply.log)
+00-bootstrap          terminal: bash scripts/p1.sh bootstrap-apply (log: $LOGDIR/$P-bootstrap-apply.log)
                       https://$R.console.aws.amazon.com/s3/buckets?region=$R
-01-fleet-plan         terminal: bash scripts/p1.sh plan (log: $LOGDIR/p1-plan.log)
+01-fleet-plan         terminal: bash scripts/p1.sh plan (log: $LOGDIR/$P-plan.log)
 02-ssm-managed-fleet  https://$R.console.aws.amazon.com/systems-manager/fleet-manager/managed-nodes?region=$R
 03-inspector-coverage https://$R.console.aws.amazon.com/inspector/v2/home?region=$R#/coverage
 04-inspector-findings https://$R.console.aws.amazon.com/inspector/v2/home?region=$R#/findings/by-vulnerability
                       https://$R.console.aws.amazon.com/inspector/v2/home?region=$R#/findings/by-instance
 05-findings-table     https://$R.console.aws.amazon.com/dynamodbv2/home?region=$R#item-explorer?table=patchproof-findings
 06-ci-sbom-grype      https://github.com/$REPO/actions/runs/$RID  (job summary + scan-* artifact)
-07-baseline-report    terminal: bash scripts/p1.sh baseline (log: $LOGDIR/p1-baseline.log)
-08-teardown           terminal: bash scripts/p1.sh leftovers (saved: $LOGDIR/p1-teardown.txt)
+07-baseline-report    terminal: bash scripts/p1.sh baseline (log: $LOGDIR/$P-baseline.log)
+08-teardown           terminal: bash scripts/p1.sh leftovers (saved: $LOGDIR/$P-teardown.txt)
 Also useful:          https://$R.console.aws.amazon.com/ecr/private-registry/repositories?region=$R
                       https://$R.console.aws.amazon.com/lambda/home?region=$R#/functions/patchproof-findings-ingest?tab=monitoring
 EOF
@@ -295,22 +240,23 @@ EOF
 
 down)
   hdr "down: destroy the fleet (the bootstrap stack stays)"; login; venv; fleet_init
-  tfplan fleet tfdestroy "$LOGDIR/p1-destroy-plan.txt" -destroy
+  tfplan fleet tfdestroy "$LOGDIR/$P-destroy-plan.txt" -destroy
   echo "This destroys: 5 instances, the VPC, the ECR repository and its images, the findings table,"
-  echo "the Lambda and EventBridge rule, Inspector EC2+ECR scanning, and the registry's enhanced scanning."
+  echo "the Lambda and EventBridge rule, Inspector EC2+ECR scanning, and the registry's enhanced scanning;"
+  echo "with Phase 2 also the intel bucket (every version), the KEV table, the feeds Lambda and its daily schedule."
   read -r -p "Type yes to destroy: " A; [ "$A" = yes ] || die "cancelled"
   SECONDS=0
-  c "terraform -chdir=terraform/fleet apply -input=false -no-color tfdestroy 2>&1 | tee $LOGDIR/p1-destroy.txt | grep -E 'Destruction complete|Error|Apply complete' | tail -12"
+  c "terraform -chdir=terraform/fleet apply -input=false -no-color tfdestroy 2>&1 | tee $LOGDIR/$P-destroy.txt | grep -E 'Destruction complete|Error|Apply complete' | tail -12"
   rm -f terraform/fleet/tfdestroy
   echo "Elapsed: $((SECONDS/60)) min $((SECONDS%60)) s"
-  grep -q 'Apply complete' "$LOGDIR/p1-destroy.txt" || die "destroy did not finish: see $LOGDIR/p1-destroy.txt"
+  grep -q 'Apply complete' "$LOGDIR/$P-destroy.txt" || die "destroy did not finish: see $LOGDIR/$P-destroy.txt"
   ok "Fleet destroyed. Next: bash scripts/p1.sh leftovers"
   ;;
 
 leftovers)
-  hdr "leftovers: everything Phase 1 could leave behind (each list should be empty)"; login
+  hdr "leftovers: everything the fleet stack could leave behind (each list should be empty)"; login
   {
-    echo "PatchProof Phase 1 teardown check, $(date '+%F %T %Z')"
+    echo "PatchProof $PHASE_LABEL teardown check, $(date '+%F %T %Z')"
     q() { printf '\n%s\n' "--- $1"; shift; "$@" 2>&1 | strip; }
     q "EC2 instances (not terminated)" aws ec2 describe-instances --filters Name=tag:Project,Values=patchproof-vuln-remediation Name=instance-state-name,Values=pending,running,stopping,stopped,shutting-down --query 'Reservations[].Instances[].InstanceId' --output text
     q "VPCs" aws ec2 describe-vpcs --filters Name=tag:Project,Values=patchproof-vuln-remediation --query 'Vpcs[].VpcId' --output text
@@ -324,21 +270,18 @@ leftovers)
     q "Lambda functions" aws lambda list-functions --query "Functions[?starts_with(FunctionName,'patchproof')].FunctionName" --output text
     q "EventBridge rules" aws events list-rules --name-prefix patchproof --query 'Rules[].Name' --output text
     q "Log groups" aws logs describe-log-groups --log-group-name-prefix /aws/lambda/patchproof --query 'logGroups[].logGroupName' --output text
-    q "IAM roles (expect only patchproof-github-ci, from bootstrap)" aws iam list-roles --query "Roles[?starts_with(RoleName,'patchproof')].RoleName" --output text
+    q "S3 intel bucket (Phase 2)" aws s3api list-buckets --query "Buckets[?starts_with(Name,'patchproof-intel')].Name" --output text
+    q "IAM roles (expect only patchproof-github-ci and, from Phase 2, patchproof-github-tickets: bootstrap)" aws iam list-roles --query "Roles[?starts_with(RoleName,'patchproof')].RoleName" --output text
     q "Instance profiles" aws iam list-instance-profiles --query "InstanceProfiles[?starts_with(InstanceProfileName,'patchproof')].InstanceProfileName" --output text
     q "SSM managed nodes still registered (Online)" aws ssm describe-instance-information --query "InstanceInformationList[?PingStatus=='Online'].InstanceId" --output text
     q "Kept on purpose: bootstrap stack" aws s3 ls
     q "Kept on purpose: Inspector service-linked roles (existed before PatchProof, 2026-11-30)" aws iam list-roles --path-prefix /aws-service-role/inspector2.amazonaws.com/ --query 'Roles[].RoleName' --output text
-  } | tee "$LOGDIR/p1-teardown.txt"
-  ok "Saved to $LOGDIR/p1-teardown.txt"
+  } | tee "$LOGDIR/$P-teardown.txt"
+  ok "Saved to $LOGDIR/$P-teardown.txt"
   ;;
 
 *) sed -n '3,16p' "$0"; exit 1 ;;
 esac
 }
 
-# Hide account IDs and /32 addresses on screen and in the log; `down` stays raw so its prompt shows.
-if [ "$STEP" = down ]; then run "$@"; exit $?; fi
-run "$@" 2>&1 | sed -u -E 's/(^|[^0-9])[0-9]{12}([^0-9]|$)/\1<acct>\2/g; s/\b[0-9]{1,3}(\.[0-9]{1,3}){3}\/32/<your-ip>\/32/g' \
-  | tee >(sed -u -E 's/\x1b\[[0-9;]*m//g' > "$LOG")
-exit "${PIPESTATUS[0]}"
+pp_main "$@"

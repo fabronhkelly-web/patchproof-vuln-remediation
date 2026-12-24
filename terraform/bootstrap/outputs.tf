@@ -12,3 +12,8 @@ output "github_ci_role_arn" {
   description = "Stored as the GitHub Actions secret AWS_ROLE_ARN."
   value       = aws_iam_role.github_ci.arn
 }
+
+output "github_tickets_role_arn" {
+  description = "Stored as the GitHub Actions secret AWS_TICKETS_ROLE_ARN."
+  value       = aws_iam_role.github_tickets.arn
+}
