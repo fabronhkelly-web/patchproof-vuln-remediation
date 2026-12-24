@@ -217,7 +217,10 @@ scan-wait)
   SECONDS=0; PREV=-1
   while [ $SECONDS -lt 3600 ]; do
     SCANNED=$(aws inspector2 list-coverage --filter-criteria '{"scanStatusCode":[{"comparison":"EQUALS","value":"ACTIVE"}]}' \
-      --query "length(coveredResources[?lastScannedAt!=\`null\` && (contains($WANT, resourceId) || contains($WANT, resourceMetadata.ecrImage.imageDigest || \`none\`) || ends_with(resourceId, '$DIGEST'))])" --output text 2> /dev/null | strip)
+      --query "length(coveredResources[?lastScannedAt!=\`null\` && (contains($WANT, resourceId) || contains($WANT, resourceMetadata.ecrImage.imageDigest || \`none\`) || ends_with(resourceId, '$DIGEST'))])" --output json 2> /dev/null | strip)
+    # --output json on purpose: with text output the CLI applies --query to each page separately
+    # (list-coverage returned "6" and "0" for two pages), json applies it once to the merged result
+    [[ "$SCANNED" =~ ^[0-9]+$ ]] || SCANNED=0
     F=$(aws inspector2 list-finding-aggregations --aggregation-type ACCOUNT --query 'responses[0].accountAggregation.severityCounts.all' --output text 2> /dev/null | strip)
     [[ "$F" =~ ^[0-9]+$ ]] || F=0
     printf '%s  +%4ds  scanned %s/%s  active findings %s\n' "$(date +%T)" "$SECONDS" "${SCANNED:-0}" "$N" "${F:-0}"
@@ -310,5 +313,5 @@ esac
 # Hide account IDs and /32 addresses on screen and in the log; `down` stays raw so its prompt shows.
 if [ "$STEP" = down ]; then run "$@"; exit $?; fi
 run "$@" 2>&1 | sed -u -E 's/(^|[^0-9])[0-9]{12}([^0-9]|$)/\1<acct>\2/g; s/\b[0-9]{1,3}(\.[0-9]{1,3}){3}\/32/<your-ip>\/32/g' \
-  | tee >(sed -E 's/\x1b\[[0-9;]*m//g' > "$LOG")
+  | tee >(sed -u -E 's/\x1b\[[0-9;]*m//g' > "$LOG")
 exit "${PIPESTATUS[0]}"
