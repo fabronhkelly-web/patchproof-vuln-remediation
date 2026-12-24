@@ -140,7 +140,14 @@ apply)
   grep -q 'Apply complete' "$LOGDIR/p1-fleet-apply.txt" || die "apply did not finish: see $LOGDIR/p1-fleet-apply.txt"
   c "terraform -chdir=terraform/fleet output -no-color fleet"
   echo "Terraform elapsed: $((SECONDS/60)) min $((SECONDS%60)) s"
-  # CI pushes the image: run the container workflow on main now that the repository exists
+  # CI pushes the image: run the container workflow on main now that the repository exists.
+  # Only once: a second push of the same code would make Inspector report every finding twice.
+  NIMG=$(aws ecr describe-images --repository-name patchproof-app --query 'length(imageDetails)' --output text | strip)
+  if [ "${NIMG:-0}" != 0 ]; then
+    c "aws ecr describe-images --repository-name patchproof-app --query 'sort_by(imageDetails,&imagePushedAt)[-1].{tag:imageTags[0],digest:imageDigest,pushed:imagePushedAt}' --output table"
+    ok "Fleet applied; the image is already in ECR, so the container workflow was not re-run"
+    return 0
+  fi
   T0=$(date -u +%Y-%m-%dT%H:%M:%SZ)
   c "gh workflow run container.yml --repo $REPO --ref main" || die "could not start the container workflow"
   RID=""
