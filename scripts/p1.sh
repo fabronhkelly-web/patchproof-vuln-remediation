@@ -207,12 +207,17 @@ scan-wait)
   c "aws inspector2 batch-get-account-status --query 'accounts[0].{account:state.status,ec2:resourceState.ec2.status,ecr:resourceState.ecr.status}' --output table"
   c "aws inspector2 get-configuration --query '{ec2ScanMode:ec2Configuration.scanModeState.scanMode,ecrRescan:ecrConfiguration.rescanDurationState.rescanDuration}' --output table"
   c "aws ecr get-registry-scanning-configuration --query 'scanningConfiguration.{type:scanType,rules:rules[].repositoryFilters[].filter}' --output json"
+  # Exactly the current resources: this fleet's instance IDs and the newest image digest
+  # (an old, deleted image or a replaced instance can still be listed in coverage for a while).
+  DIGEST=$(aws ecr describe-images --repository-name patchproof-app --query 'sort_by(imageDetails,&imagePushedAt)[-1].imageDigest' --output text | strip)
+  # shellcheck disable=SC2046 # one printf argument per instance ID
+  WANT=$(printf '`"%s"`,' $(ids) "$DIGEST"); WANT="[${WANT%,}]"
   N=$(( $(wc -w <<< "$(ids)") + 1 ))   # instances + the image
-  echo "Waiting for Inspector to scan $N resources (up to 60 min; usually 10-20)..."
+  echo "Waiting for Inspector to scan $N resources: $(ids) and image ${DIGEST:0:19}... (up to 60 min)"
   SECONDS=0; PREV=-1
   while [ $SECONDS -lt 3600 ]; do
     SCANNED=$(aws inspector2 list-coverage --filter-criteria '{"scanStatusCode":[{"comparison":"EQUALS","value":"ACTIVE"}]}' \
-      --query 'length(coveredResources[?lastScannedAt!=`null` && (resourceType==`AWS_EC2_INSTANCE` || resourceType==`AWS_ECR_CONTAINER_IMAGE`)])' --output text 2> /dev/null | strip)
+      --query "length(coveredResources[?lastScannedAt!=\`null\` && (contains($WANT, resourceId) || contains($WANT, resourceMetadata.ecrImage.imageDigest || \`none\`) || ends_with(resourceId, '$DIGEST'))])" --output text 2> /dev/null | strip)
     F=$(aws inspector2 list-finding-aggregations --aggregation-type ACCOUNT --query 'responses[0].accountAggregation.severityCounts.all' --output text 2> /dev/null | strip)
     [[ "$F" =~ ^[0-9]+$ ]] || F=0
     printf '%s  +%4ds  scanned %s/%s  active findings %s\n' "$(date +%T)" "$SECONDS" "${SCANNED:-0}" "$N" "${F:-0}"
