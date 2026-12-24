@@ -142,7 +142,7 @@ apply)
   echo "Terraform elapsed: $((SECONDS/60)) min $((SECONDS%60)) s"
   # CI pushes the image: run the container workflow on main now that the repository exists.
   # Only once: a second push of the same code would make Inspector report every finding twice.
-  NIMG=$(aws ecr describe-images --repository-name patchproof-app --query 'length(imageDetails)' --output text | strip)
+  NIMG=$(aws ecr describe-images --repository-name patchproof-app --query 'length(imageDetails)' --output json | strip)
   if [ "${NIMG:-0}" != 0 ]; then
     c "aws ecr describe-images --repository-name patchproof-app --query 'sort_by(imageDetails,&imagePushedAt)[-1].{tag:imageTags[0],digest:imageDigest,pushed:imagePushedAt}' --output table"
     ok "Fleet applied; the image is already in ECR, so the container workflow was not re-run"
@@ -168,7 +168,7 @@ fleet-check)
   N=$(wc -w <<< "$IDS")
   echo "Waiting for $N instances to report Online to SSM (up to 10 min)..."
   for _ in $(seq 1 60); do
-    ON=$(aws ssm describe-instance-information --filters "Key=InstanceIds,Values=${IDS// /,}" --query "length(InstanceInformationList[?PingStatus=='Online'])" --output text | strip)
+    ON=$(aws ssm describe-instance-information --filters "Key=InstanceIds,Values=${IDS// /,}" --query "length(InstanceInformationList[?PingStatus=='Online'])" --output json | strip)
     [ "$ON" = "$N" ] && break; sleep 10
   done
   # shellcheck disable=SC2086 # one argument per ID
@@ -177,11 +177,11 @@ fleet-check)
   c "aws ec2 describe-instances --instance-ids $IDS --query 'Reservations[].Instances[].{name:Tags[?Key==\`Name\`]|[0].Value,patchGroup:Tags[?Key==\`PatchGroup\`]|[0].Value,criticality:Tags[?Key==\`Criticality\`]|[0].Value,exposure:Tags[?Key==\`Exposure\`]|[0].Value,keyPair:KeyName||\`none\`,imdsv2:MetadataOptions.HttpTokens}' --output table"
   VPC=$(tf fleet output -raw vpc_id | strip)
   c "aws ec2 describe-security-groups --filters Name=vpc-id,Values=$VPC --query 'SecurityGroups[].{group:GroupName,inboundRules:length(IpPermissions),outboundRules:length(IpPermissionsEgress)}' --output table"
-  IN=$(aws ec2 describe-security-groups --filters "Name=vpc-id,Values=$VPC" --query 'sum(SecurityGroups[].length(IpPermissions))' --output text | strip)
+  IN=$(aws ec2 describe-security-groups --filters "Name=vpc-id,Values=$VPC" --query 'sum(SecurityGroups[].length(IpPermissions))' --output json | strip)
   [ "$IN" = 0 ] || die "found $IN inbound rules in the fleet VPC"
   echo "Inbound rules in the fleet VPC: 0"
   c "aws ec2 describe-volumes --filters Name=attachment.instance-id,Values=${IDS// /,} --query 'Volumes[].{volume:VolumeId,encrypted:Encrypted,type:VolumeType,sizeGiB:Size}' --output table"
-  BAD=$(aws ec2 describe-volumes --filters "Name=attachment.instance-id,Values=${IDS// /,}" --query 'length(Volumes[?Encrypted==`false`])' --output text | strip)
+  BAD=$(aws ec2 describe-volumes --filters "Name=attachment.instance-id,Values=${IDS// /,}" --query 'length(Volumes[?Encrypted==`false`])' --output json | strip)
   [ "$BAD" = 0 ] || die "$BAD unencrypted volumes"
   # The health endpoint, checked from inside each instance through SSM Run Command
   # shellcheck disable=SC2086
@@ -196,9 +196,9 @@ fleet-check)
     done
     printf '%s %-8s %s\n' "$i" "$S" "$(aws ssm get-command-invocation --command-id "$CMD" --instance-id "$i" --query StandardOutputContent --output text | strip)"
   done
-  HEALTHY=$(aws ssm list-command-invocations --command-id "$CMD" --query "length(CommandInvocations[?Status=='Success'])" --output text | strip)
+  HEALTHY=$(aws ssm list-command-invocations --command-id "$CMD" --query "length(CommandInvocations[?Status=='Success'])" --output json | strip)
   [ "$HEALTHY" = "$N" ] || die "$HEALTHY of $N instances answered /health"
-  c "aws ecr describe-images --repository-name patchproof-app --query 'length(imageDetails)' --output text"
+  c "aws ecr describe-images --repository-name patchproof-app --query 'length(imageDetails)' --output json"
   ok "$N/$N Online in SSM, 0 inbound rules, IMDSv2 required, EBS encrypted, $HEALTHY/$N healthy"
   ;;
 
@@ -218,10 +218,10 @@ scan-wait)
   while [ $SECONDS -lt 3600 ]; do
     SCANNED=$(aws inspector2 list-coverage --filter-criteria '{"scanStatusCode":[{"comparison":"EQUALS","value":"ACTIVE"}]}' \
       --query "length(coveredResources[?lastScannedAt!=\`null\` && (contains($WANT, resourceId) || contains($WANT, resourceMetadata.ecrImage.imageDigest || \`none\`) || ends_with(resourceId, '$DIGEST'))])" --output json 2> /dev/null | strip)
-    # --output json on purpose: with text output the CLI applies --query to each page separately
-    # (list-coverage returned "6" and "0" for two pages), json applies it once to the merged result
+    # Every count in this script uses --output json: with text output the CLI applies --query to
+    # each page separately (list-coverage printed "6" and "0", the aggregation "15263" and "None")
     [[ "$SCANNED" =~ ^[0-9]+$ ]] || SCANNED=0
-    F=$(aws inspector2 list-finding-aggregations --aggregation-type ACCOUNT --query 'responses[0].accountAggregation.severityCounts.all' --output text 2> /dev/null | strip)
+    F=$(aws inspector2 list-finding-aggregations --aggregation-type ACCOUNT --query 'responses[0].accountAggregation.severityCounts.all' --output json 2> /dev/null | strip)
     [[ "$F" =~ ^[0-9]+$ ]] || F=0
     printf '%s  +%4ds  scanned %s/%s  active findings %s\n' "$(date +%T)" "$SECONDS" "${SCANNED:-0}" "$N" "${F:-0}"
     # done when every resource has been scanned and the count held still for one poll
