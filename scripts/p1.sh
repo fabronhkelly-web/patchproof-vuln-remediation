@@ -34,9 +34,46 @@ die() { printf '\n\033[1;31m✘ %s\033[0m\n' "$*"; exit 1; }
 tf() { terraform -chdir=terraform/"$1" "${@:2}"; }
 strip() { tr -d '\r'; }
 
+# The CLI can still hold cached role credentials after the SSO token itself has expired, but
+# Terraform needs the token. So check the token's expiry (10 minutes margin), not just the CLI.
+sso_valid() {
+  python - << 'PYCHK'
+import datetime, glob, json, os, sys
+now = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(minutes=10)
+ok = False
+for f in glob.glob(os.path.expanduser("~/.aws/sso/cache/*.json")):
+    try:
+        d = json.load(open(f))
+        if "accessToken" in d and "expiresAt" in d:
+            exp = datetime.datetime.fromisoformat(d["expiresAt"].replace("Z", "+00:00"))
+            ok = ok or exp > now
+    except Exception:
+        pass
+sys.exit(0 if ok else 1)
+PYCHK
+}
+
 login() {
-  aws sts get-caller-identity > /dev/null 2>&1 || aws sso login --sso-session portfolio
+  if ! sso_valid || ! aws sts get-caller-identity > /dev/null 2>&1; then
+    echo "SSO token expired or about to: aws sso login --sso-session portfolio (click Allow in the browser)"
+    aws sso login --sso-session portfolio || die "SSO login failed"
+  fi
   aws sts get-caller-identity --query Arn --output text > /dev/null || die "AWS sign-in failed"
+}
+
+# Plan into $2 (plan file name) for stack $1, log to $3. A failed plan never leaves a plan file behind.
+tfplan() {
+  local stack=$1 out=$2 log=$3; shift 3
+  rm -f "terraform/$stack/$out"
+  printf '\n\033[1;36m$ terraform -chdir=terraform/%s plan -input=false -no-color %s-out=%s > %s 2>&1\033[0m\n' "$stack" "${*:+$* }" "$out" "$log"
+  terraform -chdir="terraform/$stack" plan -input=false -no-color "$@" -out="$out" > "$log" 2>&1
+  local rc=$?
+  grep -E '^Plan:|^No changes|^Error' "$log"
+  if [ $rc -ne 0 ] || grep -q '^Error' "$log"; then
+    rm -f "terraform/$stack/$out"
+    sed -n '/^Error/,+8p' "$log" | head -20
+    die "plan failed (exit $rc): nothing saved, see $log"
+  fi
 }
 
 venv() {  # pinned tools for the report scripts
@@ -62,9 +99,7 @@ bootstrap)
   echo "GitHub OIDC provider exists -> read with a data source, not managed here"
   c "terraform -chdir=terraform/bootstrap init -input=false -no-color | grep -E 'Successfully|Error|initialized'" || die "init failed"
   c "terraform -chdir=terraform/bootstrap validate -no-color" || die "validate failed"
-  rm -f terraform/bootstrap/tfplan
-  c "terraform -chdir=terraform/bootstrap plan -input=false -no-color -out=tfplan > $LOGDIR/p1-bootstrap-plan.txt 2>&1; grep -E '^Plan:|^No changes|^Error' $LOGDIR/p1-bootstrap-plan.txt"
-  [ -f terraform/bootstrap/tfplan ] || die "plan failed: see $LOGDIR/p1-bootstrap-plan.txt"
+  tfplan bootstrap tfplan "$LOGDIR/p1-bootstrap-plan.txt"
   c "grep -E '^  # .* will be (created|updated|destroyed)' $LOGDIR/p1-bootstrap-plan.txt | sed -E 's/^  # //'"
   ok "Bootstrap plan saved, NOT applied. Review the Plan line, then: bash scripts/p1.sh bootstrap-apply"
   ;;
@@ -88,9 +123,7 @@ bootstrap-apply)
 plan)
   hdr "fleet: plan"; login; venv; fleet_init
   c "terraform -chdir=terraform/fleet validate -no-color" || die "validate failed"
-  rm -f terraform/fleet/tfplan
-  c "terraform -chdir=terraform/fleet plan -input=false -no-color -out=tfplan > $LOGDIR/p1-fleet-plan.txt 2>&1; grep -E '^Plan:|^No changes|^Error' $LOGDIR/p1-fleet-plan.txt"
-  [ -f terraform/fleet/tfplan ] || die "plan failed: see $LOGDIR/p1-fleet-plan.txt"
+  tfplan fleet tfplan "$LOGDIR/p1-fleet-plan.txt"
   echo; echo "Resources by type:"
   c "grep -E '^  # .* will be created' $LOGDIR/p1-fleet-plan.txt | sed -E 's/^  # (data\\.)?([a-z0-9_]+)\\..*/\\2/' | sort | uniq -c | sort -rn"
   echo; echo "Fleet in this plan (name, OS, patch group, criticality, exposure, AMI date):"
@@ -220,7 +253,7 @@ EOF
 
 down)
   hdr "down: destroy the fleet (the bootstrap stack stays)"; login; venv; fleet_init
-  c "terraform -chdir=terraform/fleet plan -destroy -input=false -no-color -out=tfdestroy > $LOGDIR/p1-destroy-plan.txt 2>&1; grep -E '^Plan:|^No changes|^Error' $LOGDIR/p1-destroy-plan.txt"
+  tfplan fleet tfdestroy "$LOGDIR/p1-destroy-plan.txt" -destroy
   echo "This destroys: 5 instances, the VPC, the ECR repository and its images, the findings table,"
   echo "the Lambda and EventBridge rule, Inspector EC2+ECR scanning, and the registry's enhanced scanning."
   read -r -p "Type yes to destroy: " A; [ "$A" = yes ] || die "cancelled"
