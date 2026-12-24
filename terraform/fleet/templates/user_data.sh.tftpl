@@ -6,8 +6,20 @@ set -euxo pipefail
 exec > >(tee -a /var/log/patchproof-bootstrap.log) 2>&1
 
 %{ if os == "rhel9" ~}
-# Red Hat's AMI has no SSM agent: install Amazon's signed package from the regional bucket.
-dnf install -y https://s3.${region}.amazonaws.com/amazon-ssm-${region}/latest/linux_amd64/amazon-ssm-agent.rpm
+# A t3.micro has 1 GiB of RAM: the first boot's `dnf install <url>` loaded Red Hat's repo
+# metadata while the dnf-makecache timer ran, and the kernel OOM-killed it. A 1 GiB swap
+# file keeps dnf alive (Phase 3 patches this host with dnf), and the agent is installed
+# with rpm, which needs no repo metadata at all.
+if [ ! -f /swapfile ]; then
+  dd if=/dev/zero of=/swapfile bs=1M count=1024
+  chmod 0600 /swapfile
+  mkswap /swapfile
+  swapon /swapfile
+  echo '/swapfile none swap defaults 0 0' >> /etc/fstab
+fi
+# Red Hat's AMI has no SSM agent: install Amazon's package from the regional bucket.
+curl -fsSL --retry 5 -o /tmp/amazon-ssm-agent.rpm https://s3.${region}.amazonaws.com/amazon-ssm-${region}/latest/linux_amd64/amazon-ssm-agent.rpm
+rpm -Uvh /tmp/amazon-ssm-agent.rpm
 systemctl enable --now amazon-ssm-agent
 %{ endif ~}
 %{ if os == "ubuntu2404" || os == "ubuntu2204" ~}

@@ -150,7 +150,7 @@ apply)
   done
   [ -n "$RID" ] || die "the container workflow run did not start"
   c "gh run watch $RID --repo $REPO --exit-status --interval 20 > /dev/null; R=\$?; gh run view $RID --repo $REPO | head -20; exit \$R" || die "container workflow failed"
-  c "aws ecr describe-images --repository-name patchproof-app --query 'sort_by(imageDetails,&imagePushedAt)[-1].{tag:imageTags[0],digest:imageDigest,pushed:imagePushedAt,sizeMB:to_string(imageSizeInBytes)}' --output table"
+  c "aws ecr describe-images --repository-name patchproof-app --query 'sort_by(imageDetails,&imagePushedAt)[-1].{tag:imageTags[0],digest:imageDigest,pushed:imagePushedAt,compressedBytes:to_string(imageSizeInBytes)}' --output table"
   echo "Total elapsed: $((SECONDS/60)) min $((SECONDS%60)) s"
   ok "Fleet applied and image pushed"
   ;;
