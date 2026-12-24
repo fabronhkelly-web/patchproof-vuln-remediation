@@ -136,10 +136,12 @@ tickets)
   for pass in 1 2 3 4 5; do
     echo "--- tickets pass $pass"
     run_tickets -f mode=sync | tee "$LOGDIR/p2-tickets-pass$pass.txt"
+    [ "${PIPESTATUS[0]}" = 0 ] || die "tickets pass $pass failed: stopping (see the run link above)"  # die in a pipe only ends the subshell
     grep -q 'Capped:' "$LOGDIR/p2-tickets-pass$pass.txt" || break
   done
   echo "--- idempotence check: one more run should make no writes"
   run_tickets -f mode=sync | tee "$LOGDIR/p2-tickets-rerun.txt"
+  [ "${PIPESTATUS[0]}" = 0 ] || die "the idempotence rerun failed"
   grep -q 'Writes: none' "$LOGDIR/p2-tickets-rerun.txt" || die "the rerun made writes: not idempotent"
   issues all
   N=$(gh issue list --repo "$REPO" --label patchproof --state open --limit 500 --json number -q 'length')

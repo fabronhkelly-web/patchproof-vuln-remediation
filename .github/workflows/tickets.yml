@@ -75,22 +75,21 @@ jobs:
           acct=$(aws sts get-caller-identity --query Account --output text)
           echo "::add-mask::$acct"
           bucket="patchproof-intel-${acct}"
-          if ! aws s3api head-bucket --bucket "$bucket" 2> head.err; then
-            if grep -qE '404|Not Found|NoSuchBucket' head.err; then
-              echo "found=false" >> "$GITHUB_OUTPUT"
-              echo "::notice::No intel bucket: the fleet is torn down, so there are no units to sync"
-              exit 0
-            fi
-            cat head.err; exit 1
-          fi
+          # No head-bucket: it needs s3:ListBucket with no prefix, and this role may list units/ only.
+          # A deleted bucket still answers NoSuchBucket; a missing key answers 403 here (no list right).
           if aws s3 cp "s3://${bucket}/units/latest.json" units.json --only-show-errors 2> cp.err; then
             echo "found=true" >> "$GITHUB_OUTPUT"
             python -c "import json; d=json.load(open('units.json')); print(d['generated_at'], d['rule_version'], len(d['units']), 'units')"
-          elif grep -qE '404|Not Found|NoSuchKey|does not exist' cp.err; then
+          elif grep -qE 'NoSuchBucket|bucket does not exist' cp.err; then
+            echo "found=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::No intel bucket: the fleet is torn down, so there are no units to sync"
+          elif grep -qE '404|Not Found|NoSuchKey' cp.err; then
             echo "found=false" >> "$GITHUB_OUTPUT"
             echo "::notice::No units file yet: run scripts/p2.sh score first"
           else
-            cat cp.err; exit 1
+            cat cp.err
+            echo "::error::Could not read units/latest.json (a 403 here also means the file does not exist yet: run scripts/p2.sh score)"
+            exit 1
           fi
 
       - name: Sync GitHub Issues
