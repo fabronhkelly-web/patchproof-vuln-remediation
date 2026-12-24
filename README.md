@@ -202,6 +202,14 @@ What the baseline shows:
 - Grype's extra CVEs by severity: Critical 2, High 18, Medium 50, Low 9, Negligible 28.
 - The CI build stayed green with a "found vulnerabilities with level 'medium' or higher" warning, as intended: Grype only reports in Phase 1.
 
+### Teardown ([08-teardown](docs/screenshots/08-teardown.png))
+
+- `bash scripts/p1.sh down` destroyed all **30 fleet resources**. It needed one rerun: the Inspector enabler timed out after 5 minutes (issue 17), and the rerun showed `Plan: 0 to add, 0 to change, 1 to destroy`.
+- `leftovers` found everything empty:
+  - no instances, VPCs, network interfaces, Elastic IPs, volumes, ECR repositories, DynamoDB tables, Lambda functions, EventBridge rules, log groups, instance profiles, or SSM nodes still Online;
+  - ECR scanning is back to `BASIC` and Inspector is `DISABLED`, as before the project.
+- Only the bootstrap stack is left: the state bucket, its KMS key and the `patchproof-github-ci` role, at about $1/month. The account's Inspector service-linked role existed before PatchProof and is left alone.
+
 ## Issues hit and fixes
 
 | # | Phase | Issue | Fix |
@@ -222,3 +230,4 @@ What the baseline shows:
 | 14 | 1 | Even with `--cli-read-timeout 910`, the synchronous backfill invoke timed out: the function finished in about 11.5 minutes, but the reply to a 12-minute HTTP request never reached the workstation | The backfill is invoked asynchronously (`--invocation-type Event`); p1.sh waits for the function's own `"mode": "backfill"` result line in CloudWatch Logs, then reconciles |
 | 15 | 1 | The baseline's top-10 table showed CVE-2026-74705 as HIGH while ranking it among the Criticals: vendors rate the same CVE differently (Ubuntu CRITICAL, Red Hat HIGH) and the table printed the first item's severity | Rank and display the highest severity seen for the CVE across resources |
 | 16 | 1 | Writing the results, the log of the first fleet plan and apply (`Plan: 30 to add`) was gone: rerunning `plan` and `apply` for the Lambda update overwrote `p1-plan.log`, `p1-fleet-plan.txt` and `p1-fleet-apply.txt`, so a number could no longer be traced to a log | p1.sh now renames a step's previous log and plan/apply files with their timestamp before a rerun. The fleet's resource count is taken from the destroy plan at teardown instead |
+| 17 | 1 | `p1.sh down` failed after 5 minutes: `aws_inspector2_enabler` delete timed out with Inspector still `IN_PROGRESS` (disabling it takes longer than the provider's 5-minute default). The other 29 resources were already gone; the rerun destroyed the enabler in 0 s. The rerun also overwrote the first destroy's plan and apply files, because issue 16's fix did not cover `down` | `timeouts { delete = "15m" }` on the enabler; p1.sh now keeps `down`'s earlier plan and apply files too. The total (30) was recovered from the versioned state file in the state bucket (`p1-destroy-count.txt`) |

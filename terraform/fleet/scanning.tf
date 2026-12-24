@@ -59,4 +59,10 @@ resource "aws_ecr_registry_scanning_configuration" "enhanced" {
 resource "aws_inspector2_enabler" "this" {
   account_ids    = [local.account_id]
   resource_types = ["EC2", "ECR"]
+
+  # Disabling Inspector stays IN_PROGRESS for longer than the provider's 5-minute default
+  # (the first Phase 1 teardown timed out; the rerun found it done). Allow 15 minutes.
+  timeouts {
+    delete = "15m"
+  }
 }

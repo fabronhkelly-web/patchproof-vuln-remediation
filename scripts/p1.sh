@@ -30,6 +30,7 @@ case $STEP in
   bootstrap) keep "$LOG" "$LOGDIR/p1-bootstrap-plan.txt" ;;
   plan) keep "$LOG" "$LOGDIR/p1-fleet-plan.txt" "$LOGDIR/p1-fleet-plan.json" ;;
   apply) keep "$LOG" "$LOGDIR/p1-fleet-apply.txt" ;;
+  down) keep "$LOGDIR/p1-destroy-plan.txt" "$LOGDIR/p1-destroy.txt" ;;
   *) keep "$LOG" ;;
 esac
 REPO=fabronhkelly-web/patchproof-vuln-remediation
