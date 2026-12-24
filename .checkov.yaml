@@ -1,0 +1,12 @@
+# Checkov settings for CI and local runs. Every skip is justified inline next to the
+# resource (#checkov:skip=ID:reason); nothing is skipped globally.
+framework:
+  - terraform
+  - github_actions
+  - dockerfile
+skip-path:
+  - .terraform
+  - .venv
+  - .venv-checkov
+quiet: true
+compact: true

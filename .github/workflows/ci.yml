@@ -1,0 +1,65 @@
+# Code checks on every push and pull request: Python tests and lint, Terraform
+# fmt/validate, Checkov, shellcheck. No AWS access: plans and applies run from the
+# workstation (scripts/p1.sh) with SSO.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13" # the Lambda runtime
+      - name: Install pinned dev tools
+        run: pip install -r requirements-dev.txt
+      - name: ruff check
+        run: ruff check --output-format=github .
+      - name: ruff format
+        run: ruff format --check .
+      - name: pytest
+        run: pytest
+
+  terraform:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        stack: [bootstrap, fleet]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: 1.16.6
+      - name: terraform fmt
+        run: terraform fmt -check -recursive terraform
+      - name: terraform init (no backend, locked providers)
+        run: terraform -chdir=terraform/${{ matrix.stack }} init -backend=false -input=false -lockfile=readonly
+      - name: terraform validate
+        run: terraform -chdir=terraform/${{ matrix.stack }} validate
+
+  checkov:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Checkov (Terraform, Dockerfile, GitHub Actions)
+        uses: bridgecrewio/checkov-action@e6dcf77fb15653b65b78419c571f77580f2471d1 # v12.3152.0
+        with:
+          directory: .
+          config_file: .checkov.yaml
+          soft_fail: false
+
+  shellcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: shellcheck (preinstalled on the runner)
+        run: shellcheck --version | head -2 && shellcheck scripts/*.sh

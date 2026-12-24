@@ -1,0 +1,37 @@
+# Owner's working notes (never published)
+CLAUDE.md
+PHASE*.md
+.claude/
+
+# Terraform: state, plans, variables, caches
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+tfplan
+*.tfplan
+crash.log
+terraform/fleet/build/
+
+# Python
+.venv/
+.venv-*/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Scan output made locally (CI uploads its own as artifacts)
+sbom*.json
+grype*.json
+
+# Secrets and local config
+.env
+*.pem
+*.key
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

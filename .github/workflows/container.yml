@@ -1,0 +1,144 @@
+# Container image: lint the Dockerfile, build it with `docker build`, make an SBOM
+# (Syft, SPDX JSON) and scan it (Grype), then push THE SAME image to ECR, where
+# Amazon Inspector scans it again.
+#
+# Phase 1: Grype REPORTS only and never fails the build. Gating on findings comes in
+# Phase 3, once findings have risk scores and due dates.
+#
+# The push runs only on main, only when the AWS_ROLE_ARN secret is set (scripts/p1.sh
+# bootstrap-apply sets it) and only when the ECR repository exists (the fleet is up).
+name: container
+
+on:
+  push:
+    branches: [main]
+    paths: ["app/container/**", ".github/workflows/container.yml"]
+  pull_request:
+    paths: ["app/container/**", ".github/workflows/container.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  IMAGE: patchproof-app
+  SYFT_VERSION: v1.58.0
+  GRYPE_VERSION: v0.124.0
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # OIDC to AWS for the push; no stored keys
+    env:
+      HAS_ROLE: ${{ secrets.AWS_ROLE_ARN != '' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: hadolint
+        uses: hadolint/hadolint-action@06be81baf89a55ffd0e24b8f04a4185738dd3387 # v3.5.0
+        with:
+          dockerfile: app/container/Dockerfile
+
+      - name: Image tag (first 12 characters of the commit)
+        id: meta
+        run: echo "tag=${GITHUB_SHA::12}" >> "$GITHUB_OUTPUT"
+
+      - name: docker build
+        run: |
+          docker build --pull \
+            --build-arg APP_VERSION=${{ steps.meta.outputs.tag }} \
+            -t "${IMAGE}:${{ steps.meta.outputs.tag }}" app/container
+          docker image inspect "${IMAGE}:${{ steps.meta.outputs.tag }}" --format 'image id {{.Id}}  user {{.Config.User}}  size {{.Size}}'
+
+      - name: Smoke test (health endpoint, non-root)
+        run: |
+          docker run -d --name smoke "${IMAGE}:${{ steps.meta.outputs.tag }}"
+          for _ in $(seq 1 20); do
+            [ "$(docker inspect -f '{{.State.Health.Status}}' smoke)" = healthy ] && break; sleep 3
+          done
+          docker exec smoke id
+          docker inspect -f 'health: {{.State.Health.Status}}' smoke | tee /dev/stderr | grep -q healthy
+
+      - name: SBOM (Syft, SPDX JSON)
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+        with:
+          image: ${{ env.IMAGE }}:${{ steps.meta.outputs.tag }}
+          format: spdx-json
+          output-file: sbom.spdx.json
+          syft-version: ${{ env.SYFT_VERSION }}
+          upload-artifact: false
+
+      - name: Vulnerability scan (Grype, report only)
+        id: grype
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
+        with:
+          sbom: sbom.spdx.json
+          fail-build: false # Phase 1 reports; Phase 3 gates
+          output-format: json
+          output-file: grype.json
+          grype-version: ${{ env.GRYPE_VERSION }}
+
+      - name: Grype summary
+        run: |
+          {
+            echo "### Grype: ${IMAGE}:${{ steps.meta.outputs.tag }} (report only, not a gate in Phase 1)"
+            echo "| Severity | Matches | Unique CVEs |"
+            echo "|---|---|---|"
+            for s in Critical High Medium Low Negligible Unknown; do
+              m=$(jq --arg s "$s" '[.matches[] | select(.vulnerability.severity == $s)] | length' grype.json)
+              u=$(jq --arg s "$s" '[.matches[] | select(.vulnerability.severity == $s) | .vulnerability.id] | unique | length' grype.json)
+              echo "| $s | $m | $u |"
+            done
+            echo
+            echo "SBOM packages: $(jq '.packages | length' sbom.spdx.json)"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: AWS credentials (OIDC)
+        if: github.ref == 'refs/heads/main' && env.HAS_ROLE == 'true'
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: us-east-1
+          mask-aws-account-id: true
+
+      - name: Is the ECR repository there (fleet deployed)?
+        id: repo
+        if: github.ref == 'refs/heads/main' && env.HAS_ROLE == 'true'
+        run: |
+          if aws ecr describe-repositories --repository-names "$IMAGE" > /dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::ECR repository $IMAGE not found (fleet not deployed): built and scanned, not pushed"
+          fi
+
+      - name: ECR login
+        id: ecr
+        if: steps.repo.outputs.exists == 'true'
+        uses: aws-actions/amazon-ecr-login@4e2d8e39d7a39068ab482ed3757ebcfbe06f5e47 # v2.2.1
+
+      - name: Push the scanned image
+        if: steps.repo.outputs.exists == 'true'
+        env:
+          REGISTRY: ${{ steps.ecr.outputs.registry }}
+          TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          docker tag "${IMAGE}:${TAG}" "${REGISTRY}/${IMAGE}:${TAG}"
+          docker push -q "${REGISTRY}/${IMAGE}:${TAG}"
+          digest=$(docker image inspect "${REGISTRY}/${IMAGE}:${TAG}" --format '{{index .RepoDigests 0}}' | cut -d@ -f2)
+          echo "${TAG} ${digest}" > image-digest.txt
+          echo "Pushed ${IMAGE}:${TAG} ${digest}" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload SBOM and Grype report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: scan-${{ steps.meta.outputs.tag }}
+          path: |
+            sbom.spdx.json
+            grype.json
+            image-digest.txt
+          if-no-files-found: warn
+          retention-days: 30

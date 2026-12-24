@@ -1,0 +1,49 @@
+#!/bin/bash
+# PatchProof first boot for ${name} (${os}).
+# Installs the sample web app (a health endpoint on port ${app_port}) and NOTHING else:
+# the OS is left exactly as the pinned AMI shipped it, so Inspector sees its real findings.
+set -euxo pipefail
+exec > >(tee -a /var/log/patchproof-bootstrap.log) 2>&1
+
+%{ if os == "rhel9" ~}
+# Red Hat's AMI has no SSM agent: install Amazon's signed package from the regional bucket.
+dnf install -y https://s3.${region}.amazonaws.com/amazon-ssm-${region}/latest/linux_amd64/amazon-ssm-agent.rpm
+systemctl enable --now amazon-ssm-agent
+%{ endif ~}
+%{ if os == "ubuntu2404" || os == "ubuntu2204" ~}
+# Patching is centrally controlled (SSM Patch Manager in Phase 3). Ubuntu's unattended
+# upgrades would patch behind our back and change the baseline, so they are switched off.
+systemctl disable --now unattended-upgrades.service apt-daily-upgrade.timer apt-daily.timer || true
+cat > /etc/apt/apt.conf.d/99patchproof-no-auto-upgrade <<'APT'
+APT::Periodic::Update-Package-Lists "0";
+APT::Periodic::Unattended-Upgrade "0";
+APT
+%{ endif ~}
+
+install -d -m 0755 /opt/patchproof
+echo '${app_b64}' | base64 -d > /opt/patchproof/pp_web.py
+chmod 0644 /opt/patchproof/pp_web.py
+
+cat > /etc/systemd/system/pp-web.service <<'UNIT'
+[Unit]
+Description=PatchProof sample web app (health endpoint)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Environment=PP_PORT=${app_port} PP_NAME=${name}
+ExecStart=/usr/bin/python3 /opt/patchproof/pp_web.py
+Restart=always
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+
+systemctl daemon-reload
+systemctl enable --now pp-web.service
+echo "PatchProof bootstrap done"

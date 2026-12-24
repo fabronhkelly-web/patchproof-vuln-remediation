@@ -1,0 +1,5 @@
+# Pinned tools for tests and lint (CI and local). The Lambda itself uses only the
+# boto3 that ships in the python3.13 runtime; this pin is what the tests run against.
+boto3==1.45.8
+pytest==9.2.0
+ruff==0.17.8
