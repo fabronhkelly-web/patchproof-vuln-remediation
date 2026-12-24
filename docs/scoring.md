@@ -172,6 +172,7 @@ Findings are grouped into **remediation units**, one per action that fixes them:
 
 - the key is (patch group or image) × platform × package family × fixable;
 - every kernel package (`kernel*`, `linux-*`) is one family, so one kernel update on one patch group is one unit, even when it closes thousands of findings;
+- binary packages built from one source package are one unit too: within a patch group and platform, units with the same target version and exactly the same CVEs are merged (`libgcc` + `libgomp` + `libstdc++`, the five `nss*` packages). In the Phase 2 fleet this cut 702 units to 413;
 - a unit takes its tier and reason from its worst finding and its due date from its earliest one;
 - each unit lists its KEV CVEs and its top 20 CVEs.
 

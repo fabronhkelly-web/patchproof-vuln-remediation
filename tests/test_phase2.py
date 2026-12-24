@@ -575,3 +575,27 @@ def test_workload_numbers():
     assert w["severity_only_queue"]["findings"] == 2 and w["risk_queue"]["findings"] == 1
     assert w["pulled_in_by_risk"] == 1 and w["pulled_in_kev"] == 1 and w["left_for_later"] == 2
     assert w["by_tier"]["P3"]["findings"] == 2 and w["finding_reduction_pct"] == 50.0
+
+
+def test_packages_from_one_source_are_one_unit():
+    us = units.build_units(
+        [
+            scored(finding_arn="1", package="brotli", fixed_version="1.1.0-2ubuntu0.1", cve="CVE-1"),
+            scored(finding_arn="2", package="libbrotli1", fixed_version="1.1.0-2ubuntu0.1", cve="CVE-1"),
+            scored(
+                finding_arn="3", package="libbrotli1", fixed_version="1.1.0-2ubuntu0.1", cve="CVE-1", resource_name="x"
+            ),
+            # same version but different CVEs: a different source package, kept apart
+            scored(finding_arn="4", package="zlib1g", fixed_version="1.1.0-2ubuntu0.1", cve="CVE-2"),
+            # same package and CVE on another patch group: another action
+            scored(
+                finding_arn="5", package="brotli", fixed_version="1.1.0-2ubuntu0.1", cve="CVE-1", patch_group="canary"
+            ),
+        ]
+    )
+    by = {(u["patch_group"], u["family"]): u for u in us}
+    assert set(by) == {("prod", "libbrotli1"), ("prod", "zlib1g"), ("canary", "brotli")}
+    u = by[("prod", "libbrotli1")]  # named after the member with the most findings
+    assert u["findings"] == 3 and u["packages"] == 2 and sorted(u["package_names"]) == ["brotli", "libbrotli1"]
+    assert u["action"].startswith("Update libbrotli1 and 1 related package to 1.1.0-2ubuntu0.1")
+    assert u["unit_id"] == units.unit_id(("prod", "ubuntu_22_04", "libbrotli1", "fix"))

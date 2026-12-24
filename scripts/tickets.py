@@ -89,6 +89,8 @@ def body_for(u, doc):
         f"| Due | **{u['due_date']}** ({u['due_basis']}) |",
         f"| Why | {u['reason']} |",
         f"| Target version | `{u['target_version'] or 'none yet'}` |",
+        f"| Packages | {', '.join(f'`{p}`' for p in u.get('package_names', [])) or '-'}"
+        f"{' ...' if u['packages'] > len(u.get('package_names', [])) else ''} |",
         f"| Findings closed by this action | {u['findings']} ({u['cve_count']} CVEs, {u['packages']} packages) |",
         f"| Resources | {', '.join(u['resources'])} |",
         f"| Unit | `{u['unit_id']}` = {u['patch_group']} x {u['platform']} x {u['family']} x "

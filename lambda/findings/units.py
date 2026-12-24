@@ -1,7 +1,10 @@
 """Remediation units (Phase 2): group open findings into the action that fixes them.
 
 A unit is (patch group or image) x platform x package family x fixable, so one kernel
-update on one patch group is one unit even when it closes thousands of findings.
+update on one patch group is one unit even when it closes thousands of findings. Binary
+packages built from one source package (brotli + libbrotli1, libgcc + libstdc++ + libgomp)
+are updated together, so they are one unit too: within a patch group and platform, units
+with the same target version and exactly the same CVEs are merged.
 Pure functions: the findings Lambda writes the result to S3 (units/latest.json), the
 tickets workflow turns units into GitHub Issues, and report.py prints them.
 """
@@ -107,8 +110,42 @@ class UnitBuilder:
             }
 
     def result(self):
-        out = [finish(u) for u in self.units.values()]
+        groups = {}
+        for u in self.units.values():
+            patch_group, platform, fam, fix = u["key"]
+            if fam in ("kernel", "(no package)"):
+                mk = u["key"]
+            else:  # same source package: same target version(s) and exactly the same CVEs
+                targets = frozenset(p["target"] for p in u["packages"].values())
+                mk = (patch_group, platform, fix, targets, frozenset(u["cves"]))
+            groups.setdefault(mk, []).append(u)
+        out = [finish(merge(g)) for g in groups.values()]
         return sorted(out, key=lambda u: (tier_rank(u["tier"]), u["due_date"] or "9999", -u["score"], u["unit_id"]))
+
+
+def merge(group):
+    """One unit from the units of packages built from the same source.
+
+    It is named (and keyed, for a stable ID) after its member with the most findings,
+    then the shortest name: libgcc + libgomp + libstdc++ -> libgcc.
+    """
+    if len(group) == 1:
+        return group[0]
+    main = min(group, key=lambda u: (-len(u["findings"]), len(u["key"][2]), u["key"][2]))
+    out = {
+        "key": main["key"],
+        "findings": set().union(*(u["findings"] for u in group)),
+        "resources": set().union(*(u["resources"] for u in group)),
+        "packages": {k: v for u in group for k, v in u["packages"].items()},
+        "cves": {},
+        "worst": min((u["worst"] for u in group), key=lambda w: w[0]),
+        "earliest": min((u["earliest"] for u in group), key=lambda e: e["due_date"] or "9999"),
+    }
+    for u in group:
+        for cve, c in u["cves"].items():
+            if cve not in out["cves"] or c["score"] > out["cves"][cve]["score"]:
+                out["cves"][cve] = c
+    return out
 
 
 def finish(u):
@@ -119,12 +156,18 @@ def finish(u):
     pkgs = sorted(u["packages"].items(), key=lambda kv: (-kv[1]["findings"], kv[0]))
     main_pkg, main = pkgs[0]
     target = main["target"]
+    if fam != "kernel" and len(pkgs) > 1:
+        fam_text = f"{fam} and {len(pkgs) - 1} related package{'s' if len(pkgs) > 2 else ''}"
+    else:
+        fam_text = fam
     if fix == "nofix":
-        action = f"No vendor fix yet for {fam} on {patch_group} ({platform}): mitigate, or accept with a POA&M entry"
+        action = (
+            f"No vendor fix yet for {fam_text} on {patch_group} ({platform}): mitigate, or accept with a POA&M entry"
+        )
     elif patch_group == "image-rebuild":
         action = f"Rebuild the image on a base with {main_pkg} {target or '(latest)'}"
     else:
-        action = f"Update {fam} to {target or 'the latest version'} on patch group {patch_group} ({platform})"
+        action = f"Update {fam_text} to {target or 'the latest version'} on patch group {patch_group} ({platform})"
     return {
         "unit_id": unit_id(u["key"]),
         "patch_group": patch_group,
@@ -135,6 +178,7 @@ def finish(u):
         "target_version": target,
         "targets": {k: v["target"] for k, v in pkgs[:MAX_TARGETS]},
         "packages": len(pkgs),
+        "package_names": [k for k, _ in pkgs[:MAX_TARGETS]],
         "tier": worst["risk_tier"],
         "score": int(worst.get("risk_score") or 0),
         "reason": worst.get("risk_reason"),
