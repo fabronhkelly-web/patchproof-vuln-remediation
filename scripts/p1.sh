@@ -232,8 +232,14 @@ scan-wait)
   [ "${SCANNED:-0}" -ge "$N" ] || die "only ${SCANNED:-0} of $N resources scanned after $((SECONDS/60)) min"
   echo "Inspector time to full coverage: $((SECONDS/60)) min $((SECONDS%60)) s after scan-wait started"
   FN=$(tf fleet output -raw ingest_function | strip)
-  c "aws lambda invoke --function-name $FN --cli-binary-format raw-in-base64-out --payload '{\"backfill\": true}' $LOGDIR/p1-backfill-result.json --query StatusCode --output text && cat $LOGDIR/p1-backfill-result.json; echo"
-  c "$PY scripts/report.py reconcile"
+  # Synchronous, ONE attempt, and a read timeout as long as the function's: the CLI's default
+  # 60 s timeout gave up early and its retries started two more backfills alongside the first.
+  SECONDS=0
+  c "AWS_MAX_ATTEMPTS=1 aws lambda invoke --function-name $FN --cli-read-timeout 910 --cli-binary-format raw-in-base64-out --payload '{\"backfill\": true}' $LOGDIR/p1-backfill-result.json --query '{status:StatusCode,error:FunctionError}' --output json && cat $LOGDIR/p1-backfill-result.json; echo" \
+    || die "backfill invoke failed"
+  grep -q '"mode": "backfill"' "$LOGDIR/p1-backfill-result.json" || die "backfill did not finish: see $LOGDIR/p1-backfill-result.json"
+  echo "Backfill took $((SECONDS/60)) min $((SECONDS%60)) s"
+  c "$PY scripts/report.py reconcile" || die "findings table does not match Inspector"
   ok "Every resource scanned; findings table matches Inspector"
   ;;
 
