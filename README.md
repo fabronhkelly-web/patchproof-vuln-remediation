@@ -9,7 +9,7 @@ Everything is Terraform, every instance is managed only through AWS Systems Mana
 | Phase | What it proves | Status |
 |---|---|---|
 | 1. Fleet and finding | A mixed EC2 fleet and a container image, scanned by Amazon Inspector (and Syft + Grype in CI), with every finding normalized into one table. Baseline numbers. | Done (2026-12-24) |
-| 2. Risk-based prioritization | Each finding enriched with CISA KEV, FIRST EPSS, exposure and asset criticality; a written, tested scoring rule; due dates by tier; a GitHub Issue per finding group. A KEV "Medium" outranks a non-exploited "Critical". | In progress: rule written and tested ([docs/scoring.md](docs/scoring.md)) |
+| 2. Risk-based prioritization | Each finding enriched with CISA KEV, FIRST EPSS, exposure and asset criticality; a written, tested scoring rule; due dates by tier; a GitHub Issue per finding group. A KEV "Medium" outranks a non-exploited "Critical". | Built and run (2026-12-24); teardown pending. Rule: [docs/scoring.md](docs/scoring.md) |
 | 3. Remediation with guardrails | SSM Patch Manager with canary then prod, health checks, automatic halt and rollback (pre-patch AMI); Ansible playbooks run through SSM; Jenkins as the remediation pipeline with a change-control approval gate; container rebuilt on a patched base. Drills: a planted KEV package and a patch that breaks the app. | Planned |
 | 4. Evidence and reporting | Before/after scans, SLA dashboard (open, overdue, MTTR, % within SLA), POA&M, OSCAL validated against the NIST schema, cost report. | Planned |
 | 5. Kubernetes workloads (optional) | EKS with Trivy Operator feeding the same findings table, scoring and SLAs; fix by rebuilding, signing (cosign) and rolling out through Argo CD with Kyverno enforcing signatures. | Optional |
@@ -209,6 +209,227 @@ What the baseline shows:
   - no instances, VPCs, network interfaces, Elastic IPs, volumes, ECR repositories, DynamoDB tables, Lambda functions, EventBridge rules, log groups, instance profiles, or SSM nodes still Online;
   - ECR scanning is back to `BASIC` and Inspector is `DISABLED`, as before the project.
 - Only the bootstrap stack is left: the state bucket, its KMS key and the `patchproof-github-ci` role, at about $1/month. The account's Inspector service-linked role existed before PatchProof and is left alone.
+
+## Phase 2 design: risk-based prioritization
+
+Phase 1 found 15,263 open findings. Phase 2 answers "which of these do we fix first, and by when?" with a written rule that a reviewer can check, not with severity alone.
+
+```
+CISA KEV ─┐   patchproof-threat-feeds   ┌─ S3 patchproof-intel-<acct> (versioned: raw KEV, EPSS by day, units)
+FIRST EPSS┘   (Lambda, daily 06:00 UTC) └─ DynamoDB patchproof-kev
+                         │ then_refresh
+                         ▼
+Inspector ──► patchproof-findings-ingest ──► DynamoDB patchproof-findings (+ KEV, EPSS, score, tier, due date, reason)
+(EventBridge)   enrich + score                      │
+                                                    └─► units/latest.json ──► tickets.yml (GitHub Actions) ──► GitHub Issues
+```
+
+- **Threat feeds** (`lambda/feeds`, run daily by `patchproof-threat-feeds-daily`):
+  - **CISA KEV:** fetched from cisa.gov, falling back to CISA's GitHub mirror. It is checked before it is used: at least 1,000 entries, valid CVE ids and dates, a catalog version no older than the stored one, and no drop of more than 10% in entries. The raw file goes to the versioned intel bucket and every entry to the `patchproof-kev` table.
+  - **FIRST EPSS:** fetched for every CVE in the fleet, 100 per request, and cached per day in the bucket. If a fetch fails, the last good copy stays in use.
+  - Each finding records the KEV catalog version and the EPSS date it was scored with. A KEV copy older than 48 hours or an EPSS copy older than 72 hours is flagged stale.
+- **Enrichment and scoring:** the ingest Lambda gained `enrich` and `score` modes for the whole table. New findings arriving through EventBridge are enriched and scored as they are written.
+- **The scoring rule** (version `2026-12-24.1`) is written out, with its reasons and a worked example, in [docs/scoring.md](docs/scoring.md). 57 tests check it (`tests/test_scoring.py`), including a test that the numbers in the document match the code.
+  - **Score (0–100):**
+    - impact: CVSS × 4;
+    - threat: KEV listed 40, plus 5 for known ransomware use; otherwise EPSS bands plus 10 for a public exploit, capped at 35;
+    - context: points for internet exposure and asset criticality.
+  - **Tiers:** P1 ≥ 70, P2 ≥ 50, P3 ≥ 30, P4 below.
+  - **Due date: the earliest of four deadlines.**
+    - The severity SLA: Critical 15, High 30, Moderate 90, Low 180 days. Untriaged findings count as Moderate.
+    - KEV: 14 days, or CISA's due date if that is sooner.
+    - **CISA BOD 26-04** Table 1: 3, 14 or 60 days, from exposure, KEV status, automatability and technical impact. Automatability and impact are estimated from the CVSS vector and flagged as estimates (issue 18).
+    - The tier cap: P1 7 days, P2 14 days.
+  - Every finding carries its score, tier, due date, what set the due date, and a one-line reason, such as "KEV + internal + high criticality + CVSS 8.8".
+- **Remediation units:** one issue per finding would be thousands of issues. Findings are grouped into the action that fixes them, keyed by:
+  - patch group (or the image);
+  - platform;
+  - package family (every kernel package is one family);
+  - whether a fix exists.
+
+  Binary packages built from one source package are merged into one unit (issue 23). A unit takes the highest score and the earliest due date of its findings.
+- **GitHub Issues** (`.github/workflows/tickets.yml`, daily and on demand):
+  - **Access:** the workflow reads `units/latest.json` through a read-only OIDC role, `patchproof-github-tickets`. That role can read only `units/*` in the intel bucket. It writes issues with the workflow's own `GITHUB_TOKEN`.
+  - **Who gets an issue:** every P1 unit and the 20 highest-scoring P2 units get their own issue, with a hard cap of 60. Every other P2 and P3 unit is a row in one "Remediation backlog" tracking issue (issue 24).
+  - **Idempotent:** each issue carries a hidden unit key. A rerun updates, reopens or closes issues and never creates duplicates.
+  - **Closing:** when a unit has no open findings left, its issue is closed as completed. When it drops to P4 or moves into the backlog, its issue is closed as not planned, with a comment saying why.
+- **Cost:** Phase 2 adds almost nothing to the fleet's idle cost of about $0.12/h.
+  - The intel bucket holds a few MB: the 2 MB KEV file, kept as a new version only when it changes, plus a small EPSS file per day.
+  - The KEV table has 1,867 items, billed on demand.
+  - The daily feeds run takes about 70 seconds, and a full-table score run about 6 minutes at 512 MB (under a cent).
+  - The tickets workflow runs on GitHub's free minutes for public repositories.
+
+### CI additions
+
+- **ci.yml** now also runs actionlint (pinned by image digest) on every workflow. Its pytest job runs the scoring, units, feeds and tickets tests (114 tests in all).
+- **tickets.yml** is described above. Its `workflow_dispatch` inputs (`mode`, `drop_unit`, `max_writes`) carry a Checkov CKV_GHA_7 skip with its reason (issue 20).
+
+## How to run Phase 2
+
+```bash
+bash scripts/p2.sh rebuild            # bootstrap plan (+ read-only tickets role) and fleet plan: Plan lines only
+bash scripts/p2.sh rebuild-apply      # apply both, CI pushes the image, then fleet-check and scan-wait
+bash scripts/p2.sh feeds              # CISA KEV + FIRST EPSS: versions, counts, dates, staleness
+bash scripts/p2.sh enrich             # KEV/EPSS on every finding, checked against the stored copies
+bash scripts/p2.sh score              # scoring tests, then score every finding and write the units file
+bash scripts/p2.sh units              # remediation units by tier, the largest units
+bash scripts/p2.sh rank               # severity-only top 15 vs risk top 15, and the proof case
+bash scripts/p2.sh workload           # the 14-day queue: severity-only vs the risk rule
+bash scripts/p2.sh kev                # KEV-listed CVEs in the fleet
+bash scripts/p2.sh tickets            # run tickets.yml until nothing is capped, then an idempotence rerun
+bash scripts/p2.sh tickets-close-test # simulate a unit disappearing (issue closes), then sync (it reopens)
+bash scripts/p2.sh down               # destroy the fleet (asks first); then: leftovers, tickets-teardown
+```
+
+## Phase 2 results
+
+Run on 2026-12-24 in us-east-1. Every number below comes from the run logs (`p2-*.log`, `p2-*.json`, `p2-tickets-*.txt`).
+
+### Rebuild
+
+- **Plans:**
+  - Bootstrap: `Plan: 2 to add, 0 to change, 0 to destroy` (the tickets role and its policy), applied with `2 added`.
+  - Fleet: `Plan: 45 to add, 0 to change, 0 to destroy` (Phase 1's fleet plus the 15 intel resources), applied with `45 added`.
+- **The instances had to be replaced.** They launched while Inspector EC2 scanning was still enabling, and Inspector never picked them up (issue 21).
+  - The fix is a `depends_on` on the Inspector enabler, then `Plan: 5 to add, 0 to change, 5 to destroy`, applied.
+  - All 6 resources were scanned 201 s after scan-wait started.
+- **fleet-check passed:** 5 of 5 Online in SSM, 0 inbound rules, IMDSv2 required, EBS encrypted, 5 of 5 healthy.
+- **Backfill:** 15,619 findings (all statuses) as 28,350 items, in 10 min 8 s. The reconcile against Inspector showed 0 missing, 0 unknown and 0 with a different status.
+- **Lambda update:** applied later with `Plan: 0 to add, 1 to change, 0 to destroy` (the ingest Lambda with the unit merge).
+
+### Threat feeds ([09-kev-epss-feeds](docs/screenshots/09-kev-epss-feeds.png))
+
+| Feed | Result |
+|---|---|
+| CISA KEV | catalog `2026.12.23` (released 2026-12-23T17:48Z), 1,867 entries, 366 with known ransomware use; all 1,867 in `patchproof-kev`, which matches the catalog |
+| FIRST EPSS | scores dated 2026-12-24 for 7,999 of the fleet's 8,003 CVEs; FIRST has no score for the other 4. The API response carries no model version |
+| Run | 69 s for both feeds; the daily rule `cron(0 6 * * ? *)` is ENABLED |
+
+### Enrichment ([12-enriched-findings](docs/screenshots/12-enriched-findings.png))
+
+- `enrich` updated all **28,350 items with 0 errors** in 334 s.
+- The check found 0 items not enriched. It also found 0 where the KEV flag disagrees with the KEV table, and 0 where EPSS disagrees with the stored copy.
+- Of 15,261 open findings, **12 findings (8 CVEs) are KEV-listed**.
+- Inspector already supplied EPSS for 15,221 of them. For the other 40, neither Inspector nor FIRST has a score; they are flagged `no_epss`.
+
+### Scoring ([10-scoring-rule](docs/screenshots/10-scoring-rule.png), [11-scoring-tests](docs/screenshots/11-scoring-tests.png))
+
+All 57 scoring tests passed. Then `score` scored **all 15,261 open findings with rule 2026-12-24.1** (0 errors, 353 s).
+
+| Tier | Findings | Unique CVEs | Score range |
+|---|---|---|---|
+| P1 | 367 | 293 | 52–95 |
+| P2 | 6,010 | 5,474 | 16–69 |
+| P3 | 5,865 | 4,468 | 30–49 |
+| P4 | 3,019 | 2,465 | 13–29 |
+
+P1 and P2 include findings whose score is lower than the tier but whose deadline is within 7 or 14 days. The deadline raises the tier, so a 3-day BOD 26-04 deadline never sits in P3.
+
+**What set the due date:**
+
+| Due basis | Findings |
+|---|---|
+| BOD 26-04 row 7 (14 days) | 4,998 |
+| High SLA (30 days) | 2,878 |
+| Moderate SLA (90 days, untriaged) | 2,141 |
+| Moderate SLA (90 days) | 1,786 |
+| BOD 26-04 row 8 (60 days) | 1,129 |
+| P2 tier (14 days) | 508 |
+| BOD 26-04 row 6 (14 days) | 504 |
+| Low SLA (180 days) | 367 |
+| BOD 26-04 row 5 (3 days) | 340 |
+| Critical SLA (15 days) | 323 |
+| BOD 26-04 rows 14 and 13 (60 days) | 260 |
+| P1 tier (7 days) | 15 |
+| KEV (CISA due date) | 12 |
+
+**Flags:**
+- `untriaged`: 5,409.
+- `no_fix`: 216.
+- `no_epss`: 40.
+- `cisa_due_passed`: 12. All 12 KEV findings were already past CISA's due date when the fleet was scanned, because the fleet runs pinned old AMIs: these fixes were overdue the day it launched.
+- `forensic_triage`: 3. BOD 26-04 rows 1, 3 and 9 require forensic triage as well as the fix.
+
+The largest due basis is BOD 26-04 row 7: 4,998 findings with 14 days. The cause is BOD 26-04's default for a CVE with no CVSS vector, which is "not automatable, total impact". Most of these are unrated Ubuntu kernel CVEs on the internet-facing canary. They all fall into one kernel unit, which is P1 anyway, so the default costs one action, not 4,998.
+
+### Severity vs risk: the proof case ([13-severity-vs-risk](docs/screenshots/13-severity-vs-risk.png))
+
+**The severity-only top 15 and the risk top 15 have no finding in common.**
+- **Severity-only top 15:** all are Ubuntu `linux-image-aws` CVEs rated CVSS 10.0, with EPSS 0.0044–0.0069, none KEV-listed and no public exploit. On the internal prod host they score 49 (P3).
+- **Risk top 15:** 8 of the 15 are KEV-listed, and the rest have EPSS between 0.56 and 0.91.
+
+| | Finding | Severity | CVSS | KEV | Score | Risk rank | Severity rank |
+|---|---|---|---|---|---|---|---|
+| KEV, rated below Critical | CVE-2026-53266, `kernel-core` on pp-prod-rhel9 | High | 8.8 | yes | 88 (P1) | **5** | 959 |
+| Top non-exploited Critical | CVE-2026-74280, `linux-image-aws` on pp-canary-ubuntu24 | Critical | 10.0 | no | 56 (P1) | 118 | **1** |
+
+**Proven with fleet data: a KEV-listed High outranks the top non-exploited Critical.**
+- No vendor rates CVE-2026-53266 Critical anywhere in the fleet, so this is not one vendor rating the same CVE lower than another (issue 25).
+- The literal "KEV Medium" case is in the fleet too: CVE-2020-11023 is Medium and KEV-listed, on `libgcc`, `libgomp` and `libstdc++` on pp-prod-rhel9. Its unit scores 81 (P1) and is due 2025-02-13.
+- The rule's own worked example is in [docs/scoring.md](docs/scoring.md). It is tested: a KEV Medium on an internet-facing host scores 82 (P1), and a non-exploited Critical on an internal host scores 48 (P3).
+
+### KEV-listed CVEs in the fleet
+
+8 of the fleet's 8,018 open CVEs are on the KEV list. They account for 46 finding × package items: 39 on pp-prod-rhel9, 5 on pp-prod-ubuntu22 and 2 on pp-canary-ubuntu24.
+
+| CVE | Added to KEV | CISA due | Packages | Instances |
+|---|---|---|---|---|
+| CVE-2020-11023 | 2025-01-23 | 2025-02-13 | libgcc, libgomp, libstdc++ | pp-prod-rhel9 |
+| CVE-2026-31431 | 2026-05-01 | 2026-05-15 | kernel packages | pp-prod-rhel9 |
+| CVE-2026-53362 | 2026-08-27 | 2026-08-30 | linux-image-aws | pp-prod-ubuntu22 |
+| CVE-2025-39964 | 2026-09-18 | 2026-09-21 | kernel packages | pp-prod-rhel9 |
+| CVE-2026-53266 | 2026-09-18 | 2026-09-21 | kernel packages | pp-prod-rhel9, pp-prod-ubuntu22 |
+| CVE-2026-46300 | 2026-10-28 | 2026-10-31 | kernel packages | pp-prod-rhel9 |
+| CVE-2026-111497 | 2026-10-27 | 2026-11-10 | brotli, libbrotli, libbrotli1 | all three non-Amazon Linux instances |
+| CVE-2026-52910 | 2026-12-09 | 2026-12-12 | kernel packages | pp-prod-rhel9, pp-prod-ubuntu22 |
+
+None of the 8 is on Amazon Linux 2023.
+
+### Remediation units and workload ([14-remediation-units](docs/screenshots/14-remediation-units.png))
+
+**15,261 open findings come down to 413 actions.**
+
+| Tier | Units | Findings |
+|---|---|---|
+| P1 | 25 | 13,701 |
+| P2 | 182 | 1,308 |
+| P3 | 191 | 615 |
+| P4 | 15 | 23 |
+| **Total** | **413** | **15,647** |
+
+The unit totals count a finding once in each unit it falls into: a finding on two packages from different source packages is in two units. That is why the total is 15,647 rather than 15,261.
+
+- **The kernel is most of the work, and it is five actions.**
+  - One kernel update on pp-canary-ubuntu24 (unit U-1c224f3e46) closes 5,434 findings.
+  - The prod Ubuntu 22.04 kernel closes 4,616, RHEL 9 1,137, and each Amazon Linux 2023 kernel 1,128.
+- **The merge of binary packages from one source package** cut the first pass's 702 units to 413 (issue 23).
+
+**What is due in the next 14 days:**
+
+| Policy | Findings | Unique CVEs | Units (actions) |
+|---|---|---|---|
+| Severity only: every Critical and High | 5,774 | 3,323 | 229 |
+| Risk rule: due within 14 days | 6,377 | 5,674 | 199 |
+
+- **The risk queue has more findings but fewer actions:** 10.4% more findings, but 199 actions instead of 229. It is also a different set of work; only 2,573 findings are in both queues.
+- **It pulls in 3,804 findings that are not Critical or High:**
+  - BOD 26-04 rows 7, 6 and 5: 3,485, 149 and 41;
+  - the P2 tier cap: 128;
+  - KEV: 1.
+- **It leaves 3,201 Critical and High findings for later.** They keep their own deadlines: the High SLA (30 days) for 2,878 and the Critical SLA (15 days) for 323.
+
+### GitHub Issues ([15-github-issues](docs/screenshots/15-github-issues.png), [16-issue-detail](docs/screenshots/16-issue-detail.png))
+
+- **First sync: `Writes: create 46`.** That is 45 unit issues (all 25 P1 units plus the 20 highest-scoring P2 units) and one tracking issue listing the other 353 P2 and P3 units.
+  - Each issue has labels for tier, patch group and due date (plus `kev` where it applies).
+  - Each issue body lists the action and target version, the packages, the top CVEs, and the reason and basis for its due date.
+  - The most overdue is #1, `[P1] Patch libgcc on prod (rhel_9)`, KEV, due 2025-02-13.
+- **Idempotence:** the rerun reported `Writes: none (everything up to date)`.
+- **Close and reopen test (`tickets-close-test`):**
+  - Dropping the unit behind #45 (`[P2] Patch expat on prod (rhel_9)`) closed #45 as completed, with a comment saying the drop was simulated.
+  - The next sync reopened #45, with a comment saying "this unit has open findings again (14 findings, P2)".
+  - While #45 was out, the 21st P2 unit moved inside the limit and was opened as #47. When #45 came back, the sync closed #47 as not planned and pointed to the tracking issue. That is the cap working as designed, and #47 stays closed as evidence.
+- **Failure on the first try:** the first tickets run failed on a 403 from S3, and the workflow was fixed without widening the role (issue 26).
 
 ## Issues hit and fixes
 
