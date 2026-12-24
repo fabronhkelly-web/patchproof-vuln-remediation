@@ -9,7 +9,7 @@ Everything is Terraform, every instance is managed only through AWS Systems Mana
 | Phase | What it proves | Status |
 |---|---|---|
 | 1. Fleet and finding | A mixed EC2 fleet and a container image, scanned by Amazon Inspector (and Syft + Grype in CI), with every finding normalized into one table. Baseline numbers. | Done (2026-12-24) |
-| 2. Risk-based prioritization | Each finding enriched with CISA KEV, FIRST EPSS, exposure and asset criticality; a written, tested scoring rule; due dates by tier; a GitHub Issue per finding group. A KEV "Medium" outranks a non-exploited "Critical". | Built and run (2026-12-24); teardown pending. Rule: [docs/scoring.md](docs/scoring.md) |
+| 2. Risk-based prioritization | Each finding enriched with CISA KEV, FIRST EPSS, exposure and asset criticality; a written, tested scoring rule; due dates by tier; a GitHub Issue per finding group. A KEV "Medium" outranks a non-exploited "Critical". | Done (2026-12-24). Rule: [docs/scoring.md](docs/scoring.md) |
 | 3. Remediation with guardrails | SSM Patch Manager with canary then prod, health checks, automatic halt and rollback (pre-patch AMI); Ansible playbooks run through SSM; Jenkins as the remediation pipeline with a change-control approval gate; container rebuilt on a patched base. Drills: a planted KEV package and a patch that breaks the app. | Planned |
 | 4. Evidence and reporting | Before/after scans, SLA dashboard (open, overdue, MTTR, % within SLA), POA&M, OSCAL validated against the NIST schema, cost report. | Planned |
 | 5. Kubernetes workloads (optional) | EKS with Trivy Operator feeding the same findings table, scoring and SLAs; fix by rebuilding, signing (cosign) and rolling out through Argo CD with Kyverno enforcing signatures. | Optional |
@@ -430,6 +430,16 @@ The unit totals count a finding once in each unit it falls into: a finding on tw
   - The next sync reopened #45, with a comment saying "this unit has open findings again (14 findings, P2)".
   - While #45 was out, the 21st P2 unit moved inside the limit and was opened as #47. When #45 came back, the sync closed #47 as not planned and pointed to the tracking issue. That is the cap working as designed, and #47 stays closed as evidence.
 - **Failure on the first try:** the first tickets run failed on a 403 from S3, and the workflow was fixed without widening the role (issue 26).
+
+### Teardown ([17-teardown](docs/screenshots/17-teardown.png))
+
+- `bash scripts/p2.sh down`: `Plan: 0 to add, 0 to change, 45 to destroy`, then `45 destroyed` in one run. The Inspector enabler took 1 min 55 s, within its 15-minute timeout (issue 17). The fleet state is empty.
+- **`leftovers` found everything empty:**
+  - no instances, VPCs, network interfaces, Elastic IPs, volumes, ECR repositories, DynamoDB tables, Lambda functions, EventBridge rules, log groups, instance profiles, SSM nodes still Online, or intel bucket;
+  - ECR scanning is back to `BASIC` and Inspector is `DISABLED`.
+- **Only the bootstrap stack is left:** the state bucket, its KMS key, `patchproof-github-ci`, and (new in Phase 2) the read-only `patchproof-github-tickets` role. That is 13 resources at about $1/month.
+- **GitHub Issues are kept as evidence, not deleted.** `tickets-teardown` reported `Writes: teardown 46`: every open issue got the `lab-torn-down` label, a comment, and a close as not planned. That leaves 0 open and 47 closed (#47 closed earlier in the close test).
+- `tickets.yml` still runs daily. With the intel bucket gone, it skips with a notice and makes no changes.
 
 ## Issues hit and fixes
 
