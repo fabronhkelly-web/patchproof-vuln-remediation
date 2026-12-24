@@ -113,7 +113,7 @@ resource "aws_lambda_function" "ingest" {
   handler          = "ingest.handler"
   filename         = data.archive_file.ingest.output_path
   source_code_hash = data.archive_file.ingest.output_base64sha256
-  timeout          = 300 # the backfill pages through every finding
+  timeout          = 900 # Lambda's maximum: the backfill writes ~15,000 findings one by one
   memory_size      = 256
 
   environment {

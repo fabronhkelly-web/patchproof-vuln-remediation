@@ -25,19 +25,43 @@ TABLE_NAME = os.environ.get("TABLE_NAME", "patchproof-findings")
 CONTEXT_TAGS = {"PatchGroup": "patch_group", "Criticality": "criticality", "Exposure": "exposure"}  # tag -> field
 STATUS_MAP = {"ACTIVE": "OPEN", "CLOSED": "CLOSED", "SUPPRESSED": "SUPPRESSED"}
 RESOURCE_KIND = {"AWS_EC2_INSTANCE": "EC2", "AWS_ECR_CONTAINER_IMAGE": "ECR_IMAGE"}
-EVENT_TIME_FORMAT = "%b %d, %Y, %I:%M:%S %p"  # how Inspector events write times: "Dec 23, 2026, 4:11:55 AM"
+# How Inspector writes times in EventBridge events. The first is what the live events
+# actually carry ("Thu Dec 24 07:06:10.934 UTC 2026", seen in this project's Lambda logs);
+# the others are accepted too, so a format change never stops ingestion.
+EVENT_TIME_FORMATS = (
+    "%a %b %d %H:%M:%S.%f UTC %Y",
+    "%a %b %d %H:%M:%S UTC %Y",
+    "%b %d, %Y, %I:%M:%S %p",
+)
 
 
 # --- small helpers ----------------------------------------------------------------
+def parse_time(text):
+    try:
+        return datetime.fromisoformat(text.replace("Z", "+00:00"))
+    except ValueError:
+        pass
+    for fmt in EVENT_TIME_FORMATS:
+        try:
+            return datetime.strptime(text, fmt).replace(tzinfo=timezone.utc)
+        except ValueError:
+            continue
+    return None
+
+
 def to_iso(value):
-    """datetime (API) or string (event) -> 'YYYY-MM-DDTHH:MM:SSZ' in UTC. None stays None."""
+    """datetime (API) or string (event) -> 'YYYY-MM-DDTHH:MM:SSZ' in UTC. None stays None.
+
+    An unknown string format is kept as it is (and logged) rather than failing the finding.
+    """
     if value is None:
         return None
     if isinstance(value, str):
-        try:
-            value = datetime.fromisoformat(value.replace("Z", "+00:00"))
-        except ValueError:
-            value = datetime.strptime(value, EVENT_TIME_FORMAT).replace(tzinfo=timezone.utc)
+        parsed = parse_time(value)
+        if parsed is None:
+            log.warning("unknown time format, stored raw: %r", value)
+            return value
+        value = parsed
     if value.tzinfo is None:
         value = value.replace(tzinfo=timezone.utc)
     return value.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")

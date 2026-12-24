@@ -14,7 +14,8 @@ import ingest  # noqa: E402
 ACCOUNT = "111122223333"
 ARN = f"arn:aws:inspector2:us-east-1:{ACCOUNT}:finding/0a1b2c3d4e5f60718293a4b5c6d7e8f9"
 
-# An EC2 finding as EventBridge delivers it ("detail"): times are formatted strings.
+# An EC2 finding as EventBridge delivers it ("detail"). Times use the format the live
+# events carry, copied from this project's Lambda logs: "Thu Dec 24 07:06:10.934 UTC 2026".
 EC2_EVENT = {
     "version": "0",
     "source": "aws.inspector2",
@@ -30,9 +31,9 @@ EC2_EVENT = {
         "exploitAvailable": "NO",
         "fixAvailable": "YES",
         "epss": {"score": 0.00042},
-        "firstObservedAt": "Dec 23, 2026, 4:11:55 AM",
-        "lastObservedAt": "Dec 23, 2026, 4:11:55 PM",
-        "updatedAt": "Dec 23, 2026, 4:12:00 PM",
+        "firstObservedAt": "Wed Dec 23 04:11:55.934 UTC 2026",
+        "lastObservedAt": "Wed Dec 23 16:11:55.120 UTC 2026",
+        "updatedAt": "Wed Dec 23 16:12:00 UTC 2026",
         "packageVulnerabilityDetails": {
             "vulnerabilityId": "CVE-2026-1234",
             "source": "NVD",
@@ -263,10 +264,13 @@ def test_finding_without_packages_still_makes_one_item():
 @pytest.mark.parametrize(
     ("value", "expected"),
     [
+        ("Thu Dec 24 07:06:10.934 UTC 2026", "2026-12-24T07:06:10Z"),  # live EventBridge format
+        ("Thu Dec 24 07:06:10 UTC 2026", "2026-12-24T07:06:10Z"),
         ("Dec 3, 2026, 9:05:01 PM", "2026-12-03T21:05:01Z"),
         ("2026-12-03T21:05:01.123Z", "2026-12-03T21:05:01Z"),
         (datetime(2026, 12, 3, 21, 5, 1), "2026-12-03T21:05:01Z"),
         (None, None),
+        ("next Tuesday-ish", "next Tuesday-ish"),  # unknown: kept raw, never raises
     ],
 )
 def test_time_formats(value, expected):
