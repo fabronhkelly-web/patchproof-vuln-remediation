@@ -117,7 +117,90 @@ bash scripts/p1.sh leftovers        # proof that only the bootstrap stack is lef
 
 ## Phase 1 results
 
-_Filled in from `../.pp-logs/` after the run._
+Run on 2026-12-23 and 2026-12-24 in us-east-1. Every number below comes from the run logs (`p1-*.log`, `p1-baseline.json`, `p1-time-to-detect.txt`). Screenshots are in [docs/screenshots](docs/screenshots/), with account IDs and IP addresses masked.
+
+### Bootstrap and fleet
+
+- **Bootstrap:** `Plan: 11 to add, 0 to change, 0 to destroy`, then `11 added`.
+  - The state bucket is versioned and encrypted with SSE-KMS and a bucket key, and all four public-access blocks are on.
+  - The CI role's trust is limited to `main` of this repository. ([00-bootstrap](docs/screenshots/00-bootstrap.png))
+- **Fleet:** 5 instances on pinned older AMIs ([01-fleet-plan](docs/screenshots/01-fleet-plan.png)). `fleet-check` showed: ([02-ssm-managed-fleet](docs/screenshots/02-ssm-managed-fleet.png))
+  - 5 of 5 instances Online in SSM, with agents 3.3.4624.0 (AL2023), 3.3.4793.0 (Ubuntu) and 3.3.6133.0 (RHEL 9.6).
+  - **0 inbound rules** in the VPC (the default SG has 0 in and 0 out; the fleet SG has 0 in and 2 out), IMDSv2 required on all 5, no key pairs.
+  - 5 encrypted 10 GiB gp3 volumes.
+  - `/health` returned `ok` on all 5 through Run Command.
+
+### Detection
+
+Inspector's EC2 scan mode is `EC2_HYBRID`, and ECR is on enhanced scanning with continuous rescans for `patchproof-*`. All 6 resources (5 instances and the image) reached `SUCCESSFUL` coverage ([03-inspector-coverage](docs/screenshots/03-inspector-coverage.png)).
+
+| Resource | Launched or pushed (UTC) | First finding (UTC) | Minutes |
+|---|---|---|---|
+| patchproof-app:28bb86643659 | 07:15:40 | 07:16:03 | 0.4 |
+| pp-canary-al2023 | 06:47:03 | 06:48:29 | 1.4 |
+| pp-canary-ubuntu24 | 06:47:06 | 06:48:04 | 1.0 |
+| pp-prod-al2023 | 06:47:03 | 06:48:21 | 1.3 |
+| pp-prod-rhel9 (replaced, issue 8) | 07:04:33 | 07:06:10 | 1.6 |
+| pp-prod-ubuntu22 | 06:47:03 | 06:48:12 | 1.1 |
+
+**Normalized store:**
+- The backfill wrote **15,621 findings** (all statuses) as **28,352 items** (one per finding × package) in 12 min 8 s.
+- The reconcile check compares Inspector with the table: 0 findings missing, 0 unknown to Inspector, 0 with a different status ([05-findings-table](docs/screenshots/05-findings-table.png)).
+- After the backfill, new findings arrive through the EventBridge rule.
+
+### Baseline: open findings ([04-inspector-findings](docs/screenshots/04-inspector-findings.png), [07-baseline-report](docs/screenshots/07-baseline-report.png))
+
+| Severity | Findings | Unique CVEs |
+|---|---|---|
+| Critical | 79 | 51 |
+| High | 4,767 | 2,832 |
+| Medium | 4,197 | 2,447 |
+| Low | 808 | 421 |
+| Informational | 1 | 1 |
+| Untriaged | 5,411 | 3,409 |
+| **Total** | **15,263** | **8,019** |
+
+| Resource | Patch group | Criticality | Exposure | Crit | High | Med | Low | Total |
+|---|---|---|---|---|---|---|---|---|
+| pp-canary-ubuntu24 | canary | medium | internet | 44 | 1,857 | 604 | 46 | 5,821 |
+| pp-prod-ubuntu22 | prod | medium | internal | 33 | 1,844 | 919 | 45 | 4,983 |
+| pp-prod-rhel9 | prod | high | internal | 0 | 776 | 782 | 61 | 1,619 |
+| pp-prod-al2023 | prod | high | internet | 0 | 132 | 931 | 323 | 1,386 |
+| pp-canary-al2023 | canary | low | internal | 0 | 132 | 931 | 323 | 1,386 |
+| patchproof-app:28bb86643659 | image-rebuild | high | internet | 2 | 26 | 30 | 10 | 68 |
+
+Totals include Untriaged and Informational findings, which is why the Ubuntu totals exceed their Crit+High+Med+Low.
+
+What the baseline shows:
+- **A fix is available for 15,047 of 15,263 findings (98.6%).** This fleet is behind on patching; vendors have already shipped the fixes.
+- **The kernel accounts for 13,445 of 15,263 findings (88.1%).**
+  - `linux-image-aws` alone has 10,052 findings on the two Ubuntu hosts; `kernel` and `kernel-tools` have 3,393 each.
+  - Outside the kernel, the largest are rsync (172), openssl (160), expat (115), openssl-libs (112) and glibc (90).
+  - A kernel update needs a reboot, so Phase 3 needs a canary group and health checks.
+- **Untriaged findings have no score.** All 5,411 lack a CVSS score, and 5,391 of them are Ubuntu `linux-image-aws` CVEs that the vendor has not yet rated. Ranking by severity alone would put them last.
+- **Severity alone ranks poorly.**
+  - All of the top 10 CVEs are kernel CVEs with CVSS 10.0, but their EPSS is between 0.0038 and 0.0069, and none has a known public exploit.
+  - Inspector reports a public exploit for 605 findings, and only 18 findings have EPSS ≥ 0.1.
+  - Vendors also disagree: CVE-2026-74705 is Critical on Ubuntu and High on Red Hat.
+  - Phase 2 adds CISA KEV, EPSS, exposure and asset criticality to the ranking.
+
+### Container image: Inspector vs Grype ([06-ci-sbom-grype](docs/screenshots/06-ci-sbom-grype.png))
+
+| | Unique CVEs | CVE × package |
+|---|---|---|
+| Inspector (ECR enhanced scanning) | 68 | 68 |
+| Grype (in CI, from the Syft SBOM) | 175 | 352 |
+| Found by both | 68 | |
+| Grype only | 107 | |
+| Inspector only | 0 | |
+
+- Both scanners rated all 68 shared CVEs the same.
+- **86 of Grype's 107 extra CVEs are Debian packages with no fix:** 60 marked `wont-fix` and 26 `not-fixed`. Inspector does not report these.
+- **21 are in the CPython 3.13.15 interpreter.** The official `python` image compiles it into `/usr/local` and no package manager owns it.
+  - Syft finds the binary and Grype matches it (all 21 have a fix); Inspector only reads the OS package database, so it misses them.
+  - Because of this gap, CI keeps Grype alongside Inspector. Phase 3's rebuild on a newer base image fixes both kinds.
+- Grype's extra CVEs by severity: Critical 2, High 18, Medium 50, Low 9, Negligible 28.
+- The CI build stayed green with a "found vulnerabilities with level 'medium' or higher" warning, as intended: Grype only reports in Phase 1.
 
 ## Issues hit and fixes
 
@@ -138,3 +221,4 @@ _Filled in from `../.pp-logs/` after the run._
 | 13 | 1 | The synchronous backfill invoke failed after 60 s with "Read timeout on endpoint URL", the CLI's retries started 2 more backfills (Lambda concurrency 3), reconcile ran mid-backfill (7,270 of 15,621 findings) and the step still printed ✔ | Invoke with `AWS_MAX_ATTEMPTS=1` and `--cli-read-timeout 910` (the function's timeout is 900 s), check that the result says `"mode": "backfill"`, and stop if reconcile fails. The extra backfills did no harm: every write is an idempotent `UpdateItem` |
 | 14 | 1 | Even with `--cli-read-timeout 910`, the synchronous backfill invoke timed out: the function finished in about 11.5 minutes, but the reply to a 12-minute HTTP request never reached the workstation | The backfill is invoked asynchronously (`--invocation-type Event`); p1.sh waits for the function's own `"mode": "backfill"` result line in CloudWatch Logs, then reconciles |
 | 15 | 1 | The baseline's top-10 table showed CVE-2026-74705 as HIGH while ranking it among the Criticals: vendors rate the same CVE differently (Ubuntu CRITICAL, Red Hat HIGH) and the table printed the first item's severity | Rank and display the highest severity seen for the CVE across resources |
+| 16 | 1 | Writing the results, the log of the first fleet plan and apply (`Plan: 30 to add`) was gone: rerunning `plan` and `apply` for the Lambda update overwrote `p1-plan.log`, `p1-fleet-plan.txt` and `p1-fleet-apply.txt`, so a number could no longer be traced to a log | p1.sh now renames a step's previous log and plan/apply files with their timestamp before a rerun. The fleet's resource count is taken from the destroy plan at teardown instead |

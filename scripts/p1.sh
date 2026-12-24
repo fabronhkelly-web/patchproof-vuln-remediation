@@ -24,6 +24,14 @@ STEP=${1:-}
 LOGDIR=../.pp-logs
 mkdir -p "$LOGDIR"
 LOG="$LOGDIR/p1-${STEP:-none}.log"
+# Keep earlier runs: a rerun renames the step's previous log (and plan/apply text) with its timestamp.
+keep() { local f; for f in "$@"; do [ -s "$f" ] && mv "$f" "${f%.*}.$(date -r "$f" +%Y%m%d-%H%M%S).${f##*.}"; done; return 0; }
+case $STEP in
+  bootstrap) keep "$LOG" "$LOGDIR/p1-bootstrap-plan.txt" ;;
+  plan) keep "$LOG" "$LOGDIR/p1-fleet-plan.txt" "$LOGDIR/p1-fleet-plan.json" ;;
+  apply) keep "$LOG" "$LOGDIR/p1-fleet-apply.txt" ;;
+  *) keep "$LOG" ;;
+esac
 REPO=fabronhkelly-web/patchproof-vuln-remediation
 PY=.venv/Scripts/python; [ -x "$PY" ] || PY=.venv/bin/python
 
