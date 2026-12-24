@@ -276,14 +276,18 @@ def test_version_key_is_natural():
 
 def test_select_for_tickets():
     us = [
-        {"unit_id": f"U{i}", "tier": t, "score": i, "due_date": "2027-01-01"}
-        for i, t in enumerate(["P1", "P2"] + ["P3"] * 30 + ["P4"])
+        {"unit_id": f"U{i:03}", "tier": t, "score": 90 - i, "due_date": "2027-01-01"}
+        for i, t in enumerate(["P1"] * 3 + ["P2"] * 30 + ["P3"] * 5 + ["P4"])
     ]
     sel = units.select_for_tickets(us)
-    assert len(sel) == 27 and sel[2]["score"] == 31  # P1, P2, then the 25 highest-scoring P3
+    assert len(sel) == 23 and [u["tier"] for u in sel].count("P2") == 20  # every P1 + the 20 top P2
+    own, backlog = tickets.select(us)
+    assert [u["unit_id"] for u in own] == [u["unit_id"] for u in sel]  # both modules use the same rule
+    assert len(backlog) == 15 and {u["tier"] for u in backlog} == {"P2", "P3"}  # 10 P2 + 5 P3; P4 never
+    many = [{"unit_id": f"U{i:03}", "tier": "P1", "score": 90, "due_date": "2027-01-01"} for i in range(70)]
+    assert len(units.select_for_tickets(many)) == 60 and len(tickets.select(many)[0]) == 60  # hard cap
 
 
-# --- feeds --------------------------------------------------------------------------------
 def kev_doc(n=1200, version="2026.12.23", released="2026-12-23T17:48:01.4745Z"):
     vulns = [
         {
@@ -458,15 +462,44 @@ def as_issues(actions, start=1):
 A, B = "U-" + "a" * 10, "U-" + "b" * 10
 
 
+def own(actions):
+    return [a for a in actions if a["unit"] != "tracking"]
+
+
 def test_tickets_create_then_rerun_is_a_no_op():
     doc = doc_of(unit(A), unit(B, tier="P4", score=10, kev=False))
     done, deferred = tickets.plan(doc, [])
-    assert [a["op"] for a in done] == ["create"] and not deferred  # P4 gets no issue
-    a = done[0]
+    assert [(a["op"], a["unit"]) for a in done] == [("create", A), ("create", "tracking")] and not deferred
+    a = done[0]  # P4 gets no issue
     assert a["title"] == "[P1] Patch openssl on prod (amazon_linux_2023)"
     assert set(a["labels"]) == {"patchproof", "tier:P1", "patch-group:prod", "due:2026-12-31", "kev"}
     assert f"<!-- patchproof-unit: {A} -->" in a["body"] and CVE in a["body"]
+    assert done[1]["labels"] == ["patchproof", "tracking"] and tickets.TRACKING_KEY in done[1]["body"]
     assert tickets.plan(doc, as_issues(done)) == ([], [])
+
+
+def test_tickets_backlog_goes_to_one_tracking_issue():
+    us = [unit(f"U-{i:010x}", tier="P1" if i < 2 else ("P2" if i < 27 else "P3"), score=95 - i) for i in range(32)]
+    done, _ = tickets.plan(doc_of(*us), [], max_writes=100)
+    creates = own(done)
+    assert len(creates) == 22  # 2 P1 + the 20 highest-scoring P2
+    track = next(a for a in done if a["unit"] == "tracking")
+    assert track["title"] == "Remediation backlog: 10 P2/P3 units without their own issue (tracking)"
+    rows = [ln for ln in track["body"].split("\n") if ln.startswith("| `U-")]
+    assert len(rows) == 10 and rows[0].startswith("| `U-0000000016` | P2 |")  # 5 P2 + 5 P3, most urgent first
+    # idempotent with the tracking issue too
+    assert tickets.plan(doc_of(*us), as_issues(done), max_writes=100) == ([], [])
+
+
+def test_unit_moving_to_the_backlog_closes_its_issue_and_joins_the_table():
+    us = [unit(f"U-{i:010x}", tier="P2", score=80 - i) for i in range(20)]
+    issues = as_issues(tickets.plan(doc_of(*us), [], max_writes=100)[0])
+    newcomer = unit("U-" + "f" * 10, tier="P2", score=99)  # pushes the 20th P2 out of the top 20
+    done, _ = tickets.plan(doc_of(*us, newcomer), issues, max_writes=100)
+    ops = sorted((a["op"], a["unit"]) for a in done)
+    assert ops == [("close", "U-0000000013"), ("create", "U-ffffffffff"), ("update", "tracking")]
+    close = next(a for a in done if a["op"] == "close")
+    assert close["state_reason"] == "not_planned" and "tracking issue" in close["comment"]
 
 
 def test_tickets_update_keeps_other_labels():
@@ -477,15 +510,15 @@ def test_tickets_update_keeps_other_labels():
     assert "tier:P1" not in done[0]["labels"]
 
 
-def test_tickets_close_when_the_unit_disappears_or_drops_below_threshold():
+def test_tickets_close_when_the_unit_disappears_or_drops_to_p4():
     issues = as_issues(tickets.plan(doc_of(unit(A), unit(B)), [])[0])
-    gone, _ = tickets.plan(doc_of(unit(B)), issues)
+    gone = own(tickets.plan(doc_of(unit(B)), issues)[0])
     assert [(a["op"], a["number"], a["state_reason"]) for a in gone] == [("close", 1, "completed")]
     assert "no open findings left" in gone[0]["comment"]
-    simulated, _ = tickets.plan(doc_of(unit(A), unit(B)), issues, drop=[A])
+    simulated = own(tickets.plan(doc_of(unit(A), unit(B)), issues, drop=[A])[0])
     assert "Simulated" in simulated[0]["comment"]
-    lower, _ = tickets.plan(doc_of(unit(A, tier="P4", score=20), unit(B)), issues)
-    assert lower[0]["op"] == "close" and lower[0]["state_reason"] == "not_planned" and "below" in lower[0]["comment"]
+    lower = own(tickets.plan(doc_of(unit(A, tier="P4", score=20), unit(B)), issues)[0])
+    assert lower[0]["op"] == "close" and lower[0]["state_reason"] == "not_planned" and "P4" in lower[0]["comment"]
 
 
 def test_tickets_reopen_when_the_unit_comes_back():
@@ -496,9 +529,9 @@ def test_tickets_reopen_when_the_unit_comes_back():
 
 
 def test_tickets_cap_defers_the_rest_most_urgent_first():
-    us = [unit("U-" + f"{i:010x}", tier="P1" if i < 3 else "P2", score=90 - i) for i in range(10)]
+    us = [unit("U-" + f"{i:010x}", tier="P1", score=90 - i) for i in range(10)]
     done, deferred = tickets.plan(doc_of(*us), [], max_writes=4)
-    assert len(done) == 4 and len(deferred) == 6 and all(a["title"].startswith("[P1]") for a in done[:3])
+    assert len(done) == 4 and len(deferred) == 7 and [a["unit"] for a in done] == [u["unit_id"] for u in us[:4]]
 
 
 def test_tickets_duplicates_are_closed():
@@ -511,11 +544,11 @@ def test_tickets_duplicates_are_closed():
 
 
 def test_tickets_teardown_labels_and_closes_open_issues_only():
-    issues = as_issues(tickets.plan(doc_of(unit(A), unit(B)), [])[0])
+    issues = as_issues(tickets.plan(doc_of(unit(A), unit(B)), [])[0])  # A, B and the tracking issue
     issues[1]["state"] = "closed"
     issues.append({"number": 9, "state": "open", "title": "unrelated", "body": "hello", "labels": []})
     done = tickets.plan_teardown(issues, "2026-12-30")
-    assert [a["number"] for a in done] == [1] and "lab-torn-down" in done[0]["labels"]
+    assert [a["number"] for a in done] == [1, 3] and all("lab-torn-down" in a["labels"] for a in done)
 
 
 def test_no_fix_label_and_title():
@@ -523,7 +556,6 @@ def test_no_fix_label_and_title():
     assert "no-fix" in a["labels"] and a["title"].startswith("[P1] No fix yet:")
 
 
-# --- reports ----------------------------------------------------------------------------
 def finding(arn, sev, cvss, score, tier, kev=False, exploit="NO", due="2027-01-20", first="2026-12-24"):
     return {
         "finding_arn": arn,

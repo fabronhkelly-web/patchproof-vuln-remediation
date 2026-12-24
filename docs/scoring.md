@@ -176,4 +176,21 @@ Findings are grouped into **remediation units**, one per action that fixes them:
 - a unit takes its tier and reason from its worst finding and its due date from its earliest one;
 - each unit lists its KEV CVEs and its top 20 CVEs.
 
-The tickets workflow opens one GitHub Issue for every P1 and P2 unit, plus the 25 highest-scoring P3 units. See [`lambda/findings/units.py`](../lambda/findings/units.py) and [`scripts/tickets.py`](../scripts/tickets.py).
+### GitHub Issues: capped at about 60
+
+The `tickets` workflow turns units into GitHub Issues in this public repository. It is capped so that the issue list stays a short to-do list, not a copy of the scanner:
+
+| What | Issue |
+|---|---|
+| Every **P1** unit | Its own issue |
+| The **20 highest-scoring P2** units | Their own issue |
+| Hard cap on those | **60** issues in all (the most urgent kept: tier, then due date, then score) |
+| Every other **P2 and P3** unit | A row in **one tracking issue**, "Remediation backlog" (label `tracking`): unit, tier, score, due date, action, findings, KEV CVEs |
+| **P4** units | No issue (still in the findings table, the units file and the reports) |
+
+Each issue carries a stable key in its first line (`<!-- patchproof-unit: U-… -->`, or `<!-- patchproof-tracking: backlog -->`). A rerun updates an issue only if its title, body or labels changed, and never opens a second one.
+
+- **A unit leaves the cap** (it falls out of the top 20 P2, or becomes P3): its issue is closed as *not planned*, with a comment, and the unit appears in the tracking table.
+- **A unit's findings all close:** its issue is closed as *completed*.
+- **A unit comes back:** the same issue is reopened.
+- **Per run:** at most 60 writes; `p2.sh tickets` runs the workflow again until nothing is deferred. See [`scripts/tickets.py`](../scripts/tickets.py).

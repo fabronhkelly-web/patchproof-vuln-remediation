@@ -199,11 +199,19 @@ def build_units(items):
     return b.result()
 
 
-def select_for_tickets(units, top_p3=25):
-    """Units that get a GitHub Issue: every P1 and P2, plus the top P3 units by score."""
-    p12 = [u for u in units if u["tier"] in ("P1", "P2")]
-    p3 = sorted((u for u in units if u["tier"] == "P3"), key=lambda u: (-u["score"], u["due_date"] or "", u["unit_id"]))
-    return p12 + p3[:top_p3]
+TOP_P2 = 20
+MAX_UNIT_ISSUES = 60
+
+
+def select_for_tickets(units, top_p2=TOP_P2, cap=MAX_UNIT_ISSUES):
+    """Units with their own GitHub Issue: every P1 and the top P2 by score, at most `cap`, most urgent
+    first. The same rule as scripts/tickets.py select() (a test checks they agree)."""
+    p1 = [u for u in units if u["tier"] == "P1"]
+    p2 = sorted((u for u in units if u["tier"] == "P2"), key=lambda u: (-u["score"], u["due_date"] or "", u["unit_id"]))
+    urgent = sorted(
+        p1 + p2[:top_p2], key=lambda u: (tier_rank(u["tier"]), u["due_date"] or "9999", -u["score"], u["unit_id"])
+    )
+    return urgent[:cap]
 
 
 def tier_summary(units):

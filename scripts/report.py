@@ -634,7 +634,11 @@ def units_report(session, json_out):
     rows.append(["TOTAL", len(units), sum(u["findings"] for u in units)])
     print(table(rows, ["tier", "units", "findings"]))
     selected = units_mod.select_for_tickets(units)
-    print(f"\nUnits that get a GitHub Issue (every P1 and P2 + top 25 P3): {len(selected)}")
+    backlog = [u for u in units if u["tier"] in ("P2", "P3") and u not in selected]
+    print(
+        f"\nGitHub Issues: {len(selected)} units get their own issue (every P1 + the top {units_mod.TOP_P2} P2, "
+        f"at most {units_mod.MAX_UNIT_ISSUES}); {len(backlog)} P2/P3 units are rows in one tracking issue"
+    )
     section("Top 15 units")
     rows = [
         [

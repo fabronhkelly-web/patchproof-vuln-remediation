@@ -3,12 +3,15 @@
 Reads units/latest.json (downloaded by the workflow through a read-only AWS role) and
 uses the workflow's own GITHUB_TOKEN (issues: write). No token is stored anywhere.
 
-  * One issue per selected unit: every P1 and P2, plus the top 25 P3 by score.
+  * One issue per selected unit: every P1, plus the 20 highest-scoring P2, at most 60 in all
+    (the most urgent first). Every other P2 and P3 unit is a row in ONE tracking issue
+    ("Remediation backlog", label tracking). P4 units get no issue.
   * Idempotent: each issue body carries a stable key, <!-- patchproof-unit: U-xxxxxxxxxx -->.
     A rerun updates the issue (only if its title, body or labels changed), never duplicates it.
+    The tracking issue carries <!-- patchproof-tracking: backlog --> the same way.
   * A unit that is no longer selected gets its issue closed with a comment saying why
-    (all its findings closed, or it fell below the ticket threshold). If it comes back,
-    the same issue is reopened.
+    (all its findings closed, moved to the backlog, or now P4). If it comes back, the same
+    issue is reopened.
   * At most --max-writes writes (create, update, close, reopen) per run; the rest wait
     for the next run, and the summary says how many.
 
@@ -27,9 +30,10 @@ import urllib.error
 import urllib.request
 
 KEY_RE = re.compile(r"<!-- patchproof-unit: (U-[0-9a-f]{10}) -->")
+TRACKING_KEY = "<!-- patchproof-tracking: backlog -->"
 BASE_LABEL = "patchproof"
 MANAGED_PREFIXES = ("tier:", "patch-group:", "due:")
-MANAGED_LABELS = {BASE_LABEL, "kev", "ransomware", "no-fix", "lab-torn-down"}
+MANAGED_LABELS = {BASE_LABEL, "kev", "ransomware", "no-fix", "lab-torn-down", "tracking"}
 LABEL_COLORS = {
     "tier:P1": "b60205",
     "tier:P2": "d93f0b",
@@ -39,9 +43,12 @@ LABEL_COLORS = {
     "ransomware": "000000",
     "no-fix": "bfdadc",
     "lab-torn-down": "ededed",
+    "tracking": "006b75",
     BASE_LABEL: "0e8a16",
 }
-TOP_P3 = 25
+TOP_P2 = 20  # the highest-scoring P2 units get their own issue
+MAX_UNIT_ISSUES = 60  # hard cap on one-issue-per-unit; the rest go to the tracking issue
+BACKLOG_TIERS = ("P2", "P3")
 API = "https://api.github.com"
 
 
@@ -50,10 +57,21 @@ def managed(label):
 
 
 # --- what each issue should look like ----------------------------------------------------
-def select(units, top_p3=TOP_P3):
-    p12 = [u for u in units if u["tier"] in ("P1", "P2")]
-    p3 = sorted((u for u in units if u["tier"] == "P3"), key=lambda u: (-u["score"], u["due_date"] or "", u["unit_id"]))
-    return p12 + p3[:top_p3]
+def _urgency(u):
+    return (TIERS_ORDER.get(u["tier"], 9), u["due_date"] or "9999", -u["score"], u["unit_id"])
+
+
+TIERS_ORDER = {"P1": 0, "P2": 1, "P3": 2, "P4": 3}
+
+
+def select(units, top_p2=TOP_P2, cap=MAX_UNIT_ISSUES):
+    """(units with their own issue, units listed in the tracking issue)."""
+    p1 = [u for u in units if u["tier"] == "P1"]
+    p2 = sorted((u for u in units if u["tier"] == "P2"), key=lambda u: (-u["score"], u["due_date"] or "", u["unit_id"]))
+    own = sorted(p1 + p2[:top_p2], key=_urgency)[:cap]
+    ids = {u["unit_id"] for u in own}
+    backlog = sorted((u for u in units if u["tier"] in BACKLOG_TIERS and u["unit_id"] not in ids), key=_urgency)
+    return own, backlog
 
 
 def labels_for(u):
@@ -130,71 +148,125 @@ def body_for(u, doc):
     return "\n".join(lines)
 
 
+def tracking_title(backlog):
+    return f"Remediation backlog: {len(backlog)} P2/P3 units without their own issue (tracking)"
+
+
+def tracking_body(backlog, own_count, doc):
+    lines = [
+        TRACKING_KEY,
+        f"Every P1 unit and the {TOP_P2} highest-scoring P2 units have their own issue ({own_count} now, "
+        f"at most {MAX_UNIT_ISSUES}). The other P2 and P3 units are listed here, most urgent first. "
+        "A unit moves to its own issue when it becomes P1 or enters the top P2, and leaves this list when its "
+        "findings close. P4 units are not ticketed.",
+        "",
+        "| Unit | Tier | Score | Due | Action | Findings | KEV |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    lines += [
+        f"| `{u['unit_id']}` | {u['tier']} | {u['score']} | {u['due_date']} | {u['action']} | {u['findings']} | "
+        f"{', '.join(c['cve'] for c in u['kev_cves']) or ''} |"
+        for u in backlog
+    ]
+    if not backlog:
+        lines.append("| - | | | | nothing in the backlog | | |")
+    lines += [
+        "",
+        "---",
+        "Kept up to date by the `tickets` workflow "
+        f"([scoring rule]({doc.get('rule_url', '../blob/main/docs/scoring.md')}) "
+        f"{doc.get('rule_version', '?')}). Do not edit the first line.",
+    ]
+    return "\n".join(lines)
+
+
 # --- the plan: pure, tested --------------------------------------------------------------
+def issue_key(issue):
+    body = issue.get("body") or ""
+    if TRACKING_KEY in body:
+        return "tracking"
+    m = KEY_RE.search(body)
+    return m.group(1) if m else None
+
+
 def index_issues(issues):
     """key -> the issue that owns it (lowest number); other issues with the same key are duplicates."""
     by_key, dupes = {}, []
     for i in sorted(issues, key=lambda i: i["number"]):
-        m = KEY_RE.search(i.get("body") or "")
-        if not m:
+        k = issue_key(i)
+        if not k:
             continue
-        if m.group(1) in by_key:
+        if k in by_key:
             dupes.append(i)
         else:
-            by_key[m.group(1)] = i
+            by_key[k] = i
     return by_key, dupes
 
 
-def plan(doc, issues, drop=(), top_p3=TOP_P3, max_writes=60):
+def _sync(actions, key, issue, title, body, labels, reopen_comment):
+    """Create, reopen or update one issue so it shows title/body/labels; nothing if it already does."""
+    if issue is None:
+        actions.append({"op": "create", "unit": key, "title": title, "body": body, "labels": labels})
+        return
+    labels = labels + [n for n in issue["labels"] if not managed(n)]
+    if issue["state"] == "closed":
+        actions.append(
+            {
+                "op": "reopen",
+                "unit": key,
+                "number": issue["number"],
+                "title": title,
+                "body": body,
+                "labels": labels,
+                "comment": reopen_comment,
+            }
+        )
+    elif issue["title"] != title or issue["body"] != body or sorted(issue["labels"]) != sorted(labels):
+        actions.append(
+            {"op": "update", "unit": key, "number": issue["number"], "title": title, "body": body, "labels": labels}
+        )
+
+
+def plan(doc, issues, drop=(), top_p2=TOP_P2, max_writes=60):
     units = [u for u in doc["units"] if u["unit_id"] not in set(drop)]
     present = {u["unit_id"]: u for u in units}
-    wanted = select(units, top_p3)
-    wanted_ids = {u["unit_id"] for u in wanted}
+    own, backlog = select(units, top_p2)
+    wanted_ids = {u["unit_id"] for u in own}
+    backlog_ids = {u["unit_id"] for u in backlog}
     by_key, dupes = index_issues(issues)
     actions = []
-    for u in wanted:  # most urgent first, so a capped run does the important ones
-        title, body = title_for(u), body_for(u, doc)
-        issue = by_key.get(u["unit_id"])
-        if issue is None:
-            actions.append(
-                {"op": "create", "unit": u["unit_id"], "title": title, "body": body, "labels": labels_for(u)}
-            )
-            continue
-        keep = [n for n in issue["labels"] if not managed(n)]
-        labels = labels_for(u) + keep
-        if issue["state"] == "closed":
-            actions.append(
-                {
-                    "op": "reopen",
-                    "unit": u["unit_id"],
-                    "number": issue["number"],
-                    "title": title,
-                    "body": body,
-                    "labels": labels,
-                    "comment": "Reopened automatically: this unit has open findings again "
-                    f"({u['findings']} findings, {u['tier']}).",
-                }
-            )
-        elif issue["title"] != title or issue["body"] != body or sorted(issue["labels"]) != sorted(labels):
-            actions.append(
-                {
-                    "op": "update",
-                    "unit": u["unit_id"],
-                    "number": issue["number"],
-                    "title": title,
-                    "body": body,
-                    "labels": labels,
-                }
-            )
+    for u in own:  # most urgent first, so a capped run does the important ones
+        _sync(
+            actions,
+            u["unit_id"],
+            by_key.get(u["unit_id"]),
+            title_for(u),
+            body_for(u, doc),
+            labels_for(u),
+            f"Reopened automatically: this unit has open findings again ({u['findings']} findings, {u['tier']}).",
+        )
+    _sync(
+        actions,
+        "tracking",
+        by_key.get("tracking"),
+        tracking_title(backlog),
+        tracking_body(backlog, len(own), doc),
+        [BASE_LABEL, "tracking"],
+        "Reopened automatically: the lab is back and has a remediation backlog again.",
+    )
     for key, issue in sorted(by_key.items(), key=lambda kv: kv[1]["number"]):
-        if issue["state"] != "open" or key in wanted_ids:
+        if issue["state"] != "open" or key in wanted_ids or key == "tracking":
             continue
-        if key in present:
+        if key in backlog_ids:
             u = present[key]
             why = (
-                f"Closed automatically: this unit is now {u['tier']} (score {u['score']}) "
-                "and below the ticket threshold."
+                f"Closed automatically: this unit is now {u['tier']} (score {u['score']}) and outside the "
+                f"{MAX_UNIT_ISSUES}-issue cap, so it is now a row in the tracking issue (label `tracking`)."
             )
+            reason = "not_planned"
+        elif key in present:
+            u = present[key]
+            why = f"Closed automatically: this unit is now {u['tier']} (score {u['score']}); P4 units are not ticketed."
             reason = "not_planned"
         else:
             why = "Closed automatically: this unit has no open findings left in the latest scan."
@@ -204,7 +276,7 @@ def plan(doc, issues, drop=(), top_p3=TOP_P3, max_writes=60):
         actions.append({"op": "close", "unit": key, "number": issue["number"], "comment": why, "state_reason": reason})
     for d in dupes:
         if d["state"] == "open":
-            n = by_key[KEY_RE.search(d["body"]).group(1)]["number"]
+            n = by_key[issue_key(d)]["number"]
             actions.append(
                 {
                     "op": "close",
@@ -220,7 +292,7 @@ def plan(doc, issues, drop=(), top_p3=TOP_P3, max_writes=60):
 def plan_teardown(issues, when):
     out = []
     for i in issues:
-        if i["state"] == "open" and KEY_RE.search(i.get("body") or ""):
+        if i["state"] == "open" and issue_key(i):
             out.append(
                 {
                     "op": "teardown",
@@ -323,10 +395,10 @@ def summary_lines(doc, done, deferred, mode):
         lines.append(
             f"Units file: generated {doc['generated_at']}, rule {doc['rule_version']}, {len(doc['units'])} units."
         )
+        own, backlog = select(doc["units"])
         lines.append(
-            "Selected for issues: "
-            + str(len(select(doc["units"])))
-            + f" (every P1 and P2 + top {TOP_P3} P3). By tier: "
+            f"Own issues: {len(own)} (every P1 + the top {TOP_P2} P2, at most {MAX_UNIT_ISSUES}); "
+            f"tracking issue rows: {len(backlog)}. By tier: "
             + ", ".join(
                 f"{t} {v['units']} units / {v['findings']} findings" for t, v in sorted(doc["tier_summary"].items())
             )
@@ -346,7 +418,7 @@ def main(argv=None):
     ap.add_argument("--mode", choices=["sync", "teardown"], default="sync")
     ap.add_argument("--drop", default="", help="comma-separated unit IDs to treat as gone (close test)")
     ap.add_argument("--max-writes", type=int, default=60)
-    ap.add_argument("--top-p3", type=int, default=TOP_P3)
+    ap.add_argument("--top-p2", type=int, default=TOP_P2)
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args(argv)
     gh = GitHub(os.environ["GITHUB_REPOSITORY"], os.environ["GITHUB_TOKEN"])
@@ -359,7 +431,7 @@ def main(argv=None):
             doc = json.load(f)
         doc["rule_url"] = f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/blob/main/docs/scoring.md"
         drop = [d.strip() for d in a.drop.split(",") if d.strip()]
-        done, deferred = plan(doc, issues, drop, a.top_p3, a.max_writes)
+        done, deferred = plan(doc, issues, drop, a.top_p2, a.max_writes)
     print(f"{len(issues)} existing PatchProof issues; {len(done)} writes planned, {len(deferred)} deferred")
     if not a.dry_run:
         gh.ensure_labels({lb for x in done for lb in x.get("labels", [])})

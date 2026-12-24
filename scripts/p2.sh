@@ -48,7 +48,7 @@ run_tickets() {
     [ -n "$rid" ] && break; sleep 3
   done
   [ -n "$rid" ] || die "the tickets workflow run did not start"
-  c "gh run watch $rid --repo $REPO --exit-status --interval 10 > /dev/null; R=\$?; gh run view $rid --repo $REPO --log | grep -E 'Sync GitHub Issues' | cut -f3- | sed -E 's/^[0-9TZ:.-]+ //' | grep -vE '^##\\[|^\\s*$' | head -60; exit \$R" \
+  c "gh run watch $rid --repo $REPO --exit-status --interval 10 > /dev/null; R=\$?; gh run view $rid --repo $REPO --log | grep -E 'Sync GitHub Issues' | cut -f3- | sed -E 's/^[0-9TZ:.-]+ //' | grep -vE '^##\\[|^\\s*$' | tail -n 90; exit \$R" \
     || die "tickets workflow failed: gh run view $rid --repo $REPO --log-failed"
   echo "Run: https://github.com/$REPO/actions/runs/$rid"
 }
@@ -132,16 +132,25 @@ kev)
 tickets)
   hdr "tickets: remediation units -> GitHub Issues (read-only AWS role, GITHUB_TOKEN)"; login
   c "gh secret list --repo $REPO | grep -E 'AWS_TICKETS_ROLE_ARN'" || die "AWS_TICKETS_ROLE_ARN is not set: run rebuild-apply"
-  run_tickets -f mode=sync
+  # The workflow writes at most 60 issues a run; run it again while the summary says it was capped
+  for pass in 1 2 3 4 5; do
+    echo "--- tickets pass $pass"
+    run_tickets -f mode=sync | tee "$LOGDIR/p2-tickets-pass$pass.txt"
+    grep -q 'Capped:' "$LOGDIR/p2-tickets-pass$pass.txt" || break
+  done
+  echo "--- idempotence check: one more run should make no writes"
+  run_tickets -f mode=sync | tee "$LOGDIR/p2-tickets-rerun.txt"
+  grep -q 'Writes: none' "$LOGDIR/p2-tickets-rerun.txt" || die "the rerun made writes: not idempotent"
   issues all
   N=$(gh issue list --repo "$REPO" --label patchproof --state open --limit 500 --json number -q 'length')
-  ok "$N open PatchProof issues. Rerun this step: it should report no writes (idempotent)"
+  ok "$N open PatchProof issues (unit issues + 1 tracking issue); the rerun made no writes"
   ;;
 
 tickets-close-test)
   hdr "tickets-close-test: a unit disappears, its issue closes; it comes back, the issue reopens"; login
   # the lowest-ranked open issue: the test does not touch the most urgent work
-  NUM=$(gh issue list --repo "$REPO" --label patchproof --state open --limit 500 --json number -q 'max_by(.number).number')
+  NUM=$(gh issue list --repo "$REPO" --label patchproof --state open --limit 500 --json number,body \
+    -q '[.[] | select(.body | test("patchproof-unit: U-"))] | max_by(.number) | .number')  # a unit issue, not the tracking one
   [ -n "$NUM" ] || die "no open PatchProof issue: run tickets first"
   UNIT=$(gh issue view "$NUM" --repo "$REPO" --json body -q .body | grep -oE 'patchproof-unit: U-[0-9a-f]{10}' | cut -d' ' -f2)
   [ -n "$UNIT" ] || die "issue #$NUM has no unit key"
