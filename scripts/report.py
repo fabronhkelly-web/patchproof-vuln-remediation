@@ -406,7 +406,17 @@ def proof_pair(findings):
     """The highest-ranked KEV Medium/High vs the top non-exploited Critical (severity-only's favourite)."""
     by_risk = sorted(findings, key=risk_key)
     pos = {id(f): i + 1 for i, f in enumerate(by_risk)}
-    kev = next((f for f in by_risk if f.get("kev") and f["severity"] in ("MEDIUM", "HIGH")), None)
+    # A CVE that no vendor rates Critical anywhere in the fleet, so the comparison is not just
+    # one vendor rating the same CVE lower than another (CVE-2026-111497: HIGH on RHEL, CRITICAL on Ubuntu)
+    critical_somewhere = {f["cve"] for f in findings if f["severity"] == "CRITICAL"}
+    kev = next(
+        (
+            f
+            for f in by_risk
+            if f.get("kev") and f["severity"] in ("MEDIUM", "HIGH") and f["cve"] not in critical_somewhere
+        ),
+        None,
+    )
     crit = next(
         (
             f
@@ -723,7 +733,7 @@ def rank_report(session, json_out):
     overlap = len({f["finding_arn"] for f in by_sev[:15]} & {f["finding_arn"] for f in by_risk[:15]})
     print(f"\nIn both top-15 lists: {overlap}")
     pp = proof_pair(findings)
-    section("The proof case: a KEV Medium/High above the top non-exploited Critical")
+    section("The proof case: a KEV Medium/High (no vendor rates it Critical) above the top non-exploited Critical")
     out = {"overlap_top15": overlap, "proven": pp["proven"]}
     for label, key in (("KEV Medium/High", "kev"), ("non-exploited Critical", "critical")):
         f = pp[key]
@@ -801,9 +811,12 @@ def workload_report(session, json_out):
         f"{w['left_for_later_by_due']}"
     )
     if w["finding_reduction_pct"] is not None:
+        pct = w["finding_reduction_pct"]
+        size = f"{pct}% smaller" if pct >= 0 else f"{-pct}% larger"
         print(
-            f"\nNoise reduction: the 14-day queue is {w['finding_reduction_pct']}% smaller in findings than "
-            f"'every Critical and High', and it is {r_q['units']} actions instead of {s_q['findings']} findings."
+            f"\nThe 14-day queue is {size} in findings than 'every Critical and High' "
+            f"({r_q['findings']} vs {s_q['findings']}), but it is {r_q['units']} actions instead of "
+            f"{s_q['units']}, and it is a different set: it adds KEV and exposed items and defers the rest."
         )
     write_json(json_out, w)
     return 0

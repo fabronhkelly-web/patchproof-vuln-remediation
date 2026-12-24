@@ -631,3 +631,14 @@ def test_packages_from_one_source_are_one_unit():
     assert u["findings"] == 3 and u["packages"] == 2 and sorted(u["package_names"]) == ["brotli", "libbrotli1"]
     assert u["action"].startswith("Update libbrotli1 and 1 related package to 1.1.0-2ubuntu0.1")
     assert u["unit_id"] == units.unit_id(("prod", "ubuntu_22_04", "libbrotli1", "fix"))
+
+
+def test_proof_pair_skips_a_kev_cve_another_vendor_rates_critical():
+    fs = [
+        finding("c1", "CRITICAL", 9.8, 48, "P3"),
+        {**finding("k1", "HIGH", 9.8, 92, "P1", kev=True), "cve": "CVE-X"},  # HIGH here...
+        {**finding("k2", "CRITICAL", 9.8, 95, "P1", kev=True), "cve": "CVE-X"},  # ...CRITICAL elsewhere
+        finding("k3", "HIGH", 8.8, 88, "P1", kev=True),
+    ]
+    pp = report.proof_pair(fs)
+    assert pp["kev"]["finding_arn"] == "k3" and pp["proven"]
