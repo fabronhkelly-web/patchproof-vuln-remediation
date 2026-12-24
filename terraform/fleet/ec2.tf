@@ -102,5 +102,9 @@ resource "aws_instance" "fleet" {
     }
   }
 
-  depends_on = [aws_route_table_association.fleet]
+  # Launch only after Inspector's EC2 scanning is ENABLED (the enabler's create waits for it).
+  # Inspector discovers an instance when it launches: in the Phase 2 rebuild the instances were
+  # launched 8-10 s after `inspector2 enable`, while EC2 was still ENABLING, and Inspector never
+  # took them into coverage (README issue 21).
+  depends_on = [aws_route_table_association.fleet, aws_inspector2_enabler.this]
 }

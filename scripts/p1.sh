@@ -168,7 +168,7 @@ scan-wait)
   WANT=$(printf '`"%s"`,' $(ids) "$DIGEST"); WANT="[${WANT%,}]"
   N=$(( $(wc -w <<< "$(ids)") + 1 ))   # instances + the image
   echo "Waiting for Inspector to scan $N resources: $(ids) and image ${DIGEST:0:19}... (up to 60 min)"
-  SECONDS=0; PREV=-1
+  SECONDS=0; PREV=-1; STILL=0
   while [ $SECONDS -lt 3600 ]; do
     SCANNED=$(aws inspector2 list-coverage --filter-criteria '{"scanStatusCode":[{"comparison":"EQUALS","value":"ACTIVE"}]}' \
       --query "length(coveredResources[?lastScannedAt!=\`null\` && (contains($WANT, resourceId) || contains($WANT, resourceMetadata.ecrImage.imageDigest || \`none\`) || ends_with(resourceId, '$DIGEST'))])" --output json 2> /dev/null | strip)
@@ -178,8 +178,11 @@ scan-wait)
     F=$(aws inspector2 list-finding-aggregations --aggregation-type ACCOUNT --query 'responses[0].accountAggregation.severityCounts.all' --output json 2> /dev/null | strip)
     [[ "$F" =~ ^[0-9]+$ ]] || F=0
     printf '%s  +%4ds  scanned %s/%s  active findings %s\n' "$(date +%T)" "$SECONDS" "${SCANNED:-0}" "$N" "${F:-0}"
-    # done when every resource has been scanned and the count held still for one poll
-    [ "${SCANNED:-0}" -ge "$N" ] && [ "${F:-0}" -gt 0 ] && [ "$F" = "$PREV" ] && break
+    # Done when every resource has been scanned and the count has held still for 5 polls after
+    # that. One poll was not enough: Inspector's aggregation lags its scans, and in the Phase 2
+    # rebuild it still showed only the image's 68 findings when all 6 resources were scanned.
+    if [ "${SCANNED:-0}" -ge "$N" ] && [ "${F:-0}" -gt 0 ] && [ "$F" = "$PREV" ]; then STILL=$((STILL + 1)); else STILL=0; fi
+    [ "$STILL" -ge 5 ] && break
     PREV=${F:-0}; sleep 60
   done
   c "aws inspector2 list-coverage --query 'coveredResources[].{type:resourceType,id:resourceId,status:scanStatus.statusCode,reason:scanStatus.reason,lastScanned:lastScannedAt}' --output table"
