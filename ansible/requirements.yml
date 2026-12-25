@@ -1,0 +1,10 @@
+---
+# Ansible collections the playbooks need: none, on purpose.
+#
+# The playbooks run ON each fleet host with the ansible-core its OS ships (2.12 on Ubuntu
+# 22.04, 2.14+ on RHEL 9, newer on AL2023 and Ubuntu 24.04), through AWS-ApplyAnsiblePlaybooks.
+# Using only ansible.builtin keeps them working on the oldest of those, and keeps third-party
+# code off production hosts. CI (ansible-lint, fqcn rule, and tests/test_phase3.py) fails if
+# a playbook uses a module outside ansible.builtin; a collection added here must be pinned
+# to an exact version.
+collections: []

@@ -1,0 +1,35 @@
+---
+# The health checks every change is judged by (health.yml, restart_app.yml, rollback_verify.yml).
+# The pipeline adds the two checks only AWS can see: EC2 status checks and SSM PingStatus Online.
+- name: Health | collect service states
+  ansible.builtin.service_facts:
+
+- name: Health | pp-web and the SSM agent are running
+  ansible.builtin.assert:
+    that:
+      - "'pp-web.service' in ansible_facts.services"
+      - ansible_facts.services['pp-web.service'].state == 'running'
+      - pp_ssm_agent_states | select('equalto', 'running') | list | length > 0
+    fail_msg: >-
+      HEALTH FAIL services: pp-web={{ ansible_facts.services.get('pp-web.service', {}).get('state', 'missing') }}
+      ssm-agent={{ pp_ssm_agent_states }}
+    success_msg: "pp-web running, SSM agent running"
+  vars:
+    pp_ssm_agent_states: >-
+      {{ ansible_facts.services | dict2items
+         | selectattr('key', 'in', ['amazon-ssm-agent.service', 'snap.amazon-ssm-agent.amazon-ssm-agent.service'])
+         | map(attribute='value.state') | list }}
+
+- name: Health | /health answers 200 on 127.0.0.1
+  ansible.builtin.uri:
+    url: "http://127.0.0.1:{{ pp_app_port | default(8080) }}/health"
+    status_code: 200
+    timeout: 5
+  register: pp_health
+  retries: 6
+  delay: 5
+  until: pp_health.status == 200
+
+- name: Health | result
+  ansible.builtin.debug:
+    msg: "PP-EVIDENCE health=ok name={{ pp_health.json.name }} kernel={{ pp_health.json.kernel }} uptime_s={{ pp_health.json.uptime_s }}"

@@ -1,0 +1,112 @@
+---
+# What SSM Patch Manager cannot do. Run by Jenkins after AWS-RunPatchBaseline, twice: the
+# second pass runs after the reboot, when the old kernels can be removed. Every task is
+# idempotent and names the unit (from units/latest.json) it closes.
+#
+# Variables, from the pipeline (AWS-ApplyAnsiblePlaybooks ExtraVariables):
+#   pp_run            the Jenkins run, e.g. build-7
+#   pp_fix_packages   package@unit pairs, comma-separated: in-scope units' packages (not the kernel)
+#   pp_kernel_units   kernel unit IDs on this host, comma-separated
+#   pp_os_units       every in-scope unit ID on this host (the AL2023 release move closes them)
+- name: PatchProof fixes beyond Patch Manager
+  hosts: all
+  gather_facts: true
+  vars:
+    pp_run: manual
+    pp_fix_packages: ""
+    pp_kernel_units: ""
+    pp_os_units: ""
+    pp_fix_list: "{{ pp_fix_packages.split(',') | select | map('split', '@') | list }}"
+    pp_is_al2023: "{{ ansible_facts.distribution == 'Amazon' and ansible_facts.distribution_major_version == '2023' }}"
+  handlers:
+    - name: Flag a reboot
+      ansible.builtin.copy:
+        dest: /var/lib/patchproof/reboot-required
+        content: "{{ pp_run }}\n"
+        mode: "0644"
+
+  tasks:
+    - name: Installed packages
+      ansible.builtin.package_facts:
+
+    - name: PatchProof state directory
+      ansible.builtin.file:
+        path: /var/lib/patchproof
+        state: directory
+        mode: "0755"
+
+    # --- 1. AL2023 release lock -----------------------------------------------------------
+    # An AL2023 AMI locks dnf to the repository snapshot of its own release, so updates
+    # published in later releases are invisible to `dnf upgrade` and to Patch Manager.
+    # The pipeline records whether AWS-RunPatchBaseline moved the release; this moves it
+    # deterministically to the newest release, the documented AL2023 way.
+    - name: AL2023 release lock | newest release available
+      ansible.builtin.shell: |
+        set -o pipefail
+        out=$(dnf check-release-update 2>&1 || true)
+        printf '%s\n' "$out" | grep -o -- '--releasever=[^ ]*' | cut -d= -f2 | sort -uV | tail -n 1 || true
+      args:
+        executable: /bin/bash
+      register: pp_al_latest
+      changed_when: false
+      when: pp_is_al2023 | bool
+
+
+    - name: AL2023 release lock | move to the newest release, closes {{ pp_os_units | default('the AL2023 units', true) }}
+      ansible.builtin.command: dnf upgrade -y --releasever={{ pp_al_latest.stdout | trim }}
+      register: pp_al_upgrade
+      changed_when: "'Nothing to do' not in pp_al_upgrade.stdout"
+      when: pp_is_al2023 | bool and pp_al_latest.stdout | trim | length > 0
+      notify: Flag a reboot
+
+    - name: AL2023 release lock | evidence
+      ansible.builtin.debug:
+        msg: >-
+          PP-EVIDENCE al2023_release_before={{ pp_al_release.version }}-{{ pp_al_release.release }}
+          newest={{ pp_al_latest.stdout | trim | default('current', true) }}
+          moved={{ pp_al_upgrade is changed }}
+      vars:
+        pp_al_release: "{{ ansible_facts.packages['system-release'][0] }}"
+      when: pp_is_al2023 | bool
+
+    # --- 2. Ubuntu phased updates (a config fix) -----------------------------------------
+    # Ubuntu releases some updates to a growing share of machines over days ("phasing"), so
+    # apt can hold back an update that fixes a finding. This host's patching is scheduled
+    # centrally, so phasing is switched off; the package task below then installs it.
+    - name: Ubuntu phased updates | include them, closes {{ pp_os_units | default('the Ubuntu units', true) }}
+      ansible.builtin.copy:
+        dest: /etc/apt/apt.conf.d/99patchproof-phased-updates
+        content: |
+          // PatchProof: patching is scheduled centrally, so updates are not held back by phasing
+          APT::Get::Always-Include-Phased-Updates "true";
+        mode: "0644"
+      when: ansible_facts.distribution == 'Ubuntu'
+
+    - name: Ubuntu | refresh the package lists
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 600
+      when: ansible_facts.distribution == 'Ubuntu'
+
+    # --- 3. Packages the security baseline does not pick up ---------------------------------
+    # e.g. a fix published as a bugfix erratum or in a later AL2023 release. Only installed
+    # packages are touched: nothing new is installed.
+    - name: Update a unit's package to its fixed version or later | {{ item[0] + ' closes ' + item[1] }}
+      ansible.builtin.package:
+        name: "{{ item[0] }}"
+        state: latest # noqa: package-latest - "latest" IS the fix: the newest build carries the fixed version
+      loop: "{{ pp_fix_list }}"
+      when: item[0] in ansible_facts.packages
+      notify: Flag a reboot
+
+    # --- 4. Unused vulnerable packages: kernels that are installed but not running -------------
+    - name: Old kernels | remove the ones not running, closes {{ pp_kernel_units | default('the kernel units', true) }}
+      ansible.builtin.script: old_kernels.py --apply
+      args:
+        executable: python3
+      register: pp_old_kernels
+      changed_when: "'CHANGED' in (pp_old_kernels.stdout | default(''))" # check mode skips scripts
+
+    - name: Old kernels | evidence
+      ansible.builtin.debug:
+        msg: "{{ pp_old_kernels.stdout_lines | default([]) | select('match', '^PP-EVIDENCE') | list }}"

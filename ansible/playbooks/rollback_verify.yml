@@ -1,0 +1,42 @@
+---
+# After a rollback (root volume replaced from the pre-patch AMI): the app is healthy, the
+# installed packages are exactly the pre-patch set, and the bad release's config is gone.
+- name: PatchProof verify a rollback
+  hosts: all
+  gather_facts: false
+  vars:
+    pp_expected_pkg_sha: ""
+  tasks:
+    - name: Health checks
+      ansible.builtin.include_tasks: tasks/health_checks.yml
+
+    - name: Package digest now (same script as the pre-patch snapshot)
+      ansible.builtin.script: pkg_digest.sh
+      args:
+        executable: /bin/sh
+      register: pp_digest
+      changed_when: false
+
+    - name: Packages are back to the pre-patch set
+      ansible.builtin.assert:
+        that:
+          - pp_expected_pkg_sha | length == 64
+          - ("pkg_sha256=" + pp_expected_pkg_sha) in pp_digest.stdout
+        fail_msg: "ROLLBACK FAIL packages differ from the pre-patch snapshot: {{ pp_digest.stdout | trim }}"
+        success_msg: "packages match the pre-patch snapshot"
+
+    - name: Look for the bad release's config
+      ansible.builtin.stat:
+        path: /etc/systemd/system/pp-web.service.d/50-release.conf
+      register: pp_bad_conf
+
+    - name: The bad release's config is gone
+      ansible.builtin.assert:
+        that:
+          - not pp_bad_conf.stat.exists
+        fail_msg: "ROLLBACK FAIL the bad release's config is still there"
+        success_msg: "no bad release config"
+
+    - name: Result
+      ansible.builtin.debug:
+        msg: "PP-EVIDENCE rollback_verify=ok {{ pp_digest.stdout | trim | replace('PP-EVIDENCE ', '') }}"

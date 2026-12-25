@@ -1,0 +1,6 @@
+---
+# ansible-lint for the PatchProof playbooks (CI: .github/workflows/ci.yml, job ansible)
+profile: production
+offline: true
+exclude_paths:
+  - .cache/

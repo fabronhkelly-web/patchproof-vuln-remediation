@@ -1,0 +1,41 @@
+---
+# DRILL ONLY (Jenkins parameter INJECT_BAD_CHANGE=true): a bad release on the canary.
+# It changes the app's port in a systemd drop-in, as a broken config release would: the
+# service still runs, but nothing answers on 8080, so the next health check fails and the
+# pipeline halts and rolls the canary back. It refuses to run anywhere but the canary.
+- name: PatchProof drill - inject a bad release on the canary
+  hosts: all
+  gather_facts: false
+  vars:
+    pp_patch_group: ""
+  tasks:
+    - name: Canary only
+      ansible.builtin.assert:
+        that:
+          - pp_patch_group == 'canary'
+        fail_msg: "the bad change runs on the canary only (pp_patch_group={{ pp_patch_group }})"
+
+    - name: Drop-in directory for pp-web
+      ansible.builtin.file:
+        path: /etc/systemd/system/pp-web.service.d
+        state: directory
+        mode: "0755"
+
+    - name: The bad release - pp-web moves to port 8089
+      ansible.builtin.copy:
+        dest: /etc/systemd/system/pp-web.service.d/50-release.conf
+        content: |
+          # PatchProof drill: a bad release (INJECT_BAD_CHANGE). Removed by the rollback.
+          [Service]
+          Environment=PP_PORT=8089
+        mode: "0644"
+
+    - name: Restart pp-web on the bad release
+      ansible.builtin.systemd:
+        name: pp-web
+        daemon_reload: true
+        state: restarted
+
+    - name: Result
+      ansible.builtin.debug:
+        msg: "PP-EVIDENCE bad_change=applied port=8089"

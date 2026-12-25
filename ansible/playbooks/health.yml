@@ -1,0 +1,9 @@
+---
+# Run after every change (Jenkins, through AWS-ApplyAnsiblePlaybooks): the app answers and
+# the SSM agent runs. A failed task here halts the rollout and starts the rollback.
+- name: PatchProof health check
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Health checks
+      ansible.builtin.include_tasks: tasks/health_checks.yml

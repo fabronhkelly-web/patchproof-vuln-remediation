@@ -1,0 +1,5 @@
+# Pinned Ansible lint tools for CI (job "ansible" in .github/workflows/ci.yml). They run on
+# Linux only. The fleet hosts do NOT use these: they run their OS's own ansible-core.
+ansible-core==2.22.1
+ansible-lint==26.11.1
+yamllint==1.38.0

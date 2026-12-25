@@ -1,0 +1,13 @@
+---
+# After a patch: restart the app so it runs on the updated libraries, then check its health.
+- name: PatchProof restart the app and check health
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Restart pp-web
+      ansible.builtin.systemd:
+        name: pp-web
+        state: restarted
+
+    - name: Health checks
+      ansible.builtin.include_tasks: tasks/health_checks.yml
