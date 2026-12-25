@@ -459,7 +459,8 @@ leftovers)
     q() { printf '\n%s\n' "--- $1"; shift; "$@" 2>&1 | strip; }
     q "Pre-patch AMIs (self, Project tag)" aws ec2 describe-images --owners self --filters Name=tag:Project,Values=patchproof-vuln-remediation --query 'Images[].ImageId' --output text
     q "EBS snapshots (self, Project tag)" aws ec2 describe-snapshots --owner-ids self --filters Name=tag:Project,Values=patchproof-vuln-remediation --query 'Snapshots[].SnapshotId' --output text
-    q "Replace-root-volume tasks still running (records of finished ones stay; they cost nothing)" aws ec2 describe-replace-root-volume-tasks --filters Name=task-state,Values=pending,in-progress --query 'ReplaceRootVolumeTasks[].ReplaceRootVolumeTaskId' --output text
+    # The API filters only by instance-id (task-state is not a filter): the state is checked in --query
+    q "Replace-root-volume tasks still running (records of finished ones stay; they cost nothing)" aws ec2 describe-replace-root-volume-tasks --query 'ReplaceRootVolumeTasks[?TaskState==`pending` || TaskState==`in-progress` || TaskState==`failing`].ReplaceRootVolumeTaskId' --output text
     q "ECR repositories" aws ecr describe-repositories --query "repositories[?starts_with(repositoryName,'patchproof')].repositoryName" --output text
     q "Patch baselines (custom)" aws ssm describe-patch-baselines --filters Key=OWNER,Values=Self --query "BaselineIdentities[?starts_with(BaselineName,'patchproof')].BaselineName" --output text
     q "Patch groups" aws ssm describe-patch-groups --query 'Mappings[].PatchGroup' --output text
