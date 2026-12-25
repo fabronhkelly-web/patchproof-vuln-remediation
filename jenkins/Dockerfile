@@ -10,8 +10,10 @@
 # No AWS keys, no GitHub token: the pipeline uses the instance role and a public repository.
 
 FROM jenkins/jenkins:2.580.3-lts-jdk21@sha256:161ec15b027ea80911256552191034bf2aaede1aa39dd06ca1fef60d9b585be5
+SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
-USER root
+# root for the OS packages; uid 1000 is the image's jenkins user
+USER 0
 # Debian security fixes arrive as new package versions, so apt versions are not pinned: a
 # rebuild takes the fixed ones (the base image itself is pinned by digest above).
 # hadolint ignore=DL3008
@@ -23,11 +25,11 @@ RUN python3 -m venv /opt/pp \
  && /opt/pp/bin/pip install --no-cache-dir --disable-pip-version-check --require-hashes -r /tmp/requirements.txt \
  && rm /tmp/requirements.txt
 
-USER jenkins
-COPY --chown=jenkins:jenkins plugins.txt /usr/share/jenkins/ref/plugins.txt
+USER 1000
+COPY --chown=1000:1000 plugins.txt /usr/share/jenkins/ref/plugins.txt
 # Install exactly plugins.txt, then prove it: same names, same versions, nothing extra.
+WORKDIR /usr/share/jenkins/ref/plugins
 RUN jenkins-plugin-cli --plugin-file /usr/share/jenkins/ref/plugins.txt \
- && cd /usr/share/jenkins/ref/plugins \
  && for f in *.jpi; do \
       printf '%s:%s\n' "${f%.jpi}" "$(unzip -p "$f" META-INF/MANIFEST.MF | tr -d '\r' | sed -n 's/^Plugin-Version: //p')"; \
     done | sort > /tmp/installed.txt \
@@ -36,7 +38,8 @@ RUN jenkins-plugin-cli --plugin-file /usr/share/jenkins/ref/plugins.txt \
  && echo "plugins: $(wc -l < /tmp/installed.txt) installed, exactly as pinned" \
  && rm /tmp/installed.txt /tmp/wanted.txt
 
-COPY --chown=jenkins:jenkins jenkins.yaml /usr/share/jenkins/ref/casc/jenkins.yaml
+WORKDIR /
+COPY --chown=1000:1000 jenkins.yaml /usr/share/jenkins/ref/casc/jenkins.yaml
 ENV CASC_JENKINS_CONFIG=/usr/share/jenkins/ref/casc/jenkins.yaml \
     PP_PYTHON=/opt/pp/bin/python
 
