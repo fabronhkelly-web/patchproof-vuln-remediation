@@ -1,0 +1,7 @@
+{
+ "group": "canary",
+ "instance": "i-036af5f8fe8e6a8eb",
+ "name": "pp-canary-al2023",
+ "reason": "health.yml failed: ",
+ "at": "2026-12-25T05:55:52Z"
+}

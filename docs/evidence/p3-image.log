@@ -1,0 +1,90 @@
+
+===== PatchProof Phase 3 | image: the app image rebuilt on a patched base | 2026-12-25 10:22:44 =====
+SSO token expired or about to: aws sso login --sso-session portfolio (click Allow in the browser)
+Attempting to open your default browser. If the browser does not open, open the following URL.
+If you are unable to open the URL on this device, run this command again with the '--use-device-code' option.
+
+https://oidc.us-east-1.amazonaws.com/authorize?response_type=code&client_id=SwXpUbQhy-TArQsKcgSNsXVzLWVhc3QtMQ&redirect_uri=http%3A%2F%2F127.0.0.1%3A53401%2Foauth%2Fcallback&state=6d84b78b-e6f6-42d9-90d6-a5d151cd221b&code_challenge_method=S256&scopes=sso%3Aaccount%3Aaccess&code_challenge=GWC4MxH8Ye22HBbWv6vw28MzPLDK00x7ZKR1nBbXrYc
+
+Successfully logged into Start URL: https://d-<sso>.awsapps.com/start
+
+$ aws ecr describe-images --repository-name patchproof-app --query 'sort_by(imageDetails,&imagePushedAt)[].{tag:imageTags[0],digest:imageDigest,pushed:imagePushedAt}' --output table
+---------------------------------------------------------------------------------------------------------------------------------
+|                                                        DescribeImages                                                         |
++--------------------------------------------------------------------------+------------------------------------+---------------+
+|                                  digest                                  |              pushed                |      tag      |
++--------------------------------------------------------------------------+------------------------------------+---------------+
+|  sha256:fd6b9ddd854c76c383f2b4684764e9c717c3d3dfcd62c4814330ee1ffca95789 |  2026-12-24T18:43:27.370000-07:00  |  788ccd21ca8a |
+|  sha256:4d58f7a210c867a2273fecb8b505ed9a40354a72fb8a4146a51cdf6f623c8916 |  2026-12-25T10:16:05.322000-07:00  |  078a25e999de |
++--------------------------------------------------------------------------+------------------------------------+---------------+
+
+$ gh run download --repo fabronhkelly-web/patchproof-vuln-remediation --name scan-788ccd21ca8a --dir ../.pp-logs/scan-788ccd21ca8a > /dev/null && ls ../.pp-logs/scan-788ccd21ca8a
+grype.json
+image-digest.txt
+sbom.spdx.json
+
+$ gh run download --repo fabronhkelly-web/patchproof-vuln-remediation --name scan-078a25e999de --dir ../.pp-logs/scan-078a25e999de > /dev/null && ls ../.pp-logs/scan-078a25e999de
+grype.json
+image-digest.txt
+sbom.spdx.json
+
+$ .venv/Scripts/python - ../.pp-logs/scan-788ccd21ca8a/grype.json ../.pp-logs/scan-078a25e999de/grype.json <<'PYEOF'
+import json, sys
+from collections import Counter
+def load(p):
+    m = json.load(open(p))['matches']
+    return {(x['vulnerability']['id'], x['artifact']['name']) for x in m}, Counter(x['vulnerability']['severity'] for x in m)
+(o, oc), (n, nc) = load(sys.argv[1]), load(sys.argv[2])
+print('Grype matches   before', len(o), dict(oc)); print('                after ', len(n), dict(nc))
+gone = sorted(o - n); print('Left the report:', len(gone), 'matches,', len({c for c, _ in gone}), 'CVEs')
+for c, p in gone[:25]: print('  -', c, p)
+new = sorted(n - o); print('New in the report:', len(new))
+for c, p in new[:10]: print('  +', c, p)
+PYEOF
+Grype matches   before 352 {'High': 119, 'Critical': 4, 'Medium': 138, 'Negligible': 54, 'Low': 37}
+                after  212 {'High': 64, 'Medium': 79, 'Critical': 2, 'Negligible': 54, 'Low': 13}
+Left the report: 143 matches, 66 CVEs
+  - CVE-2026-100290 libc-bin
+  - CVE-2026-100290 libc6
+  - CVE-2026-103111 libpcre2-8-0
+  - CVE-2026-107493 libssl3t64
+  - CVE-2026-107493 openssl
+  - CVE-2026-107493 openssl-provider-legacy
+  - CVE-2026-107494 libssl3t64
+  - CVE-2026-107494 openssl
+  - CVE-2026-107494 openssl-provider-legacy
+  - CVE-2026-107496 libssl3t64
+  - CVE-2026-107496 openssl
+  - CVE-2026-107496 openssl-provider-legacy
+  - CVE-2026-109518 apt
+  - CVE-2026-109518 libapt-pkg7.0
+  - CVE-2026-114583 python
+  - CVE-2026-115557 python
+  - CVE-2026-115819 libc-bin
+  - CVE-2026-115819 libc6
+  - CVE-2026-120666 libssl3t64
+  - CVE-2026-120666 openssl
+  - CVE-2026-120666 openssl-provider-legacy
+  - CVE-2026-121482 libssl3t64
+  - CVE-2026-121482 openssl
+  - CVE-2026-121482 openssl-provider-legacy
+  - CVE-2026-121757 libc-bin
+New in the report: 3
+  + CVE-2026-159502 libsqlite3-0
+  + CVE-2026-159503 libsqlite3-0
+  + CVE-2026-159504 libsqlite3-0
+
+$ aws inspector2 list-finding-aggregations --aggregation-type AWS_ECR_CONTAINER --aggregation-request '{"awsEcrContainerAggregation":{"imageTags":[{"comparison":"EQUALS","value":"788ccd21ca8a"}]}}' --query 'responses[].ecrContainerAggregation.{tag:imageTags[0],all:severityCounts.all,critical:severityCounts.critical,high:severityCounts.high,medium:severityCounts.medium}' --output table
+
+$ aws inspector2 list-finding-aggregations --aggregation-type AWS_ECR_CONTAINER --aggregation-request '{"awsEcrContainerAggregation":{"imageTags":[{"comparison":"EQUALS","value":"078a25e999de"}]}}' --query 'responses[].ecrContainerAggregation.{tag:imageTags[0],all:severityCounts.all,critical:severityCounts.critical,high:severityCounts.high,medium:severityCounts.medium}' --output table
+Retire the old image: its findings stay open in Inspector for as long as it exists in ECR.
+
+$ aws ecr batch-delete-image --repository-name patchproof-app --image-ids imageTag=788ccd21ca8a --query '{deleted:imageIds[].imageTag,failures:failures}' --output json
+{
+    "deleted": [
+        "788ccd21ca8a"
+    ],
+    "failures": []
+}
+
+✔ Old image 788ccd21ca8a retired; Inspector closes its findings, and the next score/tickets pass closes the image units

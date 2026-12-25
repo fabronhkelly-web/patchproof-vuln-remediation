@@ -1,0 +1,1159 @@
+{
+ "fetched_at": "2026-12-25T23:10:06Z",
+ "source": "GET /repos/fabronhkelly-web/patchproof-vuln-remediation/issues?state=all&labels=patchproof (GitHub REST API, read-only)",
+ "issues": [
+  {
+   "number": 1,
+   "title": "[P1] Patch libgcc on prod (rhel_9)",
+   "state": "closed",
+   "state_reason": "completed",
+   "created_at": "2026-12-24T20:05:00Z",
+   "closed_at": "2026-12-25T17:42:04Z",
+   "updated_at": "2026-12-25T17:42:04Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/1",
+   "body": "<!-- patchproof-unit: U-95a5148371 -->\n**Update libgcc and 2 related packages to 0:11.5.0-17.el9_9 on patch group prod (rhel_9)**\n\n| | |\n|---|---|\n| Tier, score | **P1**, 81 / 100 |\n| Due | **2025-02-13** (KEV (CISA due date)) |\n| Why | KEV + internal + high criticality + CVSS 6.9 |\n| Target version | `0:11.5.0-17.el9_9` |\n| Packages | `libgcc`, `libgomp`, `libstdc++` |\n| Findings closed by this action | 6 (6 CVEs, 3 packages) |\n| Resources | pp-prod-rhel9 |\n| Unit | `U-95a5148371` = prod x rhel_9 x libgcc x fixable |\n\n### CISA KEV\n\n| CVE | CISA due date | Ransomware use |\n|---|---|---|\n| CVE-2020-11023 | 2025-02-13 | Unknown |\n\n### Top 6 of 6 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2020-11023 | MEDIUM | 6.9 | 0.8489 | 0.997 | yes | 81 | P1 |\n| CVE-2026-95619 | HIGH | 7.7 | 0.0061 | 0.508 |  | 44 | P3 |\n| CVE-2026-102010 | HIGH | 7 | 0.0046 | 0.418 |  | 41 | P3 |\n| CVE-2026-114690 | MEDIUM | 6.2 | 0.0020 | 0.093 |  | 38 | P3 |\n| CVE-2026-114691 | MEDIUM | 5.9 | 0.0062 | 0.514 |  | 37 | P3 |\n| CVE-2026-115456 | LOW | 3.7 | 0.0055 | 0.475 |  | 28 | P4 |\n\nTarget version per package: `libgcc` 0:11.5.0-17.el9_9, `libgomp` 0:11.5.0-17.el9_9, `libstdc++` 0:11.5.0-17.el9_9\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2025-02-13",
+    "kev",
+    "patch-group:prod",
+    "patchproof",
+    "tier:P1"
+   ],
+   "body_sha256": "d3e32a71428460298aae28618a1dfbf2277de4a899154062d3b2217b7b592aa6"
+  },
+  {
+   "number": 2,
+   "title": "[P1] Patch kernel on prod (rhel_9)",
+   "state": "closed",
+   "state_reason": "completed",
+   "created_at": "2026-12-24T20:05:02Z",
+   "closed_at": "2026-12-25T17:42:07Z",
+   "updated_at": "2026-12-25T17:42:07Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/2",
+   "body": "<!-- patchproof-unit: U-c4e872f484 -->\n**Update kernel to 0:5.14.0-741.38.1.el9_9 on patch group prod (rhel_9)**\n\n| | |\n|---|---|\n| Tier, score | **P1**, 88 / 100 |\n| Due | **2026-05-15** (KEV (CISA due date)) |\n| Why | KEV + internal + high criticality + CVSS 8.8 |\n| Target version | `0:5.14.0-741.38.1.el9_9` |\n| Packages | `kernel`, `kernel-core`, `kernel-modules`, `kernel-modules-core`, `kernel-tools`, `kernel-tools-libs`, `python3-perf` |\n| Findings closed by this action | 1137 (1137 CVEs, 7 packages) |\n| Resources | pp-prod-rhel9 |\n| Unit | `U-c4e872f484` = prod x rhel_9 x kernel x fixable |\n\n### CISA KEV\n\n| CVE | CISA due date | Ransomware use |\n|---|---|---|\n| CVE-2026-53266 | 2026-09-21 | Unknown |\n| CVE-2025-39964 | 2026-09-21 | Unknown |\n| CVE-2026-31431 | 2026-05-15 | Unknown |\n| CVE-2026-46300 | 2026-10-31 | Unknown |\n| CVE-2026-52910 | 2026-12-12 | Unknown |\n\n### Top 20 of 1137 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-53266 | HIGH | 8.8 | 0.0093 | 0.627 | yes | 88 | P1 |\n| CVE-2026-98432 | CRITICAL | 9.8 | 0.8511 | 0.997 |  | 87 | P1 |\n| CVE-2025-39964 | HIGH | 7.8 | 0.0160 | 0.772 | yes | 84 | P1 |\n| CVE-2026-31431 | HIGH | 7.8 | 1.0000 | 1.000 | yes | 84 | P1 |\n| CVE-2026-46300 | HIGH | 7.8 | 0.2394 | 0.980 | yes | 84 | P1 |\n| CVE-2026-52910 | HIGH | 7.8 | 0.0067 | 0.537 | yes | 84 | P1 |\n| CVE-2026-43284 | HIGH | 8.8 | 0.9941 | 0.999 |  | 83 | P1 |\n| CVE-2026-99362 | CRITICAL | 9.8 | 0.0830 | 0.952 |  | 74 | P1 |\n| CVE-2026-64564 | HIGH | 9.8 | 0.0155 | 0.765 |  | 70 | P1 |\n| CVE-2026-89633 | HIGH | 9.8 | 0.0160 | 0.772 |  | 70 | P1 |\n| CVE-2026-43503 | HIGH | 8.8 | 0.0202 | 0.821 |  | 66 | P2 |\n| CVE-2026-53359 | HIGH | 8.8 | 0.0150 | 0.757 |  | 66 | P2 |\n| CVE-2026-74469 | HIGH | 8.8 | 0.0169 | 0.784 |  | 66 | P2 |\n| CVE-2026-23111 | HIGH | 7.8 | 0.0113 | 0.683 |  | 62 | P2 |\n| CVE-2026-23231 | HIGH | 7.8 | 0.0103 | 0.656 |  | 62 | P2 |\n| CVE-2026-43074 | HIGH | 7.8 | 0.0101 | 0.650 |  | 62 | P2 |\n| CVE-2026-43499 | HIGH | 7.8 | 0.0175 | 0.793 |  | 62 | P2 |\n| CVE-2026-43501 | HIGH | 9.8 | 0.0087 | 0.609 |  | 62 | P2 |\n| CVE-2026-46242 | HIGH | 7.8 | 0.0652 | 0.941 |  | 62 | P2 |\n| CVE-2026-46333 | HIGH | 7.8 | 0.0437 | 0.918 |  | 62 | P2 |\n\n... and 1117 more CVEs in the same unit.\n\nTarget version per package: `kernel` 0:5.14.0-741.38.1.el9_9, `kernel-core` 0:5.14.0-741.38.1.el9_9, `kernel-modules` 0:5.14.0-741.38.1.el9_9, `kernel-modules-core` 0:5.14.0-741.38.1.el9_9, `kernel-tools` 0:5.14.0-741.38.1.el9_9, `kernel-tools-libs` 0:5.14.0-741.38.1.el9_9, `python3-perf` 0:5.14.0-741.38.1.el9_9\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2026-05-15",
+    "kev",
+    "patch-group:prod",
+    "patchproof",
+    "tier:P1"
+   ],
+   "body_sha256": "72d73fe6cc4a9cef31945c4994551a59bc2036ef6b64de6ceab3523a0b989a55"
+  },
+  {
+   "number": 3,
+   "title": "[P1] Patch kernel on prod (ubuntu_22_04)",
+   "state": "closed",
+   "state_reason": "completed",
+   "created_at": "2026-12-24T20:05:04Z",
+   "closed_at": "2026-12-25T20:37:41Z",
+   "updated_at": "2026-12-25T20:37:41Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/3",
+   "body": "<!-- patchproof-unit: U-4fe4b6843f -->\n**Update kernel to 0:6.8.0-1076.82~22.04.1 on patch group prod (ubuntu_22_04)**\n\n| | |\n|---|---|\n| Tier, score | **P1**, 84 / 100 |\n| Due | **2026-08-30** (KEV (CISA due date)) |\n| Why | KEV + internal + medium criticality + CVSS 8.8 |\n| Target version | `0:6.8.0-1076.82~22.04.1` |\n| Packages | `linux-image-aws`, `linux-aws-6.8` |\n| Findings closed by this action | 4616 (4616 CVEs, 2 packages) |\n| Resources | pp-prod-ubuntu22 |\n| Unit | `U-4fe4b6843f` = prod x ubuntu_22_04 x kernel x fixable |\n\n### CISA KEV\n\n| CVE | CISA due date | Ransomware use |\n|---|---|---|\n| CVE-2026-53266 | 2026-09-21 | Unknown |\n| CVE-2026-52910 | 2026-12-12 | Unknown |\n| CVE-2026-53362 | 2026-08-30 | Unknown |\n\n### Top 20 of 4616 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-53266 | HIGH | 8.8 | 0.0093 | 0.627 | yes | 84 | P1 |\n| CVE-2026-98432 | CRITICAL | 9.8 | 0.8511 | 0.997 |  | 83 | P1 |\n| CVE-2026-52910 | HIGH | 7.8 | 0.0067 | 0.537 | yes | 80 | P1 |\n| CVE-2026-53362 | HIGH | 7.8 | 0.0134 | 0.730 | yes | 80 | P1 |\n| CVE-2026-99362 | HIGH | 9.8 | 0.0830 | 0.952 |  | 70 | P1 |\n| CVE-2026-64564 | CRITICAL | 9.8 | 0.0155 | 0.765 |  | 66 | P2 |\n| CVE-2026-89633 | CRITICAL | 9.8 | 0.0160 | 0.772 |  | 66 | P2 |\n| CVE-2026-74469 | HIGH | 8.8 | 0.0169 | 0.784 |  | 62 | P2 |\n| CVE-2026-74480 | CRITICAL | 9.8 | 0.0066 | 0.536 |  | 58 | P2 |\n| CVE-2026-74586 | CRITICAL | 9.8 | 0.0050 | 0.444 |  | 58 | P2 |\n| CVE-2026-80714 | CRITICAL | 9.8 | 0.0066 | 0.534 |  | 58 | P2 |\n| CVE-2026-89788 | CRITICAL | 9.8 | 0.0071 | 0.554 |  | 58 | P2 |\n| CVE-2026-90049 | CRITICAL | 9.3 | 0.0017 | 0.065 |  | 56 | P2 |\n| CVE-2026-99999 | CRITICAL | 9.3 | 0.0079 | 0.582 |  | 56 | P2 |\n| CVE-2026-68083 | CRITICAL | 9.1 | 0.0052 | 0.459 |  | 55 | P2 |\n| CVE-2026-64561 | HIGH | 8.8 | 0.0030 | 0.236 |  | 54 | P2 |\n| CVE-2026-74580 | HIGH | 8.8 | 0.0050 | 0.441 |  | 54 | P2 |\n| CVE-2026-90329 | HIGH | 8.8 | 0.0034 | 0.296 |  | 54 | P2 |\n| CVE-2026-97555 | HIGH | 8.8 | 0.0067 | 0.540 |  | 54 | P2 |\n| CVE-2026-99312 | HIGH | 8.8 | 0.0032 | 0.259 |  | 54 | P2 |\n\n... and 4596 more CVEs in the same unit.\n\nTarget version per package: `linux-image-aws` 0:6.8.0-1076.82~22.04.1, `linux-aws-6.8` 0:6.8.0-1076.82~22.04.1\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2026-08-30",
+    "kev",
+    "patch-group:prod",
+    "patchproof",
+    "tier:P1"
+   ],
+   "body_sha256": "1012a4b70d70f48e367ad23b18dceb519ae783ba2dd13b49fe7ef72e6c616a68"
+  },
+  {
+   "number": 4,
+   "title": "[P1] Patch brotli on canary (ubuntu_24_04)",
+   "state": "closed",
+   "state_reason": "completed",
+   "created_at": "2026-12-24T20:05:05Z",
+   "closed_at": "2026-12-25T17:42:09Z",
+   "updated_at": "2026-12-25T17:42:09Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/4",
+   "body": "<!-- patchproof-unit: U-5208b01783 -->\n**Update brotli and 1 related package to 0:1.1.0-2ubuntu0.1 on patch group canary (ubuntu_24_04)**\n\n| | |\n|---|---|\n| Tier, score | **P1**, 95 / 100 |\n| Due | **2026-11-10** (KEV (CISA due date)) |\n| Why | KEV + internet-facing + medium criticality + CVSS 9.8 |\n| Target version | `0:1.1.0-2ubuntu0.1` |\n| Packages | `brotli`, `libbrotli1` |\n| Findings closed by this action | 1 (1 CVEs, 2 packages) |\n| Resources | pp-canary-ubuntu24 |\n| Unit | `U-5208b01783` = canary x ubuntu_24_04 x brotli x fixable |\n\n### CISA KEV\n\n| CVE | CISA due date | Ransomware use |\n|---|---|---|\n| CVE-2026-111497 | 2026-11-10 | Unknown |\n\n### Top 1 of 1 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-111497 | CRITICAL | 9.8 | 1.0000 | 1.000 | yes | 95 | P1 |\n\nTarget version per package: `brotli` 0:1.1.0-2ubuntu0.1, `libbrotli1` 0:1.1.0-2ubuntu0.1\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2026-11-10",
+    "kev",
+    "patch-group:canary",
+    "patchproof",
+    "tier:P1"
+   ],
+   "body_sha256": "bc1f1579134df50c5d0b546783c2a9e25936c98594e4d1968ed3f145fc5df920"
+  },
+  {
+   "number": 5,
+   "title": "[P1] Patch libbrotli on prod (rhel_9)",
+   "state": "closed",
+   "state_reason": "completed",
+   "created_at": "2026-12-24T20:05:07Z",
+   "closed_at": "2026-12-25T17:42:11Z",
+   "updated_at": "2026-12-25T17:42:11Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/5",
+   "body": "<!-- patchproof-unit: U-3f114f33b5 -->\n**Update libbrotli to 0:1.0.9-10.el9_8.1 on patch group prod (rhel_9)**\n\n| | |\n|---|---|\n| Tier, score | **P1**, 92 / 100 |\n| Due | **2026-11-10** (KEV (CISA due date)) |\n| Why | KEV + internal + high criticality + CVSS 9.8 |\n| Target version | `0:1.0.9-10.el9_8.1` |\n| Packages | `libbrotli` |\n| Findings closed by this action | 2 (2 CVEs, 1 packages) |\n| Resources | pp-prod-rhel9 |\n| Unit | `U-3f114f33b5` = prod x rhel_9 x libbrotli x fixable |\n\n### CISA KEV\n\n| CVE | CISA due date | Ransomware use |\n|---|---|---|\n| CVE-2026-111497 | 2026-11-10 | Unknown |\n\n### Top 2 of 2 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-111497 | HIGH | 9.8 | 1.0000 | 1.000 | yes | 92 | P1 |\n| CVE-2025-6176 | HIGH | 7.5 | 0.0056 | 0.482 |  | 53 | P2 |\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2026-11-10",
+    "kev",
+    "patch-group:prod",
+    "patchproof",
+    "tier:P1"
+   ],
+   "body_sha256": "508857a5c1e09173ed3d262efe8fcaebe090584532a975011a03b0429a364dd2"
+  },
+  {
+   "number": 6,
+   "title": "[P1] Patch brotli on prod (ubuntu_22_04)",
+   "state": "closed",
+   "state_reason": "completed",
+   "created_at": "2026-12-24T20:05:09Z",
+   "closed_at": "2026-12-25T17:42:14Z",
+   "updated_at": "2026-12-25T17:42:14Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/6",
+   "body": "<!-- patchproof-unit: U-eae3cf8489 -->\n**Update brotli and 1 related package to 0:1.0.9-2ubuntu0.1 on patch group prod (ubuntu_22_04)**\n\n| | |\n|---|---|\n| Tier, score | **P1**, 88 / 100 |\n| Due | **2026-11-10** (KEV (CISA due date)) |\n| Why | KEV + internal + medium criticality + CVSS 9.8 |\n| Target version | `0:1.0.9-2ubuntu0.1` |\n| Packages | `brotli`, `libbrotli1` |\n| Findings closed by this action | 1 (1 CVEs, 2 packages) |\n| Resources | pp-prod-ubuntu22 |\n| Unit | `U-eae3cf8489` = prod x ubuntu_22_04 x brotli x fixable |\n\n### CISA KEV\n\n| CVE | CISA due date | Ransomware use |\n|---|---|---|\n| CVE-2026-111497 | 2026-11-10 | Unknown |\n\n### Top 1 of 1 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-111497 | CRITICAL | 9.8 | 1.0000 | 1.000 | yes | 88 | P1 |\n\nTarget version per package: `brotli` 0:1.0.9-2ubuntu0.1, `libbrotli1` 0:1.0.9-2ubuntu0.1\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2026-11-10",
+    "kev",
+    "patch-group:prod",
+    "patchproof",
+    "tier:P1"
+   ],
+   "body_sha256": "924c21fd14f2eea7071adcf96180eb4a74fbed1d7804a05a47df28457461e4f1"
+  },
+  {
+   "number": 7,
+   "title": "[P1] Patch kernel on prod (amazon_linux_2023)",
+   "state": "closed",
+   "state_reason": "completed",
+   "created_at": "2026-12-24T20:05:10Z",
+   "closed_at": "2026-12-25T17:42:16Z",
+   "updated_at": "2026-12-25T17:42:16Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/7",
+   "body": "<!-- patchproof-unit: U-e11122bfac -->\n**Update kernel to 1:6.1.193-244.422.amzn2023 on patch group prod (amazon_linux_2023)**\n\n| | |\n|---|---|\n| Tier, score | **P1**, 94 / 100 |\n| Due | **2026-12-28** (BOD 26-04 row 5 (3 days)) |\n| Why | EPSS 0.85 (p99) + public exploit + internet-facing + high criticality + CVSS 9.8 |\n| Target version | `1:6.1.193-244.422.amzn2023` |\n| Packages | `kernel`, `kernel-tools` |\n| Findings closed by this action | 1128 (1128 CVEs, 2 packages) |\n| Resources | pp-prod-al2023 |\n| Unit | `U-e11122bfac` = prod x amazon_linux_2023 x kernel x fixable |\n\n### Top 20 of 1128 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-98432 | HIGH | 9.8 | 0.8511 | 0.997 |  | 94 | P1 |\n| CVE-2026-123007 | HIGH | 8.1 | 0.9065 | 0.998 |  | 87 | P1 |\n| CVE-2026-99362 | CRITICAL | 9.8 | 0.0830 | 0.952 |  | 81 | P1 |\n| CVE-2026-89633 | HIGH | 9.8 | 0.0160 | 0.772 |  | 77 | P1 |\n| CVE-2026-100051 | MEDIUM | 9.8 | 0.0110 | 0.676 |  | 67 | P1 |\n| CVE-2026-139121 | HIGH | 9.8 | 0.0128 | 0.718 |  | 67 | P1 |\n| CVE-2026-90049 | MEDIUM | 9.3 | 0.0017 | 0.065 |  | 67 | P2 |\n| CVE-2026-99894 | HIGH | 9.8 | 0.0140 | 0.742 |  | 67 | P1 |\n| CVE-2026-99999 | HIGH | 9.3 | 0.0079 | 0.582 |  | 67 | P2 |\n| CVE-2026-90329 | MEDIUM | 8.8 | 0.0034 | 0.296 |  | 65 | P2 |\n| CVE-2026-99312 | HIGH | 8.8 | 0.0032 | 0.259 |  | 65 | P2 |\n| CVE-2026-139281 | HIGH | 9.1 | 0.0163 | 0.776 |  | 64 | P1 |\n| CVE-2026-99891 | MEDIUM | 9.1 | 0.0115 | 0.688 |  | 64 | P2 |\n| CVE-2026-99895 | HIGH | 9.1 | 0.0137 | 0.735 |  | 64 | P2 |\n| CVE-2026-143204 | HIGH | 7.8 | 0.0034 | 0.298 |  | 61 | P2 |\n| CVE-2026-143466 | HIGH | 7.8 | 0.0034 | 0.298 |  | 61 | P2 |\n| CVE-2026-143532 | HIGH | 7.8 | 0.0082 | 0.592 |  | 61 | P2 |\n| CVE-2026-145930 | HIGH | 7.8 | 0.0063 | 0.520 |  | 61 | P2 |\n| CVE-2026-80521 | HIGH | 7.8 | 0.0028 | 0.212 |  | 61 | P2 |\n| CVE-2026-80844 | HIGH | 7.8 | 0.0073 | 0.562 |  | 61 | P2 |\n\n... and 1108 more CVEs in the same unit.\n\nTarget version per package: `kernel` 1:6.1.193-244.422.amzn2023, `kernel-tools` 1:6.1.193-244.422.amzn2023\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2026-12-28",
+    "patch-group:prod",
+    "patchproof",
+    "tier:P1"
+   ],
+   "body_sha256": "d1c3ddea638d3ed224dbac5e65ad64ab3598b1dd46dbe7e83cde3a935feeaaca"
+  },
+  {
+   "number": 8,
+   "title": "[P1] Patch kernel on canary (ubuntu_24_04)",
+   "state": "open",
+   "state_reason": "reopened",
+   "created_at": "2026-12-24T20:05:12Z",
+   "closed_at": null,
+   "updated_at": "2026-12-25T21:56:14Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/8",
+   "body": "<!-- patchproof-unit: U-1c224f3e46 -->\n**Update kernel to 0:7.0.0-1024.25~24.04.1 (pending) on patch group canary (ubuntu_24_04)**\n\n| | |\n|---|---|\n| Tier, score | **P1**, 60 / 100 |\n| Due | **2026-12-28** (BOD 26-04 row 5 (3 days)) |\n| Why | EPSS 0.02 (p77) + internet-facing + medium criticality + CVSS 9.1 + no fix available |\n| Target version | `0:7.0.0-1024.25~24.04.1 (pending)` |\n| Packages | `linux-image-aws` |\n| Findings closed by this action | 178 (178 CVEs, 1 packages) |\n| Resources | pp-canary-ubuntu24 |\n| Unit | `U-1c224f3e46` = canary x ubuntu_24_04 x kernel x fixable |\n\n### Top 20 of 178 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-139281 | HIGH | 9.1 | 0.0163 | 0.776 |  | 60 | P1 |\n| CVE-2026-99567 | HIGH | 7.8 | 0.0023 | 0.147 |  | 57 | P2 |\n| CVE-2026-99590 | HIGH | 9.8 | 0.0063 | 0.519 |  | 55 | P1 |\n| CVE-2026-99634 | HIGH | 9.8 | 0.0060 | 0.504 |  | 55 | P1 |\n| CVE-2026-99676 | HIGH | 9.8 | 0.0056 | 0.481 |  | 55 | P1 |\n| CVE-2026-142872 | MEDIUM | 7.5 | 0.0116 | 0.670 |  | 54 | P2 |\n| CVE-2026-99320 | HIGH | 7 | 0.0023 | 0.130 |  | 54 | P2 |\n| CVE-2026-99679 | HIGH | 9.4 | 0.0051 | 0.449 |  | 54 | P2 |\n| CVE-2026-99792 | HIGH | 8.8 | 0.0039 | 0.317 |  | 51 | P2 |\n| CVE-2026-99586 | HIGH | 8.2 | 0.0016 | 0.050 |  | 49 | P2 |\n| CVE-2026-99794 | HIGH | 8.3 | 0.0032 | 0.269 |  | 49 | P2 |\n| CVE-2026-99317 | HIGH | 7.8 | 0.0019 | 0.087 |  | 47 | P2 |\n| CVE-2026-99574 | HIGH | 7.8 | 0.0020 | 0.097 |  | 47 | P2 |\n| CVE-2026-99580 | HIGH | 7.8 | 0.0016 | 0.054 |  | 47 | P2 |\n| CVE-2026-99582 | HIGH | 7.8 | 0.0018 | 0.070 |  | 47 | P2 |\n| CVE-2026-99583 | HIGH | 7.8 | 0.0018 | 0.070 |  | 47 | P2 |\n| CVE-2026-99591 | HIGH | 7.8 | 0.0015 | 0.045 |  | 47 | P2 |\n| CVE-2026-99592 | HIGH | 7.8 | 0.0016 | 0.052 |  | 47 | P2 |\n| CVE-2026-99601 | HIGH | 7.8 | 0.0017 | 0.064 |  | 47 | P2 |\n| CVE-2026-99603 | HIGH | 7.8 | 0.0016 | 0.055 |  | 47 | P2 |\n\n... and 158 more CVEs in the same unit.\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2026-12-28",
+    "lab-torn-down",
+    "patch-group:canary",
+    "patchproof",
+    "tier:P1"
+   ],
+   "body_sha256": "a0bf2cb866816fc67a2d546711513a8a89accdc7b1bcae366615e9658d1cb2a9"
+  },
+  {
+   "number": 9,
+   "title": "[P1] Patch curl-minimal on prod (amazon_linux_2023)",
+   "state": "closed",
+   "state_reason": "completed",
+   "created_at": "2026-12-24T20:05:13Z",
+   "closed_at": "2026-12-25T17:42:19Z",
+   "updated_at": "2026-12-25T17:42:19Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/9",
+   "body": "<!-- patchproof-unit: U-3880c004c5 -->\n**Update curl-minimal and 1 related package to 0:8.21.0-5.amzn2023.0.4 on patch group prod (amazon_linux_2023)**\n\n| | |\n|---|---|\n| Tier, score | **P1**, 70 / 100 |\n| Due | **2026-12-28** (BOD 26-04 row 5 (3 days)) |\n| Why | EPSS 0.01 (p71) + public exploit + internet-facing + high criticality + CVSS 8.1 |\n| Target version | `0:8.21.0-5.amzn2023.0.4` |\n| Packages | `curl-minimal`, `libcurl-minimal` |\n| Findings closed by this action | 4 (4 CVEs, 2 packages) |\n| Resources | pp-prod-al2023 |\n| Unit | `U-3880c004c5` = prod x amazon_linux_2023 x curl-minimal x fixable |\n\n### Top 4 of 4 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-92392 | HIGH | 8.1 | 0.0128 | 0.718 |  | 70 | P1 |\n| CVE-2026-19931 | MEDIUM | 9.8 | 0.0072 | 0.558 |  | 69 | P1 |\n| CVE-2026-18924 | MEDIUM | 9.1 | 0.0056 | 0.484 |  | 66 | P2 |\n| CVE-2026-80230 | HIGH | 7.5 | 0.0037 | 0.329 |  | 60 | P2 |\n\nTarget version per package: `curl-minimal` 0:8.21.0-5.amzn2023.0.4, `libcurl-minimal` 0:8.21.0-5.amzn2023.0.4\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2026-12-28",
+    "patch-group:prod",
+    "patchproof",
+    "tier:P1"
+   ],
+   "body_sha256": "48a1b27d5856818dee9a9f48fc2fc642a24f8f5083af87e854ac399601457c90"
+  },
+  {
+   "number": 10,
+   "title": "[P1] Patch curl on canary (ubuntu_24_04)",
+   "state": "closed",
+   "state_reason": "completed",
+   "created_at": "2026-12-24T20:05:15Z",
+   "closed_at": "2026-12-25T17:42:21Z",
+   "updated_at": "2026-12-25T17:42:21Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/10",
+   "body": "<!-- patchproof-unit: U-270b4af790 -->\n**Update curl and 2 related packages to 0:8.5.0-2ubuntu10.17 on patch group canary (ubuntu_24_04)**\n\n| | |\n|---|---|\n| Tier, score | **P1**, 62 / 100 |\n| Due | **2026-12-28** (BOD 26-04 row 5 (3 days)) |\n| Why | public exploit + internet-facing + medium criticality + CVSS 9.1 |\n| Target version | `0:8.5.0-2ubuntu10.17` |\n| Packages | `curl`, `libcurl3t64-gnutls`, `libcurl4t64` |\n| Findings closed by this action | 18 (18 CVEs, 3 packages) |\n| Resources | pp-canary-ubuntu24 |\n| Unit | `U-270b4af790` = canary x ubuntu_24_04 x curl x fixable |\n\n### Top 18 of 18 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-18924 | CRITICAL | 9.1 | 0.0056 | 0.484 |  | 62 | P2 |\n| CVE-2026-8926 | CRITICAL | 9.1 | 0.0044 | 0.402 |  | 62 | P1 |\n| CVE-2026-8927 | CRITICAL | 9.1 | 0.0050 | 0.445 |  | 62 | P1 |\n| CVE-2026-82209 | HIGH | 8.2 | 0.0036 | 0.315 |  | 59 | P2 |\n| CVE-2026-13608 | HIGH | 7.4 | 0.0048 | 0.432 |  | 56 | P2 |\n| CVE-2026-80230 | HIGH | 7.5 | 0.0037 | 0.329 |  | 56 | P2 |\n| CVE-2026-86409 | HIGH | 8.1 | 0.0110 | 0.674 |  | 56 | P2 |\n| CVE-2026-9080 | HIGH | 7.3 | 0.0029 | 0.235 |  | 55 | P2 |\n| CVE-2026-92391 | HIGH | 7.5 | 0.0117 | 0.691 |  | 54 | P2 |\n| CVE-2026-86414 | CRITICAL | 9.1 | 0.0068 | 0.541 |  | 52 | P1 |\n| CVE-2026-92388 | CRITICAL | 9.1 | 0.0070 | 0.550 |  | 52 | P2 |\n| CVE-2026-87862 | HIGH | 8.1 | 0.0100 | 0.646 |  | 48 | P2 |\n| CVE-2026-87863 | HIGH | 8.1 | 0.0083 | 0.595 |  | 48 | P2 |\n| CVE-2026-87864 | HIGH | 8.1 | 0.0083 | 0.595 |  | 48 | P2 |\n| CVE-2026-92389 | HIGH | 8.1 | 0.0072 | 0.558 |  | 48 | P2 |\n| CVE-2026-111951 | HIGH | 7.5 | 0.0062 | 0.515 |  | 46 | P2 |\n| CVE-2026-125700 | HIGH | 7.5 | 0.0062 | 0.515 |  | 46 | P2 |\n| CVE-2026-94266 | HIGH | 7.5 | 0.0056 | 0.480 |  | 46 | P2 |\n\nTarget version per package: `curl` 0:8.5.0-2ubuntu10.17, `libcurl3t64-gnutls` 0:8.5.0-2ubuntu10.17, `libcurl4t64` 0:8.5.0-2ubuntu10.17\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2026-12-28",
+    "patch-group:canary",
+    "patchproof",
+    "tier:P1"
+   ],
+   "body_sha256": "a7e73f329c7923b4f6c781b72f2e1697f7349434edc2a7b8b6e838c405d9f55b"
+  },
+  {
+   "number": 11,
+   "title": "[P1] Patch pyjwt on canary (ubuntu_24_04)",
+   "state": "closed",
+   "state_reason": "completed",
+   "created_at": "2026-12-24T20:05:17Z",
+   "closed_at": "2026-12-25T17:42:23Z",
+   "updated_at": "2026-12-25T17:42:23Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/11",
+   "body": "<!-- patchproof-unit: U-fd8313e9e0 -->\n**Update pyjwt and 1 related package to 0:2.7.0-1ubuntu0.6 on patch group canary (ubuntu_24_04)**\n\n| | |\n|---|---|\n| Tier, score | **P1**, 62 / 100 |\n| Due | **2026-12-28** (BOD 26-04 row 5 (3 days)) |\n| Why | public exploit + internet-facing + medium criticality + CVSS 9.1 |\n| Target version | `0:2.7.0-1ubuntu0.6` |\n| Packages | `pyjwt`, `python3-jwt` |\n| Findings closed by this action | 15 (15 CVEs, 2 packages) |\n| Resources | pp-canary-ubuntu24 |\n| Unit | `U-fd8313e9e0` = canary x ubuntu_24_04 x pyjwt x fixable |\n\n### Top 15 of 15 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-102268 | CRITICAL | 9.1 | 0.0027 | 0.196 |  | 62 | P1 |\n| CVE-2026-102275 | MEDIUM | 8.2 | 0.0017 | 0.059 |  | 59 | P2 |\n| CVE-2026-101917 | MEDIUM | 7.5 | 0.0043 | 0.388 |  | 56 | P2 |\n| CVE-2026-101918 | MEDIUM | 7.5 | 0.0035 | 0.308 |  | 56 | P2 |\n| CVE-2026-102271 | HIGH | 7.4 | 0.0022 | 0.122 |  | 56 | P2 |\n| CVE-2026-102272 | HIGH | 7.4 | 0.0018 | 0.077 |  | 56 | P2 |\n| CVE-2026-102274 | HIGH | 7.5 | 0.0057 | 0.488 |  | 56 | P2 |\n| CVE-2026-48526 | HIGH | 7.4 | 0.0043 | 0.387 |  | 56 | P2 |\n| CVE-2026-102267 | CRITICAL | 9.1 | 0.0016 | 0.050 |  | 52 | P1 |\n| CVE-2026-102269 | MEDIUM | 5.4 | 0.0022 | 0.135 |  | 48 | P3 |\n| CVE-2026-102265 | MEDIUM | 5.3 | 0.0034 | 0.295 |  | 47 | P2 |\n| CVE-2026-48525 | MEDIUM | 5.3 | 0.0037 | 0.327 |  | 47 | P2 |\n| CVE-2026-102273 | HIGH | 7.4 | 0.0018 | 0.068 |  | 46 | P2 |\n| CVE-2026-48522 | MEDIUM | 4.2 | 0.0021 | 0.120 |  | 43 | P3 |\n| CVE-2026-48524 | LOW | 3.7 | 0.0040 | 0.361 |  | 31 | P3 |\n\nTarget version per package: `pyjwt` 0:2.7.0-1ubuntu0.6, `python3-jwt` 0:2.7.0-1ubuntu0.6\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2026-12-28",
+    "patch-group:canary",
+    "patchproof",
+    "tier:P1"
+   ],
+   "body_sha256": "3f621d7de06b012e9e6cebfd1ace3a6449274a1b7e0dcdf7af68b0be7b0663b3"
+  },
+  {
+   "number": 12,
+   "title": "[P1] Patch nspr on prod (amazon_linux_2023)",
+   "state": "closed",
+   "state_reason": "completed",
+   "created_at": "2026-12-24T20:05:18Z",
+   "closed_at": "2026-12-25T17:42:26Z",
+   "updated_at": "2026-12-25T17:42:26Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/12",
+   "body": "<!-- patchproof-unit: U-31eec972d3 -->\n**Update nspr to 0:4.39.0-1.amzn2023.0.2 on patch group prod (amazon_linux_2023)**\n\n| | |\n|---|---|\n| Tier, score | **P1**, 59 / 100 |\n| Due | **2026-12-28** (BOD 26-04 row 5 (3 days)) |\n| Why | internet-facing + high criticality + CVSS 9.8 + no exploitation signal |\n| Target version | `0:4.39.0-1.amzn2023.0.2` |\n| Packages | `nspr` |\n| Findings closed by this action | 2 (2 CVEs, 1 packages) |\n| Resources | pp-prod-al2023 |\n| Unit | `U-31eec972d3` = prod x amazon_linux_2023 x nspr x fixable |\n\n### Top 2 of 2 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-16389 | MEDIUM | 9.8 | 0.0056 | 0.485 |  | 59 | P1 |\n| CVE-2026-12318 | LOW | 7.3 | 0.0026 | 0.189 |  | 49 | P2 |\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2026-12-28",
+    "patch-group:prod",
+    "patchproof",
+    "tier:P1"
+   ],
+   "body_sha256": "5fb54f8b2492499da226e481db7b52dc8047c0d707a3110cb1a3cd947b715e10"
+  },
+  {
+   "number": 13,
+   "title": "[P1] Patch perl-io-socket-ssl on prod (amazon_linux_2023)",
+   "state": "closed",
+   "state_reason": "completed",
+   "created_at": "2026-12-24T20:05:20Z",
+   "closed_at": "2026-12-25T17:42:28Z",
+   "updated_at": "2026-12-25T17:42:28Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/13",
+   "body": "<!-- patchproof-unit: U-42c7f0d0ca -->\n**Update perl-io-socket-ssl to 0:2.075-1.amzn2023.0.4 on patch group prod (amazon_linux_2023)**\n\n| | |\n|---|---|\n| Tier, score | **P1**, 59 / 100 |\n| Due | **2026-12-28** (BOD 26-04 row 5 (3 days)) |\n| Why | internet-facing + high criticality + CVSS 9.8 + no exploitation signal |\n| Target version | `0:2.075-1.amzn2023.0.4` |\n| Packages | `perl-IO-Socket-SSL` |\n| Findings closed by this action | 2 (2 CVEs, 1 packages) |\n| Resources | pp-prod-al2023 |\n| Unit | `U-42c7f0d0ca` = prod x amazon_linux_2023 x perl-io-socket-ssl x fixable |\n\n### Top 2 of 2 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-129892 | HIGH | 9.8 | 0.0044 | 0.399 |  | 59 | P1 |\n| CVE-2026-129891 | MEDIUM | 7.5 | 0.0014 | 0.034 |  | 50 | P2 |\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2026-12-28",
+    "patch-group:prod",
+    "patchproof",
+    "tier:P1"
+   ],
+   "body_sha256": "e925f750beb14fc332d58d46d5b36c9da8f7f650408cb43e310fb01be7049cc3"
+  },
+  {
+   "number": 14,
+   "title": "[P1] Rebuild image: perl on image-rebuild (debian_13)",
+   "state": "open",
+   "state_reason": "reopened",
+   "created_at": "2026-12-24T20:05:22Z",
+   "closed_at": null,
+   "updated_at": "2026-12-25T21:56:12Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/14",
+   "body": "<!-- patchproof-unit: U-594dc26d55 -->\n**Rebuild the image on a base with perl NotAvailable**\n\n| | |\n|---|---|\n| Tier, score | **P1**, 59 / 100 |\n| Due | **2026-12-28** (BOD 26-04 row 5 (3 days)) |\n| Why | internet-facing + high criticality + CVSS 9.8 + no exploitation signal + no fix available |\n| Target version | `NotAvailable` |\n| Packages | `perl` |\n| Findings closed by this action | 7 (7 CVEs, 1 packages) |\n| Resources | patchproof-app:078a25e999de |\n| Unit | `U-594dc26d55` = image-rebuild x debian_13 x perl x fixable |\n\n### Top 7 of 7 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-151128 | CRITICAL | 9.8 | 0.0075 | 0.568 |  | 59 | P1 |\n| CVE-2026-148636 | HIGH | 7.5 | 0.0110 | 0.676 |  | 58 | P2 |\n| CVE-2026-151129 | CRITICAL | 9.1 | 0.0082 | 0.591 |  | 56 | P1 |\n| CVE-2026-139842 | MEDIUM | 6.2 | 0.0023 | 0.140 |  | 45 | P3 |\n| CVE-2026-139841 | MEDIUM | 5.5 | 0.0016 | 0.052 |  | 42 | P3 |\n| CVE-2026-139843 | MEDIUM | 5.5 | 0.0020 | 0.102 |  | 42 | P3 |\n| CVE-2026-139845 | MEDIUM | 5.5 | 0.0016 | 0.047 |  | 42 | P3 |\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2026-12-28",
+    "lab-torn-down",
+    "patch-group:image-rebuild",
+    "patchproof",
+    "tier:P1"
+   ],
+   "body_sha256": "1baef836151362131eb75836f31339311c4a3137dc626177363b33da61bfd9b0"
+  },
+  {
+   "number": 15,
+   "title": "[P1] Patch nss on prod (amazon_linux_2023)",
+   "state": "closed",
+   "state_reason": "completed",
+   "created_at": "2026-12-24T20:05:23Z",
+   "closed_at": "2026-12-25T17:42:30Z",
+   "updated_at": "2026-12-25T17:42:31Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/15",
+   "body": "<!-- patchproof-unit: U-9eadf7d5a9 -->\n**Update nss and 4 related packages to 0:3.124.0-1.amzn2023.0.2 on patch group prod (amazon_linux_2023)**\n\n| | |\n|---|---|\n| Tier, score | **P1**, 59 / 100 |\n| Due | **2026-12-28** (BOD 26-04 row 5 (3 days)) |\n| Why | internet-facing + high criticality + CVSS 9.8 + no exploitation signal |\n| Target version | `0:3.124.0-1.amzn2023.0.2` |\n| Packages | `nss`, `nss-softokn`, `nss-softokn-freebl`, `nss-sysinit`, `nss-util` |\n| Findings closed by this action | 2 (2 CVEs, 5 packages) |\n| Resources | pp-prod-al2023 |\n| Unit | `U-9eadf7d5a9` = prod x amazon_linux_2023 x nss x fixable |\n\n### Top 2 of 2 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-16389 | MEDIUM | 9.8 | 0.0056 | 0.485 |  | 59 | P1 |\n| CVE-2026-12318 | LOW | 7.3 | 0.0026 | 0.189 |  | 49 | P2 |\n\nTarget version per package: `nss` 0:3.124.0-1.amzn2023.0.2, `nss-softokn` 0:3.124.0-1.amzn2023.0.2, `nss-softokn-freebl` 0:3.124.0-1.amzn2023.0.2, `nss-sysinit` 0:3.124.0-1.amzn2023.0.2, `nss-util` 0:3.124.0-1.amzn2023.0.2\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2026-12-28",
+    "patch-group:prod",
+    "patchproof",
+    "tier:P1"
+   ],
+   "body_sha256": "399d4057302133cf4f7dcbe59fceb639463d73ab95ea44bb0bcac99dcd764f50"
+  },
+  {
+   "number": 16,
+   "title": "[P1] Patch perl-storable on prod (amazon_linux_2023)",
+   "state": "closed",
+   "state_reason": "completed",
+   "created_at": "2026-12-24T20:05:25Z",
+   "closed_at": "2026-12-25T17:42:33Z",
+   "updated_at": "2026-12-25T17:42:33Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/16",
+   "body": "<!-- patchproof-unit: U-b86c5d2898 -->\n**Update perl-storable to 1:3.37-522.amzn2023.0.3 on patch group prod (amazon_linux_2023)**\n\n| | |\n|---|---|\n| Tier, score | **P1**, 59 / 100 |\n| Due | **2026-12-28** (BOD 26-04 row 5 (3 days)) |\n| Why | internet-facing + high criticality + CVSS 9.8 + no exploitation signal |\n| Target version | `1:3.37-522.amzn2023.0.3` |\n| Packages | `perl-Storable` |\n| Findings closed by this action | 1 (1 CVEs, 1 packages) |\n| Resources | pp-prod-al2023 |\n| Unit | `U-b86c5d2898` = prod x amazon_linux_2023 x perl-storable x fixable |\n\n### Top 1 of 1 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-57433 | MEDIUM | 9.8 | 0.0054 | 0.468 |  | 59 | P1 |\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2026-12-28",
+    "patch-group:prod",
+    "patchproof",
+    "tier:P1"
+   ],
+   "body_sha256": "7a6e4c7f0b555176c05188033f07f1862456af91caed2bb6833560a8408fcc76"
+  },
+  {
+   "number": 17,
+   "title": "[P1] Patch rsync on prod (amazon_linux_2023)",
+   "state": "closed",
+   "state_reason": "completed",
+   "created_at": "2026-12-24T20:05:26Z",
+   "closed_at": "2026-12-25T17:42:35Z",
+   "updated_at": "2026-12-25T17:42:35Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/17",
+   "body": "<!-- patchproof-unit: U-c020e46534 -->\n**Update rsync to 0:3.5.2-1.amzn2023.0.1 on patch group prod (amazon_linux_2023)**\n\n| | |\n|---|---|\n| Tier, score | **P1**, 56 / 100 |\n| Due | **2026-12-28** (BOD 26-04 row 5 (3 days)) |\n| Why | internet-facing + high criticality + CVSS 9.1 + no exploitation signal |\n| Target version | `0:3.5.2-1.amzn2023.0.1` |\n| Packages | `rsync` |\n| Findings closed by this action | 38 (38 CVEs, 1 packages) |\n| Resources | pp-prod-al2023 |\n| Unit | `U-c020e46534` = prod x amazon_linux_2023 x rsync x fixable |\n\n### Top 20 of 38 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-70463 | MEDIUM | 8.1 | 0.0036 | 0.320 |  | 62 | P2 |\n| CVE-2026-119741 | HIGH | 7.5 | 0.0089 | 0.612 |  | 60 | P2 |\n| CVE-2026-53791 | HIGH | 9.1 | 0.0050 | 0.445 |  | 56 | P1 |\n| CVE-2026-70456 | MEDIUM | 8.2 | 0.0044 | 0.401 |  | 53 | P2 |\n| CVE-2026-70457 | MEDIUM | 8.2 | 0.0038 | 0.335 |  | 53 | P2 |\n| CVE-2026-70458 | HIGH | 8.2 | 0.0044 | 0.401 |  | 53 | P2 |\n| CVE-2026-70461 | MEDIUM | 8.2 | 0.0057 | 0.488 |  | 53 | P2 |\n| CVE-2026-53783 | MEDIUM | 8.1 | 0.0043 | 0.388 |  | 52 | P2 |\n| CVE-2026-53789 | MEDIUM | 8.1 | 0.0036 | 0.312 |  | 52 | P2 |\n| CVE-2026-53790 | HIGH | 8.1 | 0.0063 | 0.519 |  | 52 | P2 |\n| CVE-2026-53795 | MEDIUM | 8.1 | 0.0040 | 0.357 |  | 52 | P2 |\n| CVE-2026-70454 | MEDIUM | 8 | 0.0019 | 0.086 |  | 52 | P2 |\n| CVE-2026-70460 | MEDIUM | 8.1 | 0.0045 | 0.405 |  | 52 | P2 |\n| CVE-2026-29518 | MEDIUM | 7.8 | 0.0016 | 0.049 |  | 51 | P2 |\n| CVE-2026-53803 | HIGH | 7.8 | 0.0023 | 0.143 |  | 51 | P2 |\n| CVE-2026-53793 | HIGH | 7.4 | 0.0037 | 0.331 |  | 50 | P2 |\n| CVE-2026-70452 | MEDIUM | 7.4 | 0.0044 | 0.398 |  | 50 | P2 |\n| CVE-2026-70453 | HIGH | 7.5 | 0.0059 | 0.498 |  | 50 | P2 |\n| CVE-2026-70464 | HIGH | 7.5 | 0.0064 | 0.525 |  | 50 | P2 |\n| CVE-2026-53784 | MEDIUM | 7.1 | 0.0024 | 0.155 |  | 48 | P2 |\n\n... and 18 more CVEs in the same unit.\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2026-12-28",
+    "patch-group:prod",
+    "patchproof",
+    "tier:P1"
+   ],
+   "body_sha256": "3447e8c3bba9397e38a96b0ec1d95297de032186ff73444bb964b23ea3f42831"
+  },
+  {
+   "number": 18,
+   "title": "[P1] Patch perl-base on canary (ubuntu_24_04)",
+   "state": "closed",
+   "state_reason": "completed",
+   "created_at": "2026-12-24T20:05:28Z",
+   "closed_at": "2026-12-25T17:42:38Z",
+   "updated_at": "2026-12-25T17:42:38Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/18",
+   "body": "<!-- patchproof-unit: U-001ac8ffdf -->\n**Update perl-base to 0:5.38.2-3.2ubuntu0.9 on patch group canary (ubuntu_24_04)**\n\n| | |\n|---|---|\n| Tier, score | **P1**, 55 / 100 |\n| Due | **2026-12-28** (BOD 26-04 row 5 (3 days)) |\n| Why | internet-facing + medium criticality + CVSS 9.8 + no exploitation signal |\n| Target version | `0:5.38.2-3.2ubuntu0.9` |\n| Packages | `perl-base` |\n| Findings closed by this action | 8 (8 CVEs, 1 packages) |\n| Resources | pp-canary-ubuntu24 |\n| Unit | `U-001ac8ffdf` = canary x ubuntu_24_04 x perl-base x fixable |\n\n### Top 8 of 8 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-151128 | CRITICAL | 9.8 | 0.0075 | 0.568 |  | 55 | P1 |\n| CVE-2026-151129 | CRITICAL | 9.1 | 0.0082 | 0.591 |  | 52 | P1 |\n| CVE-2026-139842 | MEDIUM | 6.2 | 0.0023 | 0.140 |  | 41 | P3 |\n| CVE-2026-15534 | MEDIUM | 5.7 | 0.0016 | 0.052 |  | 39 | P3 |\n| CVE-2026-139841 | MEDIUM | 5.5 | 0.0016 | 0.052 |  | 38 | P3 |\n| CVE-2026-139843 | MEDIUM | 5.5 | 0.0020 | 0.102 |  | 38 | P3 |\n| CVE-2026-139845 | MEDIUM | 5.5 | 0.0016 | 0.047 |  | 38 | P3 |\n| CVE-2026-19487 | MEDIUM | 5.3 | 0.0059 | 0.497 |  | 37 | P2 |\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2026-12-28",
+    "patch-group:canary",
+    "patchproof",
+    "tier:P1"
+   ],
+   "body_sha256": "705e42c7c51c5051da90fdd9f7e6502b6ad3c7b2a34e44abbce3f2ae3132eced"
+  },
+  {
+   "number": 19,
+   "title": "[P1] Patch perl-modules-5.38 on canary (ubuntu_24_04)",
+   "state": "closed",
+   "state_reason": "completed",
+   "created_at": "2026-12-24T20:05:30Z",
+   "closed_at": "2026-12-25T17:42:40Z",
+   "updated_at": "2026-12-25T17:42:40Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/19",
+   "body": "<!-- patchproof-unit: U-4f852b1cad -->\n**Update perl-modules-5.38 to 0:5.38.2-3.2ubuntu0.9 on patch group canary (ubuntu_24_04)**\n\n| | |\n|---|---|\n| Tier, score | **P1**, 55 / 100 |\n| Due | **2026-12-28** (BOD 26-04 row 5 (3 days)) |\n| Why | internet-facing + medium criticality + CVSS 9.8 + no exploitation signal |\n| Target version | `0:5.38.2-3.2ubuntu0.9` |\n| Packages | `perl-modules-5.38` |\n| Findings closed by this action | 10 (10 CVEs, 1 packages) |\n| Resources | pp-canary-ubuntu24 |\n| Unit | `U-4f852b1cad` = canary x ubuntu_24_04 x perl-modules-5.38 x fixable |\n\n### Top 10 of 10 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-151128 | CRITICAL | 9.8 | 0.0075 | 0.568 |  | 55 | P1 |\n| CVE-2026-148636 | HIGH | 7.5 | 0.0110 | 0.676 |  | 54 | P2 |\n| CVE-2026-151129 | CRITICAL | 9.1 | 0.0082 | 0.591 |  | 52 | P1 |\n| CVE-2026-82560 | HIGH | 7.5 | 0.0053 | 0.464 |  | 46 | P2 |\n| CVE-2026-139842 | MEDIUM | 6.2 | 0.0023 | 0.140 |  | 41 | P3 |\n| CVE-2025-15649 | MEDIUM | 5.5 | 0.0018 | 0.071 |  | 38 | P3 |\n| CVE-2026-139841 | MEDIUM | 5.5 | 0.0016 | 0.052 |  | 38 | P3 |\n| CVE-2026-139843 | MEDIUM | 5.5 | 0.0020 | 0.102 |  | 38 | P3 |\n| CVE-2026-139845 | MEDIUM | 5.5 | 0.0016 | 0.047 |  | 38 | P3 |\n| CVE-2026-40558 | MEDIUM | 5.3 | 0.0051 | 0.451 |  | 37 | P2 |\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2026-12-28",
+    "patch-group:canary",
+    "patchproof",
+    "tier:P1"
+   ],
+   "body_sha256": "5de4d5edabcb0c22448aae4ad50e7cc9192a37817b45d40412baf98291dc3e47"
+  },
+  {
+   "number": 20,
+   "title": "[P1] Patch perl on canary (ubuntu_24_04)",
+   "state": "closed",
+   "state_reason": "completed",
+   "created_at": "2026-12-24T20:05:31Z",
+   "closed_at": "2026-12-25T17:42:42Z",
+   "updated_at": "2026-12-25T17:42:42Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/20",
+   "body": "<!-- patchproof-unit: U-67d71c016c -->\n**Update perl and 1 related package to 0:5.38.2-3.2ubuntu0.9 on patch group canary (ubuntu_24_04)**\n\n| | |\n|---|---|\n| Tier, score | **P1**, 55 / 100 |\n| Due | **2026-12-28** (BOD 26-04 row 5 (3 days)) |\n| Why | internet-facing + medium criticality + CVSS 9.8 + no exploitation signal |\n| Target version | `0:5.38.2-3.2ubuntu0.9` |\n| Packages | `libperl5.38t64`, `perl` |\n| Findings closed by this action | 12 (12 CVEs, 2 packages) |\n| Resources | pp-canary-ubuntu24 |\n| Unit | `U-67d71c016c` = canary x ubuntu_24_04 x perl x fixable |\n\n### Top 12 of 12 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-151128 | CRITICAL | 9.8 | 0.0075 | 0.568 |  | 55 | P1 |\n| CVE-2026-148636 | HIGH | 7.5 | 0.0110 | 0.676 |  | 54 | P2 |\n| CVE-2026-151129 | CRITICAL | 9.1 | 0.0082 | 0.591 |  | 52 | P1 |\n| CVE-2026-82560 | HIGH | 7.5 | 0.0053 | 0.464 |  | 46 | P2 |\n| CVE-2026-139842 | MEDIUM | 6.2 | 0.0023 | 0.140 |  | 41 | P3 |\n| CVE-2026-15534 | MEDIUM | 5.7 | 0.0016 | 0.052 |  | 39 | P3 |\n| CVE-2025-15649 | MEDIUM | 5.5 | 0.0018 | 0.071 |  | 38 | P3 |\n| CVE-2026-139841 | MEDIUM | 5.5 | 0.0016 | 0.052 |  | 38 | P3 |\n| CVE-2026-139843 | MEDIUM | 5.5 | 0.0020 | 0.102 |  | 38 | P3 |\n| CVE-2026-139845 | MEDIUM | 5.5 | 0.0016 | 0.047 |  | 38 | P3 |\n| CVE-2026-19487 | MEDIUM | 5.3 | 0.0059 | 0.497 |  | 37 | P2 |\n| CVE-2026-40558 | MEDIUM | 5.3 | 0.0051 | 0.451 |  | 37 | P2 |\n\nTarget version per package: `libperl5.38t64` 0:5.38.2-3.2ubuntu0.9, `perl` 0:5.38.2-3.2ubuntu0.9\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2026-12-28",
+    "patch-group:canary",
+    "patchproof",
+    "tier:P1"
+   ],
+   "body_sha256": "f33c3885dee2e52cf561f442c3dfea936067f8e846549c4b5db6f188d7304bd9"
+  },
+  {
+   "number": 21,
+   "title": "[P1] Patch rsync on canary (ubuntu_24_04)",
+   "state": "closed",
+   "state_reason": "completed",
+   "created_at": "2026-12-24T20:05:33Z",
+   "closed_at": "2026-12-25T17:42:45Z",
+   "updated_at": "2026-12-25T17:42:45Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/21",
+   "body": "<!-- patchproof-unit: U-11911902e1 -->\n**Update rsync to 0:3.2.8-0ubuntu0.24.04.2 on patch group canary (ubuntu_24_04)**\n\n| | |\n|---|---|\n| Tier, score | **P1**, 52 / 100 |\n| Due | **2026-12-28** (BOD 26-04 row 5 (3 days)) |\n| Why | internet-facing + medium criticality + CVSS 9.1 + no exploitation signal |\n| Target version | `0:3.2.8-0ubuntu0.24.04.2` |\n| Packages | `rsync` |\n| Findings closed by this action | 35 (35 CVEs, 1 packages) |\n| Resources | pp-canary-ubuntu24 |\n| Unit | `U-11911902e1` = canary x ubuntu_24_04 x rsync x fixable |\n\n### Top 20 of 35 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-70463 | HIGH | 8.1 | 0.0036 | 0.320 |  | 58 | P2 |\n| CVE-2026-119741 | HIGH | 7.5 | 0.0089 | 0.612 |  | 56 | P2 |\n| CVE-2026-53791 | CRITICAL | 9.1 | 0.0050 | 0.445 |  | 52 | P1 |\n| CVE-2026-70456 | HIGH | 8.2 | 0.0044 | 0.401 |  | 49 | P2 |\n| CVE-2026-70457 | MEDIUM | 8.2 | 0.0038 | 0.335 |  | 49 | P2 |\n| CVE-2026-70458 | HIGH | 8.2 | 0.0044 | 0.401 |  | 49 | P2 |\n| CVE-2026-70461 | HIGH | 8.2 | 0.0057 | 0.488 |  | 49 | P2 |\n| CVE-2026-53783 | HIGH | 8.1 | 0.0043 | 0.388 |  | 48 | P2 |\n| CVE-2026-53789 | MEDIUM | 8.1 | 0.0036 | 0.312 |  | 48 | P3 |\n| CVE-2026-53790 | HIGH | 8.1 | 0.0063 | 0.519 |  | 48 | P2 |\n| CVE-2026-53795 | HIGH | 8.1 | 0.0040 | 0.357 |  | 48 | P3 |\n| CVE-2026-70454 | HIGH | 8 | 0.0019 | 0.086 |  | 48 | P2 |\n| CVE-2026-70460 | HIGH | 8.1 | 0.0045 | 0.405 |  | 48 | P2 |\n| CVE-2026-53803 | HIGH | 7.8 | 0.0023 | 0.143 |  | 47 | P2 |\n| CVE-2026-53793 | HIGH | 7.4 | 0.0037 | 0.331 |  | 46 | P2 |\n| CVE-2026-70452 | HIGH | 7.4 | 0.0044 | 0.398 |  | 46 | P2 |\n| CVE-2026-70453 | HIGH | 7.5 | 0.0059 | 0.498 |  | 46 | P2 |\n| CVE-2026-70455 | HIGH | 7.5 | 0.0057 | 0.485 |  | 46 | P2 |\n| CVE-2026-70464 | HIGH | 7.5 | 0.0064 | 0.525 |  | 46 | P2 |\n| CVE-2026-53784 | HIGH | 7.1 | 0.0024 | 0.155 |  | 44 | P2 |\n\n... and 15 more CVEs in the same unit.\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2026-12-28",
+    "patch-group:canary",
+    "patchproof",
+    "tier:P1"
+   ],
+   "body_sha256": "a31e5c63f1002df0eeb520ee6f3a676aceb71391136eb87db885d6517a9b69cf"
+  },
+  {
+   "number": 22,
+   "title": "[P1] Patch openssl on prod (rhel_9)",
+   "state": "closed",
+   "state_reason": "completed",
+   "created_at": "2026-12-24T20:05:34Z",
+   "closed_at": "2026-12-25T17:42:47Z",
+   "updated_at": "2026-12-25T17:42:47Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/22",
+   "body": "<!-- patchproof-unit: U-2091d1c1c6 -->\n**Update openssl and 1 related package to 1:3.5.10-1.el9_9 on patch group prod (rhel_9)**\n\n| | |\n|---|---|\n| Tier, score | **P1**, 87 / 100 |\n| Due | **2027-01-01** (P1 tier (7 days)) |\n| Why | EPSS 0.75 (p99) + public exploit + internal + high criticality + CVSS 9.8 |\n| Target version | `1:3.5.10-1.el9_9` |\n| Packages | `openssl`, `openssl-libs` |\n| Findings closed by this action | 68 (68 CVEs, 2 packages) |\n| Resources | pp-prod-rhel9 |\n| Unit | `U-2091d1c1c6` = prod x rhel_9 x openssl x fixable |\n\n### Top 20 of 68 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2025-15467 | CRITICAL | 9.8 | 0.7479 | 0.995 |  | 87 | P1 |\n| CVE-2025-9230 | MEDIUM | 9.8 | 0.0181 | 0.799 |  | 60 | P2 |\n| CVE-2026-63073 | MEDIUM | 9.8 | 0.0105 | 0.661 |  | 60 | P2 |\n| CVE-2026-34182 | HIGH | 9.1 | 0.0106 | 0.664 |  | 57 | P2 |\n| CVE-2026-45447 | HIGH | 8.8 | 0.0400 | 0.911 |  | 56 | P2 |\n| CVE-2025-11187 | MEDIUM | 6.1 | 0.0745 | 0.948 |  | 55 | P2 |\n| CVE-2025-69419 | HIGH | 7.4 | 0.0063 | 0.518 |  | 53 | P2 |\n| CVE-2025-69420 | MEDIUM | 7.5 | 0.0089 | 0.613 |  | 53 | P2 |\n| CVE-2025-69421 | MEDIUM | 7.5 | 0.0091 | 0.620 |  | 53 | P2 |\n| CVE-2026-14457 | HIGH | 7.5 | 0.0115 | 0.686 |  | 51 | P2 |\n| CVE-2026-18798 | HIGH | 7.5 | 0.0167 | 0.782 |  | 51 | P2 |\n| CVE-2026-34180 | MEDIUM | 7.5 | 0.0103 | 0.655 |  | 51 | P2 |\n| CVE-2026-34183 | HIGH | 7.5 | 0.0105 | 0.661 |  | 51 | P2 |\n| CVE-2026-42764 | MEDIUM | 7.5 | 0.0117 | 0.691 |  | 51 | P2 |\n| CVE-2026-63076 | HIGH | 7.5 | 0.0157 | 0.769 |  | 51 | P2 |\n| CVE-2026-45445 | CRITICAL | 9.1 | 0.0069 | 0.547 |  | 49 | P3 |\n| CVE-2026-75803 | LOW | 9.1 | 0.0024 | 0.164 |  | 49 | P3 |\n| CVE-2026-84782 | HIGH | 8.2 | 0.0089 | 0.614 |  | 46 | P3 |\n| CVE-2026-42766 | MEDIUM | 5.9 | 0.0106 | 0.665 |  | 45 | P3 |\n| CVE-2026-7383 | MEDIUM | 8.1 | 0.0080 | 0.587 |  | 45 | P3 |\n\n... and 48 more CVEs in the same unit.\n\nTarget version per package: `openssl` 1:3.5.10-1.el9_9, `openssl-libs` 1:3.5.10-1.el9_9\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2027-01-01",
+    "patch-group:prod",
+    "patchproof",
+    "tier:P1"
+   ],
+   "body_sha256": "e1a7a0eae2739175fd369fe9bc3a19fcf28103c0cc5782dc2533e5946d1eb0d9"
+  },
+  {
+   "number": 23,
+   "title": "[P1] Patch libldb on prod (rhel_9)",
+   "state": "closed",
+   "state_reason": "completed",
+   "created_at": "2026-12-24T20:05:36Z",
+   "closed_at": "2026-12-25T17:42:49Z",
+   "updated_at": "2026-12-25T17:42:49Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/23",
+   "body": "<!-- patchproof-unit: U-395357b318 -->\n**Update libldb to 0:4.24.5-3.el9_9 on patch group prod (rhel_9)**\n\n| | |\n|---|---|\n| Tier, score | **P1**, 87 / 100 |\n| Due | **2027-01-01** (P1 tier (7 days)) |\n| Why | EPSS 0.56 (p99) + public exploit + internal + high criticality + CVSS 9.8 |\n| Target version | `0:4.24.5-3.el9_9` |\n| Packages | `libldb` |\n| Findings closed by this action | 9 (9 CVEs, 1 packages) |\n| Resources | pp-prod-rhel9 |\n| Unit | `U-395357b318` = prod x rhel_9 x libldb x fixable |\n\n### Top 9 of 9 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-4408 | CRITICAL | 9.8 | 0.5640 | 0.991 |  | 87 | P1 |\n| CVE-2026-4480 | CRITICAL | 9.8 | 0.2869 | 0.982 |  | 80 | P1 |\n| CVE-2026-120972 | HIGH | 8.3 | 0.0131 | 0.724 |  | 64 | P2 |\n| CVE-2026-3012 | HIGH | 8 | 0.0163 | 0.776 |  | 63 | P2 |\n| CVE-2026-126983 | HIGH | 7.4 | 0.0113 | 0.682 |  | 61 | P2 |\n| CVE-2026-2340 | MEDIUM | 6.5 | 0.0110 | 0.675 |  | 57 | P2 |\n| CVE-2026-40170 | HIGH | 7.5 | 0.0086 | 0.606 |  | 53 | P2 |\n| CVE-2026-1933 | HIGH | 7.1 | 0.0099 | 0.643 |  | 51 | P2 |\n| CVE-2026-120378 | MEDIUM | 4.9 | 0.0180 | 0.799 |  | 41 | P3 |\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2027-01-01",
+    "patch-group:prod",
+    "patchproof",
+    "tier:P1"
+   ],
+   "body_sha256": "3b2d0b2c6ce3e097ec73c0f122490ea79b6ce1671a5cfbaafabf7cdc3a7f8945"
+  },
+  {
+   "number": 24,
+   "title": "[P1] Patch sqlite-libs on prod (rhel_9)",
+   "state": "closed",
+   "state_reason": "completed",
+   "created_at": "2026-12-24T20:05:38Z",
+   "closed_at": "2026-12-25T17:42:52Z",
+   "updated_at": "2026-12-25T17:42:52Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/24",
+   "body": "<!-- patchproof-unit: U-5468049fbf -->\n**Update sqlite-libs to 0:3.34.1-13.el9_9 on patch group prod (rhel_9)**\n\n| | |\n|---|---|\n| Tier, score | **P1**, 87 / 100 |\n| Due | **2027-01-01** (P1 tier (7 days)) |\n| Why | EPSS 0.60 (p99) + public exploit + internal + high criticality + CVSS 9.8 |\n| Target version | `0:3.34.1-13.el9_9` |\n| Packages | `sqlite-libs` |\n| Findings closed by this action | 17 (17 CVEs, 1 packages) |\n| Resources | pp-prod-rhel9 |\n| Unit | `U-5468049fbf` = prod x rhel_9 x sqlite-libs x fixable |\n\n### Top 17 of 17 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2025-6965 | HIGH | 9.8 | 0.5963 | 0.992 |  | 87 | P1 |\n| CVE-2026-119586 | HIGH | 7.8 | 0.0158 | 0.769 |  | 62 | P2 |\n| CVE-2026-119373 | HIGH | 7.8 | 0.0032 | 0.260 |  | 54 | P2 |\n| CVE-2026-119379 | HIGH | 7.8 | 0.0027 | 0.208 |  | 54 | P2 |\n| CVE-2026-119371 | MEDIUM | 5.5 | 0.0029 | 0.221 |  | 45 | P3 |\n| CVE-2026-119372 | MEDIUM | 5.5 | 0.0018 | 0.079 |  | 45 | P3 |\n| CVE-2026-119375 | MEDIUM | 5.5 | 0.0035 | 0.300 |  | 45 | P3 |\n| CVE-2026-119376 | MEDIUM | 5.5 | 0.0034 | 0.296 |  | 45 | P3 |\n| CVE-2026-119378 | MEDIUM | 5.5 | 0.0049 | 0.434 |  | 45 | P3 |\n| CVE-2026-119591 | MEDIUM | 5.5 | 0.0042 | 0.384 |  | 45 | P3 |\n| CVE-2026-11822 | HIGH | 7.8 | 0.0019 | 0.092 |  | 44 | P3 |\n| CVE-2026-11824 | HIGH | 7.8 | 0.0031 | 0.256 |  | 44 | P3 |\n| CVE-2026-154739 | HIGH | 7.8 | 0.0037 | 0.327 |  | 44 | P3 |\n| CVE-2026-154740 | HIGH | 7.8 | 0.0039 | 0.346 |  | 44 | P3 |\n| CVE-2026-154742 | MEDIUM | 4.4 | 0.0043 | 0.391 |  | 41 | P3 |\n| CVE-2026-152923 | MEDIUM | 4.4 | 0.0029 | 0.222 |  | 31 | P3 |\n| CVE-2026-154741 | MEDIUM | 4.4 | 0.0032 | 0.272 |  | 31 | P3 |\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2027-01-01",
+    "patch-group:prod",
+    "patchproof",
+    "tier:P1"
+   ],
+   "body_sha256": "9c7cb0602d4976929203dbc4d5949871e1b30088c447f6235c118bed4528d428"
+  },
+  {
+   "number": 25,
+   "title": "[P1] Patch kernel on canary (amazon_linux_2023)",
+   "state": "closed",
+   "state_reason": "completed",
+   "created_at": "2026-12-24T20:05:39Z",
+   "closed_at": "2026-12-25T17:42:54Z",
+   "updated_at": "2026-12-25T17:42:54Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/25",
+   "body": "<!-- patchproof-unit: U-02e736e670 -->\n**Update kernel to 1:6.1.193-244.422.amzn2023 on patch group canary (amazon_linux_2023)**\n\n| | |\n|---|---|\n| Tier, score | **P1**, 79 / 100 |\n| Due | **2027-01-01** (P1 tier (7 days)) |\n| Why | EPSS 0.85 (p99) + public exploit + internal + low criticality + CVSS 9.8 |\n| Target version | `1:6.1.193-244.422.amzn2023` |\n| Packages | `kernel`, `kernel-tools` |\n| Findings closed by this action | 1128 (1128 CVEs, 2 packages) |\n| Resources | pp-canary-al2023 |\n| Unit | `U-02e736e670` = canary x amazon_linux_2023 x kernel x fixable |\n\n### Top 20 of 1128 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-98432 | HIGH | 9.8 | 0.8511 | 0.997 |  | 79 | P1 |\n| CVE-2026-123007 | HIGH | 8.1 | 0.9065 | 0.998 |  | 72 | P1 |\n| CVE-2026-99362 | CRITICAL | 9.8 | 0.0830 | 0.952 |  | 66 | P2 |\n| CVE-2026-89633 | HIGH | 9.8 | 0.0160 | 0.772 |  | 62 | P2 |\n| CVE-2026-100051 | MEDIUM | 9.8 | 0.0110 | 0.676 |  | 52 | P2 |\n| CVE-2026-139121 | HIGH | 9.8 | 0.0128 | 0.718 |  | 52 | P2 |\n| CVE-2026-90049 | MEDIUM | 9.3 | 0.0017 | 0.065 |  | 52 | P2 |\n| CVE-2026-99894 | HIGH | 9.8 | 0.0140 | 0.742 |  | 52 | P2 |\n| CVE-2026-99999 | HIGH | 9.3 | 0.0079 | 0.582 |  | 52 | P2 |\n| CVE-2026-90329 | MEDIUM | 8.8 | 0.0034 | 0.296 |  | 50 | P2 |\n| CVE-2026-99312 | HIGH | 8.8 | 0.0032 | 0.259 |  | 50 | P2 |\n| CVE-2026-139281 | HIGH | 9.1 | 0.0163 | 0.776 |  | 49 | P3 |\n| CVE-2026-99891 | MEDIUM | 9.1 | 0.0115 | 0.688 |  | 49 | P3 |\n| CVE-2026-99895 | HIGH | 9.1 | 0.0137 | 0.735 |  | 49 | P3 |\n| CVE-2026-143204 | HIGH | 7.8 | 0.0034 | 0.298 |  | 46 | P3 |\n| CVE-2026-143466 | HIGH | 7.8 | 0.0034 | 0.298 |  | 46 | P3 |\n| CVE-2026-143532 | HIGH | 7.8 | 0.0082 | 0.592 |  | 46 | P3 |\n| CVE-2026-145930 | HIGH | 7.8 | 0.0063 | 0.520 |  | 46 | P3 |\n| CVE-2026-80521 | HIGH | 7.8 | 0.0028 | 0.212 |  | 46 | P3 |\n| CVE-2026-80844 | HIGH | 7.8 | 0.0073 | 0.562 |  | 46 | P3 |\n\n... and 1108 more CVEs in the same unit.\n\nTarget version per package: `kernel` 1:6.1.193-244.422.amzn2023, `kernel-tools` 1:6.1.193-244.422.amzn2023\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2027-01-01",
+    "patch-group:canary",
+    "patchproof",
+    "tier:P1"
+   ],
+   "body_sha256": "efedd77d8f02c3bbf381b872b7af90ac20899ecc16dd95463078cfa191cef232"
+  },
+  {
+   "number": 26,
+   "title": "[P2] Patch sqlite-libs on prod (amazon_linux_2023)",
+   "state": "closed",
+   "state_reason": "completed",
+   "created_at": "2026-12-24T20:05:41Z",
+   "closed_at": "2026-12-25T17:42:57Z",
+   "updated_at": "2026-12-25T17:42:57Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/26",
+   "body": "<!-- patchproof-unit: U-b416aa2c9f -->\n**Update sqlite-libs to 0:3.40.0-1.amzn2023.0.10 on patch group prod (amazon_linux_2023)**\n\n| | |\n|---|---|\n| Tier, score | **P2**, 69 / 100 |\n| Due | **2027-01-08** (P2 tier (14 days)) |\n| Why | EPSS 0.02 (p76) + public exploit + internet-facing + high criticality + CVSS 7.8 |\n| Target version | `0:3.40.0-1.amzn2023.0.10` |\n| Packages | `sqlite-libs` |\n| Findings closed by this action | 8 (8 CVEs, 1 packages) |\n| Resources | pp-prod-al2023 |\n| Unit | `U-b416aa2c9f` = prod x amazon_linux_2023 x sqlite-libs x fixable |\n\n### Top 8 of 8 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-119586 | HIGH | 7.8 | 0.0158 | 0.769 |  | 69 | P2 |\n| CVE-2026-119373 | MEDIUM | 7.8 | 0.0032 | 0.260 |  | 61 | P2 |\n| CVE-2026-119372 | MEDIUM | 6.5 | 0.0018 | 0.079 |  | 56 | P2 |\n| CVE-2026-119371 | MEDIUM | 6.2 | 0.0029 | 0.221 |  | 55 | P2 |\n| CVE-2026-119376 | MEDIUM | 6.2 | 0.0034 | 0.296 |  | 55 | P2 |\n| CVE-2026-119375 | MEDIUM | 5.5 | 0.0035 | 0.300 |  | 52 | P2 |\n| CVE-2026-119378 | MEDIUM | 5.5 | 0.0049 | 0.434 |  | 52 | P2 |\n| CVE-2026-119377 | LOW | 3.3 | 0.0016 | 0.054 |  | 43 | P3 |\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2027-01-08",
+    "patch-group:prod",
+    "patchproof",
+    "tier:P2"
+   ],
+   "body_sha256": "119d43bf5065c1b7e9fce851e7be3fa97c59b62584fd4d7ccc813749cdfe1b88"
+  },
+  {
+   "number": 27,
+   "title": "[P2] Patch rhc on prod (rhel_9)",
+   "state": "closed",
+   "state_reason": "completed",
+   "created_at": "2026-12-24T20:05:43Z",
+   "closed_at": "2026-12-25T17:42:59Z",
+   "updated_at": "2026-12-25T17:42:59Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/27",
+   "body": "<!-- patchproof-unit: U-7ca8a2bc1c -->\n**Update rhc to 1:0.2.7-18.el9_9 on patch group prod (rhel_9)**\n\n| | |\n|---|---|\n| Tier, score | **P2**, 67 / 100 |\n| Due | **2027-01-08** (P2 tier (14 days)) |\n| Why | EPSS 0.02 (p81) + public exploit + internal + high criticality + CVSS 9.1 |\n| Target version | `1:0.2.7-18.el9_9` |\n| Packages | `rhc` |\n| Findings closed by this action | 21 (21 CVEs, 1 packages) |\n| Resources | pp-prod-rhel9 |\n| Unit | `U-7ca8a2bc1c` = prod x rhel_9 x rhc x fixable |\n\n### Top 20 of 21 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-33186 | CRITICAL | 9.1 | 0.0195 | 0.815 |  | 67 | P2 |\n| CVE-2025-68121 | HIGH | 10 | 0.0090 | 0.617 |  | 63 | P2 |\n| CVE-2026-39821 | HIGH | 9.6 | 0.0190 | 0.810 |  | 59 | P2 |\n| CVE-2025-61726 | HIGH | 7.5 | 0.0229 | 0.843 |  | 51 | P2 |\n| CVE-2026-111943 | MEDIUM | 6.8 | 0.0050 | 0.445 |  | 50 | P2 |\n| CVE-2026-56858 | HIGH | 8.1 | 0.0031 | 0.253 |  | 45 | P3 |\n| CVE-2026-32282 | HIGH | 7.8 | 0.0032 | 0.272 |  | 44 | P3 |\n| CVE-2025-61729 | HIGH | 7.5 | 0.0049 | 0.437 |  | 43 | P3 |\n| CVE-2026-25679 | HIGH | 7.5 | 0.0081 | 0.591 |  | 43 | P3 |\n| CVE-2026-27145 | HIGH | 7.5 | 0.0052 | 0.460 |  | 43 | P3 |\n| CVE-2026-32280 | HIGH | 7.5 | 0.0066 | 0.532 |  | 43 | P3 |\n| CVE-2026-32281 | MEDIUM | 7.5 | 0.0038 | 0.338 |  | 43 | P3 |\n| CVE-2026-32283 | HIGH | 7.5 | 0.0065 | 0.531 |  | 43 | P3 |\n| CVE-2026-33818 | HIGH | 7.5 | 0.0057 | 0.487 |  | 43 | P3 |\n| CVE-2026-42504 | HIGH | 7.5 | 0.0054 | 0.470 |  | 43 | P3 |\n| CVE-2026-56860 | HIGH | 7.5 | 0.0055 | 0.476 |  | 43 | P3 |\n| CVE-2026-56862 | HIGH | 7.5 | 0.0057 | 0.487 |  | 43 | P3 |\n| CVE-2026-78667 | HIGH | 7.5 | 0.0066 | 0.535 |  | 43 | P3 |\n| CVE-2026-78669 | HIGH | 7.5 | 0.0082 | 0.591 |  | 43 | P3 |\n| CVE-2026-84445 | HIGH | 7.5 | 0.0064 | 0.525 |  | 43 | P3 |\n\n... and 1 more CVEs in the same unit.\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2027-01-08",
+    "patch-group:prod",
+    "patchproof",
+    "tier:P2"
+   ],
+   "body_sha256": "be5ccddf63cfe29d0e01a1bcff44ff54fcddb4a72edc09549dd639244ef8919e"
+  },
+  {
+   "number": 28,
+   "title": "[P2] Patch dbus on prod (amazon_linux_2023)",
+   "state": "closed",
+   "state_reason": "completed",
+   "created_at": "2026-12-24T20:05:44Z",
+   "closed_at": "2026-12-25T17:43:02Z",
+   "updated_at": "2026-12-25T17:43:02Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/28",
+   "body": "<!-- patchproof-unit: U-feacfbb5d3 -->\n**Update dbus and 2 related packages to 1:1.12.28-1.amzn2023.0.3 on patch group prod (amazon_linux_2023)**\n\n| | |\n|---|---|\n| Tier, score | **P2**, 65 / 100 |\n| Due | **2027-01-08** (BOD 26-04 row 7 (14 days)) |\n| Why | public exploit + internet-facing + high criticality + CVSS 8.8 |\n| Target version | `1:1.12.28-1.amzn2023.0.3` |\n| Packages | `dbus`, `dbus-common`, `dbus-libs` |\n| Findings closed by this action | 5 (5 CVEs, 3 packages) |\n| Resources | pp-prod-al2023 |\n| Unit | `U-feacfbb5d3` = prod x amazon_linux_2023 x dbus x fixable |\n\n### Top 5 of 5 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-143951 | HIGH | 8.8 | 0.0026 | 0.183 |  | 65 | P2 |\n| CVE-2026-120749 | MEDIUM | 6.2 | 0.0021 | 0.119 |  | 45 | P3 |\n| CVE-2026-128886 | MEDIUM | 6.2 | 0.0021 | 0.107 |  | 45 | P3 |\n| CVE-2026-128987 | MEDIUM | 6.2 | 0.0018 | 0.070 |  | 45 | P3 |\n| CVE-2026-143952 | MEDIUM | 5.5 | 0.0019 | 0.083 |  | 42 | P3 |\n\nTarget version per package: `dbus` 1:1.12.28-1.amzn2023.0.3, `dbus-common` 1:1.12.28-1.amzn2023.0.3, `dbus-libs` 1:1.12.28-1.amzn2023.0.3\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2027-01-08",
+    "patch-group:prod",
+    "patchproof",
+    "tier:P2"
+   ],
+   "body_sha256": "4693bf527413364e9ea2820a3e7c2ed5fe4d9a071c7b1a1c99132d962bbf1552"
+  },
+  {
+   "number": 29,
+   "title": "[P2] Patch expat on canary (ubuntu_24_04)",
+   "state": "closed",
+   "state_reason": "completed",
+   "created_at": "2026-12-24T20:05:46Z",
+   "closed_at": "2026-12-25T17:43:04Z",
+   "updated_at": "2026-12-25T17:43:04Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/29",
+   "body": "<!-- patchproof-unit: U-52834feae4 -->\n**Update expat and 1 related package to 0:2.6.1-2ubuntu0.10 on patch group canary (ubuntu_24_04)**\n\n| | |\n|---|---|\n| Tier, score | **P2**, 64 / 100 |\n| Due | **2027-01-08** (BOD 26-04 row 7 (14 days)) |\n| Why | EPSS 0.02 (p77) + public exploit + internet-facing + medium criticality + CVSS 7.5 |\n| Target version | `0:2.6.1-2ubuntu0.10` |\n| Packages | `expat`, `libexpat1` |\n| Findings closed by this action | 37 (37 CVEs, 2 packages) |\n| Resources | pp-canary-ubuntu24 |\n| Unit | `U-52834feae4` = canary x ubuntu_24_04 x expat x fixable |\n\n### Top 20 of 37 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2025-59375 | HIGH | 7.5 | 0.0164 | 0.778 |  | 64 | P2 |\n| CVE-2026-115506 | HIGH | 7.5 | 0.0047 | 0.425 |  | 56 | P2 |\n| CVE-2026-45186 | LOW | 7.5 | 0.0050 | 0.443 |  | 56 | P2 |\n| CVE-2026-66046 | HIGH | 7.5 | 0.0099 | 0.645 |  | 56 | P2 |\n| CVE-2026-118370 | MEDIUM | 8.2 | 0.0050 | 0.443 |  | 49 | P2 |\n| CVE-2026-154165 | HIGH | 8.2 | 0.0074 | 0.566 |  | 49 | P2 |\n| CVE-2026-77214 | HIGH | 8.2 | 0.0043 | 0.394 |  | 49 | P2 |\n| CVE-2026-32777 | MEDIUM | 5.5 | 0.0024 | 0.153 |  | 48 | P3 |\n| CVE-2026-76957 | HIGH | 7.8 | 0.0015 | 0.041 |  | 47 | P2 |\n| CVE-2026-113351 | MEDIUM | 7.5 | 0.0049 | 0.440 |  | 46 | P2 |\n| CVE-2026-117610 | MEDIUM | 7.5 | 0.0055 | 0.478 |  | 46 | P2 |\n| CVE-2026-137992 | HIGH | 7.5 | 0.0079 | 0.583 |  | 46 | P2 |\n| CVE-2026-141595 | HIGH | 7.5 | 0.0077 | 0.577 |  | 46 | P2 |\n| CVE-2026-41080 | LOW | 7.5 | 0.0043 | 0.387 |  | 46 | P2 |\n| CVE-2026-76641 | HIGH | 7.5 | 0.0035 | 0.307 |  | 46 | P2 |\n| CVE-2026-93990 | HIGH | 7.5 | 0.0041 | 0.374 |  | 46 | P2 |\n| CVE-2026-56132 | MEDIUM | 6.9 | 0.0016 | 0.050 |  | 44 | P2 |\n| CVE-2026-56403 | MEDIUM | 6.9 | 0.0018 | 0.077 |  | 44 | P2 |\n| CVE-2026-56404 | MEDIUM | 6.9 | 0.0019 | 0.086 |  | 44 | P2 |\n| CVE-2026-56405 | MEDIUM | 6.9 | 0.0018 | 0.077 |  | 44 | P2 |\n\n... and 17 more CVEs in the same unit.\n\nTarget version per package: `expat` 0:2.6.1-2ubuntu0.10, `libexpat1` 0:2.6.1-2ubuntu0.10\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2027-01-08",
+    "patch-group:canary",
+    "patchproof",
+    "tier:P2"
+   ],
+   "body_sha256": "13fa607f7cf6b366ed3979b8601f559636dede4884bd134961b05d3b9c0cc280"
+  },
+  {
+   "number": 30,
+   "title": "[P2] Patch podman on prod (rhel_9)",
+   "state": "closed",
+   "state_reason": "completed",
+   "created_at": "2026-12-24T20:05:48Z",
+   "closed_at": "2026-12-25T17:43:06Z",
+   "updated_at": "2026-12-25T17:43:06Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/30",
+   "body": "<!-- patchproof-unit: U-5cbf7db94f -->\n**Update podman to 6:5.8.5-6.el9_9 on patch group prod (rhel_9)**\n\n| | |\n|---|---|\n| Tier, score | **P2**, 63 / 100 |\n| Due | **2027-01-08** (P2 tier (14 days)) |\n| Why | public exploit + internal + high criticality + CVSS 10 |\n| Target version | `6:5.8.5-6.el9_9` |\n| Packages | `podman` |\n| Findings closed by this action | 40 (40 CVEs, 1 packages) |\n| Resources | pp-prod-rhel9 |\n| Unit | `U-5cbf7db94f` = prod x rhel_9 x podman x fixable |\n\n### Top 20 of 40 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2025-68121 | HIGH | 10 | 0.0090 | 0.617 |  | 63 | P2 |\n| CVE-2026-42508 | HIGH | 9.1 | 0.0828 | 0.952 |  | 61 | P2 |\n| CVE-2025-52881 | HIGH | 8.2 | 0.0090 | 0.617 |  | 56 | P2 |\n| CVE-2026-17106 | HIGH | 7.8 | 0.0047 | 0.424 |  | 54 | P2 |\n| CVE-2025-47913 | HIGH | 7.5 | 0.0067 | 0.537 |  | 53 | P2 |\n| CVE-2025-61728 | HIGH | 7.5 | 0.0074 | 0.565 |  | 53 | P2 |\n| CVE-2025-9566 | HIGH | 8.1 | 0.0129 | 0.721 |  | 53 | P2 |\n| CVE-2026-116591 | HIGH | 7.5 | 0.0057 | 0.490 |  | 53 | P2 |\n| CVE-2026-94603 | HIGH | 10 | 0.0067 | 0.536 |  | 53 | P2 |\n| CVE-2025-61726 | HIGH | 7.5 | 0.0229 | 0.843 |  | 51 | P2 |\n| CVE-2026-111943 | MEDIUM | 6.8 | 0.0050 | 0.445 |  | 50 | P2 |\n| CVE-2026-39830 | HIGH | 9.1 | 0.0068 | 0.544 |  | 49 | P3 |\n| CVE-2026-39832 | HIGH | 9.1 | 0.0069 | 0.548 |  | 49 | P3 |\n| CVE-2026-25681 | HIGH | 8.1 | 0.0027 | 0.201 |  | 45 | P3 |\n| CVE-2026-27136 | HIGH | 8.1 | 0.0027 | 0.201 |  | 45 | P3 |\n| CVE-2026-56858 | HIGH | 8.1 | 0.0031 | 0.253 |  | 45 | P3 |\n| CVE-2026-39822 | HIGH | 7.8 | 0.0022 | 0.135 |  | 44 | P3 |\n| CVE-2025-58183 | HIGH | 7.5 | 0.0046 | 0.419 |  | 43 | P3 |\n| CVE-2025-61729 | HIGH | 7.5 | 0.0049 | 0.437 |  | 43 | P3 |\n| CVE-2026-25679 | HIGH | 7.5 | 0.0081 | 0.591 |  | 43 | P3 |\n\n... and 20 more CVEs in the same unit.\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2027-01-08",
+    "patch-group:prod",
+    "patchproof",
+    "tier:P2"
+   ],
+   "body_sha256": "86631f4d55b9ec2bd5ed1f7fd9f4c62cfa9185a1728521e53013422ad5d5844d"
+  },
+  {
+   "number": 31,
+   "title": "[P2] Patch python3.12 on canary (ubuntu_24_04)",
+   "state": "closed",
+   "state_reason": "completed",
+   "created_at": "2026-12-24T20:05:49Z",
+   "closed_at": "2026-12-25T17:43:09Z",
+   "updated_at": "2026-12-25T17:43:09Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/31",
+   "body": "<!-- patchproof-unit: U-76e032f06b -->\n**Update python3.12 and 1 related package to 0:3.12.3-1ubuntu0.19 on patch group canary (ubuntu_24_04)**\n\n| | |\n|---|---|\n| Tier, score | **P2**, 63 / 100 |\n| Due | **2027-01-08** (P2 tier (14 days)) |\n| Why | public exploit + internet-facing + medium criticality + CVSS 9.2 |\n| Target version | `0:3.12.3-1ubuntu0.19` |\n| Packages | `libpython3.12t64`, `python3.12` |\n| Findings closed by this action | 30 (30 CVEs, 2 packages) |\n| Resources | pp-canary-ubuntu24 |\n| Unit | `U-76e032f06b` = canary x ubuntu_24_04 x python3.12 x fixable |\n\n### Top 20 of 30 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-19445 | CRITICAL | 9.2 | 0.0067 | 0.540 |  | 63 | P2 |\n| CVE-2026-115557 | CRITICAL | 9.4 | 0.0103 | 0.658 |  | 62 | P2 |\n| CVE-2026-11972 | HIGH | 8.2 | 0.0044 | 0.403 |  | 59 | P2 |\n| CVE-2026-11940 | HIGH | 7.8 | 0.0075 | 0.569 |  | 57 | P2 |\n| CVE-2026-19553 | HIGH | 7.6 | 0.0057 | 0.487 |  | 56 | P2 |\n| CVE-2026-6019 | MEDIUM | 6.1 | 0.0029 | 0.227 |  | 50 | P2 |\n| CVE-2026-82049 | HIGH | 8.4 | 0.0019 | 0.083 |  | 50 | P2 |\n| CVE-2026-0864 | MEDIUM | 5.5 | 0.0013 | 0.023 |  | 48 | P3 |\n| CVE-2026-15308 | HIGH | 7.5 | 0.0078 | 0.578 |  | 46 | P2 |\n| CVE-2026-3644 | HIGH | 7.5 | 0.0053 | 0.468 |  | 46 | P2 |\n| CVE-2026-4224 | HIGH | 7.5 | 0.0076 | 0.571 |  | 46 | P2 |\n| CVE-2026-7210 | HIGH | 7.5 | 0.0068 | 0.544 |  | 46 | P2 |\n| CVE-2026-114583 | MEDIUM | 6.9 | 0.0025 | 0.173 |  | 44 | P3 |\n| CVE-2026-147483 | MEDIUM | 6.9 | 0.0077 | 0.577 |  | 44 | P3 |\n| CVE-2026-115559 | MEDIUM | 6.3 | 0.0030 | 0.237 |  | 41 | P3 |\n| CVE-2026-124249 | MEDIUM | 6.3 | 0.0031 | 0.248 |  | 41 | P3 |\n| CVE-2026-19672 | MEDIUM | 6.3 | 0.0067 | 0.536 |  | 41 | P3 |\n| CVE-2026-12345 | MEDIUM | 5.9 | 0.0036 | 0.312 |  | 40 | P3 |\n| CVE-2026-15806 | MEDIUM | 6 | 0.0048 | 0.433 |  | 40 | P3 |\n| CVE-2026-17084 | MEDIUM | 6 | 0.0076 | 0.573 |  | 40 | P3 |\n\n... and 10 more CVEs in the same unit.\n\nTarget version per package: `libpython3.12t64` 0:3.12.3-1ubuntu0.19, `python3.12` 0:3.12.3-1ubuntu0.19\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2027-01-08",
+    "patch-group:canary",
+    "patchproof",
+    "tier:P2"
+   ],
+   "body_sha256": "25924a96988e09c65271539b619dda3f07d577027425b7d35ae55fbb05568de8"
+  },
+  {
+   "number": 32,
+   "title": "[P2] Patch python3.12-minimal on canary (ubuntu_24_04)",
+   "state": "closed",
+   "state_reason": "completed",
+   "created_at": "2026-12-24T20:05:51Z",
+   "closed_at": "2026-12-25T17:43:11Z",
+   "updated_at": "2026-12-25T17:43:11Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/32",
+   "body": "<!-- patchproof-unit: U-aaca39fadd -->\n**Update python3.12-minimal and 2 related packages to 0:3.12.3-1ubuntu0.19 on patch group canary (ubuntu_24_04)**\n\n| | |\n|---|---|\n| Tier, score | **P2**, 63 / 100 |\n| Due | **2027-01-08** (BOD 26-04 row 6 (14 days)) |\n| Why | public exploit + internet-facing + medium criticality + CVSS 9.2 |\n| Target version | `0:3.12.3-1ubuntu0.19` |\n| Packages | `libpython3.12-minimal`, `libpython3.12-stdlib`, `python3.12-minimal` |\n| Findings closed by this action | 25 (25 CVEs, 3 packages) |\n| Resources | pp-canary-ubuntu24 |\n| Unit | `U-aaca39fadd` = canary x ubuntu_24_04 x python3.12-minimal x fixable |\n\n### Top 20 of 25 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-19445 | CRITICAL | 9.2 | 0.0067 | 0.540 |  | 63 | P2 |\n| CVE-2026-115557 | CRITICAL | 9.4 | 0.0103 | 0.658 |  | 62 | P2 |\n| CVE-2026-11972 | HIGH | 8.2 | 0.0044 | 0.403 |  | 59 | P2 |\n| CVE-2026-11940 | HIGH | 7.8 | 0.0075 | 0.569 |  | 57 | P2 |\n| CVE-2026-19553 | HIGH | 7.6 | 0.0057 | 0.487 |  | 56 | P2 |\n| CVE-2026-82049 | HIGH | 8.4 | 0.0019 | 0.083 |  | 50 | P2 |\n| CVE-2026-0864 | MEDIUM | 5.5 | 0.0013 | 0.023 |  | 48 | P3 |\n| CVE-2026-7210 | HIGH | 7.5 | 0.0068 | 0.544 |  | 46 | P2 |\n| CVE-2026-114583 | MEDIUM | 6.9 | 0.0025 | 0.173 |  | 44 | P3 |\n| CVE-2026-147483 | MEDIUM | 6.9 | 0.0077 | 0.577 |  | 44 | P3 |\n| CVE-2026-115559 | MEDIUM | 6.3 | 0.0030 | 0.237 |  | 41 | P3 |\n| CVE-2026-124249 | MEDIUM | 6.3 | 0.0031 | 0.248 |  | 41 | P3 |\n| CVE-2026-19672 | MEDIUM | 6.3 | 0.0067 | 0.536 |  | 41 | P3 |\n| CVE-2026-12345 | MEDIUM | 5.9 | 0.0036 | 0.312 |  | 40 | P3 |\n| CVE-2026-15806 | MEDIUM | 6 | 0.0048 | 0.433 |  | 40 | P3 |\n| CVE-2026-17084 | MEDIUM | 6 | 0.0076 | 0.573 |  | 40 | P3 |\n| CVE-2026-87910 | MEDIUM | 5.7 | 0.0061 | 0.509 |  | 39 | P3 |\n| CVE-2026-115791 | MEDIUM | 5.3 | 0.0017 | 0.062 |  | 37 | P2 |\n| CVE-2026-116566 | MEDIUM | 5.3 | 0.0030 | 0.241 |  | 37 | P2 |\n| CVE-2026-18503 | LOW | 2.4 | 0.0012 | 0.021 |  | 26 | P4 |\n\n... and 5 more CVEs in the same unit.\n\nTarget version per package: `libpython3.12-minimal` 0:3.12.3-1ubuntu0.19, `libpython3.12-stdlib` 0:3.12.3-1ubuntu0.19, `python3.12-minimal` 0:3.12.3-1ubuntu0.19\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2027-01-08",
+    "patch-group:canary",
+    "patchproof",
+    "tier:P2"
+   ],
+   "body_sha256": "3b23573c7c56de46e846b9c681ba1fc39015cb1a44febcd5b14c8f6493d3f358"
+  },
+  {
+   "number": 33,
+   "title": "[P2] Patch glibc on prod (rhel_9)",
+   "state": "closed",
+   "state_reason": "completed",
+   "created_at": "2026-12-24T20:05:53Z",
+   "closed_at": "2026-12-25T17:43:14Z",
+   "updated_at": "2026-12-25T17:43:14Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/33",
+   "body": "<!-- patchproof-unit: U-24fc74fa51 -->\n**Update glibc to 0:2.34-290.el9_9.3 on patch group prod (rhel_9)**\n\n| | |\n|---|---|\n| Tier, score | **P2**, 62 / 100 |\n| Due | **2027-01-08** (P2 tier (14 days)) |\n| Why | public exploit + internal + high criticality + CVSS 9.8 |\n| Target version | `0:2.34-290.el9_9.3` |\n| Packages | `glibc` |\n| Findings closed by this action | 23 (23 CVEs, 1 packages) |\n| Resources | pp-prod-rhel9 |\n| Unit | `U-24fc74fa51` = prod x rhel_9 x glibc x fixable |\n\n### Top 20 of 23 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-5450 | MEDIUM | 9.8 | 0.0058 | 0.492 |  | 62 | P2 |\n| CVE-2026-0861 | HIGH | 8.4 | 0.0041 | 0.375 |  | 57 | P2 |\n| CVE-2026-136270 | HIGH | 7.8 | 0.0024 | 0.155 |  | 54 | P2 |\n| CVE-2026-4046 | MEDIUM | 7.5 | 0.0045 | 0.406 |  | 53 | P2 |\n| CVE-2026-4437 | MEDIUM | 7.5 | 0.0038 | 0.334 |  | 53 | P2 |\n| CVE-2026-5928 | MEDIUM | 7.5 | 0.0042 | 0.385 |  | 53 | P2 |\n| CVE-2026-4438 | MEDIUM | 5.4 | 0.0019 | 0.084 |  | 45 | P3 |\n| CVE-2025-15281 | MEDIUM | 7.5 | 0.0053 | 0.462 |  | 43 | P3 |\n| CVE-2026-0915 | MEDIUM | 7.5 | 0.0066 | 0.535 |  | 43 | P3 |\n| CVE-2026-146838 | HIGH | 7.4 | 0.0021 | 0.107 |  | 43 | P3 |\n| CVE-2026-5435 | MEDIUM | 7.3 | 0.0028 | 0.212 |  | 42 | P3 |\n| CVE-2026-84243 | HIGH | 7 | 0.0029 | 0.221 |  | 41 | P3 |\n| CVE-2026-86805 | HIGH | 7 | 0.0009 | 0.005 |  | 41 | P3 |\n| CVE-2026-95818 | HIGH | 7 | 0.0010 | 0.009 |  | 41 | P3 |\n| CVE-2026-6238 | MEDIUM | 6.5 | 0.0040 | 0.360 |  | 39 | P3 |\n| CVE-2026-6791 | MEDIUM | 5.9 | 0.0022 | 0.129 |  | 37 | P3 |\n| CVE-2026-77117 | MEDIUM | 5.9 | 0.0036 | 0.313 |  | 37 | P3 |\n| CVE-2026-80489 | MEDIUM | 5.9 | 0.0034 | 0.298 |  | 37 | P3 |\n| CVE-2026-19542 | MEDIUM | 5.6 | 0.0023 | 0.137 |  | 35 | P3 |\n| CVE-2026-6368 | MEDIUM | 5.5 | 0.0011 | 0.012 |  | 35 | P3 |\n\n... and 3 more CVEs in the same unit.\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2027-01-08",
+    "patch-group:prod",
+    "patchproof",
+    "tier:P2"
+   ],
+   "body_sha256": "f0a148ecc093d3b19c4645695b53045e632a80ba33116866e02fe3c149f8de5e"
+  },
+  {
+   "number": 34,
+   "title": "[P2] Patch libglib2.0-bin on canary (ubuntu_24_04)",
+   "state": "closed",
+   "state_reason": "completed",
+   "created_at": "2026-12-24T20:05:54Z",
+   "closed_at": "2026-12-25T17:43:16Z",
+   "updated_at": "2026-12-25T17:43:16Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/34",
+   "body": "<!-- patchproof-unit: U-37789ebcd5 -->\n**Update libglib2.0-bin and 1 related package to 0:2.80.0-6ubuntu3.9 on patch group canary (ubuntu_24_04)**\n\n| | |\n|---|---|\n| Tier, score | **P2**, 62 / 100 |\n| Due | **2027-01-08** (BOD 26-04 row 6 (14 days)) |\n| Why | public exploit + internet-facing + medium criticality + CVSS 9.1 |\n| Target version | `0:2.80.0-6ubuntu3.9` |\n| Packages | `libglib2.0-0t64`, `libglib2.0-bin` |\n| Findings closed by this action | 9 (9 CVEs, 2 packages) |\n| Resources | pp-canary-ubuntu24 |\n| Unit | `U-37789ebcd5` = canary x ubuntu_24_04 x libglib2.0-bin x fixable |\n\n### Top 9 of 9 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-58016 | CRITICAL | 9.1 | 0.0080 | 0.584 |  | 62 | P2 |\n| CVE-2026-58014 | HIGH | 8.6 | 0.0057 | 0.486 |  | 60 | P2 |\n| CVE-2026-58010 | HIGH | 8.2 | 0.0064 | 0.523 |  | 59 | P2 |\n| CVE-2026-58012 | HIGH | 8.2 | 0.0064 | 0.523 |  | 59 | P2 |\n| CVE-2026-58013 | HIGH | 8.2 | 0.0071 | 0.554 |  | 59 | P2 |\n| CVE-2026-58011 | HIGH | 7.5 | 0.0062 | 0.516 |  | 56 | P2 |\n| CVE-2026-58015 | MEDIUM | 7.5 | 0.0084 | 0.598 |  | 56 | P2 |\n| CVE-2026-16118 | HIGH | 7.1 | 0.0030 | 0.237 |  | 44 | P3 |\n| CVE-2026-15588 | MEDIUM | 5.3 | 0.0058 | 0.493 |  | 37 | P3 |\n\nTarget version per package: `libglib2.0-0t64` 0:2.80.0-6ubuntu3.9, `libglib2.0-bin` 0:2.80.0-6ubuntu3.9\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2027-01-08",
+    "patch-group:canary",
+    "patchproof",
+    "tier:P2"
+   ],
+   "body_sha256": "61f34979599dd75d2c3f1c776467f98c09609ac6532efaefa30a158ffa8f9041"
+  },
+  {
+   "number": 35,
+   "title": "[P2] Patch bind-libs on prod (amazon_linux_2023)",
+   "state": "closed",
+   "state_reason": "completed",
+   "created_at": "2026-12-24T20:05:56Z",
+   "closed_at": "2026-12-25T17:43:18Z",
+   "updated_at": "2026-12-25T17:43:18Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/35",
+   "body": "<!-- patchproof-unit: U-3ec5b3f8aa -->\n**Update bind-libs and 2 related packages to 32:9.18.50-1.amzn2023.0.5 on patch group prod (amazon_linux_2023)**\n\n| | |\n|---|---|\n| Tier, score | **P2**, 62 / 100 |\n| Due | **2027-01-08** (BOD 26-04 row 6 (14 days)) |\n| Why | public exploit + internet-facing + high criticality + CVSS 8.1 |\n| Target version | `32:9.18.50-1.amzn2023.0.5` |\n| Packages | `bind-libs`, `bind-license`, `bind-utils` |\n| Findings closed by this action | 17 (17 CVEs, 3 packages) |\n| Resources | pp-prod-al2023 |\n| Unit | `U-3ec5b3f8aa` = prod x amazon_linux_2023 x bind-libs x fixable |\n\n### Top 17 of 17 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-94300 | HIGH | 8.1 | 0.0090 | 0.617 |  | 62 | P2 |\n| ALAS2023-2026-3221 | HIGH |  |  |  |  | 50 | P2 |\n| CVE-2026-19630 | HIGH | 7.5 | 0.0045 | 0.410 |  | 50 | P2 |\n| CVE-2026-19666 | HIGH | 7.5 | 0.0057 | 0.487 |  | 50 | P2 |\n| CVE-2026-19667 | HIGH | 7.5 | 0.0057 | 0.487 |  | 50 | P2 |\n| CVE-2026-80274 | HIGH | 7.5 | 0.0057 | 0.487 |  | 50 | P2 |\n| CVE-2026-81563 | HIGH | 7.5 | 0.0057 | 0.487 |  | 50 | P2 |\n| CVE-2026-81736 | HIGH | 7.5 | 0.0057 | 0.487 |  | 50 | P2 |\n| CVE-2026-96888 | HIGH | 7.5 | 0.0044 | 0.400 |  | 50 | P2 |\n| CVE-2026-97313 | HIGH | 7.5 | 0.0043 | 0.389 |  | 50 | P2 |\n| CVE-2026-19033 | MEDIUM | 6.5 | 0.0024 | 0.158 |  | 46 | P3 |\n| CVE-2026-19662 | MEDIUM | 5.9 | 0.0046 | 0.418 |  | 44 | P3 |\n| CVE-2026-19941 | MEDIUM | 5.9 | 0.0023 | 0.138 |  | 44 | P3 |\n| CVE-2026-77119 | MEDIUM | 5.9 | 0.0023 | 0.138 |  | 44 | P3 |\n| CVE-2026-78301 | MEDIUM | 5.8 | 0.0021 | 0.110 |  | 43 | P3 |\n| CVE-2026-19668 | MEDIUM | 5.3 | 0.0048 | 0.430 |  | 41 | P2 |\n| CVE-2026-75029 | MEDIUM | 5.3 | 0.0048 | 0.430 |  | 41 | P2 |\n\nTarget version per package: `bind-libs` 32:9.18.50-1.amzn2023.0.5, `bind-license` 32:9.18.50-1.amzn2023.0.5, `bind-utils` 32:9.18.50-1.amzn2023.0.5\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2027-01-08",
+    "patch-group:prod",
+    "patchproof",
+    "tier:P2"
+   ],
+   "body_sha256": "8941a23fb66d22091ce525536c7a2dc9a24fb708c6a810ab9c9047664e03da56"
+  },
+  {
+   "number": 36,
+   "title": "[P2] Patch glibc-common on prod (rhel_9)",
+   "state": "closed",
+   "state_reason": "completed",
+   "created_at": "2026-12-24T20:05:57Z",
+   "closed_at": "2026-12-25T17:43:21Z",
+   "updated_at": "2026-12-25T17:43:21Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/36",
+   "body": "<!-- patchproof-unit: U-60be3fe4c5 -->\n**Update glibc-common and 2 related packages to 0:2.34-290.el9_9.3 on patch group prod (rhel_9)**\n\n| | |\n|---|---|\n| Tier, score | **P2**, 62 / 100 |\n| Due | **2027-01-08** (P2 tier (14 days)) |\n| Why | public exploit + internal + high criticality + CVSS 9.8 |\n| Target version | `0:2.34-290.el9_9.3` |\n| Packages | `glibc-common`, `glibc-gconv-extra`, `glibc-langpack-en` |\n| Findings closed by this action | 20 (20 CVEs, 3 packages) |\n| Resources | pp-prod-rhel9 |\n| Unit | `U-60be3fe4c5` = prod x rhel_9 x glibc-common x fixable |\n\n### Top 20 of 20 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-5450 | MEDIUM | 9.8 | 0.0058 | 0.492 |  | 62 | P2 |\n| CVE-2026-136270 | HIGH | 7.8 | 0.0024 | 0.155 |  | 54 | P2 |\n| CVE-2026-4046 | MEDIUM | 7.5 | 0.0045 | 0.406 |  | 53 | P2 |\n| CVE-2026-4437 | MEDIUM | 7.5 | 0.0038 | 0.334 |  | 53 | P2 |\n| CVE-2026-5928 | MEDIUM | 7.5 | 0.0042 | 0.385 |  | 53 | P2 |\n| CVE-2026-4438 | MEDIUM | 5.4 | 0.0019 | 0.084 |  | 45 | P3 |\n| CVE-2026-146838 | HIGH | 7.4 | 0.0021 | 0.107 |  | 43 | P3 |\n| CVE-2026-5435 | MEDIUM | 7.3 | 0.0028 | 0.212 |  | 42 | P3 |\n| CVE-2026-84243 | HIGH | 7 | 0.0029 | 0.221 |  | 41 | P3 |\n| CVE-2026-86805 | HIGH | 7 | 0.0009 | 0.005 |  | 41 | P3 |\n| CVE-2026-95818 | HIGH | 7 | 0.0010 | 0.009 |  | 41 | P3 |\n| CVE-2026-6238 | MEDIUM | 6.5 | 0.0040 | 0.360 |  | 39 | P3 |\n| CVE-2026-6791 | MEDIUM | 5.9 | 0.0022 | 0.129 |  | 37 | P3 |\n| CVE-2026-77117 | MEDIUM | 5.9 | 0.0036 | 0.313 |  | 37 | P3 |\n| CVE-2026-80489 | MEDIUM | 5.9 | 0.0034 | 0.298 |  | 37 | P3 |\n| CVE-2026-19542 | MEDIUM | 5.6 | 0.0023 | 0.137 |  | 35 | P3 |\n| CVE-2026-6368 | MEDIUM | 5.5 | 0.0011 | 0.012 |  | 35 | P3 |\n| CVE-2026-8674 | MEDIUM | 5.3 | 0.0032 | 0.260 |  | 34 | P3 |\n| CVE-2026-18374 | MEDIUM | 4.9 | 0.0014 | 0.036 |  | 33 | P3 |\n| CVE-2026-89092 | MEDIUM | 4.2 | 0.0024 | 0.150 |  | 30 | P3 |\n\nTarget version per package: `glibc-common` 0:2.34-290.el9_9.3, `glibc-gconv-extra` 0:2.34-290.el9_9.3, `glibc-langpack-en` 0:2.34-290.el9_9.3\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2027-01-08",
+    "patch-group:prod",
+    "patchproof",
+    "tier:P2"
+   ],
+   "body_sha256": "5f98ab7c5c45b1d4801ea1cae1e1218690fb2e8bcf562e7e954b7e41b1173c59"
+  },
+  {
+   "number": 37,
+   "title": "[P2] Patch curl on prod (rhel_9)",
+   "state": "closed",
+   "state_reason": "completed",
+   "created_at": "2026-12-24T20:05:59Z",
+   "closed_at": "2026-12-25T17:43:23Z",
+   "updated_at": "2026-12-25T17:43:23Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/37",
+   "body": "<!-- patchproof-unit: U-6fc07d1b8b -->\n**Update curl and 1 related package to 0:7.76.1-44.el9_9.1 on patch group prod (rhel_9)**\n\n| | |\n|---|---|\n| Tier, score | **P2**, 62 / 100 |\n| Due | **2027-01-08** (P2 tier (14 days)) |\n| Why | public exploit + internal + high criticality + CVSS 9.8 |\n| Target version | `0:7.76.1-44.el9_9.1` |\n| Packages | `curl`, `libcurl` |\n| Findings closed by this action | 15 (15 CVEs, 2 packages) |\n| Resources | pp-prod-rhel9 |\n| Unit | `U-6fc07d1b8b` = prod x rhel_9 x curl x fixable |\n\n### Top 15 of 15 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-11856 | MEDIUM | 9.8 | 0.0069 | 0.546 |  | 62 | P2 |\n| CVE-2025-9086 | MEDIUM | 7.5 | 0.0161 | 0.774 |  | 61 | P2 |\n| CVE-2026-8924 | MEDIUM | 9.1 | 0.0066 | 0.534 |  | 59 | P2 |\n| CVE-2026-8927 | HIGH | 9.1 | 0.0050 | 0.445 |  | 59 | P2 |\n| CVE-2026-8286 | HIGH | 8.1 | 0.0029 | 0.225 |  | 55 | P2 |\n| CVE-2026-8458 | HIGH | 8.1 | 0.0037 | 0.329 |  | 55 | P2 |\n| CVE-2026-8932 | HIGH | 7.5 | 0.0040 | 0.357 |  | 53 | P2 |\n| CVE-2026-9547 | HIGH | 7.4 | 0.0036 | 0.317 |  | 53 | P2 |\n| CVE-2026-3784 | MEDIUM | 6.5 | 0.0046 | 0.414 |  | 49 | P3 |\n| CVE-2026-5545 | MEDIUM | 6.5 | 0.0043 | 0.390 |  | 49 | P3 |\n| CVE-2026-6429 | MEDIUM | 6.5 | 0.0053 | 0.463 |  | 49 | P3 |\n| CVE-2026-6253 | MEDIUM | 5.9 | 0.0074 | 0.565 |  | 47 | P3 |\n| CVE-2026-3783 | MEDIUM | 5.7 | 0.0051 | 0.448 |  | 46 | P3 |\n| CVE-2026-7168 | MEDIUM | 5.3 | 0.0049 | 0.438 |  | 44 | P3 |\n| CVE-2026-1965 | MEDIUM | 6.8 | 0.0029 | 0.232 |  | 40 | P3 |\n\nTarget version per package: `curl` 0:7.76.1-44.el9_9.1, `libcurl` 0:7.76.1-44.el9_9.1\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2027-01-08",
+    "patch-group:prod",
+    "patchproof",
+    "tier:P2"
+   ],
+   "body_sha256": "c9159c6adffa0e154eff47365f5a59dbd4c8d5ca16de001e1e8838f55e60b603"
+  },
+  {
+   "number": 38,
+   "title": "[P2] Patch glib2.0 on canary (ubuntu_24_04)",
+   "state": "closed",
+   "state_reason": "not_planned",
+   "created_at": "2026-12-24T20:06:01Z",
+   "closed_at": "2026-12-25T17:43:26Z",
+   "updated_at": "2026-12-25T17:43:26Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/38",
+   "body": "<!-- patchproof-unit: U-70572b06ed -->\n**Update glib2.0 to 0:2.80.0-6ubuntu3.11~surge1 (pending) on patch group canary (ubuntu_24_04)**\n\n| | |\n|---|---|\n| Tier, score | **P2**, 62 / 100 |\n| Due | **2027-01-08** (BOD 26-04 row 6 (14 days)) |\n| Why | public exploit + internet-facing + medium criticality + CVSS 9.1 |\n| Target version | `0:2.80.0-6ubuntu3.11~surge1 (pending)` |\n| Packages | `glib2.0` |\n| Findings closed by this action | 11 (11 CVEs, 1 packages) |\n| Resources | pp-canary-ubuntu24 |\n| Unit | `U-70572b06ed` = canary x ubuntu_24_04 x glib2.0 x fixable |\n\n### Top 11 of 11 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-58016 | CRITICAL | 9.1 | 0.0080 | 0.584 |  | 62 | P2 |\n| CVE-2026-58014 | HIGH | 8.6 | 0.0057 | 0.486 |  | 60 | P2 |\n| CVE-2026-58010 | HIGH | 8.2 | 0.0064 | 0.523 |  | 59 | P2 |\n| CVE-2026-58012 | HIGH | 8.2 | 0.0064 | 0.523 |  | 59 | P2 |\n| CVE-2026-58013 | HIGH | 8.2 | 0.0071 | 0.554 |  | 59 | P2 |\n| CVE-2026-58011 | HIGH | 7.5 | 0.0062 | 0.516 |  | 56 | P2 |\n| CVE-2026-58015 | MEDIUM | 7.5 | 0.0084 | 0.598 |  | 56 | P2 |\n| CVE-2026-16118 | HIGH | 7.1 | 0.0030 | 0.237 |  | 44 | P3 |\n| CVE-2026-140063 | MEDIUM | 6.5 | 0.0084 | 0.599 |  | 42 | P3 |\n| CVE-2026-140124 | MEDIUM | 6.5 | 0.0064 | 0.525 |  | 42 | P3 |\n| CVE-2026-15588 | MEDIUM | 5.3 | 0.0058 | 0.493 |  | 37 | P3 |\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2027-01-08",
+    "patch-group:canary",
+    "patchproof",
+    "tier:P2"
+   ],
+   "body_sha256": "2c37e94e1a33c38b02ca8d938dff287f0e45ddd6f408124f3b9023df24ebc03a"
+  },
+  {
+   "number": 39,
+   "title": "[P2] Patch sssd-kcm on prod (amazon_linux_2023)",
+   "state": "closed",
+   "state_reason": "completed",
+   "created_at": "2026-12-24T20:06:02Z",
+   "closed_at": "2026-12-25T17:43:28Z",
+   "updated_at": "2026-12-25T17:43:28Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/39",
+   "body": "<!-- patchproof-unit: U-748bc96a9d -->\n**Update sssd-kcm and 7 related packages to 0:2.9.4-1.amzn2023.0.5 on patch group prod (amazon_linux_2023)**\n\n| | |\n|---|---|\n| Tier, score | **P2**, 62 / 100 |\n| Due | **2027-01-08** (P2 tier (14 days)) |\n| Why | public exploit + internet-facing + high criticality + CVSS 8.1 |\n| Target version | `0:2.9.4-1.amzn2023.0.5` |\n| Packages | `libsss_certmap`, `libsss_idmap`, `libsss_nss_idmap`, `libsss_sudo`, `sssd-client`, `sssd-common`, `sssd-kcm`, `sssd-nfs-idmap` |\n| Findings closed by this action | 25 (25 CVEs, 8 packages) |\n| Resources | pp-prod-al2023 |\n| Unit | `U-748bc96a9d` = prod x amazon_linux_2023 x sssd-kcm x fixable |\n\n### Top 20 of 25 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-104048 | MEDIUM | 8.1 | 0.0035 | 0.299 |  | 62 | P2 |\n| CVE-2026-92821 | HIGH | 8.1 | 0.0038 | 0.337 |  | 62 | P2 |\n| CVE-2026-104038 | MEDIUM | 5.9 | 0.0030 | 0.236 |  | 54 | P2 |\n| CVE-2026-104036 | MEDIUM | 5.8 | 0.0012 | 0.019 |  | 53 | P2 |\n| CVE-2026-104029 | LOW | 5.5 | 0.0015 | 0.045 |  | 52 | P2 |\n| CVE-2026-104031 | MEDIUM | 5.5 | 0.0013 | 0.027 |  | 52 | P2 |\n| CVE-2026-104032 | MEDIUM | 5.5 | 0.0013 | 0.027 |  | 52 | P2 |\n| CVE-2026-104033 | MEDIUM | 5.4 | 0.0022 | 0.132 |  | 52 | P2 |\n| CVE-2026-104035 | MEDIUM | 5.5 | 0.0015 | 0.046 |  | 52 | P2 |\n| CVE-2026-104037 | MEDIUM | 5.5 | 0.0015 | 0.046 |  | 52 | P2 |\n| CVE-2026-104039 | MEDIUM | 5.5 | 0.0016 | 0.053 |  | 52 | P2 |\n| CVE-2026-104042 | MEDIUM | 5.5 | 0.0017 | 0.060 |  | 52 | P2 |\n| CVE-2026-104043 | MEDIUM | 5.5 | 0.0015 | 0.046 |  | 52 | P2 |\n| CVE-2026-88252 | MEDIUM | 5.5 | 0.0016 | 0.053 |  | 52 | P2 |\n| CVE-2026-90462 | MEDIUM | 5.4 | 0.0021 | 0.119 |  | 52 | P2 |\n| CVE-2026-90995 | MEDIUM | 5.5 | 0.0017 | 0.060 |  | 52 | P2 |\n| CVE-2026-90996 | MEDIUM | 5.5 | 0.0016 | 0.056 |  | 52 | P2 |\n| CVE-2026-104034 | MEDIUM | 4.7 | 0.0022 | 0.126 |  | 49 | P3 |\n| CVE-2026-104045 | MEDIUM | 4.7 | 0.0015 | 0.041 |  | 49 | P3 |\n| CVE-2026-68743 | MEDIUM | 7.1 | 0.0013 | 0.024 |  | 48 | P3 |\n\n... and 5 more CVEs in the same unit.\n\nTarget version per package: `libsss_certmap` 0:2.9.4-1.amzn2023.0.5, `libsss_idmap` 0:2.9.4-1.amzn2023.0.5, `libsss_nss_idmap` 0:2.9.4-1.amzn2023.0.5, `libsss_sudo` 0:2.9.4-1.amzn2023.0.5, `sssd-client` 0:2.9.4-1.amzn2023.0.5, `sssd-common` 0:2.9.4-1.amzn2023.0.5, `sssd-kcm` 0:2.9.4-1.amzn2023.0.5, `sssd-nfs-idmap` 0:2.9.4-1.amzn2023.0.5\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2027-01-08",
+    "patch-group:prod",
+    "patchproof",
+    "tier:P2"
+   ],
+   "body_sha256": "711bd68c634ec9cbee2e32cd6413851302350aae826cfde8e4f8a88413796980"
+  },
+  {
+   "number": 40,
+   "title": "[P2] Rebuild image: util-linux on image-rebuild (debian_13)",
+   "state": "open",
+   "state_reason": "reopened",
+   "created_at": "2026-12-24T20:06:04Z",
+   "closed_at": null,
+   "updated_at": "2026-12-25T21:56:10Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/40",
+   "body": "<!-- patchproof-unit: U-a4c64d7c25 -->\n**Rebuild the image on a base with util-linux NotAvailable**\n\n| | |\n|---|---|\n| Tier, score | **P2**, 62 / 100 |\n| Due | **2027-01-08** (P2 tier (14 days)) |\n| Why | public exploit + internet-facing + high criticality + CVSS 7.9 + no fix available |\n| Target version | `NotAvailable` |\n| Packages | `util-linux` |\n| Findings closed by this action | 5 (5 CVEs, 1 packages) |\n| Resources | patchproof-app:078a25e999de |\n| Unit | `U-a4c64d7c25` = image-rebuild x debian_13 x util-linux x fixable |\n\n### Top 5 of 5 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-78408 | HIGH | 7.9 | 0.0024 | 0.154 |  | 62 | P2 |\n| CVE-2026-76642 | HIGH | 7.8 | 0.0022 | 0.124 |  | 61 | P2 |\n| CVE-2026-78410 | HIGH | 7.8 | 0.0020 | 0.097 |  | 51 | P2 |\n| CVE-2026-78409 | HIGH | 7 | 0.0023 | 0.146 |  | 48 | P2 |\n| CVE-2026-3184 | MEDIUM | 5.3 | 0.0052 | 0.460 |  | 41 | P2 |\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2027-01-08",
+    "lab-torn-down",
+    "patch-group:image-rebuild",
+    "patchproof",
+    "tier:P2"
+   ],
+   "body_sha256": "81408ae9baaedeae7f2e6b429055b0838b88fb11901a64b3c5f974c1010bc704"
+  },
+  {
+   "number": 41,
+   "title": "[P2] Patch libxml2 on prod (rhel_9)",
+   "state": "closed",
+   "state_reason": "completed",
+   "created_at": "2026-12-24T20:06:06Z",
+   "closed_at": "2026-12-25T17:43:30Z",
+   "updated_at": "2026-12-25T17:43:30Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/41",
+   "body": "<!-- patchproof-unit: U-b76af95976 -->\n**Update libxml2 to 0:2.9.13-18.el9_9.2 on patch group prod (rhel_9)**\n\n| | |\n|---|---|\n| Tier, score | **P2**, 62 / 100 |\n| Due | **2027-01-08** (P2 tier (14 days)) |\n| Why | public exploit + internal + high criticality + CVSS 9.8 |\n| Target version | `0:2.9.13-18.el9_9.2` |\n| Packages | `libxml2` |\n| Findings closed by this action | 16 (16 CVEs, 1 packages) |\n| Resources | pp-prod-rhel9 |\n| Unit | `U-b76af95976` = prod x rhel_9 x libxml2 x fixable |\n\n### Top 16 of 16 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-6653 | MEDIUM | 9.8 | 0.0035 | 0.303 |  | 62 | P2 |\n| CVE-2024-34459 | MEDIUM | 7.5 | 0.0180 | 0.798 |  | 61 | P2 |\n| CVE-2026-86143 | MEDIUM | 7.3 | 0.0021 | 0.110 |  | 52 | P2 |\n| CVE-2026-74860 | HIGH | 8.5 | 0.0066 | 0.533 |  | 47 | P3 |\n| CVE-2026-86140 | HIGH | 8 | 0.0016 | 0.048 |  | 45 | P3 |\n| CVE-2026-11979 | MEDIUM | 7.8 | 0.0015 | 0.040 |  | 44 | P3 |\n| CVE-2026-86138 | MEDIUM | 7.8 | 0.0013 | 0.028 |  | 44 | P3 |\n| CVE-2026-86142 | MEDIUM | 7.8 | 0.0016 | 0.048 |  | 44 | P3 |\n| CVE-2026-86144 | MEDIUM | 7.8 | 0.0019 | 0.082 |  | 44 | P3 |\n| CVE-2025-9714 | MEDIUM | 6.2 | 0.0019 | 0.085 |  | 38 | P3 |\n| CVE-2026-137067 | MEDIUM | 5.8 | 0.0027 | 0.200 |  | 36 | P3 |\n| CVE-2026-137068 | MEDIUM | 5.8 | 0.0039 | 0.351 |  | 36 | P3 |\n| CVE-2026-137072 | MEDIUM | 5.8 | 0.0027 | 0.200 |  | 36 | P3 |\n| CVE-2026-137073 | MEDIUM | 5.8 | 0.0027 | 0.200 |  | 36 | P3 |\n| CVE-2026-137075 | LOW | 3.6 | 0.0026 | 0.182 |  | 27 | P4 |\n| CVE-2025-6170 | LOW | 2.5 | 0.0034 | 0.287 |  | 23 | P4 |\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2027-01-08",
+    "patch-group:prod",
+    "patchproof",
+    "tier:P2"
+   ],
+   "body_sha256": "142a76446c77631c8a67a3f015ed668e73b3c96234861a771ec05f875ddb4d84"
+  },
+  {
+   "number": 42,
+   "title": "[P2] Patch git on canary (ubuntu_24_04)",
+   "state": "closed",
+   "state_reason": "not_planned",
+   "created_at": "2026-12-24T20:06:07Z",
+   "closed_at": "2026-12-25T17:43:33Z",
+   "updated_at": "2026-12-25T17:43:33Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/42",
+   "body": "<!-- patchproof-unit: U-0ffd199cd1 -->\n**Update git to 1:2.43.0-1ubuntu7.6~surge2 (pending) on patch group canary (ubuntu_24_04)**\n\n| | |\n|---|---|\n| Tier, score | **P2**, 61 / 100 |\n| Due | **2027-01-08** (BOD 26-04 row 7 (14 days)) |\n| Why | public exploit + internet-facing + medium criticality + CVSS 8.8 |\n| Target version | `1:2.43.0-1ubuntu7.6~surge2 (pending)` |\n| Packages | `git` |\n| Findings closed by this action | 7 (7 CVEs, 1 packages) |\n| Resources | pp-canary-ubuntu24 |\n| Unit | `U-0ffd199cd1` = canary x ubuntu_24_04 x git x fixable |\n\n### Top 7 of 7 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2024-52005 | HIGH | 8.8 | 0.0054 | 0.470 |  | 61 | P2 |\n| CVE-2026-111760 | HIGH | 8 | 0.0066 | 0.534 |  | 58 | P2 |\n| CVE-2026-105437 | HIGH | 7.5 | 0.0051 | 0.451 |  | 56 | P2 |\n| CVE-2026-113408 | LOW | 3.3 | 0.0028 | 0.219 |  | 39 | P3 |\n| CVE-2026-114467 | LOW | 3.3 | 0.0026 | 0.191 |  | 39 | P3 |\n| CVE-2026-114466 | MEDIUM | 4.4 | 0.0025 | 0.177 |  | 34 | P3 |\n| CVE-2026-114469 | MEDIUM | 4.4 | 0.0028 | 0.218 |  | 34 | P3 |\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2027-01-08",
+    "patch-group:canary",
+    "patchproof",
+    "tier:P2"
+   ],
+   "body_sha256": "ba86e36026b96f41d547c73b223edc1f09655801bc2e33b79d7d2a7955225c0c"
+  },
+  {
+   "number": 43,
+   "title": "[P2] Patch openssh on prod (rhel_9)",
+   "state": "closed",
+   "state_reason": "completed",
+   "created_at": "2026-12-24T20:06:09Z",
+   "closed_at": "2026-12-25T17:43:35Z",
+   "updated_at": "2026-12-25T17:43:35Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/43",
+   "body": "<!-- patchproof-unit: U-2361c6253d -->\n**Update openssh and 2 related packages to 0:9.9p1-17.el9_9 on patch group prod (rhel_9)**\n\n| | |\n|---|---|\n| Tier, score | **P2**, 61 / 100 |\n| Due | **2027-01-08** (P2 tier (14 days)) |\n| Why | public exploit + internal + high criticality + CVSS 9.4 |\n| Target version | `0:9.9p1-17.el9_9` |\n| Packages | `openssh`, `openssh-clients`, `openssh-server` |\n| Findings closed by this action | 27 (27 CVEs, 3 packages) |\n| Resources | pp-prod-rhel9 |\n| Unit | `U-2361c6253d` = prod x rhel_9 x openssh x fixable |\n\n### Top 20 of 27 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-60002 | HIGH | 9.4 | 0.0045 | 0.406 |  | 61 | P2 |\n| CVE-2026-3497 | HIGH | 8.2 | 0.0234 | 0.846 |  | 54 | P2 |\n| CVE-2026-55653 | MEDIUM | 6.5 | 0.0054 | 0.471 |  | 49 | P3 |\n| CVE-2026-35385 | HIGH | 8.1 | 0.0064 | 0.526 |  | 45 | P3 |\n| CVE-2026-35386 | LOW | 8.1 | 0.0035 | 0.309 |  | 45 | P3 |\n| CVE-2026-35414 | MEDIUM | 8.1 | 0.0023 | 0.142 |  | 45 | P3 |\n| CVE-2025-61984 | MEDIUM | 5.3 | 0.0048 | 0.432 |  | 44 | P3 |\n| CVE-2026-106583 | HIGH | 7.8 | 0.0015 | 0.042 |  | 44 | P3 |\n| CVE-2026-106553 | MEDIUM | 7.5 | 0.0014 | 0.031 |  | 43 | P3 |\n| CVE-2026-59999 | HIGH | 7.5 | 0.0016 | 0.050 |  | 43 | P3 |\n| CVE-2026-60000 | MEDIUM | 7.5 | 0.0062 | 0.513 |  | 43 | P3 |\n| CVE-2026-106552 | MEDIUM | 6.5 | 0.0036 | 0.313 |  | 39 | P3 |\n| CVE-2026-106585 | MEDIUM | 6.5 | 0.0019 | 0.086 |  | 39 | P3 |\n| CVE-2026-35387 | LOW | 6.5 | 0.0027 | 0.204 |  | 39 | P3 |\n| CVE-2026-59998 | MEDIUM | 6.5 | 0.0018 | 0.075 |  | 39 | P3 |\n| CVE-2026-60001 | MEDIUM | 6.5 | 0.0029 | 0.228 |  | 39 | P3 |\n| CVE-2026-55654 | LOW | 3.7 | 0.0051 | 0.449 |  | 38 | P3 |\n| CVE-2026-55655 | MEDIUM | 6.1 | 0.0012 | 0.021 |  | 37 | P3 |\n| CVE-2026-59995 | MEDIUM | 5.4 | 0.0023 | 0.144 |  | 35 | P3 |\n| CVE-2026-59996 | MEDIUM | 5.4 | 0.0023 | 0.144 |  | 35 | P3 |\n\n... and 7 more CVEs in the same unit.\n\nTarget version per package: `openssh` 0:9.9p1-17.el9_9, `openssh-clients` 0:9.9p1-17.el9_9, `openssh-server` 0:9.9p1-17.el9_9\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2027-01-08",
+    "patch-group:prod",
+    "patchproof",
+    "tier:P2"
+   ],
+   "body_sha256": "1e53cfaea757c3a708c748b84e6f7abbea4015fb5636741acb1b1ba377e9b14d"
+  },
+  {
+   "number": 44,
+   "title": "[P2] Patch dbus on canary (ubuntu_24_04)",
+   "state": "closed",
+   "state_reason": "completed",
+   "created_at": "2026-12-24T20:06:10Z",
+   "closed_at": "2026-12-25T17:43:38Z",
+   "updated_at": "2026-12-25T17:43:38Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/44",
+   "body": "<!-- patchproof-unit: U-3de0bf8c6b -->\n**Update dbus and 1 related package to 0:1.14.10-4ubuntu4.2 on patch group canary (ubuntu_24_04)**\n\n| | |\n|---|---|\n| Tier, score | **P2**, 61 / 100 |\n| Due | **2027-01-08** (BOD 26-04 row 7 (14 days)) |\n| Why | public exploit + internet-facing + medium criticality + CVSS 8.8 |\n| Target version | `0:1.14.10-4ubuntu4.2` |\n| Packages | `dbus`, `libdbus-1-3` |\n| Findings closed by this action | 5 (5 CVEs, 2 packages) |\n| Resources | pp-canary-ubuntu24 |\n| Unit | `U-3de0bf8c6b` = canary x ubuntu_24_04 x dbus x fixable |\n\n### Top 5 of 5 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-143951 | HIGH | 8.8 | 0.0026 | 0.183 |  | 61 | P2 |\n| CVE-2026-120749 | MEDIUM | 6.2 | 0.0021 | 0.119 |  | 41 | P3 |\n| CVE-2026-128886 | MEDIUM | 6.2 | 0.0021 | 0.107 |  | 41 | P3 |\n| CVE-2026-128987 | MEDIUM | 6.2 | 0.0018 | 0.070 |  | 41 | P3 |\n| CVE-2026-143952 | MEDIUM | 5.5 | 0.0019 | 0.083 |  | 38 | P3 |\n\nTarget version per package: `dbus` 0:1.14.10-4ubuntu4.2, `libdbus-1-3` 0:1.14.10-4ubuntu4.2\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2027-01-08",
+    "patch-group:canary",
+    "patchproof",
+    "tier:P2"
+   ],
+   "body_sha256": "631bcb24e10434786d5dd9e5f32a24fffd7e0903f18cfb48a85c22c395a68c21"
+  },
+  {
+   "number": 45,
+   "title": "[P2] Patch expat on prod (rhel_9)",
+   "state": "closed",
+   "state_reason": "completed",
+   "created_at": "2026-12-24T20:06:12Z",
+   "closed_at": "2026-12-25T17:43:40Z",
+   "updated_at": "2026-12-25T17:43:40Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/45",
+   "body": "<!-- patchproof-unit: U-40d12b6662 -->\n**Update expat to 0:2.5.0-9.el9_9.11 on patch group prod (rhel_9)**\n\n| | |\n|---|---|\n| Tier, score | **P2**, 61 / 100 |\n| Due | **2027-01-08** (P2 tier (14 days)) |\n| Why | EPSS 0.02 (p77) + public exploit + internal + high criticality + CVSS 7.5 |\n| Target version | `0:2.5.0-9.el9_9.11` |\n| Packages | `expat` |\n| Findings closed by this action | 14 (14 CVEs, 1 packages) |\n| Resources | pp-prod-rhel9 |\n| Unit | `U-40d12b6662` = prod x rhel_9 x expat x fixable |\n\n### Top 14 of 14 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2025-59375 | MEDIUM | 7.5 | 0.0164 | 0.778 |  | 61 | P2 |\n| CVE-2026-115506 | HIGH | 7.5 | 0.0047 | 0.425 |  | 53 | P2 |\n| CVE-2026-45186 | HIGH | 7.5 | 0.0050 | 0.443 |  | 53 | P2 |\n| CVE-2026-66046 | HIGH | 7.5 | 0.0099 | 0.645 |  | 53 | P2 |\n| CVE-2026-118370 | MEDIUM | 8.2 | 0.0050 | 0.443 |  | 46 | P3 |\n| CVE-2026-77214 | HIGH | 8.2 | 0.0043 | 0.394 |  | 46 | P3 |\n| CVE-2026-113351 | MEDIUM | 7.5 | 0.0049 | 0.440 |  | 43 | P3 |\n| CVE-2026-117610 | MEDIUM | 7.5 | 0.0055 | 0.478 |  | 43 | P3 |\n| CVE-2026-137992 | HIGH | 7.5 | 0.0079 | 0.583 |  | 43 | P3 |\n| CVE-2026-93990 | HIGH | 7.5 | 0.0041 | 0.374 |  | 43 | P3 |\n| CVE-2026-56132 | MEDIUM | 6.9 | 0.0016 | 0.050 |  | 41 | P3 |\n| CVE-2026-102633 | MEDIUM | 5.9 | 0.0050 | 0.448 |  | 37 | P3 |\n| CVE-2026-50219 | MEDIUM | 5.9 | 0.0019 | 0.085 |  | 37 | P3 |\n| CVE-2026-128241 | MEDIUM | 4.4 | 0.0015 | 0.038 |  | 31 | P3 |\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2027-01-08",
+    "patch-group:prod",
+    "patchproof",
+    "tier:P2"
+   ],
+   "body_sha256": "627670bc40f7a20f5a77b5d439ddd63fc299baf1c0fcf24bcf7784a5221d9c1e"
+  },
+  {
+   "number": 46,
+   "title": "Remediation backlog: 32 P2/P3 units without their own issue (tracking)",
+   "state": "open",
+   "state_reason": "reopened",
+   "created_at": "2026-12-24T20:06:14Z",
+   "closed_at": null,
+   "updated_at": "2026-12-25T21:56:09Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/46",
+   "body": "<!-- patchproof-tracking: backlog -->\nEvery P1 unit and the 20 highest-scoring P2 units have their own issue (14 now, at most 60). The other P2 and P3 units are listed here, most urgent first. A unit moves to its own issue when it becomes P1 or enters the top P2, and leaves this list when its findings close. P4 units are not ticketed.\n\n| Unit | Tier | Score | Due | Action | Findings | KEV |\n|---|---|---|---|---|---|---|\n| `U-a543f4c3eb` | P3 | 48 | 2027-01-24 | Rebuild the image on a base with shadow 1:4.17.5-0+deb13u1 | 2 |  |\n| `U-607d4b9ae8` | P3 | 46 | 2027-01-24 | Rebuild the image on a base with expat NotAvailable | 10 |  |\n| `U-4b7426a197` | P3 | 45 | 2027-01-24 | Rebuild the image on a base with openssl 0:3.5.10-1~deb13u1 | 13 |  |\n| `U-547262dc0c` | P3 | 43 | 2027-01-24 | Rebuild the image on a base with golang.org/x/text 0.41.0 | 1 |  |\n| `U-7ff4d8cd75` | P3 | 43 | 2027-01-24 | Rebuild the image on a base with golang.org/x/crypto 0.56.0 | 3 |  |\n| `U-c1fd5d9a66` | P3 | 43 | 2027-01-24 | Rebuild the image on a base with cyrus-sasl2 NotAvailable | 1 |  |\n| `U-e69ae6bbcd` | P3 | 43 | 2027-01-24 | Rebuild the image on a base with liberror-perl NotAvailable | 1 |  |\n| `U-7a78f3729e` | P3 | 47 | 2027-02-23 | Rebuild the image on a base with commons-lang:commons-lang NotAvailable | 1 |  |\n| `U-0b39680eed` | P3 | 42 | 2027-02-23 | Rebuild the image on a base with dpkg NotAvailable | 1 |  |\n| `U-1f907ec987` | P3 | 42 | 2027-02-23 | Update openssl to 0:3.0.13-0ubuntu3.19~surge1 (pending) on patch group canary (ubuntu_24_04) | 1 |  |\n| `U-70572b06ed` | P3 | 42 | 2027-02-23 | Update glib2.0 to 0:2.80.0-6ubuntu3.11~surge1 (pending) on patch group canary (ubuntu_24_04) | 2 |  |\n| `U-a4805aecbc` | P3 | 42 | 2027-02-23 | Update libtirpc to 0:1.3.4+ds-1.1ubuntu0.24.04.1~surge1 (pending) on patch group canary (ubuntu_24_04) | 2 |  |\n| `U-2974538f84` | P3 | 40 | 2027-02-23 | Update gnutls28 to 0:3.8.3-1.1ubuntu3.7~surge1 (pending) on patch group canary (ubuntu_24_04) | 2 |  |\n| `U-0ffd199cd1` | P3 | 39 | 2027-02-23 | Update git to 1:2.43.0-1ubuntu7.6~surge2 (pending) on patch group canary (ubuntu_24_04) | 4 |  |\n| `U-2eb8505642` | P3 | 39 | 2027-02-23 | Update sqlite3 to 0:3.45.1-1ubuntu2.13~surge1 (pending) on patch group canary (ubuntu_24_04) | 2 |  |\n| `U-87bfad0bb2` | P3 | 39 | 2027-02-23 | Update libyaml to 0:0.2.2-1ubuntu0.22.04.1~surge1 (pending) on patch group prod (ubuntu_22_04) | 1 |  |\n| `U-24a737a364` | P3 | 38 | 2027-02-23 | Update appstream to 0:1.0.2-1ubuntu0.24.04.1~surge1 (pending) on patch group canary (ubuntu_24_04) | 1 |  |\n| `U-c83653bcc8` | P3 | 38 | 2027-02-23 | Update ansible to 0:9.2.0+dfsg-0ubuntu5+esm1 on patch group canary (ubuntu_24_04) | 2 |  |\n| `U-71a476becf` | P3 | 37 | 2027-02-23 | Update python-xmltodict and 1 related package to 0:0.12.0-2ubuntu0.1~esm1 on patch group prod (ubuntu_22_04) | 1 |  |\n| `U-25a5ef4033` | P3 | 45 | 2027-03-25 | Rebuild the image on a base with pip 26.2.0 | 6 |  |\n| `U-88cb590c34` | P3 | 41 | 2027-03-25 | Rebuild the image on a base with python3.13 NotAvailable | 1 |  |\n| `U-48feb70016` | P3 | 37 | 2027-03-25 | Rebuild the image on a base with org.json:json 20260719 | 1 |  |\n| `U-b30c841840` | P3 | 37 | 2027-03-25 | Rebuild the image on a base with gnutls28 NotAvailable | 2 |  |\n| `U-4c986646f5` | P3 | 35 | 2027-03-25 | Update openssl to 0:3.0.2-0ubuntu1.32~surge1 (pending) on patch group prod (ubuntu_22_04) | 1 |  |\n| `U-864b6f6833` | P3 | 35 | 2027-03-25 | Rebuild the image on a base with dpkg NotAvailable | 1 |  |\n| `U-da1e876af3` | P3 | 35 | 2027-03-25 | Update glib2.0 to 0:2.72.4-0ubuntu2.12~surge1 (pending) on patch group prod (ubuntu_22_04) | 2 |  |\n| `U-e8cc1f1017` | P3 | 35 | 2027-03-25 | Update libtirpc to 0:1.3.2-2ubuntu0.2~surge1 (pending) on patch group prod (ubuntu_22_04) | 2 |  |\n| `U-87e2b223af` | P3 | 33 | 2027-03-25 | Update gnutls28 to 0:3.7.3-4ubuntu1.10~surge1 (pending) on patch group prod (ubuntu_22_04) | 1 |  |\n| `U-8b1df40beb` | P3 | 32 | 2027-03-25 | Rebuild the image on a base with setuptools NotAvailable | 1 |  |\n| `U-b94786f3fc` | P3 | 32 | 2027-03-25 | Update git to 1:2.34.1-1ubuntu1.21~surge1 (pending) on patch group prod (ubuntu_22_04) | 3 |  |\n| `U-4b0b9eb51a` | P3 | 31 | 2027-03-25 | Update appstream to 0:0.15.2-2ubuntu0.22.04.1~surge1 (pending) on patch group prod (ubuntu_22_04) | 1 |  |\n| `U-eb61b59e96` | P3 | 32 | 2027-06-23 | Update sqlite3 to 0:3.37.2-2ubuntu0.11~surge1 (pending) on patch group prod (ubuntu_22_04) | 2 |  |\n\n---\nKept up to date by the `tickets` workflow ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Do not edit the first line.",
+   "labels": [
+    "lab-torn-down",
+    "patchproof",
+    "tracking"
+   ],
+   "body_sha256": "ec0ef8a6cd1af6c3d21d7f2711b887963feb5f73cd925a134f22c99cef687378"
+  },
+  {
+   "number": 47,
+   "title": "[P2] Rebuild image: glibc on image-rebuild (debian_13)",
+   "state": "closed",
+   "state_reason": "completed",
+   "created_at": "2026-12-24T20:07:22Z",
+   "closed_at": "2026-12-25T20:37:43Z",
+   "updated_at": "2026-12-25T20:37:43Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/47",
+   "body": "<!-- patchproof-unit: U-c64cb7f3db -->\n**Rebuild the image on a base with glibc 0:2.41-12+deb13u6**\n\n| | |\n|---|---|\n| Tier, score | **P2**, 61 / 100 |\n| Due | **2027-01-08** (BOD 26-04 row 6 (14 days)) |\n| Why | public exploit + internet-facing + high criticality + CVSS 7.8 |\n| Target version | `0:2.41-12+deb13u6` |\n| Packages | `glibc` |\n| Findings closed by this action | 22 (22 CVEs, 1 packages) |\n| Resources | patchproof-app:788ccd21ca8a |\n| Unit | `U-c64cb7f3db` = image-rebuild x debian_13 x glibc x fixable |\n\n### Top 20 of 22 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-136270 | HIGH | 7.8 | 0.0024 | 0.155 |  | 61 | P2 |\n| CVE-2026-19499 | HIGH | 7.7 | 0.0030 | 0.237 |  | 51 | P2 |\n| CVE-2026-5435 | HIGH | 7.3 | 0.0028 | 0.212 |  | 49 | P2 |\n| CVE-2026-84243 | HIGH | 7 | 0.0029 | 0.221 |  | 48 | P2 |\n| CVE-2026-6238 | MEDIUM | 6.5 | 0.0040 | 0.360 |  | 46 | P2 |\n| CVE-2026-6791 | MEDIUM | 6.6 | 0.0022 | 0.129 |  | 46 | P3 |\n| CVE-2026-86805 | MEDIUM | 6.3 | 0.0009 | 0.005 |  | 45 | P2 |\n| CVE-2026-121757 | MEDIUM | 5.9 | 0.0040 | 0.358 |  | 44 | P3 |\n| CVE-2026-121758 | MEDIUM | 5.9 | 0.0042 | 0.383 |  | 44 | P3 |\n| CVE-2026-124024 | MEDIUM | 5.9 | 0.0044 | 0.397 |  | 44 | P3 |\n| CVE-2026-77117 | MEDIUM | 5.9 | 0.0036 | 0.313 |  | 44 | P3 |\n| CVE-2026-80489 | MEDIUM | 5.9 | 0.0034 | 0.298 |  | 44 | P3 |\n| CVE-2026-19542 | MEDIUM | 5.6 | 0.0023 | 0.137 |  | 42 | P3 |\n| CVE-2026-8674 | MEDIUM | 5.3 | 0.0032 | 0.260 |  | 41 | P3 |\n| CVE-2026-18374 | MEDIUM | 4.9 | 0.0014 | 0.036 |  | 40 | P3 |\n| CVE-2026-115819 | MEDIUM | 4.8 | 0.0029 | 0.223 |  | 39 | P3 |\n| CVE-2026-89092 | MEDIUM | 4.2 | 0.0024 | 0.150 |  | 37 | P3 |\n| CVE-2026-100290 | LOW | 3.7 | 0.0038 | 0.344 |  | 35 | P3 |\n| CVE-2026-126765 | LOW | 3.7 | 0.0043 | 0.394 |  | 35 | P3 |\n| CVE-2026-97399 | LOW | 3.7 | 0.0028 | 0.217 |  | 35 | P3 |\n\n... and 2 more CVEs in the same unit.\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2027-01-08",
+    "patch-group:image-rebuild",
+    "patchproof",
+    "tier:P2"
+   ],
+   "body_sha256": "4e69702f8621d5ce310e258df600e1cc4c3f084dc008a04f3b46025f5ebd788c"
+  },
+  {
+   "number": 48,
+   "title": "[P2] Rebuild image: zlib on image-rebuild (debian_13)",
+   "state": "closed",
+   "state_reason": "completed",
+   "created_at": "2026-12-25T17:41:38Z",
+   "closed_at": "2026-12-25T20:37:45Z",
+   "updated_at": "2026-12-25T20:37:45Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/48",
+   "body": "<!-- patchproof-unit: U-f99071e3dd -->\n**Rebuild the image on a base with zlib 1:1.3.dfsg+really1.3.1-1+deb13u1**\n\n| | |\n|---|---|\n| Tier, score | **P2**, 60 / 100 |\n| Due | **2027-01-08** (P2 tier (14 days)) |\n| Why | public exploit + internet-facing + high criticality + CVSS 7.4 |\n| Target version | `1:1.3.dfsg+really1.3.1-1+deb13u1` |\n| Packages | `zlib` |\n| Findings closed by this action | 2 (2 CVEs, 1 packages) |\n| Resources | patchproof-app:788ccd21ca8a |\n| Unit | `U-f99071e3dd` = image-rebuild x debian_13 x zlib x fixable |\n\n### Top 2 of 2 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-85091 | HIGH | 7.4 | 0.0053 | 0.465 |  | 60 | P2 |\n| CVE-2026-27171 | MEDIUM | 5.5 | 0.0024 | 0.163 |  | 52 | P2 |\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2027-01-08",
+    "patch-group:image-rebuild",
+    "patchproof",
+    "tier:P2"
+   ],
+   "body_sha256": "cc8efdd07709d72d00907a8d526dfa6b1453c01fb4a12b53ddb1d49715df920d"
+  },
+  {
+   "number": 49,
+   "title": "[P2] Rebuild image: apt on image-rebuild (debian_13)",
+   "state": "closed",
+   "state_reason": "completed",
+   "created_at": "2026-12-25T17:41:40Z",
+   "closed_at": "2026-12-25T20:37:47Z",
+   "updated_at": "2026-12-25T20:37:47Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/49",
+   "body": "<!-- patchproof-unit: U-6ac48c4155 -->\n**Rebuild the image on a base with apt 0:3.0.4**\n\n| | |\n|---|---|\n| Tier, score | **P2**, 59 / 100 |\n| Due | **2027-01-08** (BOD 26-04 row 7 (14 days)) |\n| Why | EPSS 0.01 (p69) + internet-facing + high criticality + CVSS 7.7 |\n| Target version | `0:3.0.4` |\n| Packages | `apt` |\n| Findings closed by this action | 1 (1 CVEs, 1 packages) |\n| Resources | patchproof-app:788ccd21ca8a |\n| Unit | `U-6ac48c4155` = image-rebuild x debian_13 x apt x fixable |\n\n### Top 1 of 1 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-109518 | HIGH | 7.7 | 0.0117 | 0.693 |  | 59 | P2 |\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2027-01-08",
+    "patch-group:image-rebuild",
+    "patchproof",
+    "tier:P2"
+   ],
+   "body_sha256": "44f3401c55b850d92d4da750b68fbddd3dd7de5b02b233c7025bcb01754720cd"
+  },
+  {
+   "number": 50,
+   "title": "[P2] Rebuild image: org.springframework.security:spring-security-web on image-rebuild-jenkins (debian_13)",
+   "state": "open",
+   "state_reason": null,
+   "created_at": "2026-12-25T17:41:41Z",
+   "closed_at": null,
+   "updated_at": "2026-12-25T21:56:08Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/50",
+   "body": "<!-- patchproof-unit: U-2a7e4adefb -->\n**Rebuild the image on a base with org.springframework.security:spring-security-web 7.1.3**\n\n| | |\n|---|---|\n| Tier, score | **P2**, 57 / 100 |\n| Due | **2027-01-08** (P2 tier (14 days)) |\n| Why | EPSS 0.01 (p72) + public exploit + internal + high criticality + CVSS 6.6 |\n| Target version | `7.1.3` |\n| Packages | `org.springframework.security:spring-security-web` |\n| Findings closed by this action | 1 (1 CVEs, 1 packages) |\n| Resources | patchproof-jenkins:2.580.3-788ccd21ca8a |\n| Unit | `U-2a7e4adefb` = image-rebuild-jenkins x debian_13 x org.springframework.security:spring-security-web x fixable |\n\n### Top 1 of 1 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-59273 | MEDIUM | 6.6 | 0.0134 | 0.730 |  | 57 | P2 |\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2027-01-08",
+    "lab-torn-down",
+    "patch-group:image-rebuild-jenkins",
+    "patchproof",
+    "tier:P2"
+   ],
+   "body_sha256": "660a45d61ed780a92f02988950fc264ac2c0372da30f47394c7b60de6793f7fc"
+  },
+  {
+   "number": 51,
+   "title": "[P2] Rebuild image: git on image-rebuild-jenkins (debian_13)",
+   "state": "open",
+   "state_reason": null,
+   "created_at": "2026-12-25T17:41:43Z",
+   "closed_at": null,
+   "updated_at": "2026-12-25T21:56:06Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/51",
+   "body": "<!-- patchproof-unit: U-9423da8564 -->\n**Rebuild the image on a base with git NotAvailable**\n\n| | |\n|---|---|\n| Tier, score | **P2**, 55 / 100 |\n| Due | **2027-01-08** (P2 tier (14 days)) |\n| Why | public exploit + internal + high criticality + CVSS 8 + no fix available |\n| Target version | `NotAvailable` |\n| Packages | `git` |\n| Findings closed by this action | 6 (6 CVEs, 1 packages) |\n| Resources | patchproof-jenkins:2.580.3-788ccd21ca8a |\n| Unit | `U-9423da8564` = image-rebuild-jenkins x debian_13 x git x fixable |\n\n### Top 6 of 6 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-111760 | HIGH | 8 | 0.0066 | 0.534 |  | 55 | P2 |\n| CVE-2026-105437 | HIGH | 7.5 | 0.0051 | 0.451 |  | 53 | P2 |\n| CVE-2026-113408 | LOW | 3.3 | 0.0028 | 0.219 |  | 36 | P3 |\n| CVE-2026-114467 | LOW | 3.3 | 0.0026 | 0.191 |  | 36 | P3 |\n| CVE-2026-114466 | MEDIUM | 4.4 | 0.0025 | 0.177 |  | 31 | P3 |\n| CVE-2026-114469 | MEDIUM | 4.4 | 0.0028 | 0.218 |  | 31 | P3 |\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2027-01-08",
+    "lab-torn-down",
+    "patch-group:image-rebuild-jenkins",
+    "patchproof",
+    "tier:P2"
+   ],
+   "body_sha256": "500174975be4d20e2f1034f41ceb59b19ddeaa4cd063d59aeb6478bffa438212"
+  },
+  {
+   "number": 52,
+   "title": "[P2] Rebuild image: util-linux on image-rebuild-jenkins (debian_13)",
+   "state": "open",
+   "state_reason": null,
+   "created_at": "2026-12-25T17:41:44Z",
+   "closed_at": null,
+   "updated_at": "2026-12-25T21:56:05Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/52",
+   "body": "<!-- patchproof-unit: U-9a99f48ba6 -->\n**Rebuild the image on a base with util-linux NotAvailable**\n\n| | |\n|---|---|\n| Tier, score | **P2**, 55 / 100 |\n| Due | **2027-01-08** (P2 tier (14 days)) |\n| Why | public exploit + internal + high criticality + CVSS 7.9 + no fix available |\n| Target version | `NotAvailable` |\n| Packages | `util-linux` |\n| Findings closed by this action | 5 (5 CVEs, 1 packages) |\n| Resources | patchproof-jenkins:2.580.3-788ccd21ca8a |\n| Unit | `U-9a99f48ba6` = image-rebuild-jenkins x debian_13 x util-linux x fixable |\n\n### Top 5 of 5 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-78408 | HIGH | 7.9 | 0.0024 | 0.154 |  | 55 | P2 |\n| CVE-2026-76642 | HIGH | 7.8 | 0.0022 | 0.124 |  | 54 | P2 |\n| CVE-2026-78410 | HIGH | 7.8 | 0.0020 | 0.097 |  | 44 | P3 |\n| CVE-2026-78409 | HIGH | 7 | 0.0023 | 0.146 |  | 41 | P3 |\n| CVE-2026-3184 | MEDIUM | 5.3 | 0.0052 | 0.460 |  | 34 | P3 |\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2027-01-08",
+    "lab-torn-down",
+    "patch-group:image-rebuild-jenkins",
+    "patchproof",
+    "tier:P2"
+   ],
+   "body_sha256": "093d094bb378f9ac0c63274033781deef19799e677d009ec02d8fa38d9bc93f4"
+  },
+  {
+   "number": 53,
+   "title": "[P2] Rebuild image: shadow on image-rebuild (debian_13)",
+   "state": "closed",
+   "state_reason": "completed",
+   "created_at": "2026-12-25T17:41:46Z",
+   "closed_at": "2026-12-25T20:37:49Z",
+   "updated_at": "2026-12-25T20:37:49Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/53",
+   "body": "<!-- patchproof-unit: U-d2f133c9a3 -->\n**Rebuild the image on a base with shadow 1:4.17.5-0+deb13u1**\n\n| | |\n|---|---|\n| Tier, score | **P2**, 55 / 100 |\n| Due | **2027-01-08** (BOD 26-04 row 7 (14 days)) |\n| Why | internet-facing + high criticality + CVSS 8.8 + no exploitation signal |\n| Target version | `1:4.17.5-0+deb13u1` |\n| Packages | `shadow` |\n| Findings closed by this action | 2 (2 CVEs, 1 packages) |\n| Resources | patchproof-app:788ccd21ca8a |\n| Unit | `U-d2f133c9a3` = image-rebuild x debian_13 x shadow x fixable |\n\n### Top 2 of 2 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-150246 | HIGH | 8.8 | 0.0049 | 0.437 |  | 55 | P2 |\n| CVE-2026-135901 | MEDIUM | 4.4 | 0.0030 | 0.244 |  | 38 | P3 |\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2027-01-08",
+    "patch-group:image-rebuild",
+    "patchproof",
+    "tier:P2"
+   ],
+   "body_sha256": "5b77547e1c8b9fe41d1aa5e068970c81b8bf7bb6ea2cdeea5f352d7e1d01fedc"
+  },
+  {
+   "number": 54,
+   "title": "[P2] Rebuild image: glibc on image-rebuild-jenkins (debian_13)",
+   "state": "open",
+   "state_reason": null,
+   "created_at": "2026-12-25T17:41:48Z",
+   "closed_at": null,
+   "updated_at": "2026-12-25T21:56:03Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/54",
+   "body": "<!-- patchproof-unit: U-7af0182383 -->\n**Rebuild the image on a base with glibc 0:2.41-12+deb13u6**\n\n| | |\n|---|---|\n| Tier, score | **P2**, 54 / 100 |\n| Due | **2027-01-08** (P2 tier (14 days)) |\n| Why | public exploit + internal + high criticality + CVSS 7.8 |\n| Target version | `0:2.41-12+deb13u6` |\n| Packages | `glibc` |\n| Findings closed by this action | 22 (22 CVEs, 1 packages) |\n| Resources | patchproof-jenkins:2.580.3-788ccd21ca8a |\n| Unit | `U-7af0182383` = image-rebuild-jenkins x debian_13 x glibc x fixable |\n\n### Top 20 of 22 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-136270 | HIGH | 7.8 | 0.0024 | 0.155 |  | 54 | P2 |\n| CVE-2026-19499 | HIGH | 7.7 | 0.0030 | 0.237 |  | 44 | P3 |\n| CVE-2026-5435 | HIGH | 7.3 | 0.0028 | 0.212 |  | 42 | P3 |\n| CVE-2026-84243 | HIGH | 7 | 0.0029 | 0.221 |  | 41 | P3 |\n| CVE-2026-6238 | MEDIUM | 6.5 | 0.0040 | 0.360 |  | 39 | P3 |\n| CVE-2026-6791 | MEDIUM | 6.6 | 0.0022 | 0.129 |  | 39 | P3 |\n| CVE-2026-86805 | MEDIUM | 6.3 | 0.0009 | 0.005 |  | 38 | P3 |\n| CVE-2026-121757 | MEDIUM | 5.9 | 0.0040 | 0.358 |  | 37 | P3 |\n| CVE-2026-121758 | MEDIUM | 5.9 | 0.0042 | 0.383 |  | 37 | P3 |\n| CVE-2026-124024 | MEDIUM | 5.9 | 0.0044 | 0.397 |  | 37 | P3 |\n| CVE-2026-77117 | MEDIUM | 5.9 | 0.0036 | 0.313 |  | 37 | P3 |\n| CVE-2026-80489 | MEDIUM | 5.9 | 0.0034 | 0.298 |  | 37 | P3 |\n| CVE-2026-19542 | MEDIUM | 5.6 | 0.0023 | 0.137 |  | 35 | P3 |\n| CVE-2026-8674 | MEDIUM | 5.3 | 0.0032 | 0.260 |  | 34 | P3 |\n| CVE-2026-18374 | MEDIUM | 4.9 | 0.0014 | 0.036 |  | 33 | P3 |\n| CVE-2026-115819 | MEDIUM | 4.8 | 0.0029 | 0.223 |  | 32 | P3 |\n| CVE-2026-89092 | MEDIUM | 4.2 | 0.0024 | 0.150 |  | 30 | P3 |\n| CVE-2026-100290 | LOW | 3.7 | 0.0038 | 0.344 |  | 28 | P4 |\n| CVE-2026-126765 | LOW | 3.7 | 0.0043 | 0.394 |  | 28 | P4 |\n| CVE-2026-97399 | LOW | 3.7 | 0.0028 | 0.217 |  | 28 | P4 |\n\n... and 2 more CVEs in the same unit.\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2027-01-08",
+    "lab-torn-down",
+    "patch-group:image-rebuild-jenkins",
+    "patchproof",
+    "tier:P2"
+   ],
+   "body_sha256": "c54758024831a51a5f35ece4be5915d71942f92b3f375c99a7ab10520a0b6e2f"
+  },
+  {
+   "number": 55,
+   "title": "[P2] Rebuild image: zlib on image-rebuild-jenkins (debian_13)",
+   "state": "open",
+   "state_reason": null,
+   "created_at": "2026-12-25T17:41:49Z",
+   "closed_at": null,
+   "updated_at": "2026-12-25T21:56:02Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/55",
+   "body": "<!-- patchproof-unit: U-2aadd8be2c -->\n**Rebuild the image on a base with zlib 1:1.3.dfsg+really1.3.1-1+deb13u1**\n\n| | |\n|---|---|\n| Tier, score | **P2**, 53 / 100 |\n| Due | **2027-01-08** (P2 tier (14 days)) |\n| Why | public exploit + internal + high criticality + CVSS 7.4 |\n| Target version | `1:1.3.dfsg+really1.3.1-1+deb13u1` |\n| Packages | `zlib` |\n| Findings closed by this action | 2 (2 CVEs, 1 packages) |\n| Resources | patchproof-jenkins:2.580.3-788ccd21ca8a |\n| Unit | `U-2aadd8be2c` = image-rebuild-jenkins x debian_13 x zlib x fixable |\n\n### Top 2 of 2 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-85091 | HIGH | 7.4 | 0.0053 | 0.465 |  | 53 | P2 |\n| CVE-2026-27171 | MEDIUM | 5.5 | 0.0024 | 0.163 |  | 45 | P3 |\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2027-01-08",
+    "lab-torn-down",
+    "patch-group:image-rebuild-jenkins",
+    "patchproof",
+    "tier:P2"
+   ],
+   "body_sha256": "25f994859853971c8d08199a0c1747c3fec6cbe007252c4ad9423b64d7634013"
+  },
+  {
+   "number": 56,
+   "title": "[P2] Rebuild image: github.com/klauspost/compress on image-rebuild-jenkins (debian_13)",
+   "state": "open",
+   "state_reason": null,
+   "created_at": "2026-12-25T17:41:51Z",
+   "closed_at": null,
+   "updated_at": "2026-12-25T21:56:01Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/56",
+   "body": "<!-- patchproof-unit: U-49cb44b66d -->\n**Rebuild the image on a base with github.com/klauspost/compress 1.20.2**\n\n| | |\n|---|---|\n| Tier, score | **P2**, 53 / 100 |\n| Due | **2027-01-08** (P2 tier (14 days)) |\n| Why | public exploit + internal + high criticality + CVSS 7.5 |\n| Target version | `1.20.2` |\n| Packages | `github.com/klauspost/compress` |\n| Findings closed by this action | 1 (1 CVEs, 1 packages) |\n| Resources | patchproof-jenkins:2.580.3-788ccd21ca8a |\n| Unit | `U-49cb44b66d` = image-rebuild-jenkins x debian_13 x github.com/klauspost/compress x fixable |\n\n### Top 1 of 1 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-116591 | HIGH | 7.5 | 0.0057 | 0.490 |  | 53 | P2 |\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2027-01-08",
+    "lab-torn-down",
+    "patch-group:image-rebuild-jenkins",
+    "patchproof",
+    "tier:P2"
+   ],
+   "body_sha256": "16f9696fb770f6436e3674b3835ff1f12f42851d8c77a3c1e990f83abded6462"
+  },
+  {
+   "number": 57,
+   "title": "[P2] Rebuild image: openssl on image-rebuild (debian_13)",
+   "state": "closed",
+   "state_reason": "completed",
+   "created_at": "2026-12-25T17:41:53Z",
+   "closed_at": "2026-12-25T20:37:52Z",
+   "updated_at": "2026-12-25T20:37:52Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/57",
+   "body": "<!-- patchproof-unit: U-c55e2415a4 -->\n**Rebuild the image on a base with openssl 0:3.5.10-1~deb13u1**\n\n| | |\n|---|---|\n| Tier, score | **P2**, 53 / 100 |\n| Due | **2027-01-08** (BOD 26-04 row 6 (14 days)) |\n| Why | internet-facing + high criticality + CVSS 8.2 + no exploitation signal |\n| Target version | `0:3.5.10-1~deb13u1` |\n| Packages | `openssl` |\n| Findings closed by this action | 26 (26 CVEs, 1 packages) |\n| Resources | patchproof-app:788ccd21ca8a |\n| Unit | `U-c55e2415a4` = image-rebuild x debian_13 x openssl x fixable |\n\n### Top 20 of 26 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-84782 | HIGH | 8.2 | 0.0089 | 0.614 |  | 53 | P2 |\n| CVE-2026-95691 | HIGH | 8.1 | 0.0029 | 0.227 |  | 52 | P2 |\n| CVE-2026-107493 | HIGH | 7.7 | 0.0015 | 0.042 |  | 51 | P2 |\n| CVE-2026-107494 | HIGH | 7.5 | 0.0050 | 0.444 |  | 50 | P2 |\n| CVE-2026-107496 | HIGH | 7.5 | 0.0040 | 0.360 |  | 50 | P2 |\n| CVE-2026-121482 | HIGH | 7.5 | 0.0032 | 0.265 |  | 50 | P2 |\n| CVE-2026-124709 | HIGH | 7.5 | 0.0052 | 0.456 |  | 50 | P2 |\n| CVE-2026-54873 | HIGH | 7.5 | 0.0071 | 0.554 |  | 50 | P2 |\n| CVE-2026-72897 | HIGH | 7.5 | 0.0040 | 0.357 |  | 50 | P2 |\n| CVE-2026-84784 | HIGH | 7.5 | 0.0062 | 0.514 |  | 50 | P2 |\n| CVE-2026-84786 | HIGH | 7.5 | 0.0032 | 0.265 |  | 50 | P2 |\n| CVE-2026-88823 | HIGH | 7.5 | 0.0034 | 0.291 |  | 50 | P2 |\n| CVE-2026-95692 | HIGH | 7.5 | 0.0045 | 0.407 |  | 50 | P2 |\n| CVE-2026-75806 | MEDIUM | 5.3 | 0.0120 | 0.699 |  | 49 | P2 |\n| CVE-2026-120666 | MEDIUM | 6.5 | 0.0041 | 0.373 |  | 46 | P3 |\n| CVE-2026-84785 | MEDIUM | 6.5 | 0.0072 | 0.558 |  | 46 | P3 |\n| CVE-2026-88822 | MEDIUM | 6.5 | 0.0031 | 0.247 |  | 46 | P3 |\n| CVE-2026-35189 | MEDIUM | 5.3 | 0.0038 | 0.336 |  | 41 | P2 |\n| CVE-2026-35190 | MEDIUM | 5.3 | 0.0025 | 0.176 |  | 41 | P2 |\n| CVE-2026-42772 | MEDIUM | 5.3 | 0.0049 | 0.436 |  | 41 | P2 |\n\n... and 6 more CVEs in the same unit.\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2027-01-08",
+    "patch-group:image-rebuild",
+    "patchproof",
+    "tier:P2"
+   ],
+   "body_sha256": "cf797cbdc3772929cebd662f0f8be1ec5b2b45a0a4aa4fee243fb611a6cb8721"
+  },
+  {
+   "number": 58,
+   "title": "[P2] Rebuild image: perl on image-rebuild-jenkins (debian_13)",
+   "state": "open",
+   "state_reason": null,
+   "created_at": "2026-12-25T17:41:54Z",
+   "closed_at": null,
+   "updated_at": "2026-12-25T21:56:00Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/58",
+   "body": "<!-- patchproof-unit: U-4e44b585b1 -->\n**Rebuild the image on a base with perl NotAvailable**\n\n| | |\n|---|---|\n| Tier, score | **P2**, 52 / 100 |\n| Due | **2027-01-08** (P2 tier (14 days)) |\n| Why | internal + high criticality + CVSS 9.8 + no exploitation signal + no fix available |\n| Target version | `NotAvailable` |\n| Packages | `perl` |\n| Findings closed by this action | 7 (7 CVEs, 1 packages) |\n| Resources | patchproof-jenkins:2.580.3-788ccd21ca8a |\n| Unit | `U-4e44b585b1` = image-rebuild-jenkins x debian_13 x perl x fixable |\n\n### Top 7 of 7 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-151128 | CRITICAL | 9.8 | 0.0075 | 0.568 |  | 52 | P2 |\n| CVE-2026-148636 | HIGH | 7.5 | 0.0110 | 0.676 |  | 51 | P2 |\n| CVE-2026-151129 | CRITICAL | 9.1 | 0.0082 | 0.591 |  | 49 | P3 |\n| CVE-2026-139842 | MEDIUM | 6.2 | 0.0023 | 0.140 |  | 38 | P3 |\n| CVE-2026-139841 | MEDIUM | 5.5 | 0.0016 | 0.052 |  | 35 | P3 |\n| CVE-2026-139843 | MEDIUM | 5.5 | 0.0020 | 0.102 |  | 35 | P3 |\n| CVE-2026-139845 | MEDIUM | 5.5 | 0.0016 | 0.047 |  | 35 | P3 |\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2027-01-08",
+    "lab-torn-down",
+    "patch-group:image-rebuild-jenkins",
+    "patchproof",
+    "tier:P2"
+   ],
+   "body_sha256": "0cc3572ffae8e0e582c1cfb207ddaf014ae6ec2c1ef2d92ab7386f008cf76973"
+  },
+  {
+   "number": 59,
+   "title": "[P2] Rebuild image: golang.org/x/net on image-rebuild-jenkins (debian_13)",
+   "state": "open",
+   "state_reason": null,
+   "created_at": "2026-12-25T17:41:56Z",
+   "closed_at": null,
+   "updated_at": "2026-12-25T21:55:58Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/59",
+   "body": "<!-- patchproof-unit: U-42e58a5e26 -->\n**Rebuild the image on a base with golang.org/x/net 0.64.0**\n\n| | |\n|---|---|\n| Tier, score | **P2**, 51 / 100 |\n| Due | **2027-01-08** (P2 tier (14 days)) |\n| Why | EPSS 0.01 (p71) + internal + high criticality + CVSS 7.5 |\n| Target version | `0.64.0` |\n| Packages | `golang.org/x/net` |\n| Findings closed by this action | 9 (9 CVEs, 1 packages) |\n| Resources | patchproof-jenkins:2.580.3-788ccd21ca8a |\n| Unit | `U-42e58a5e26` = image-rebuild-jenkins x debian_13 x golang.org/x/net x fixable |\n\n### Top 9 of 9 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-97044 | HIGH | 7.5 | 0.0125 | 0.712 |  | 51 | P2 |\n| CVE-2026-97047 | HIGH | 7.5 | 0.0125 | 0.712 |  | 51 | P2 |\n| CVE-2026-78663 | CRITICAL | 9.1 | 0.0083 | 0.594 |  | 49 | P3 |\n| CVE-2026-78659 | HIGH | 7.5 | 0.0085 | 0.602 |  | 43 | P3 |\n| CVE-2026-78660 | HIGH | 7.5 | 0.0052 | 0.459 |  | 43 | P3 |\n| CVE-2026-78661 | HIGH | 7.5 | 0.0048 | 0.431 |  | 43 | P3 |\n| CVE-2026-78669 | HIGH | 7.5 | 0.0082 | 0.591 |  | 43 | P3 |\n| CVE-2026-97032 | HIGH | 7.5 | 0.0065 | 0.530 |  | 43 | P3 |\n| CVE-2026-97045 | MEDIUM | 6.1 | 0.0031 | 0.253 |  | 37 | P3 |\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2027-01-08",
+    "lab-torn-down",
+    "patch-group:image-rebuild-jenkins",
+    "patchproof",
+    "tier:P2"
+   ],
+   "body_sha256": "9029731f8e9ed6318a9bebcae18c6c1d5e43387c8778bb2898aa529cd8b8ea9a"
+  },
+  {
+   "number": 60,
+   "title": "[P2] Rebuild image: go/stdlib on image-rebuild-jenkins (debian_13)",
+   "state": "open",
+   "state_reason": null,
+   "created_at": "2026-12-25T17:41:57Z",
+   "closed_at": null,
+   "updated_at": "2026-12-25T21:55:57Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/60",
+   "body": "<!-- patchproof-unit: U-b6cd7c0b64 -->\n**Rebuild the image on a base with go/stdlib 1.27.5**\n\n| | |\n|---|---|\n| Tier, score | **P2**, 51 / 100 |\n| Due | **2027-01-08** (P2 tier (14 days)) |\n| Why | EPSS 0.01 (p71) + internal + high criticality + CVSS 7.5 |\n| Target version | `1.27.5` |\n| Packages | `go/stdlib` |\n| Findings closed by this action | 7 (7 CVEs, 1 packages) |\n| Resources | patchproof-jenkins:2.580.3-788ccd21ca8a |\n| Unit | `U-b6cd7c0b64` = image-rebuild-jenkins x debian_13 x go/stdlib x fixable |\n\n### Top 7 of 7 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-97044 | HIGH | 7.5 | 0.0125 | 0.712 |  | 51 | P2 |\n| CVE-2026-97047 | HIGH | 7.5 | 0.0125 | 0.712 |  | 51 | P2 |\n| CVE-2026-97048 | HIGH | 7.5 | 0.0114 | 0.685 |  | 51 | P2 |\n| CVE-2026-97050 | HIGH | 7.5 | 0.0114 | 0.685 |  | 51 | P2 |\n| CVE-2026-97049 | MEDIUM | 5.9 | 0.0097 | 0.637 |  | 37 | P3 |\n| CVE-2026-97054 | MEDIUM | 5.9 | 0.0048 | 0.429 |  | 37 | P3 |\n| CVE-2026-97053 | LOW | 3.7 | 0.0070 | 0.552 |  | 28 | P4 |\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2027-01-08",
+    "lab-torn-down",
+    "patch-group:image-rebuild-jenkins",
+    "patchproof",
+    "tier:P2"
+   ],
+   "body_sha256": "656b6cb01a658bfcacd369d8a6fac33fadac54192073a2a69003c14daa14651e"
+  },
+  {
+   "number": 61,
+   "title": "[P2] Rebuild image: pcre2 on image-rebuild (debian_13)",
+   "state": "closed",
+   "state_reason": "completed",
+   "created_at": "2026-12-25T17:41:59Z",
+   "closed_at": "2026-12-25T20:37:54Z",
+   "updated_at": "2026-12-25T20:37:54Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/61",
+   "body": "<!-- patchproof-unit: U-69b69a1eee -->\n**Rebuild the image on a base with pcre2 0:10.46-1~deb13u3**\n\n| | |\n|---|---|\n| Tier, score | **P2**, 50 / 100 |\n| Due | **2027-01-08** (P2 tier (14 days)) |\n| Why | internet-facing + high criticality + CVSS 7.6 + no exploitation signal |\n| Target version | `0:10.46-1~deb13u3` |\n| Packages | `pcre2` |\n| Findings closed by this action | 1 (1 CVEs, 1 packages) |\n| Resources | patchproof-app:788ccd21ca8a |\n| Unit | `U-69b69a1eee` = image-rebuild x debian_13 x pcre2 x fixable |\n\n### Top 1 of 1 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-103111 | HIGH | 7.6 | 0.0027 | 0.198 |  | 50 | P2 |\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2027-01-08",
+    "patch-group:image-rebuild",
+    "patchproof",
+    "tier:P2"
+   ],
+   "body_sha256": "5fbcdd6359e825e522f4e2f864e0d587bb352ea76f2437d8e1ad0a4fd6f50752"
+  },
+  {
+   "number": 62,
+   "title": "[P2] Patch libyaml on canary (ubuntu_24_04)",
+   "state": "open",
+   "state_reason": null,
+   "created_at": "2026-12-25T17:42:00Z",
+   "closed_at": null,
+   "updated_at": "2026-12-25T21:55:55Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/62",
+   "body": "<!-- patchproof-unit: U-9f8054a83f -->\n**Update libyaml to 0:0.2.5-1ubuntu0.24.04.1~surge1 (pending) on patch group canary (ubuntu_24_04)**\n\n| | |\n|---|---|\n| Tier, score | **P2**, 46 / 100 |\n| Due | **2027-01-08** (BOD 26-04 row 6 (14 days)) |\n| Why | internet-facing + medium criticality + CVSS 7.5 + no exploitation signal + no fix available |\n| Target version | `0:0.2.5-1ubuntu0.24.04.1~surge1 (pending)` |\n| Packages | `libyaml` |\n| Findings closed by this action | 1 (1 CVEs, 1 packages) |\n| Resources | pp-canary-ubuntu24 |\n| Unit | `U-9f8054a83f` = canary x ubuntu_24_04 x libyaml x fixable |\n\n### Top 1 of 1 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-44842 | MEDIUM | 7.5 |  |  |  | 46 | P2 |\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2027-01-08",
+    "lab-torn-down",
+    "patch-group:canary",
+    "patchproof",
+    "tier:P2"
+   ],
+   "body_sha256": "0e1835bd40e8af1a46d73d9f66a78faa137318440b714aefcf01170fd01cf186"
+  },
+  {
+   "number": 63,
+   "title": "[P2] Rebuild image: sqlite3 on image-rebuild (debian_13)",
+   "state": "open",
+   "state_reason": null,
+   "created_at": "2026-12-25T20:37:37Z",
+   "closed_at": null,
+   "updated_at": "2026-12-25T21:55:54Z",
+   "html_url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/63",
+   "body": "<!-- patchproof-unit: U-601e27e817 -->\n**Rebuild the image on a base with sqlite3 NotAvailable**\n\n| | |\n|---|---|\n| Tier, score | **P2**, 51 / 100 |\n| Due | **2027-01-08** (BOD 26-04 row 7 (14 days)) |\n| Why | internet-facing + high criticality + CVSS 7.8 + no exploitation signal + no fix available |\n| Target version | `NotAvailable` |\n| Packages | `sqlite3` |\n| Findings closed by this action | 19 (19 CVEs, 1 packages) |\n| Resources | patchproof-app:078a25e999de |\n| Unit | `U-601e27e817` = image-rebuild x debian_13 x sqlite3 x fixable |\n\n### Top 19 of 19 CVEs by risk score\n\n| CVE | Severity | CVSS | EPSS | Percentile | KEV | Score | Tier |\n|---|---|---|---|---|---|---|---|\n| CVE-2026-159452 | HIGH | 7.8 |  |  |  | 51 | P2 |\n| CVE-2026-159450 | MEDIUM | 6.1 |  |  |  | 44 | P3 |\n| CVE-2026-159456 | MEDIUM | 6.1 |  |  |  | 44 | P3 |\n| CVE-2026-159457 | MEDIUM | 6.1 |  |  |  | 44 | P3 |\n| CVE-2026-159458 | MEDIUM | 6.1 |  |  |  | 44 | P3 |\n| CVE-2026-159459 | MEDIUM | 6.1 |  |  |  | 44 | P3 |\n| CVE-2026-159445 | MEDIUM | 5.5 |  |  |  | 42 | P3 |\n| CVE-2026-159447 | MEDIUM | 5.5 |  |  |  | 42 | P3 |\n| CVE-2026-159448 | MEDIUM | 5.5 |  |  |  | 42 | P3 |\n| CVE-2026-159449 | MEDIUM | 5.5 |  |  |  | 42 | P3 |\n| CVE-2026-159451 | MEDIUM | 5.5 |  |  |  | 42 | P3 |\n| CVE-2026-159454 | MEDIUM | 5.5 |  |  |  | 42 | P3 |\n| CVE-2026-159460 | MEDIUM | 5.5 |  |  |  | 42 | P3 |\n| CVE-2026-159502 | MEDIUM | 5.5 |  |  |  | 42 | P3 |\n| CVE-2026-159504 | MEDIUM | 5.5 |  |  |  | 42 | P3 |\n| CVE-2026-159503 | MEDIUM | 5.3 |  |  |  | 41 | P3 |\n| CVE-2026-159453 | MEDIUM | 4.7 |  |  |  | 39 | P3 |\n| CVE-2026-159446 | MEDIUM | 4.4 |  |  |  | 38 | P3 |\n| CVE-2026-159455 | MEDIUM | 4.4 |  |  |  | 38 | P3 |\n\n---\nOpened and kept up to date by the `tickets` workflow from the PatchProof findings table ([scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md) 2026-12-24.1). Closed automatically when the unit has no open findings left. Do not edit the first line.",
+   "labels": [
+    "due:2027-01-08",
+    "lab-torn-down",
+    "patch-group:image-rebuild",
+    "patchproof",
+    "tier:P2"
+   ],
+   "body_sha256": "89f2accc80808caa1d6b3a457fe097944a23e38c921137879780bbc4bb1d1b7a"
+  }
+ ]
+}

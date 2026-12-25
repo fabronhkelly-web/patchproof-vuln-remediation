@@ -1,0 +1,52 @@
+{
+ "at": "2026-12-25T15:34:00Z",
+ "inspector": {
+  "i-0491d1f013bb492bb": {
+   "all": 0,
+   "critical": 0,
+   "high": 0,
+   "medium": 0
+  },
+  "i-0e9680f6d42723223": {
+   "all": 0,
+   "critical": 0,
+   "high": 0,
+   "medium": 0
+  },
+  "i-038ebe028a5f436d7": {
+   "all": 408,
+   "medium": 22,
+   "high": 98,
+   "critical": 1,
+   "low": 3,
+   "informational": 0,
+   "untriaged": 284
+  }
+ },
+ "table": {
+  "i-0491d1f013bb492bb": {
+   "tiers": {},
+   "kev_findings": 0,
+   "kev_cves": []
+  },
+  "i-0e9680f6d42723223": {
+   "tiers": {},
+   "kev_findings": 0,
+   "kev_cves": []
+  },
+  "i-038ebe028a5f436d7": {
+   "tiers": {
+    "P3": 2554,
+    "P4": 2425,
+    "P2": 43,
+    "P1": 6
+   },
+   "kev_findings": 3,
+   "kev_cves": [
+    "CVE-2026-52910",
+    "CVE-2026-53266",
+    "CVE-2026-53362"
+   ]
+  }
+ }
+}

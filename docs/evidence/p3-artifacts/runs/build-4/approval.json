@@ -1,0 +1,10 @@
+{
+ "run": "build-4",
+ "approver": "admin",
+ "approved_at": "2026-12-25T05:40:40Z",
+ "plan_key": "runs/build-4/plan.json",
+ "plan_version_id": "6DY.Qyy6ZbHT44LM018JWkIRKxMI84UU",
+ "plan_sha256": "b2b114ad321220c2d24e7ec9020596113a7c79cb9ef91d9daf44233952d1e2de",
+ "jenkins_build_url": "http://localhost:8080/job/patchproof-remediation/4/",
+ "requested_at": "2026-12-25T05:36:53Z"
+}

@@ -1,0 +1,66 @@
+{
+ "instance": "i-036af5f8fe8e6a8eb",
+ "name": "pp-canary-al2023",
+ "started_at": "2026-12-25T04:11:18Z",
+ "steps": [
+  {
+   "step": "tooling",
+   "at": "2026-12-25T04:11:28Z",
+   "document": "AWS-RunShellScript",
+   "command_id": "a8f3bad3-d20e-4508-a7c4-6e8ad9f571f5",
+   "status": "Success",
+   "seconds": 10,
+   "evidence": {
+    "ansible": "ansible-playbook_[core_2.15.3]"
+   }
+  },
+  {
+   "step": "pkg-digest-before",
+   "at": "2026-12-25T04:11:38Z",
+   "document": "AWS-RunShellScript",
+   "command_id": "ea5e907e-f172-4dc1-9781-bdeb2218a7c9",
+   "status": "Success",
+   "seconds": 10,
+   "evidence": {
+    "pkg_sha256": "cd76f2930e28bf55e1c36c8add83e21857e925968fdd724c1d0ee22b4cfb1435",
+    "packages": "500",
+    "kernel": "6.1.186-228.374.amzn2023.x86_64",
+    "release": "2023.12.20260917-0.amzn2023"
+   }
+  },
+  {
+   "step": "prepatch-ami",
+   "at": "2026-12-25T04:14:50Z",
+   "status": "Success",
+   "image_id": "ami-0043b68fe1b33e4ac",
+   "seconds": 181
+  },
+  {
+   "step": "patch-scan",
+   "at": "2026-12-25T04:16:00Z",
+   "document": "AWS-RunPatchBaseline",
+   "command_id": "ed9dd72d-86b5-4e5b-839d-3975ffadce51",
+   "status": "Success",
+   "seconds": 70,
+   "evidence": {}
+  },
+  {
+   "step": "patch-install",
+   "at": "2026-12-25T05:16:01Z",
+   "document": "AWS-RunPatchBaseline",
+   "command_id": "7807418e-86cb-40f3-97ee-c3ea75b6f6bd",
+   "status": "TimedOut",
+   "seconds": 3601,
+   "evidence": {}
+  }
+ ],
+ "pre_pkg": {
+  "pkg_sha256": "cd76f2930e28bf55e1c36c8add83e21857e925968fdd724c1d0ee22b4cfb1435",
+  "packages": "500",
+  "kernel": "6.1.186-228.374.amzn2023.x86_64",
+  "release": "2023.12.20260917-0.amzn2023"
+ },
+ "prepatch_ami": "ami-0043b68fe1b33e4ac",
+ "patch_started_at": "2026-12-25T04:14:50Z",
+ "finished_at": "2026-12-25T05:16:01Z"
+}

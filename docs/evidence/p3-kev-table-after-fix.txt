@@ -1,0 +1,7 @@
+CVE             status  package          installed                fixed                      inspector_updated_at  ingested_at           closed_reason
+CVE-2026-53362  CLOSED  linux-aws-6.8    6.8.0-1063.66~22.04.1    0:6.8.0-1069.74~22.04.1    2026-12-25T08:37:08Z  2026-12-25T20:23:59Z  
+CVE-2026-53362  CLOSED  linux-image-aws  6.8.0-1063.66~22.04.1    0:6.8.0-1069.74~22.04.1    2026-12-25T08:37:08Z  2026-12-25T20:23:59Z  package no longer listed in the finding
+CVE-2026-53266  CLOSED  linux-aws-6.8    6.8.0-1063.66~22.04.1    0:6.8.0-1066.69~22.04.1    2026-12-25T08:37:10Z  2026-12-25T20:23:06Z  
+CVE-2026-53266  CLOSED  linux-image-aws  6.8.0-1063.66~22.04.1    0:6.8.0-1066.69~22.04.1    2026-12-25T08:37:10Z  2026-12-25T20:23:06Z  package no longer listed in the finding
+CVE-2026-52910  CLOSED  linux-aws-6.8    6.8.0-1063.66~22.04.1    0:6.8.0-1066.69~22.04.1    2026-12-25T08:37:14Z  2026-12-25T20:25:05Z  
+CVE-2026-52910  CLOSED  linux-image-aws  6.8.0-1063.66~22.04.1    0:6.8.0-1066.69~22.04.1    2026-12-25T08:37:14Z  2026-12-25T20:25:05Z  package no longer listed in the finding

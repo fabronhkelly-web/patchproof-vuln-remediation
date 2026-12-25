@@ -1,5 +1,6 @@
 # Code checks on every push and pull request: Python tests and lint, Terraform
-# fmt/validate, Checkov, shellcheck, actionlint, and (Phase 3) yamllint + ansible-lint.
+# fmt/validate, Checkov, shellcheck, actionlint, (Phase 3) yamllint + ansible-lint, and
+# (Phase 4) the OSCAL documents against the vendored NIST schemas and NIST's oscal-cli.
 # No AWS access: plans and applies run from the workstation (scripts/p*.sh) with SSO.
 name: ci
 
@@ -22,12 +23,25 @@ jobs:
           python-version: "3.13" # the Lambda runtime
       - name: Install pinned dev tools
         run: pip install -r requirements-dev.txt
+      - name: Install hash-pinned report tools (matplotlib, check-jsonschema)
+        run: pip install --require-hashes -r requirements-reports.txt
       - name: ruff check
         run: ruff check --output-format=github .
       - name: ruff format
         run: ruff format --check .
       - name: pytest
         run: pytest
+      - name: OSCAL documents against the vendored NIST OSCAL 1.2.3 JSON schemas
+        run: python scripts/oscal.py validate
+
+  oscal:
+    # NIST's OSCAL CLI (metaschema-framework/oscal-cli 3.2.0, SHA-256 checked) in a digest-pinned JRE:
+    # schema and Metaschema constraint validation of the 4 documents
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: oscal-cli validate
+        run: bash scripts/oscal-cli.sh
 
   terraform:
     runs-on: ubuntu-latest

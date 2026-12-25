@@ -1,0 +1,1331 @@
+{
+  "system-security-plan": {
+    "uuid": "00949042-754d-5539-9804-867bb60fc2fe",
+    "metadata": {
+      "title": "PatchProof SSP extract: vulnerability and flaw remediation controls",
+      "last-modified": "2026-12-25T23:32:02Z",
+      "version": "phase4-2026-12-25",
+      "oscal-version": "1.2.3",
+      "roles": [
+        {
+          "id": "system-owner",
+          "title": "System Owner"
+        },
+        {
+          "id": "assessor",
+          "title": "Assessor"
+        }
+      ],
+      "parties": [
+        {
+          "uuid": "2c5140cc-c7d8-5647-8583-ba763f3be073",
+          "type": "person",
+          "name": "PatchProof lab owner",
+          "remarks": "The owner of this lab project (an AWS lab account, us-east-1)."
+        },
+        {
+          "uuid": "bc50596b-f721-5bff-92c8-e7d36e86d050",
+          "type": "organization",
+          "name": "PatchProof (lab)",
+          "links": [
+            {
+              "href": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation",
+              "rel": "homepage"
+            }
+          ]
+        }
+      ],
+      "responsible-parties": [
+        {
+          "role-id": "system-owner",
+          "party-uuids": [
+            "2c5140cc-c7d8-5647-8583-ba763f3be073"
+          ]
+        }
+      ],
+      "remarks": "An SSP **extract** for the remediation controls (RA-5, RA-5(2), SI-2, SI-2(2), CM-3, CM-4, CM-6, CA-5, CA-7, SA-11), not a full SSP. Lab system. The evidence is from Phases 1-3 (2026-12-23 to 2026-12-25); the fleet was torn down after the after-build-#6 scan of 2026-12-25T20:35:49Z. This document is as of that scan."
+    },
+    "import-profile": {
+      "href": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_MODERATE-baseline_profile.json",
+      "remarks": "NIST SP 800-53 Rev. 5 Moderate baseline (only the controls above are described)."
+    },
+    "system-characteristics": {
+      "system-ids": [
+        {
+          "identifier-type": "https://ietf.org/rfc/rfc4122",
+          "id": "c9b93d6f-89c3-53f9-b40c-a068baaf0f37"
+        }
+      ],
+      "system-name": "PatchProof",
+      "system-name-short": "PatchProof",
+      "description": "Risk-based vulnerability remediation for a small AWS fleet and its container images, with continuous ATO evidence. Lab, AWS us-east-1, one availability zone.",
+      "props": [
+        {
+          "name": "region",
+          "value": "us-east-1",
+          "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+        },
+        {
+          "name": "environment",
+          "value": "lab",
+          "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+        }
+      ],
+      "security-sensitivity-level": "fips-199-moderate",
+      "system-information": {
+        "information-types": [
+          {
+            "uuid": "7cc67ccb-9790-5651-befe-fc398491e1f0",
+            "title": "Information security (vulnerability and patch data)",
+            "description": "Vulnerability findings, risk scores, change requests and approvals.",
+            "categorizations": [
+              {
+                "system": "https://doi.org/10.6028/NIST.SP.800-60v2r1",
+                "information-type-ids": [
+                  "C.3.5.8"
+                ]
+              }
+            ],
+            "confidentiality-impact": {
+              "base": "fips-199-moderate"
+            },
+            "integrity-impact": {
+              "base": "fips-199-moderate"
+            },
+            "availability-impact": {
+              "base": "fips-199-low"
+            }
+          }
+        ]
+      },
+      "security-impact-level": {
+        "security-objective-confidentiality": "fips-199-moderate",
+        "security-objective-integrity": "fips-199-moderate",
+        "security-objective-availability": "fips-199-low"
+      },
+      "status": {
+        "state": "disposition",
+        "remarks": "Lab system. The evidence is from Phases 1-3 (2026-12-23 to 2026-12-25); the fleet was torn down after the after-build-#6 scan of 2026-12-25T20:35:49Z. This document is as of that scan."
+      },
+      "authorization-boundary": {
+        "description": "The PatchProof resources in one AWS lab account (us-east-1): the EC2 fleet, its VPC, the ECR images, Inspector, the findings pipeline (EventBridge, Lambda, DynamoDB), SSM Patch Manager, the Jenkins host and the artifacts bucket; plus this GitHub repository's CI. Only the bootstrap stack (state bucket, KMS key, CI roles) outlives each phase."
+      }
+    },
+    "system-implementation": {
+      "users": [
+        {
+          "uuid": "992736e3-e346-5f21-bd78-1f0e99fbc2a6",
+          "title": "Lab owner (Jenkins admin, AWS SSO)",
+          "role-ids": [
+            "system-owner"
+          ],
+          "props": [
+            {
+              "name": "type",
+              "value": "internal"
+            },
+            {
+              "name": "privilege-level",
+              "value": "privileged"
+            }
+          ]
+        }
+      ],
+      "components": [
+        {
+          "uuid": "1a343132-ef10-5f7a-8c12-86f1ea8c361b",
+          "type": "this-system",
+          "title": "PatchProof lab system",
+          "description": "The PatchProof fleet, its images and the remediation tooling.",
+          "status": {
+            "state": "disposition",
+            "remarks": "Torn down at the end of Phase 3 (2026-12-25)."
+          },
+          "responsible-roles": [
+            {
+              "role-id": "system-owner"
+            }
+          ]
+        },
+        {
+          "uuid": "d18f66e8-0a3b-5f51-aeca-68d6b5c7d636",
+          "type": "service",
+          "title": "EC2 fleet (SSM-only)",
+          "description": "Six t3.small EC2 instances in one public subnet with no inbound rules, IMDSv2 required, encrypted EBS, managed only through AWS Systems Manager (no SSH).",
+          "status": {
+            "state": "disposition",
+            "remarks": "Torn down at the end of Phase 3 (2026-12-25)."
+          },
+          "responsible-roles": [
+            {
+              "role-id": "system-owner"
+            }
+          ]
+        },
+        {
+          "uuid": "3399e147-80e8-5dbb-a470-a2fc4372901b",
+          "type": "service",
+          "title": "AWS Systems Manager Patch Manager",
+          "description": "One custom patch baseline per OS family (security updates, 0-day delay), patch groups canary, prod and tools; run by the Jenkins pipeline (AWS-RunPatchBaseline), never by maintenance windows.",
+          "status": {
+            "state": "disposition",
+            "remarks": "Torn down at the end of Phase 3 (2026-12-25)."
+          },
+          "responsible-roles": [
+            {
+              "role-id": "system-owner"
+            }
+          ]
+        },
+        {
+          "uuid": "70de3b64-250e-51f6-8a35-7bcccbc0732e",
+          "type": "service",
+          "title": "Amazon Inspector",
+          "description": "EC2 agent-based scanning and ECR enhanced scanning; findings flow through EventBridge to a Lambda that normalizes them into DynamoDB.",
+          "status": {
+            "state": "disposition",
+            "remarks": "Torn down at the end of Phase 3 (2026-12-25)."
+          },
+          "responsible-roles": [
+            {
+              "role-id": "system-owner"
+            }
+          ]
+        },
+        {
+          "uuid": "302e321f-3c1d-5188-b7c9-f007e980f398",
+          "type": "software",
+          "title": "Jenkins remediation pipeline",
+          "description": "Jenkins 2.580.3 LTS in Docker on pp-tools-jenkins, configured as code (JCasC, pinned plugins), reached only by SSM port forwarding; instance role, no stored AWS keys. Pipeline: preflight, change request, approval gate, canary, prod, rescan.",
+          "status": {
+            "state": "disposition",
+            "remarks": "Torn down at the end of Phase 3 (2026-12-25)."
+          },
+          "responsible-roles": [
+            {
+              "role-id": "system-owner"
+            }
+          ]
+        },
+        {
+          "uuid": "544701a3-b497-5fc5-a73c-d325bb43a35b",
+          "type": "service",
+          "title": "GitHub Actions (CI)",
+          "description": "CI on every push: tests, ruff, Terraform validate, Checkov, shellcheck, actionlint, ansible-lint; image builds with Syft SBOMs and Grype; daily GitHub Issues sync; OIDC to AWS, no stored keys.",
+          "status": {
+            "state": "operational"
+          },
+          "responsible-roles": [
+            {
+              "role-id": "system-owner"
+            }
+          ]
+        }
+      ],
+      "inventory-items": [
+        {
+          "uuid": "50fd33e7-8cd4-5a8d-8601-e4c232992749",
+          "description": "pp-canary-al2023: EC2 instance, Amazon Linux 2023, patch group canary.",
+          "props": [
+            {
+              "name": "asset-id",
+              "value": "pp-canary-al2023"
+            },
+            {
+              "name": "virtual",
+              "value": "yes"
+            },
+            {
+              "name": "public",
+              "value": "no",
+              "remarks": "No inbound security group rules."
+            },
+            {
+              "name": "patch-group",
+              "value": "canary",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "criticality",
+              "value": "low",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "exposure",
+              "value": "internal",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+              "remarks": "The Exposure tag models the production role; no instance accepts inbound connections."
+            }
+          ],
+          "implemented-components": [
+            {
+              "component-uuid": "d18f66e8-0a3b-5f51-aeca-68d6b5c7d636"
+            }
+          ]
+        },
+        {
+          "uuid": "132dd279-8a51-5cde-b6f0-1b3ae9748728",
+          "description": "pp-canary-ubuntu24: EC2 instance, Ubuntu 24.04, patch group canary.",
+          "props": [
+            {
+              "name": "asset-id",
+              "value": "pp-canary-ubuntu24"
+            },
+            {
+              "name": "virtual",
+              "value": "yes"
+            },
+            {
+              "name": "public",
+              "value": "no",
+              "remarks": "No inbound security group rules."
+            },
+            {
+              "name": "patch-group",
+              "value": "canary",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "criticality",
+              "value": "medium",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "exposure",
+              "value": "internet",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+              "remarks": "The Exposure tag models the production role; no instance accepts inbound connections."
+            }
+          ],
+          "implemented-components": [
+            {
+              "component-uuid": "d18f66e8-0a3b-5f51-aeca-68d6b5c7d636"
+            }
+          ]
+        },
+        {
+          "uuid": "0652fe77-66eb-5200-b1d9-59bd8cb0d018",
+          "description": "pp-prod-al2023: EC2 instance, Amazon Linux 2023, patch group prod.",
+          "props": [
+            {
+              "name": "asset-id",
+              "value": "pp-prod-al2023"
+            },
+            {
+              "name": "virtual",
+              "value": "yes"
+            },
+            {
+              "name": "public",
+              "value": "no",
+              "remarks": "No inbound security group rules."
+            },
+            {
+              "name": "patch-group",
+              "value": "prod",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "criticality",
+              "value": "high",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "exposure",
+              "value": "internet",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+              "remarks": "The Exposure tag models the production role; no instance accepts inbound connections."
+            }
+          ],
+          "implemented-components": [
+            {
+              "component-uuid": "d18f66e8-0a3b-5f51-aeca-68d6b5c7d636"
+            }
+          ]
+        },
+        {
+          "uuid": "3bd910ee-8d0a-5a0e-bc15-ffb1b022e901",
+          "description": "pp-prod-rhel9: EC2 instance, Red Hat Enterprise Linux 9, patch group prod.",
+          "props": [
+            {
+              "name": "asset-id",
+              "value": "pp-prod-rhel9"
+            },
+            {
+              "name": "virtual",
+              "value": "yes"
+            },
+            {
+              "name": "public",
+              "value": "no",
+              "remarks": "No inbound security group rules."
+            },
+            {
+              "name": "patch-group",
+              "value": "prod",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "criticality",
+              "value": "high",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "exposure",
+              "value": "internal",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+              "remarks": "The Exposure tag models the production role; no instance accepts inbound connections."
+            }
+          ],
+          "implemented-components": [
+            {
+              "component-uuid": "d18f66e8-0a3b-5f51-aeca-68d6b5c7d636"
+            }
+          ]
+        },
+        {
+          "uuid": "fe35aeaf-bf7b-5aae-b6b6-5fe7b31b7693",
+          "description": "pp-prod-ubuntu22: EC2 instance, Ubuntu 22.04, patch group prod.",
+          "props": [
+            {
+              "name": "asset-id",
+              "value": "pp-prod-ubuntu22"
+            },
+            {
+              "name": "virtual",
+              "value": "yes"
+            },
+            {
+              "name": "public",
+              "value": "no",
+              "remarks": "No inbound security group rules."
+            },
+            {
+              "name": "patch-group",
+              "value": "prod",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "criticality",
+              "value": "medium",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "exposure",
+              "value": "internal",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+              "remarks": "The Exposure tag models the production role; no instance accepts inbound connections."
+            }
+          ],
+          "implemented-components": [
+            {
+              "component-uuid": "d18f66e8-0a3b-5f51-aeca-68d6b5c7d636"
+            }
+          ]
+        },
+        {
+          "uuid": "411d85ab-404b-57db-a07b-6698b63e3bd5",
+          "description": "pp-tools-jenkins: EC2 instance, Amazon Linux 2023 (Jenkins in Docker), patch group tools.",
+          "props": [
+            {
+              "name": "asset-id",
+              "value": "pp-tools-jenkins"
+            },
+            {
+              "name": "virtual",
+              "value": "yes"
+            },
+            {
+              "name": "public",
+              "value": "no",
+              "remarks": "No inbound security group rules."
+            },
+            {
+              "name": "patch-group",
+              "value": "tools",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "criticality",
+              "value": "high",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "exposure",
+              "value": "internal",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+              "remarks": "The Exposure tag models the production role; no instance accepts inbound connections."
+            }
+          ],
+          "implemented-components": [
+            {
+              "component-uuid": "d18f66e8-0a3b-5f51-aeca-68d6b5c7d636"
+            }
+          ]
+        },
+        {
+          "uuid": "ae4b2d58-60b0-5492-ae78-006af650625a",
+          "description": "patchproof-app:078a25e999de: container image in ECR, patch group image-rebuild.",
+          "props": [
+            {
+              "name": "asset-id",
+              "value": "patchproof-app:078a25e999de"
+            },
+            {
+              "name": "virtual",
+              "value": "yes"
+            },
+            {
+              "name": "patch-group",
+              "value": "image-rebuild",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "implemented-components": [
+            {
+              "component-uuid": "70de3b64-250e-51f6-8a35-7bcccbc0732e"
+            }
+          ]
+        },
+        {
+          "uuid": "20d79798-4e1f-50f4-9bd5-717c99e9e345",
+          "description": "patchproof-jenkins:2.580.3-788ccd21ca8a: container image in ECR, patch group image-rebuild-jenkins.",
+          "props": [
+            {
+              "name": "asset-id",
+              "value": "patchproof-jenkins:2.580.3-788ccd21ca8a"
+            },
+            {
+              "name": "virtual",
+              "value": "yes"
+            },
+            {
+              "name": "patch-group",
+              "value": "image-rebuild-jenkins",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "implemented-components": [
+            {
+              "component-uuid": "70de3b64-250e-51f6-8a35-7bcccbc0732e"
+            }
+          ]
+        }
+      ]
+    },
+    "control-implementation": {
+      "description": "How PatchProof implements the vulnerability-remediation controls; each requirement links its evidence.",
+      "implemented-requirements": [
+        {
+          "uuid": "17b46728-ac29-515b-899a-5b3c89127631",
+          "control-id": "ra-5",
+          "props": [
+            {
+              "name": "control-title",
+              "value": "Vulnerability Monitoring and Scanning",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "links": [
+            {
+              "href": "#3d592ee9-c1d1-5c4b-ba31-0fe26f41348c",
+              "rel": "reference",
+              "text": "p3-baseline.json"
+            },
+            {
+              "href": "#78229ecf-ca8d-5be3-9d8a-a221e7c0f88e",
+              "rel": "reference",
+              "text": "p3-after-run-followup.json"
+            }
+          ],
+          "by-components": [
+            {
+              "component-uuid": "70de3b64-250e-51f6-8a35-7bcccbc0732e",
+              "uuid": "86b3a9a2-8b3d-51fb-8095-259bc6c32322",
+              "description": "Amazon Inspector scans every fleet instance (agent-based) and every image in ECR (enhanced scanning) continuously; CI also scans each image with Grype from a Syft SBOM. Findings are normalized into one DynamoDB table and reconciled against Inspector (0 differences after the issue 42 fix). Before Phase 3: 15,369 open findings; after build #6: 344.",
+              "implementation-status": {
+                "state": "implemented"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "4b31bece-ed73-58de-aba1-d84f60ce517a",
+          "control-id": "ra-5.2",
+          "props": [
+            {
+              "name": "control-title",
+              "value": "Update Vulnerabilities to Be Scanned",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "links": [
+            {
+              "href": "#4ef13277-b939-5066-80e0-d6451a26d290",
+              "rel": "reference",
+              "text": "p2-kev.json"
+            }
+          ],
+          "by-components": [
+            {
+              "component-uuid": "70de3b64-250e-51f6-8a35-7bcccbc0732e",
+              "uuid": "99b0c10a-9012-520d-992e-c98361d01f1e",
+              "description": "Inspector's vulnerability data is updated by AWS. PatchProof fetches the CISA KEV catalog and FIRST EPSS every day and rescores every open finding; data older than 48 h (KEV) or 72 h (EPSS) is flagged stale, and scoring refuses to run with no KEV copy.",
+              "implementation-status": {
+                "state": "implemented"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "124a869b-bc97-5138-ae37-a90fdaf55bf4",
+          "control-id": "si-2",
+          "props": [
+            {
+              "name": "control-title",
+              "value": "Flaw Remediation",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "links": [
+            {
+              "href": "#b47fb98c-ced3-5b0e-9369-261cfd41b949",
+              "rel": "reference",
+              "text": "p3-compare-run-followup.json"
+            },
+            {
+              "href": "#a0330248-1fb1-531e-a6a4-c27491d53f72",
+              "rel": "reference",
+              "text": "sla.json"
+            }
+          ],
+          "by-components": [
+            {
+              "component-uuid": "3399e147-80e8-5dbb-a470-a2fc4372901b",
+              "uuid": "0d593f19-2247-56b0-b45f-9955150e9dd1",
+              "description": "A written, tested scoring rule (2026-12-24.1) gives every finding a tier and a due date; findings are grouped into remediation units, one per fixing action. SSM Patch Manager and Ansible (AWS-ApplyAnsiblePlaybooks) apply the fixes through the Jenkins pipeline, canary first. 393 units closed in Phase 3 (MTTR mean 6.26 h); 47 remain open, each with a POA&M item.",
+              "implementation-status": {
+                "state": "implemented"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "f913c580-5f6e-5f32-8cce-68b3905d4280",
+          "control-id": "si-2.2",
+          "props": [
+            {
+              "name": "control-title",
+              "value": "Automated Flaw Remediation Status",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "links": [
+            {
+              "href": "#d41af000-8de4-5d9d-9288-575fc7015066",
+              "rel": "reference",
+              "text": "p4-github-issues.json"
+            },
+            {
+              "href": "#a0330248-1fb1-531e-a6a4-c27491d53f72",
+              "rel": "reference",
+              "text": "sla.json"
+            }
+          ],
+          "by-components": [
+            {
+              "component-uuid": "544701a3-b497-5fc5-a73c-d325bb43a35b",
+              "uuid": "5f22af12-f434-577c-a80c-1100c7463738",
+              "description": "The units file and the GitHub Issues sync (daily, and after each run) show every unit's status automatically: an issue per P1 and top-20 P2 unit, a tracking issue for the rest, closed by itself when Inspector closes the unit's last finding. The SLA report and CloudWatch dashboard show open, overdue, MTTR and % within SLA on two clocks.",
+              "implementation-status": {
+                "state": "implemented"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "3dc0c188-332d-5c2c-9f30-dcdb11032410",
+          "control-id": "cm-3",
+          "props": [
+            {
+              "name": "control-title",
+              "value": "Configuration Change Control",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "links": [
+            {
+              "href": "#362b320f-e053-57e3-be83-cda69f1459e8",
+              "rel": "reference",
+              "text": "p3-artifacts/runs/build-3/approval.json"
+            },
+            {
+              "href": "#4460d457-467d-5500-b0d4-cdf5aa305560",
+              "rel": "reference",
+              "text": "p3-artifacts/runs/build-4/approval.json"
+            },
+            {
+              "href": "#344caed8-8870-501b-af5a-a21daa02e139",
+              "rel": "reference",
+              "text": "p3-artifacts/runs/build-5/approval.json"
+            },
+            {
+              "href": "#8b36d41c-4a77-585d-b8a7-a9eda5e21c64",
+              "rel": "reference",
+              "text": "p3-artifacts/runs/build-6/approval.json"
+            }
+          ],
+          "by-components": [
+            {
+              "component-uuid": "302e321f-3c1d-5188-b7c9-f007e980f398",
+              "uuid": "1a43c1c3-c5be-5273-8b0e-bffc03b94d74",
+              "description": "Every remediation run writes a change request (plan.json) to a versioned S3 bucket. The Jenkins approval gate (admin only) re-reads that plan by its S3 version ID and checks its SHA-256 before anything changes; the approver, time and SHA are saved as approval.json. Builds #3-#6 were approved this way.",
+              "implementation-status": {
+                "state": "implemented"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "1295b741-c35e-5720-9f8e-57b49b469424",
+          "control-id": "cm-4",
+          "props": [
+            {
+              "name": "control-title",
+              "value": "Impact Analyses",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "links": [
+            {
+              "href": "#139001a3-350f-5666-a674-3b9c0b089fbd",
+              "rel": "reference",
+              "text": "p3-artifacts/runs/build-4/rollback.json"
+            },
+            {
+              "href": "#9e789b62-8dce-5dcc-8965-98ab4ca9e4b3",
+              "rel": "reference",
+              "text": "p3-artifacts/runs/build-4/halt.json"
+            }
+          ],
+          "by-components": [
+            {
+              "component-uuid": "302e321f-3c1d-5188-b7c9-f007e980f398",
+              "uuid": "8c612149-0b66-5f4d-823a-8533883339ca",
+              "description": "Each change goes to the canary group first, one instance at a time, with a pre-patch AMI, health checks and a bake before prod. Drill build #4 applied a bad change on the canary: the health check failed, the pipeline halted (prod not executed) and rolled the canary back from its pre-patch AMI in 51 s; the other 4 targets were unchanged.",
+              "implementation-status": {
+                "state": "implemented"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "5d8d610c-04ff-5d24-87d1-ea5495448ae7",
+          "control-id": "cm-6",
+          "props": [
+            {
+              "name": "control-title",
+              "value": "Configuration Settings",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "links": [
+            {
+              "href": "#413598e1-336a-5524-9c9f-2460c9616f34",
+              "rel": "reference",
+              "text": "p3-teardown.txt"
+            }
+          ],
+          "by-components": [
+            {
+              "component-uuid": "d18f66e8-0a3b-5f51-aeca-68d6b5c7d636",
+              "uuid": "002db30a-6f40-59d3-b730-d70882f276a1",
+              "description": "Terraform sets IMDSv2 required, no inbound security group rules, encrypted EBS and SSM-only management on every instance (Checkov green in CI). fix_beyond_patch.yml (Ansible) applies the configuration fixes Patch Manager cannot.",
+              "implementation-status": {
+                "state": "implemented"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "fb1c4e0c-c898-5faa-8980-054f3c855e3e",
+          "control-id": "ca-5",
+          "props": [
+            {
+              "name": "control-title",
+              "value": "Plan of Action and Milestones",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "links": [
+            {
+              "href": "#69f82624-5ea0-59ff-9866-40c629783545",
+              "rel": "reference",
+              "text": "poam-items.json"
+            }
+          ],
+          "by-components": [
+            {
+              "component-uuid": "1a343132-ef10-5f7a-8c12-86f1ea8c361b",
+              "uuid": "3d39479c-bddb-549b-89fa-1cdc5bb7b209",
+              "description": "The POA&M (docs/poam.md, poam.csv, oscal/poam.json) is generated from the evidence: every open unit is an item with a written reason (vendor dependency, operational requirement or risk accepted), a due date and milestones. 29 items as of the after-build-#6 scan.",
+              "implementation-status": {
+                "state": "implemented"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "2963331a-751e-5000-a870-008e0f920220",
+          "control-id": "ca-7",
+          "props": [
+            {
+              "name": "control-title",
+              "value": "Continuous Monitoring",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "links": [
+            {
+              "href": "#a0330248-1fb1-531e-a6a4-c27491d53f72",
+              "rel": "reference",
+              "text": "sla.json"
+            }
+          ],
+          "by-components": [
+            {
+              "component-uuid": "1a343132-ef10-5f7a-8c12-86f1ea8c361b",
+              "uuid": "360ea762-c01e-5d36-944b-1e123283c7bf",
+              "description": "Event-driven ingestion of every Inspector finding change, daily threat-intelligence refresh and rescoring, daily GitHub Issues sync, and the SLA metrics (published to CloudWatch in Phase 4).",
+              "implementation-status": {
+                "state": "implemented"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "d24efe24-320b-5659-b334-729cabc03f2d",
+          "control-id": "sa-11",
+          "props": [
+            {
+              "name": "control-title",
+              "value": "Developer Testing and Evaluation",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "links": [
+            {
+              "href": "#6feb9148-f4ae-5855-bd09-c18c0f7365f7",
+              "rel": "reference",
+              "text": "p3-image.log"
+            }
+          ],
+          "by-components": [
+            {
+              "component-uuid": "544701a3-b497-5fc5-a73c-d325bb43a35b",
+              "uuid": "745f3ef5-97a2-5666-b498-193bef560c86",
+              "description": "CI runs the unit tests (scoring, ingestion, pipeline helper, reports), ruff, Terraform validate, Checkov, shellcheck, actionlint and ansible-lint on every push, and builds each image with an SBOM and a Grype scan before it is pushed.",
+              "implementation-status": {
+                "state": "implemented"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "back-matter": {
+      "resources": [
+        {
+          "uuid": "4ef13277-b939-5066-80e0-d6451a26d290",
+          "title": "p2-kev.json",
+          "description": "Masked copy of ../.pp-logs/p2-kev.json",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/p2-kev.json",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "original-sha256",
+              "value": "ef8638873163f99cfe260dcc6ee87444ed0f1a0f1e4dfb58e7af773dd30eb7d1",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "written",
+              "value": "2026-12-24T20:01:26Z",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/p2-kev.json",
+              "media-type": "application/json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "ef8638873163f99cfe260dcc6ee87444ed0f1a0f1e4dfb58e7af773dd30eb7d1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "78229ecf-ca8d-5be3-9d8a-a221e7c0f88e",
+          "title": "p3-after-run-followup.json",
+          "description": "Masked copy of ../.pp-logs/p3-after-run-followup.json",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/p3-after-run-followup.json",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "original-sha256",
+              "value": "74fc3f1bd573d4ec29addc3630a588245224a7c879624aacb9ed85a870494859",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "written",
+              "value": "2026-12-25T20:35:49Z",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/p3-after-run-followup.json",
+              "media-type": "application/json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "74fc3f1bd573d4ec29addc3630a588245224a7c879624aacb9ed85a870494859"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "362b320f-e053-57e3-be83-cda69f1459e8",
+          "title": "p3-artifacts/runs/build-3/approval.json",
+          "description": "Masked copy of ../.pp-logs/p3-artifacts/runs/build-3/approval.json",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/p3-artifacts/runs/build-3/approval.json",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "original-sha256",
+              "value": "93cf78c99cc281694bf518beb11a6cf02b8f9a1203fbccd9a2d762dadbf4f489",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "written",
+              "value": "2026-12-25T04:11:18Z",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/p3-artifacts/runs/build-3/approval.json",
+              "media-type": "application/json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "93cf78c99cc281694bf518beb11a6cf02b8f9a1203fbccd9a2d762dadbf4f489"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "4460d457-467d-5500-b0d4-cdf5aa305560",
+          "title": "p3-artifacts/runs/build-4/approval.json",
+          "description": "Masked copy of ../.pp-logs/p3-artifacts/runs/build-4/approval.json",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/p3-artifacts/runs/build-4/approval.json",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "original-sha256",
+              "value": "4e2efb119a867507cfa2a1ff55935e4f86eef69daf407c4de091898e95b4547e",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "written",
+              "value": "2026-12-25T05:40:41Z",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/p3-artifacts/runs/build-4/approval.json",
+              "media-type": "application/json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "4e2efb119a867507cfa2a1ff55935e4f86eef69daf407c4de091898e95b4547e"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "9e789b62-8dce-5dcc-8965-98ab4ca9e4b3",
+          "title": "p3-artifacts/runs/build-4/halt.json",
+          "description": "Masked copy of ../.pp-logs/p3-artifacts/runs/build-4/halt.json",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/p3-artifacts/runs/build-4/halt.json",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "original-sha256",
+              "value": "8f67d664bfebfc8c111c536fe723c0be587e96e7a17c784b349eca1153670df3",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "written",
+              "value": "2026-12-25T05:55:53Z",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/p3-artifacts/runs/build-4/halt.json",
+              "media-type": "application/json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "8f67d664bfebfc8c111c536fe723c0be587e96e7a17c784b349eca1153670df3"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "139001a3-350f-5666-a674-3b9c0b089fbd",
+          "title": "p3-artifacts/runs/build-4/rollback.json",
+          "description": "Masked copy of ../.pp-logs/p3-artifacts/runs/build-4/rollback.json",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/p3-artifacts/runs/build-4/rollback.json",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "original-sha256",
+              "value": "27478e2f44ef7d2281e342be2ea637c119ee9c2b2ed4a268f5db8ffae35bb266",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "written",
+              "value": "2026-12-25T05:57:26Z",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/p3-artifacts/runs/build-4/rollback.json",
+              "media-type": "application/json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "27478e2f44ef7d2281e342be2ea637c119ee9c2b2ed4a268f5db8ffae35bb266"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "344caed8-8870-501b-af5a-a21daa02e139",
+          "title": "p3-artifacts/runs/build-5/approval.json",
+          "description": "Masked copy of ../.pp-logs/p3-artifacts/runs/build-5/approval.json",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/p3-artifacts/runs/build-5/approval.json",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "original-sha256",
+              "value": "e1f73fddc2f66b9e379f7f9e4f767bf4f3113acd81c36823f4305792c29b6242",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "written",
+              "value": "2026-12-25T06:10:34Z",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/p3-artifacts/runs/build-5/approval.json",
+              "media-type": "application/json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "e1f73fddc2f66b9e379f7f9e4f767bf4f3113acd81c36823f4305792c29b6242"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "8b36d41c-4a77-585d-b8a7-a9eda5e21c64",
+          "title": "p3-artifacts/runs/build-6/approval.json",
+          "description": "Masked copy of ../.pp-logs/p3-artifacts/runs/build-6/approval.json",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/p3-artifacts/runs/build-6/approval.json",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "original-sha256",
+              "value": "550d25181658dbe0f4f986bfc01a66cc40f0d822f36f7e90a448b1f3b37bc7b9",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "written",
+              "value": "2026-12-25T15:47:26Z",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/p3-artifacts/runs/build-6/approval.json",
+              "media-type": "application/json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "550d25181658dbe0f4f986bfc01a66cc40f0d822f36f7e90a448b1f3b37bc7b9"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "3d592ee9-c1d1-5c4b-ba31-0fe26f41348c",
+          "title": "p3-baseline.json",
+          "description": "Masked copy of ../.pp-logs/p3-baseline.json",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/p3-baseline.json",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "original-sha256",
+              "value": "48e2151e7ccc5b8547a8459f25b8c3ec1193c68cb9078dfc81523969463e74d6",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "written",
+              "value": "2026-12-25T02:49:02Z",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/p3-baseline.json",
+              "media-type": "application/json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "48e2151e7ccc5b8547a8459f25b8c3ec1193c68cb9078dfc81523969463e74d6"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "b47fb98c-ced3-5b0e-9369-261cfd41b949",
+          "title": "p3-compare-run-followup.json",
+          "description": "Masked copy of ../.pp-logs/p3-compare-run-followup.json",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/p3-compare-run-followup.json",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "original-sha256",
+              "value": "32bfe604386e5e526c662ba55af2788198c4ee8aeecb10dd8f02e3ca1217d8cd",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "written",
+              "value": "2026-12-25T20:36:18Z",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/p3-compare-run-followup.json",
+              "media-type": "application/json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "32bfe604386e5e526c662ba55af2788198c4ee8aeecb10dd8f02e3ca1217d8cd"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "6feb9148-f4ae-5855-bd09-c18c0f7365f7",
+          "title": "p3-image.log",
+          "description": "Masked copy of ../.pp-logs/p3-image.log",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/p3-image.log",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "original-sha256",
+              "value": "add9f703998295defbebbadc78f2fbdfac863a8b995a6aa2f0e9c4b8fb384972",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "written",
+              "value": "2026-12-25T17:23:03Z",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/p3-image.log",
+              "media-type": "text/plain",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "cf4f788feab0e66819479d3ce04af8f9787125105d7514a0090d2feeb57afb83"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "413598e1-336a-5524-9c9f-2460c9616f34",
+          "title": "p3-teardown.txt",
+          "description": "Masked copy of ../.pp-logs/p3-teardown.txt",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/p3-teardown.txt",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "original-sha256",
+              "value": "68eaa7e88c0570bd27dbf0a457f8009c6c7bb1058e934da09ed6f852dcfa0781",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "written",
+              "value": "2026-12-25T21:50:28Z",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/p3-teardown.txt",
+              "media-type": "text/plain",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "f8edc27abd78b45738d963badecaf4808c9a15ea907697aa5bff9ee9f707393d"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "d41af000-8de4-5d9d-9288-575fc7015066",
+          "title": "p4-github-issues.json",
+          "description": "Masked copy of ../.pp-logs/p4-github-issues.json",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/p4-github-issues.json",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "original-sha256",
+              "value": "2eddb4fa8778daf3a57d8e3a64d7c41b5ccc63657cf7ffa9a590ec5bc0ce5e2d",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "written",
+              "value": "2026-12-25T23:10:06Z",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/p4-github-issues.json",
+              "media-type": "application/json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "2eddb4fa8778daf3a57d8e3a64d7c41b5ccc63657cf7ffa9a590ec5bc0ce5e2d"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "69f82624-5ea0-59ff-9866-40c629783545",
+          "title": "poam-items.json",
+          "description": "Generated by the Phase 4 reports from the masked evidence",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/poam-items.json",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/poam-items.json",
+              "media-type": "application/json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "41132ff8b6f53d2b044debcc0c7c67603beac94711d33c1ceb54c7280f8c98c3"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "a0330248-1fb1-531e-a6a4-c27491d53f72",
+          "title": "sla.json",
+          "description": "Generated by the Phase 4 reports from the masked evidence",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/sla.json",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/sla.json",
+              "media-type": "application/json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "672be98d720a1a2d739054277ecd4c96e5ea4551cbbdff4a1dd4aa7e896ca4f5"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "rule": "2026-12-24.1",
+  "open_findings": 15261,
+  "unscored": 0,
+  "by_tier": {
+    "P1": "CVE-2026-111497",
+    "P2": "CVE-2026-119586",
+    "P3": "CVE-2026-45445",
+    "P4": "CVE-2026-106584"
+  },
+  "tiers": {
+    "P1": 367,
+    "P2": 6010,
+    "P3": 5865,
+    "P4": 3019
+  },
+  "due_basis": {
+    "BOD 26-04 row 8 (60 days)": 1129,
+    "Moderate SLA (90 days)": 1786,
+    "High SLA (30 days)": 2878,
+    "P2 tier (14 days)": 508,
+    "BOD 26-04 row 13 (60 days)": 40,
+    "BOD 26-04 row 6 (14 days)": 504,
+    "BOD 26-04 row 7 (14 days)": 4998,
+    "BOD 26-04 row 14 (60 days)": 220,
+    "Low SLA (180 days)": 367,
+    "Moderate SLA (90 days, untriaged)": 2141,
+    "Critical SLA (15 days)": 323,
+    "BOD 26-04 row 5 (3 days)": 340,
+    "P1 tier (7 days)": 15,
+    "KEV (CISA due date)": 12
+  },
+  "flags": {
+    "untriaged": 5409,
+    "no_fix": 216,
+    "no_epss": 40,
+    "cisa_due_passed": 12,
+    "forensic_triage": 3
+  }
+}

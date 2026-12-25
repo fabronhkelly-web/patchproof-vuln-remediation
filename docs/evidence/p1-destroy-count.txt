@@ -1,0 +1,5 @@
+PatchProof Phase 1 fleet resource count, from versions of fleet/terraform.tfstate in the (versioned) state bucket, read 2026-12-24
+version written 2026-12-24T07:13:33Z (last state before teardown): 30 managed resource instances
+version written 2026-12-24T16:29:34Z (after the first `down`, which timed out on the Inspector enabler): 1 (aws_inspector2_enabler)
+rerun of `down`: Plan: 0 to add, 0 to change, 1 to destroy -> Apply complete! Resources: 0 added, 0 changed, 1 destroyed. (p1-destroy-plan.txt, p1-destroy.txt)
+total destroyed: 29 + 1 = 30

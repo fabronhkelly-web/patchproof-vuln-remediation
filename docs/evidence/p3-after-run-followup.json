@@ -1,0 +1,92 @@
+{
+  "at": "2026-12-25T20:35:49Z",
+  "resources": {
+    "patchproof-app:078a25e999de": {
+      "type": "ECR_IMAGE",
+      "patch_group": "image-rebuild",
+      "open": 32,
+      "tiers": {
+        "P3": 23,
+        "P1": 2,
+        "P2": 7
+      },
+      "severity": {
+        "MEDIUM": 24,
+        "CRITICAL": 2,
+        "HIGH": 6
+      },
+      "kev_findings": 0,
+      "kev_cves": []
+    },
+    "patchproof-jenkins:2.580.3-788ccd21ca8a": {
+      "type": "ECR_IMAGE",
+      "patch_group": "image-rebuild-jenkins",
+      "open": 103,
+      "tiers": {
+        "P3": 78,
+        "P2": 14,
+        "P4": 11
+      },
+      "severity": {
+        "MEDIUM": 46,
+        "HIGH": 42,
+        "LOW": 12,
+        "CRITICAL": 3
+      },
+      "kev_findings": 0,
+      "kev_cves": []
+    },
+    "pp-canary-ubuntu24": {
+      "type": "EC2",
+      "patch_group": "canary",
+      "open": 195,
+      "tiers": {
+        "P2": 169,
+        "P3": 22,
+        "P1": 4
+      },
+      "severity": {
+        "UNTRIAGED": 127,
+        "HIGH": 45,
+        "MEDIUM": 19,
+        "LOW": 4
+      },
+      "kev_findings": 0,
+      "kev_cves": []
+    },
+    "pp-prod-ubuntu22": {
+      "type": "EC2",
+      "patch_group": "prod",
+      "open": 14,
+      "tiers": {
+        "P4": 3,
+        "P3": 11
+      },
+      "severity": {
+        "MEDIUM": 11,
+        "LOW": 3
+      },
+      "kev_findings": 0,
+      "kev_cves": []
+    }
+  },
+  "totals": {
+    "open": 344,
+    "P1": 6,
+    "P2": 190,
+    "P3": 134,
+    "P4": 14,
+    "kev_findings": 0,
+    "kev_cves": 0
+  },
+  "units": {
+    "total": 47,
+    "by_tier": {
+      "P1": 2,
+      "P2": 12,
+      "P3": 32,
+      "P4": 1
+    },
+    "generated_at": "2026-12-25T20:34:02Z"
+  }
+}

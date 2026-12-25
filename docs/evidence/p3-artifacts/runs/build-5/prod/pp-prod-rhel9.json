@@ -1,0 +1,172 @@
+{
+ "instance": "i-0e9680f6d42723223",
+ "name": "pp-prod-rhel9",
+ "started_at": "2026-12-25T07:17:55Z",
+ "steps": [
+  {
+   "step": "tooling",
+   "at": "2026-12-25T07:18:16Z",
+   "document": "AWS-RunShellScript",
+   "command_id": "84763038-c7b9-46c5-ad03-e2e7c006e7c4",
+   "status": "Success",
+   "seconds": 20,
+   "evidence": {
+    "ansible": "ansible-playbook_[core_2.14.18]"
+   }
+  },
+  {
+   "step": "pkg-digest-before",
+   "at": "2026-12-25T07:18:26Z",
+   "document": "AWS-RunShellScript",
+   "command_id": "de50c88a-1327-4316-a29e-8be384948dc7",
+   "status": "Success",
+   "seconds": 10,
+   "evidence": {
+    "pkg_sha256": "d698387cb04f3c4d1806f7a6c4bfcfa874a97d2edd2579186bf3644eb0a00b05",
+    "packages": "527",
+    "kernel": "5.14.0-570.132.1.el9_6.x86_64",
+    "release": "package"
+   }
+  },
+  {
+   "step": "prepatch-ami",
+   "at": "2026-12-25T07:29:54Z",
+   "status": "Success",
+   "image_id": "ami-05abfea27b0808099",
+   "seconds": 677
+  },
+  {
+   "step": "patch-scan",
+   "at": "2026-12-25T07:34:24Z",
+   "document": "AWS-RunPatchBaseline",
+   "command_id": "ef5586c8-21a6-4395-9583-b2889dd27e15",
+   "status": "Success",
+   "seconds": 270,
+   "evidence": {}
+  },
+  {
+   "step": "patch-install",
+   "at": "2026-12-25T07:56:58Z",
+   "document": "AWS-RunPatchBaseline",
+   "command_id": "60cb3f69-1135-410c-8698-af484be9282e",
+   "status": "Success",
+   "seconds": 1353,
+   "evidence": {}
+  },
+  {
+   "step": "pkg-digest-after-patch-manager",
+   "at": "2026-12-25T07:57:08Z",
+   "document": "AWS-RunShellScript",
+   "command_id": "7977a1f9-cb70-406e-a2e3-a31e3821703e",
+   "status": "Success",
+   "seconds": 10,
+   "evidence": {
+    "pkg_sha256": "120755a2dd1e9fe106542d5ad7652c5fe5fdedb20ac756d09f9ba6203e404117",
+    "packages": "541",
+    "kernel": "5.14.0-741.38.1.el9_9.x86_64",
+    "release": "package"
+   }
+  },
+  {
+   "step": "fix-beyond-patch-1",
+   "at": "2026-12-25T08:02:39Z",
+   "document": "AWS-ApplyAnsiblePlaybooks",
+   "command_id": "f69584f3-3ea2-4725-bd71-55b3d995a38d",
+   "status": "Success",
+   "seconds": 331,
+   "evidence": {
+    "old_kernels": "4",
+    "running": "5.14.0-741.38.1.el9_9.x86_64",
+    "remove": "kernel-5.14.0-570.132.1.el9_6.x86_64,kernel-core-5.14.0-570.132.1.el9_6.x86_64,kernel-modules-5.14.0-570.132.1.el9_6.x86_64,kernel-modules-core-5.14.0-570.132.1.el9_6.x86_64"
+   }
+  },
+  {
+   "step": "reboot-1",
+   "at": "2026-12-25T08:04:09Z",
+   "document": "AWS-RunShellScript",
+   "command_id": "7e4571e5-996f-4ad4-ba30-1fc8e2c81b22",
+   "status": "Success",
+   "seconds": 90,
+   "evidence": {
+    "reboot": "done",
+    "kernel": "5.14.0-741.38.1.el9_9.x86_64"
+   }
+  },
+  {
+   "step": "fix-beyond-patch-2",
+   "at": "2026-12-25T08:07:50Z",
+   "document": "AWS-ApplyAnsiblePlaybooks",
+   "command_id": "7d89ed10-edf9-47d4-9522-b1705567869a",
+   "status": "Success",
+   "seconds": 220,
+   "evidence": {
+    "old_kernels": "0",
+    "running": "5.14.0-741.38.1.el9_9.x86_64",
+    "remove": "none"
+   }
+  },
+  {
+   "step": "reboot-2",
+   "at": "2026-12-25T08:08:00Z",
+   "document": "AWS-RunShellScript",
+   "command_id": "d98cc1ae-2638-4503-855c-8f45a5ac355f",
+   "status": "Success",
+   "seconds": 10,
+   "evidence": {
+    "reboot": "not-needed",
+    "kernel": "5.14.0-741.38.1.el9_9.x86_64"
+   }
+  },
+  {
+   "step": "restart-and-health",
+   "at": "2026-12-25T08:08:10Z",
+   "document": "AWS-ApplyAnsiblePlaybooks",
+   "command_id": "e4a5d65b-8423-4e53-a05d-7a5164c6ccce",
+   "status": "Success",
+   "seconds": 10,
+   "evidence": {
+    "health": "ok",
+    "name": "pp-prod-rhel9",
+    "kernel": "5.14.0-741.38.1.el9_9.x86_64",
+    "uptime_s": "3"
+   }
+  },
+  {
+   "step": "restart-and-health-aws",
+   "at": "2026-12-25T08:08:11Z",
+   "status": "ok",
+   "ec2_status_ok": true,
+   "ssm_online": true
+  },
+  {
+   "step": "pkg-digest-after",
+   "at": "2026-12-25T08:08:21Z",
+   "document": "AWS-RunShellScript",
+   "command_id": "cfa3aced-6333-48f1-90f4-0a30c293e20d",
+   "status": "Success",
+   "seconds": 10,
+   "evidence": {
+    "pkg_sha256": "4434025697463aecd814bfa6653a0070833cad058e4760db51459b0cb1549966",
+    "packages": "537",
+    "kernel": "5.14.0-741.38.1.el9_9.x86_64",
+    "release": "package"
+   }
+  }
+ ],
+ "pre_pkg": {
+  "pkg_sha256": "d698387cb04f3c4d1806f7a6c4bfcfa874a97d2edd2579186bf3644eb0a00b05",
+  "packages": "527",
+  "kernel": "5.14.0-570.132.1.el9_6.x86_64",
+  "release": "package"
+ },
+ "prepatch_ami": "ami-05abfea27b0808099",
+ "patch_started_at": "2026-12-25T07:29:54Z",
+ "post_pkg": {
+  "pkg_sha256": "4434025697463aecd814bfa6653a0070833cad058e4760db51459b0cb1549966",
+  "packages": "537",
+  "kernel": "5.14.0-741.38.1.el9_9.x86_64",
+  "release": "package"
+ },
+ "patched_at": "2026-12-25T08:08:21Z",
+ "finished_at": "2026-12-25T08:08:21Z"
+}

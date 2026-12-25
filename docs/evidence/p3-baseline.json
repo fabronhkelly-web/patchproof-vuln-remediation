@@ -1,0 +1,174 @@
+{
+  "at": "2026-12-25T02:49:02Z",
+  "resources": {
+    "patchproof-app:788ccd21ca8a": {
+      "type": "ECR_IMAGE",
+      "patch_group": "image-rebuild",
+      "open": 68,
+      "tiers": {
+        "P3": 29,
+        "P2": 36,
+        "P1": 2,
+        "P4": 1
+      },
+      "severity": {
+        "MEDIUM": 30,
+        "HIGH": 26,
+        "LOW": 10,
+        "CRITICAL": 2
+      },
+      "kev_findings": 0,
+      "kev_cves": []
+    },
+    "patchproof-jenkins:2.580.3-788ccd21ca8a": {
+      "type": "ECR_IMAGE",
+      "patch_group": "image-rebuild-jenkins",
+      "open": 103,
+      "tiers": {
+        "P3": 78,
+        "P2": 14,
+        "P4": 11
+      },
+      "severity": {
+        "MEDIUM": 46,
+        "HIGH": 42,
+        "LOW": 12,
+        "CRITICAL": 3
+      },
+      "kev_findings": 0,
+      "kev_cves": []
+    },
+    "pp-canary-al2023": {
+      "type": "EC2",
+      "patch_group": "canary",
+      "open": 1386,
+      "tiers": {
+        "P3": 633,
+        "P4": 738,
+        "P2": 13,
+        "P1": 2
+      },
+      "severity": {
+        "MEDIUM": 862,
+        "HIGH": 216,
+        "LOW": 306,
+        "CRITICAL": 2
+      },
+      "kev_findings": 0,
+      "kev_cves": []
+    },
+    "pp-canary-ubuntu24": {
+      "type": "EC2",
+      "patch_group": "canary",
+      "open": 5824,
+      "tiers": {
+        "P2": 5029,
+        "P1": 272,
+        "P3": 510,
+        "P4": 13
+      },
+      "severity": {
+        "CRITICAL": 346,
+        "UNTRIAGED": 3271,
+        "HIGH": 1832,
+        "MEDIUM": 334,
+        "LOW": 40,
+        "INFORMATIONAL": 1
+      },
+      "kev_findings": 1,
+      "kev_cves": [
+        "CVE-2026-111497"
+      ]
+    },
+    "pp-prod-al2023": {
+      "type": "EC2",
+      "patch_group": "prod",
+      "open": 1386,
+      "tiers": {
+        "P2": 516,
+        "P3": 745,
+        "P4": 56,
+        "P1": 69
+      },
+      "severity": {
+        "LOW": 306,
+        "MEDIUM": 862,
+        "HIGH": 216,
+        "CRITICAL": 2
+      },
+      "kev_findings": 0,
+      "kev_cves": []
+    },
+    "pp-prod-rhel9": {
+      "type": "EC2",
+      "patch_group": "prod",
+      "open": 1619,
+      "tiers": {
+        "P3": 1234,
+        "P2": 351,
+        "P1": 16,
+        "P4": 18
+      },
+      "severity": {
+        "HIGH": 973,
+        "MEDIUM": 577,
+        "CRITICAL": 15,
+        "LOW": 54
+      },
+      "kev_findings": 7,
+      "kev_cves": [
+        "CVE-2020-11023",
+        "CVE-2025-39964",
+        "CVE-2026-111497",
+        "CVE-2026-31431",
+        "CVE-2026-46300",
+        "CVE-2026-52910",
+        "CVE-2026-53266"
+      ]
+    },
+    "pp-prod-ubuntu22": {
+      "type": "EC2",
+      "patch_group": "prod",
+      "open": 4983,
+      "tiers": {
+        "P3": 2715,
+        "P4": 2193,
+        "P2": 69,
+        "P1": 6
+      },
+      "severity": {
+        "HIGH": 1806,
+        "MEDIUM": 657,
+        "UNTRIAGED": 2141,
+        "CRITICAL": 340,
+        "LOW": 39
+      },
+      "kev_findings": 4,
+      "kev_cves": [
+        "CVE-2026-111497",
+        "CVE-2026-52910",
+        "CVE-2026-53266",
+        "CVE-2026-53362"
+      ]
+    }
+  },
+  "totals": {
+    "open": 15369,
+    "P1": 367,
+    "P2": 6028,
+    "P3": 5944,
+    "P4": 3030,
+    "kev_findings": 12,
+    "kev_cves": 8
+  },
+  "units": {
+    "total": 437,
+    "by_tier": {
+      "P1": 25,
+      "P2": 191,
+      "P3": 205,
+      "P4": 16
+    },
+    "generated_at": "2026-12-25T02:47:40Z"
+  }
+}

@@ -1,0 +1,40 @@
+
+===== PatchProof Phase 3 | run: the real remediation run | 2026-12-24 23:03:25 =====
+
+$ aws ssm describe-instance-information --filters Key=InstanceIds,Values=i-03844bc54b331422a --query 'InstanceInformationList[0].[InstanceId,PingStatus]' --output text
+i-03844bc54b331422a	Online
+Starting patchproof-remediation: SCOPE='P1,P2 canary,prod' BAKE_MINUTES=5 INJECT_BAD_CHANGE=false
+Queued: /queue/item/9/
+Build #5 started (2026-12-24 23:04:03). Waiting for the approval gate...
+
+----- build #5 console (the plan as shown at the gate) -----
+[2026-12-25T06:04:44.515Z] Approve this change?
+[2026-12-25T06:04:44.515Z] 
+[2026-12-25T06:04:44.515Z] Change build-5: scope P1,P2 canary,prod, bake 5 min
+[2026-12-25T06:04:44.515Z] Units: 201 ({'P1': 24, 'P2': 177}), KEV CVEs: 8, earliest due 2025-02-13
+[2026-12-25T06:04:44.515Z] canary:
+[2026-12-25T06:04:44.515Z]   pp-canary-al2023 (al2023): 5 units; pre-patch AMI pp-prepatch-pp-canary-al2023-build-5
+[2026-12-25T06:04:44.515Z]   pp-canary-ubuntu24 (ubuntu2404): 67 units; pre-patch AMI pp-prepatch-pp-canary-ubuntu24-build-5
+[2026-12-25T06:04:44.515Z] prod:
+[2026-12-25T06:04:44.515Z]   pp-prod-al2023 (al2023): 66 units; pre-patch AMI pp-prepatch-pp-prod-al2023-build-5
+[2026-12-25T06:04:44.515Z]   pp-prod-rhel9 (rhel9): 42 units; pre-patch AMI pp-prepatch-pp-prod-rhel9-build-5
+[2026-12-25T06:04:44.515Z]   pp-prod-ubuntu22 (ubuntu2204): 21 units; pre-patch AMI pp-prepatch-pp-prod-ubuntu22-build-5
+[2026-12-25T06:04:44.516Z] Top units by due date:
+[2026-12-25T06:04:44.516Z]   P1 due 2025-02-13 U-95a5148371 Update libgcc and 2 related packages to 0:11.5.0-17.el9_9 on patch group prod (rhel_9) KEV CVE-2020-11023
+[2026-12-25T06:04:44.516Z]   P1 due 2026-05-15 U-c4e872f484 Update kernel to 0:5.14.0-741.38.1.el9_9 on patch group prod (rhel_9) KEV CVE-2026-53266,CVE-2025-39964,CVE-2026-31431
+[2026-12-25T06:04:44.516Z]   P1 due 2026-08-30 U-4fe4b6843f Update kernel to 0:6.8.0-1076.82~22.04.1 on patch group prod (ubuntu_22_04) KEV CVE-2026-53266,CVE-2026-52910,CVE-2026-53362
+[2026-12-25T06:04:44.516Z]   P1 due 2026-11-10 U-5208b01783 Update brotli and 1 related package to 0:1.1.0-2ubuntu0.1 on patch group canary (ubuntu_24 KEV CVE-2026-111497
+[2026-12-25T06:04:44.516Z]   P1 due 2026-11-10 U-3f114f33b5 Update libbrotli to 0:1.0.9-10.el9_8.1 on patch group prod (rhel_9) KEV CVE-2026-111497
+[2026-12-25T06:04:44.516Z]   P1 due 2026-11-10 U-eae3cf8489 Update brotli and 1 related package to 0:1.0.9-2ubuntu0.1 on patch group prod (ubuntu_22_0 KEV CVE-2026-111497
+[2026-12-25T06:04:44.516Z]   P1 due 2026-12-28 U-e11122bfac Update kernel to 1:6.1.193-244.422.amzn2023 on patch group prod (amazon_linux_2023)
+[2026-12-25T06:04:44.516Z]   P1 due 2026-12-28 U-1c224f3e46 Update kernel to 0:7.0.0-1024.25~24.04.1 (pending) on patch group canary (ubuntu_24_04)
+[2026-12-25T06:04:44.516Z]   P1 due 2026-12-28 U-3880c004c5 Update curl-minimal and 1 related package to 0:8.21.0-5.amzn2023.0.4 on patch group prod (
+[2026-12-25T06:04:44.516Z]   P1 due 2026-12-28 U-270b4af790 Update curl and 2 related packages to 0:8.5.0-2ubuntu10.17 on patch group canary (ubuntu_2
+[2026-12-25T06:04:44.516Z]   P1 due 2026-12-28 U-fd8313e9e0 Update pyjwt and 1 related package to 0:2.7.0-1ubuntu0.6 on patch group canary (ubuntu_24_
+[2026-12-25T06:04:44.516Z]   P1 due 2026-12-28 U-31eec972d3 Update nspr to 0:4.39.0-1.amzn2023.0.2 on patch group prod (amazon_linux_2023)
+[2026-12-25T06:04:44.516Z] Rollback: CreateReplaceRootVolumeTask, pre-patch ImageId: same instance ID, tags and Terraform state
+[2026-12-25T06:04:44.516Z] Plan SHA-256: fca43c1d6718f4dad1417ea81cfeffe75ed7a74f06ed6a557da1ea48b70f0ec4
+[2026-12-25T06:04:44.516Z] Approve or Abort
+
+✔ STOP: build #5 waits at the approval gate. Approve it in Jenkins (signed in as admin):
+   http://localhost:8080/job/patchproof-remediation/5/input/   (the tunnel must be open: bash scripts/p3.sh jenkins-tunnel)

@@ -1,0 +1,66 @@
+PatchProof Phase 3 teardown check, 2026-12-25 14:49:41 MST
+
+--- EC2 instances (not terminated)
+
+--- VPCs
+
+--- Network interfaces
+
+--- Elastic IPs (whole account)
+
+--- EBS volumes
+
+--- ECR repositories
+
+--- ECR registry scanning (expect BASIC, no rules)
+BASIC	0
+
+--- Inspector (expect DISABLED)
+DISABLED	DISABLED	DISABLED
+
+--- DynamoDB tables
+
+--- Lambda functions
+
+--- EventBridge rules
+
+--- Log groups
+
+--- S3 intel bucket (Phase 2)
+
+--- IAM roles (expect only patchproof-github-ci and, from Phase 2, patchproof-github-tickets: bootstrap)
+patchproof-github-ci	patchproof-github-tickets
+
+--- Instance profiles
+
+--- SSM managed nodes still registered (Online)
+
+--- Kept on purpose: bootstrap stack
+2026-12-19 12:42:55 orbitwatch-tfstate-<acct>
+2026-12-23 23:41:01 patchproof-tfstate-<acct>
+2026-11-09 08:00:54 portfolio-tfstate-<acct>
+
+--- Kept on purpose: Inspector service-linked roles (existed before PatchProof, 2026-11-30)
+AWSServiceRoleForAmazonInspector2
+PatchProof Phase 3 additions, 2026-12-25 14:50:02 MST
+
+--- Pre-patch AMIs (self, Project tag)
+
+--- EBS snapshots (self, Project tag)
+
+--- Replace-root-volume tasks still running (records of finished ones stay; they cost nothing)
+
+--- ECR repositories
+
+--- Patch baselines (custom)
+
+--- Patch groups
+
+--- SSM parameters /patchproof/
+
+--- S3 artifacts bucket
+
+--- IAM role patchproof-jenkins
+
+--- Evidence kept locally
+199

@@ -1,0 +1,2510 @@
+{
+ "as_of": "2026-12-25T20:35:49Z",
+ "status_date": "2026-12-25",
+ "items": [
+  {
+   "poam_id": "PP-A-01",
+   "kind": "asset",
+   "status": "open",
+   "name": "Open findings on Jenkins image patchproof-jenkins (pp-tools-jenkins' container)",
+   "description": "103 open findings on patchproof-jenkins:2.580.3-788ccd21ca8a after build #6 (medium 46, high 42, low 12, critical 3; KEV 0), PatchProof tiers P2 14, P3 78, P4 11. Rolls up 15 items: operational requirement: PP-U-07, PP-U-08, PP-U-09, PP-U-11, PP-U-13, PP-G-01, PP-G-02, PP-G-10; vendor dependency: PP-U-04, PP-U-05, PP-U-06, PP-U-10, PP-G-03, PP-G-05, PP-G-11.",
+   "controls": [
+    "RA-5",
+    "SI-2",
+    "CA-5"
+   ],
+   "source": "PatchProof review of the after-build-#6 scan (Amazon Inspector)",
+   "source_ids": [
+    "PP-U-04",
+    "PP-U-05",
+    "PP-U-06",
+    "PP-U-07",
+    "PP-U-08",
+    "PP-U-09",
+    "PP-U-10",
+    "PP-U-11",
+    "PP-U-13",
+    "PP-G-01",
+    "PP-G-02",
+    "PP-G-03",
+    "PP-G-05",
+    "PP-G-10",
+    "PP-G-11"
+   ],
+   "asset": "patchproof-jenkins:2.580.3-788ccd21ca8a",
+   "patch_group": "image-rebuild-jenkins",
+   "units": [
+    "U-25a5ef4033",
+    "U-2a7e4adefb",
+    "U-2aadd8be2c",
+    "U-42e58a5e26",
+    "U-48feb70016",
+    "U-49cb44b66d",
+    "U-4b7426a197",
+    "U-4e44b585b1",
+    "U-547262dc0c",
+    "U-607d4b9ae8",
+    "U-7a78f3729e",
+    "U-7af0182383",
+    "U-7ff4d8cd75",
+    "U-864b6f6833",
+    "U-88cb590c34",
+    "U-8b1df40beb",
+    "U-9423da8564",
+    "U-9a99f48ba6",
+    "U-a543f4c3eb",
+    "U-b30c841840",
+    "U-b6cd7c0b64",
+    "U-c1fd5d9a66",
+    "U-e69ae6bbcd",
+    "U-f06356c2d1"
+   ],
+   "findings": 103,
+   "tier": "P2",
+   "kev": false,
+   "detected": "2026-12-25T01:46:17Z",
+   "detected_basis": "earliest detection among its unit items",
+   "due": "2027-01-08",
+   "due_basis": "earliest due date among its unit items",
+   "reason": "operational requirement",
+   "reason_text": "Upstream jenkins/jenkins:lts-jdk21 still points to the pinned digest (2.580.3), so there is no newer base. The image must be rebuilt in place (the rebuild plan below), which needs the lab fleet, torn down at the end of Phase 3. Components bundled in jenkins.war wait for a Jenkins LTS; some Debian packages have no fix yet.",
+   "vendor_dependency": false,
+   "vendor": null,
+   "vendor_tracker": null,
+   "vendor_checked": null,
+   "vendor_checked_basis": null,
+   "risk_original": "High",
+   "risk_adjusted": "High",
+   "risk_adjustment": [
+    "No",
+    "Each unit item keeps its scoring-rule rating; not adjusted."
+   ],
+   "false_positive": [
+    "No",
+    "No finding on this asset has been shown to be a false positive."
+   ],
+   "operational_requirement": [
+    "Yes",
+    "Upstream jenkins/jenkins:lts-jdk21 still points to the pinned digest (2.580.3), so there is no newer base. The image must be rebuilt in place (the rebuild plan below), which needs the lab fleet, torn down at the end of Phase 3. Components bundled in jenkins.war wait for a Jenkins LTS; some Debian packages have no fix yet."
+   ],
+   "risk_accepted": false,
+   "acceptance": null,
+   "deviation_rationale": "None requested: remediation is scheduled before the due date (2027-01-08).",
+   "milestones": [
+    [
+     "2026-12-26",
+     "apt-get upgrade in the root layer of jenkins/Dockerfile (Debian's fixed glibc, openssl, shadow, zlib, libzstd)"
+    ],
+    [
+     "2026-12-29",
+     "Upgrade pip in /opt/pp to a hash-pinned fixed version"
+    ],
+    [
+     "2027-01-01",
+     "Remove /usr/local/bin/git-lfs (unused by the pipeline; carries every Go finding)"
+    ],
+    [
+     "2027-01-04",
+     "CI builds, scans and pushes the image; restart pp-jenkins (it pulls the newest image); retire the old image"
+    ],
+    [
+     "2027-01-08",
+     "Inspector rescan shows the findings CLOSED; the GitHub issue (or tracking row) closes by itself (PP-U-04, PP-U-05, PP-U-06, PP-U-07, PP-U-08, PP-U-09, PP-U-10, PP-U-11, PP-U-13, PP-G-01, PP-G-02, PP-G-03, PP-G-05, PP-G-10, PP-G-11)"
+    ]
+   ],
+   "issues": [
+    46,
+    50,
+    51,
+    52,
+    54,
+    55,
+    56,
+    58,
+    59,
+    60
+   ],
+   "evidence": [
+    "p3-after-run-followup.json",
+    "p4-units-after.json",
+    "p3-patch-jenkins.log"
+   ],
+   "comments": "Roll-up of the unit items for this asset; its finding count is not added to theirs.",
+   "children": [
+    "PP-U-04",
+    "PP-U-05",
+    "PP-U-06",
+    "PP-U-07",
+    "PP-U-08",
+    "PP-U-09",
+    "PP-U-10",
+    "PP-U-11",
+    "PP-U-13",
+    "PP-G-01",
+    "PP-G-02",
+    "PP-G-03",
+    "PP-G-05",
+    "PP-G-10",
+    "PP-G-11"
+   ]
+  },
+  {
+   "poam_id": "PP-A-02",
+   "kind": "asset",
+   "status": "open",
+   "name": "Open findings on pp-canary-ubuntu24 (canary, Ubuntu 24.04)",
+   "description": "195 open findings on pp-canary-ubuntu24 after build #6 (untriaged 127, high 45, medium 19, low 4; KEV 0), PatchProof tiers P1 4, P2 169, P3 22. Rolls up 4 items: risk accepted: PP-G-06; vendor dependency: PP-U-01, PP-U-14, PP-G-07.",
+   "controls": [
+    "RA-5",
+    "SI-2",
+    "CA-5"
+   ],
+   "source": "PatchProof review of the after-build-#6 scan (Amazon Inspector)",
+   "source_ids": [
+    "PP-U-01",
+    "PP-U-14",
+    "PP-G-06",
+    "PP-G-07"
+   ],
+   "asset": "pp-canary-ubuntu24",
+   "patch_group": "canary",
+   "units": [
+    "U-0ffd199cd1",
+    "U-1c224f3e46",
+    "U-1f907ec987",
+    "U-24a737a364",
+    "U-2974538f84",
+    "U-2eb8505642",
+    "U-70572b06ed",
+    "U-9f8054a83f",
+    "U-a4805aecbc",
+    "U-c83653bcc8"
+   ],
+   "findings": 195,
+   "tier": "P1",
+   "kev": false,
+   "detected": "2026-12-25T01:42:19Z",
+   "detected_basis": "earliest detection among its unit items",
+   "due": "2026-12-28",
+   "due_basis": "earliest due date among its unit items",
+   "reason": "vendor dependency",
+   "reason_text": "The remaining fixes are pending or NotAvailable at the vendor (see the unit items). One fix is only in Ubuntu Pro ESM: risk accepted.",
+   "vendor_dependency": true,
+   "vendor": "see the unit items",
+   "vendor_tracker": null,
+   "vendor_checked": "2026-12-25",
+   "vendor_checked_basis": "Inspector's fix status at the after-build-#6 scan",
+   "risk_original": "High",
+   "risk_adjusted": "High",
+   "risk_adjustment": [
+    "No",
+    "Each unit item keeps its scoring-rule rating; not adjusted."
+   ],
+   "false_positive": [
+    "No",
+    "No finding on this asset has been shown to be a false positive."
+   ],
+   "operational_requirement": [
+    "No",
+    "No operational need keeps this open."
+   ],
+   "risk_accepted": false,
+   "acceptance": null,
+   "deviation_rationale": "None requested while within the due date (2026-12-28). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue.",
+   "milestones": [
+    [
+     "2026-12-27",
+     "Recheck the vendor tracker: https://ubuntu.com/security/cves?package=linux-aws"
+    ],
+    [
+     "2026-12-27",
+     "When the fix is published: patch through the Jenkins pipeline (approval gate, canary, then prod)"
+    ],
+    [
+     "2026-12-28",
+     "Inspector rescan shows the findings CLOSED; the GitHub issue (or tracking row) closes by itself (PP-U-01, PP-U-14, PP-G-06, PP-G-07)"
+    ]
+   ],
+   "issues": [
+    8,
+    46,
+    62
+   ],
+   "evidence": [
+    "p3-after-run-followup.json",
+    "p4-units-after.json"
+   ],
+   "comments": "Roll-up of the unit items for this asset; its finding count is not added to theirs.",
+   "children": [
+    "PP-U-01",
+    "PP-U-14",
+    "PP-G-06",
+    "PP-G-07"
+   ]
+  },
+  {
+   "poam_id": "PP-A-03",
+   "kind": "asset",
+   "status": "open",
+   "name": "Open findings on pp-prod-ubuntu22 (prod, Ubuntu 22.04)",
+   "description": "14 open findings on pp-prod-ubuntu22 after build #6 (medium 11, low 3; KEV 0), PatchProof tiers P3 11, P4 3. Rolls up 2 items: risk accepted: PP-G-08; vendor dependency: PP-G-09.",
+   "controls": [
+    "RA-5",
+    "SI-2",
+    "CA-5"
+   ],
+   "source": "PatchProof review of the after-build-#6 scan (Amazon Inspector)",
+   "source_ids": [
+    "PP-G-08",
+    "PP-G-09"
+   ],
+   "asset": "pp-prod-ubuntu22",
+   "patch_group": "prod",
+   "units": [
+    "U-4b0b9eb51a",
+    "U-4c986646f5",
+    "U-71a476becf",
+    "U-87bfad0bb2",
+    "U-87e2b223af",
+    "U-b94786f3fc",
+    "U-da1e876af3",
+    "U-e8cc1f1017",
+    "U-eb61b59e96"
+   ],
+   "findings": 14,
+   "tier": "P3",
+   "kev": false,
+   "detected": "2026-12-25T01:42:09Z",
+   "detected_basis": "earliest detection among its unit items",
+   "due": "2027-02-23",
+   "due_basis": "earliest due date among its unit items",
+   "reason": "vendor dependency",
+   "reason_text": "The remaining fixes are pending or NotAvailable at the vendor (see the unit items). One fix is only in Ubuntu Pro ESM: risk accepted.",
+   "vendor_dependency": true,
+   "vendor": "see the unit items",
+   "vendor_tracker": null,
+   "vendor_checked": "2026-12-25",
+   "vendor_checked_basis": "Inspector's fix status at the after-build-#6 scan",
+   "risk_original": "Moderate",
+   "risk_adjusted": "Moderate",
+   "risk_adjustment": [
+    "No",
+    "Each unit item keeps its scoring-rule rating; not adjusted."
+   ],
+   "false_positive": [
+    "No",
+    "No finding on this asset has been shown to be a false positive."
+   ],
+   "operational_requirement": [
+    "No",
+    "No operational need keeps this open."
+   ],
+   "risk_accepted": false,
+   "acceptance": null,
+   "deviation_rationale": "None requested while within the due date (2027-02-23). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue.",
+   "milestones": [
+    [
+     "2027-01-01",
+     "Recheck the vendor tracker: https://ubuntu.com/security/cves?package=libyaml"
+    ],
+    [
+     "2027-02-22",
+     "When the fix is published: patch through the Jenkins pipeline (approval gate, canary, then prod)"
+    ],
+    [
+     "2027-02-23",
+     "Inspector rescan shows the findings CLOSED; the GitHub issue (or tracking row) closes by itself (PP-G-08, PP-G-09)"
+    ]
+   ],
+   "issues": [
+    46
+   ],
+   "evidence": [
+    "p3-after-run-followup.json",
+    "p4-units-after.json"
+   ],
+   "comments": "Roll-up of the unit items for this asset; its finding count is not added to theirs.",
+   "children": [
+    "PP-G-08",
+    "PP-G-09"
+   ]
+  },
+  {
+   "poam_id": "PP-A-04",
+   "kind": "asset",
+   "status": "open",
+   "name": "Open findings on App image patchproof-app (rebuilt on python:3.13.18-slim-trixie)",
+   "description": "32 open findings on patchproof-app:078a25e999de after build #6 (medium 24, high 6, critical 2; KEV 0), PatchProof tiers P1 2, P2 7, P3 23. Rolls up 4 items: vendor dependency: PP-U-02, PP-U-03, PP-U-12, PP-G-04.",
+   "controls": [
+    "RA-5",
+    "SI-2",
+    "CA-5"
+   ],
+   "source": "PatchProof review of the after-build-#6 scan (Amazon Inspector)",
+   "source_ids": [
+    "PP-U-02",
+    "PP-U-03",
+    "PP-U-12",
+    "PP-G-04"
+   ],
+   "asset": "patchproof-app:078a25e999de",
+   "patch_group": "image-rebuild",
+   "units": [
+    "U-0b39680eed",
+    "U-594dc26d55",
+    "U-601e27e817",
+    "U-a4c64d7c25"
+   ],
+   "findings": 32,
+   "tier": "P1",
+   "kev": false,
+   "detected": "2026-12-24T06:49:44Z",
+   "detected_basis": "earliest detection among its unit items",
+   "due": "2026-12-28",
+   "due_basis": "earliest due date among its unit items",
+   "reason": "vendor dependency",
+   "reason_text": "The remaining fixes are pending or NotAvailable at the vendor (see the unit items).",
+   "vendor_dependency": true,
+   "vendor": "see the unit items",
+   "vendor_tracker": null,
+   "vendor_checked": "2026-12-25",
+   "vendor_checked_basis": "Inspector's fix status at the after-build-#6 scan",
+   "risk_original": "High",
+   "risk_adjusted": "High",
+   "risk_adjustment": [
+    "No",
+    "Each unit item keeps its scoring-rule rating; not adjusted."
+   ],
+   "false_positive": [
+    "No",
+    "No finding on this asset has been shown to be a false positive."
+   ],
+   "operational_requirement": [
+    "No",
+    "No operational need keeps this open."
+   ],
+   "risk_accepted": false,
+   "acceptance": null,
+   "deviation_rationale": "None requested while within the due date (2026-12-28). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue.",
+   "milestones": [
+    [
+     "2026-12-27",
+     "Recheck the vendor tracker: https://security-tracker.debian.org/tracker/source-package/perl"
+    ],
+    [
+     "2026-12-27",
+     "When the fix is published: rebuild the image in CI on a base with the fix"
+    ],
+    [
+     "2026-12-28",
+     "Inspector rescan shows the findings CLOSED; the GitHub issue (or tracking row) closes by itself (PP-U-02, PP-U-03, PP-U-12, PP-G-04)"
+    ]
+   ],
+   "issues": [
+    14,
+    40,
+    46,
+    63
+   ],
+   "evidence": [
+    "p3-after-run-followup.json",
+    "p4-units-after.json",
+    "p3-image.log"
+   ],
+   "comments": "Roll-up of the unit items for this asset; its finding count is not added to theirs.",
+   "children": [
+    "PP-U-02",
+    "PP-U-03",
+    "PP-U-12",
+    "PP-G-04"
+   ]
+  },
+  {
+   "poam_id": "PP-U-01",
+   "kind": "unit",
+   "status": "open",
+   "name": "Update kernel to 0:7.0.0-1024.25~24.04.1 (pending) on patch group canary (ubuntu_24_04)",
+   "description": "178 open finding(s) in 1 remediation unit(s) on pp-canary-ubuntu24 (patch group canary, ubuntu_24_04). Fix: kernel \u2192 0:7.0.0-1024.25~24.04.1 (pending). Top CVEs: CVE-2026-139281, CVE-2026-99567, CVE-2026-99590, CVE-2026-99634, CVE-2026-99676.",
+   "controls": [
+    "RA-5",
+    "SI-2"
+   ],
+   "source": "Amazon Inspector (EC2, agent-based)",
+   "source_ids": [
+    "CVE-2026-139281",
+    "CVE-2026-99567",
+    "CVE-2026-99590",
+    "CVE-2026-99634",
+    "CVE-2026-99676"
+   ],
+   "asset": "pp-canary-ubuntu24",
+   "patch_group": "canary",
+   "units": [
+    "U-1c224f3e46"
+   ],
+   "findings": 178,
+   "tier": "P1",
+   "kev": false,
+   "detected": "2026-12-25T01:42:19Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)",
+   "due": "2026-12-28",
+   "due_basis": "BOD 26-04 row 5 (3 days)",
+   "reason": "vendor dependency",
+   "reason_text": "The vendor lists the fix as pending (0:7.0.0-1024.25~24.04.1 (pending)); it is in no repository yet.",
+   "vendor_dependency": true,
+   "vendor": "Canonical (Ubuntu Security)",
+   "vendor_tracker": "https://ubuntu.com/security/cves?package=linux-aws",
+   "vendor_checked": "2026-12-25",
+   "vendor_checked_basis": "Inspector's fix status at the after-build-#6 scan",
+   "risk_original": "High",
+   "risk_adjusted": "High",
+   "risk_adjustment": [
+    "No",
+    "Rated by scoring rule 2026-12-24.1 (tier P1); not adjusted."
+   ],
+   "false_positive": [
+    "No",
+    "Inspector reported the vulnerable package version on the asset; there is no proof of a false positive."
+   ],
+   "operational_requirement": [
+    "No",
+    "No operational need keeps this open."
+   ],
+   "risk_accepted": false,
+   "acceptance": null,
+   "deviation_rationale": "None requested while within the due date (2026-12-28). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue.",
+   "milestones": [
+    [
+     "2026-12-27",
+     "Recheck the vendor tracker: https://ubuntu.com/security/cves?package=linux-aws"
+    ],
+    [
+     "2026-12-27",
+     "When the fix is published: patch through the Jenkins pipeline (approval gate, canary, then prod)"
+    ],
+    [
+     "2026-12-28",
+     "Inspector rescan shows the findings CLOSED; the GitHub issue (or tracking row) closes by itself (U-1c224f3e46)"
+    ]
+   ],
+   "issues": [
+    8
+   ],
+   "evidence": [
+    "p4-units-after.json",
+    "p3-after-run-followup.json",
+    "p4-github-issues.json"
+   ],
+   "comments": ""
+  },
+  {
+   "poam_id": "PP-U-02",
+   "kind": "unit",
+   "status": "open",
+   "name": "Rebuild the image on a base with perl NotAvailable",
+   "description": "7 open finding(s) in 1 remediation unit(s) on patchproof-app:078a25e999de (patch group image-rebuild, debian_13). Fix: perl \u2192 NotAvailable. Top CVEs: CVE-2026-151128, CVE-2026-148636, CVE-2026-151129, CVE-2026-139842, CVE-2026-139841.",
+   "controls": [
+    "RA-5",
+    "SI-2"
+   ],
+   "source": "Amazon Inspector (ECR enhanced scanning); Grype in CI for the app image",
+   "source_ids": [
+    "CVE-2026-151128",
+    "CVE-2026-148636",
+    "CVE-2026-151129",
+    "CVE-2026-139842",
+    "CVE-2026-139841"
+   ],
+   "asset": "patchproof-app:078a25e999de",
+   "patch_group": "image-rebuild",
+   "units": [
+    "U-594dc26d55"
+   ],
+   "findings": 7,
+   "tier": "P1",
+   "kev": false,
+   "detected": "2026-12-24T06:49:44Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)",
+   "due": "2026-12-28",
+   "due_basis": "BOD 26-04 row 5 (3 days)",
+   "reason": "vendor dependency",
+   "reason_text": "The vendor has no fixed version yet (Inspector: NotAvailable).",
+   "vendor_dependency": true,
+   "vendor": "Debian Security",
+   "vendor_tracker": "https://security-tracker.debian.org/tracker/source-package/perl",
+   "vendor_checked": "2026-12-25",
+   "vendor_checked_basis": "Inspector's fix status at the after-build-#6 scan",
+   "risk_original": "High",
+   "risk_adjusted": "High",
+   "risk_adjustment": [
+    "No",
+    "Rated by scoring rule 2026-12-24.1 (tier P1); not adjusted."
+   ],
+   "false_positive": [
+    "No",
+    "Inspector reported the vulnerable package version on the asset; there is no proof of a false positive."
+   ],
+   "operational_requirement": [
+    "No",
+    "No operational need keeps this open."
+   ],
+   "risk_accepted": false,
+   "acceptance": null,
+   "deviation_rationale": "None requested while within the due date (2026-12-28). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue.",
+   "milestones": [
+    [
+     "2026-12-27",
+     "Recheck the vendor tracker: https://security-tracker.debian.org/tracker/source-package/perl"
+    ],
+    [
+     "2026-12-27",
+     "When the fix is published: rebuild the image in CI on a base with the fix"
+    ],
+    [
+     "2026-12-28",
+     "Inspector rescan shows the findings CLOSED; the GitHub issue (or tracking row) closes by itself (U-594dc26d55)"
+    ]
+   ],
+   "issues": [
+    14
+   ],
+   "evidence": [
+    "p4-units-after.json",
+    "p3-after-run-followup.json",
+    "p4-github-issues.json",
+    "p3-image.log"
+   ],
+   "comments": ""
+  },
+  {
+   "poam_id": "PP-U-03",
+   "kind": "unit",
+   "status": "open",
+   "name": "Rebuild the image on a base with util-linux NotAvailable",
+   "description": "5 open finding(s) in 1 remediation unit(s) on patchproof-app:078a25e999de (patch group image-rebuild, debian_13). Fix: util-linux \u2192 NotAvailable. Top CVEs: CVE-2026-78408, CVE-2026-76642, CVE-2026-78410, CVE-2026-78409, CVE-2026-3184.",
+   "controls": [
+    "RA-5",
+    "SI-2"
+   ],
+   "source": "Amazon Inspector (ECR enhanced scanning); Grype in CI for the app image",
+   "source_ids": [
+    "CVE-2026-78408",
+    "CVE-2026-76642",
+    "CVE-2026-78410",
+    "CVE-2026-78409",
+    "CVE-2026-3184"
+   ],
+   "asset": "patchproof-app:078a25e999de",
+   "patch_group": "image-rebuild",
+   "units": [
+    "U-a4c64d7c25"
+   ],
+   "findings": 5,
+   "tier": "P2",
+   "kev": false,
+   "detected": "2026-12-24T06:49:44Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)",
+   "due": "2027-01-08",
+   "due_basis": "P2 tier (14 days)",
+   "reason": "vendor dependency",
+   "reason_text": "The vendor has no fixed version yet (Inspector: NotAvailable).",
+   "vendor_dependency": true,
+   "vendor": "Debian Security",
+   "vendor_tracker": "https://security-tracker.debian.org/tracker/source-package/util-linux",
+   "vendor_checked": "2026-12-25",
+   "vendor_checked_basis": "Inspector's fix status at the after-build-#6 scan",
+   "risk_original": "High",
+   "risk_adjusted": "High",
+   "risk_adjustment": [
+    "No",
+    "Rated by scoring rule 2026-12-24.1 (tier P2); not adjusted."
+   ],
+   "false_positive": [
+    "No",
+    "Inspector reported the vulnerable package version on the asset; there is no proof of a false positive."
+   ],
+   "operational_requirement": [
+    "No",
+    "No operational need keeps this open."
+   ],
+   "risk_accepted": false,
+   "acceptance": null,
+   "deviation_rationale": "None requested while within the due date (2027-01-08). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue.",
+   "milestones": [
+    [
+     "2027-01-01",
+     "Recheck the vendor tracker: https://security-tracker.debian.org/tracker/source-package/util-linux"
+    ],
+    [
+     "2027-01-07",
+     "When the fix is published: rebuild the image in CI on a base with the fix"
+    ],
+    [
+     "2027-01-08",
+     "Inspector rescan shows the findings CLOSED; the GitHub issue (or tracking row) closes by itself (U-a4c64d7c25)"
+    ]
+   ],
+   "issues": [
+    40
+   ],
+   "evidence": [
+    "p4-units-after.json",
+    "p3-after-run-followup.json",
+    "p4-github-issues.json",
+    "p3-image.log"
+   ],
+   "comments": ""
+  },
+  {
+   "poam_id": "PP-U-04",
+   "kind": "unit",
+   "status": "open",
+   "name": "Rebuild the image on a base with org.springframework.security:spring-security-web 7.1.3",
+   "description": "1 open finding(s) in 1 remediation unit(s) on patchproof-jenkins:2.580.3-788ccd21ca8a (patch group image-rebuild-jenkins, debian_13). Fix: org.springframework.security:spring-security-web \u2192 7.1.3. Top CVEs: CVE-2026-59273.",
+   "controls": [
+    "RA-5",
+    "SI-2"
+   ],
+   "source": "Amazon Inspector (ECR enhanced scanning); Grype in CI for the app image",
+   "source_ids": [
+    "CVE-2026-59273"
+   ],
+   "asset": "patchproof-jenkins:2.580.3-788ccd21ca8a",
+   "patch_group": "image-rebuild-jenkins",
+   "units": [
+    "U-2a7e4adefb"
+   ],
+   "findings": 1,
+   "tier": "P2",
+   "kev": false,
+   "detected": "2026-12-25T01:46:17Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)",
+   "due": "2027-01-08",
+   "due_basis": "P2 tier (14 days)",
+   "reason": "vendor dependency",
+   "reason_text": "org.springframework.security:spring-security-web ships inside jenkins.war; the fixed version (7.1.3) reaches the image only through a Jenkins LTS release, and upstream jenkins/jenkins:lts-jdk21 still points to the pinned 2.580.3.",
+   "vendor_dependency": true,
+   "vendor": "Jenkins project (bundled in jenkins.war, jenkins/jenkins:2.580.3-lts-jdk21)",
+   "vendor_tracker": "https://www.jenkins.io/security/advisories/",
+   "vendor_checked": "2026-12-25",
+   "vendor_checked_basis": "Inspector's fix status at the after-build-#6 scan",
+   "risk_original": "Moderate",
+   "risk_adjusted": "Moderate",
+   "risk_adjustment": [
+    "No",
+    "Rated by scoring rule 2026-12-24.1 (tier P2); not adjusted."
+   ],
+   "false_positive": [
+    "No",
+    "Inspector reported the vulnerable package version on the asset; there is no proof of a false positive."
+   ],
+   "operational_requirement": [
+    "No",
+    "No operational need keeps this open."
+   ],
+   "risk_accepted": false,
+   "acceptance": null,
+   "deviation_rationale": "None requested while within the due date (2027-01-08). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue.",
+   "milestones": [
+    [
+     "2027-01-01",
+     "Recheck the vendor tracker: https://www.jenkins.io/security/advisories/"
+    ],
+    [
+     "2027-01-07",
+     "When the fix is published: rebuild the image in CI on a base with the fix"
+    ],
+    [
+     "2027-01-08",
+     "Inspector rescan shows the findings CLOSED; the GitHub issue (or tracking row) closes by itself (U-2a7e4adefb)"
+    ]
+   ],
+   "issues": [
+    50
+   ],
+   "evidence": [
+    "p4-units-after.json",
+    "p3-after-run-followup.json",
+    "p4-github-issues.json"
+   ],
+   "comments": ""
+  },
+  {
+   "poam_id": "PP-U-05",
+   "kind": "unit",
+   "status": "open",
+   "name": "Rebuild the image on a base with git NotAvailable",
+   "description": "6 open finding(s) in 1 remediation unit(s) on patchproof-jenkins:2.580.3-788ccd21ca8a (patch group image-rebuild-jenkins, debian_13). Fix: git \u2192 NotAvailable. Top CVEs: CVE-2026-111760, CVE-2026-105437, CVE-2026-113408, CVE-2026-114467, CVE-2026-114466.",
+   "controls": [
+    "RA-5",
+    "SI-2"
+   ],
+   "source": "Amazon Inspector (ECR enhanced scanning); Grype in CI for the app image",
+   "source_ids": [
+    "CVE-2026-111760",
+    "CVE-2026-105437",
+    "CVE-2026-113408",
+    "CVE-2026-114467",
+    "CVE-2026-114466"
+   ],
+   "asset": "patchproof-jenkins:2.580.3-788ccd21ca8a",
+   "patch_group": "image-rebuild-jenkins",
+   "units": [
+    "U-9423da8564"
+   ],
+   "findings": 6,
+   "tier": "P2",
+   "kev": false,
+   "detected": "2026-12-25T01:46:17Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)",
+   "due": "2027-01-08",
+   "due_basis": "P2 tier (14 days)",
+   "reason": "vendor dependency",
+   "reason_text": "The vendor has no fixed version yet (Inspector: NotAvailable).",
+   "vendor_dependency": true,
+   "vendor": "Debian Security",
+   "vendor_tracker": "https://security-tracker.debian.org/tracker/source-package/git",
+   "vendor_checked": "2026-12-25",
+   "vendor_checked_basis": "Inspector's fix status at the after-build-#6 scan",
+   "risk_original": "High",
+   "risk_adjusted": "High",
+   "risk_adjustment": [
+    "No",
+    "Rated by scoring rule 2026-12-24.1 (tier P2); not adjusted."
+   ],
+   "false_positive": [
+    "No",
+    "Inspector reported the vulnerable package version on the asset; there is no proof of a false positive."
+   ],
+   "operational_requirement": [
+    "No",
+    "No operational need keeps this open."
+   ],
+   "risk_accepted": false,
+   "acceptance": null,
+   "deviation_rationale": "None requested while within the due date (2027-01-08). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue.",
+   "milestones": [
+    [
+     "2027-01-01",
+     "Recheck the vendor tracker: https://security-tracker.debian.org/tracker/source-package/git"
+    ],
+    [
+     "2027-01-07",
+     "When the fix is published: rebuild the image in CI on a base with the fix"
+    ],
+    [
+     "2027-01-08",
+     "Inspector rescan shows the findings CLOSED; the GitHub issue (or tracking row) closes by itself (U-9423da8564)"
+    ]
+   ],
+   "issues": [
+    51
+   ],
+   "evidence": [
+    "p4-units-after.json",
+    "p3-after-run-followup.json",
+    "p4-github-issues.json"
+   ],
+   "comments": ""
+  },
+  {
+   "poam_id": "PP-U-06",
+   "kind": "unit",
+   "status": "open",
+   "name": "Rebuild the image on a base with util-linux NotAvailable",
+   "description": "5 open finding(s) in 1 remediation unit(s) on patchproof-jenkins:2.580.3-788ccd21ca8a (patch group image-rebuild-jenkins, debian_13). Fix: util-linux \u2192 NotAvailable. Top CVEs: CVE-2026-78408, CVE-2026-76642, CVE-2026-78410, CVE-2026-78409, CVE-2026-3184.",
+   "controls": [
+    "RA-5",
+    "SI-2"
+   ],
+   "source": "Amazon Inspector (ECR enhanced scanning); Grype in CI for the app image",
+   "source_ids": [
+    "CVE-2026-78408",
+    "CVE-2026-76642",
+    "CVE-2026-78410",
+    "CVE-2026-78409",
+    "CVE-2026-3184"
+   ],
+   "asset": "patchproof-jenkins:2.580.3-788ccd21ca8a",
+   "patch_group": "image-rebuild-jenkins",
+   "units": [
+    "U-9a99f48ba6"
+   ],
+   "findings": 5,
+   "tier": "P2",
+   "kev": false,
+   "detected": "2026-12-25T01:46:17Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)",
+   "due": "2027-01-08",
+   "due_basis": "P2 tier (14 days)",
+   "reason": "vendor dependency",
+   "reason_text": "The vendor has no fixed version yet (Inspector: NotAvailable).",
+   "vendor_dependency": true,
+   "vendor": "Debian Security",
+   "vendor_tracker": "https://security-tracker.debian.org/tracker/source-package/util-linux",
+   "vendor_checked": "2026-12-25",
+   "vendor_checked_basis": "Inspector's fix status at the after-build-#6 scan",
+   "risk_original": "High",
+   "risk_adjusted": "High",
+   "risk_adjustment": [
+    "No",
+    "Rated by scoring rule 2026-12-24.1 (tier P2); not adjusted."
+   ],
+   "false_positive": [
+    "No",
+    "Inspector reported the vulnerable package version on the asset; there is no proof of a false positive."
+   ],
+   "operational_requirement": [
+    "No",
+    "No operational need keeps this open."
+   ],
+   "risk_accepted": false,
+   "acceptance": null,
+   "deviation_rationale": "None requested while within the due date (2027-01-08). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue.",
+   "milestones": [
+    [
+     "2027-01-01",
+     "Recheck the vendor tracker: https://security-tracker.debian.org/tracker/source-package/util-linux"
+    ],
+    [
+     "2027-01-07",
+     "When the fix is published: rebuild the image in CI on a base with the fix"
+    ],
+    [
+     "2027-01-08",
+     "Inspector rescan shows the findings CLOSED; the GitHub issue (or tracking row) closes by itself (U-9a99f48ba6)"
+    ]
+   ],
+   "issues": [
+    52
+   ],
+   "evidence": [
+    "p4-units-after.json",
+    "p3-after-run-followup.json",
+    "p4-github-issues.json"
+   ],
+   "comments": ""
+  },
+  {
+   "poam_id": "PP-U-07",
+   "kind": "unit",
+   "status": "open",
+   "name": "Rebuild the image on a base with glibc 0:2.41-12+deb13u6",
+   "description": "22 open finding(s) in 1 remediation unit(s) on patchproof-jenkins:2.580.3-788ccd21ca8a (patch group image-rebuild-jenkins, debian_13). Fix: glibc \u2192 0:2.41-12+deb13u6. Top CVEs: CVE-2026-136270, CVE-2026-19499, CVE-2026-5435, CVE-2026-84243, CVE-2026-6238.",
+   "controls": [
+    "RA-5",
+    "SI-2"
+   ],
+   "source": "Amazon Inspector (ECR enhanced scanning); Grype in CI for the app image",
+   "source_ids": [
+    "CVE-2026-136270",
+    "CVE-2026-19499",
+    "CVE-2026-5435",
+    "CVE-2026-84243",
+    "CVE-2026-6238"
+   ],
+   "asset": "patchproof-jenkins:2.580.3-788ccd21ca8a",
+   "patch_group": "image-rebuild-jenkins",
+   "units": [
+    "U-7af0182383"
+   ],
+   "findings": 22,
+   "tier": "P2",
+   "kev": false,
+   "detected": "2026-12-25T01:46:17Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)",
+   "due": "2027-01-08",
+   "due_basis": "P2 tier (14 days)",
+   "reason": "operational requirement",
+   "reason_text": "A fix is available (0:2.41-12+deb13u6). Applying it means rebuilding the Jenkins image and redeploying it on the lab fleet, which was torn down at the end of Phase 3 under the lab's teardown rule (cost control). The rebuild plan is scheduled before the due date.",
+   "vendor_dependency": false,
+   "vendor": null,
+   "vendor_tracker": null,
+   "vendor_checked": null,
+   "vendor_checked_basis": null,
+   "risk_original": "High",
+   "risk_adjusted": "High",
+   "risk_adjustment": [
+    "No",
+    "Rated by scoring rule 2026-12-24.1 (tier P2); not adjusted."
+   ],
+   "false_positive": [
+    "No",
+    "Inspector reported the vulnerable package version on the asset; there is no proof of a false positive."
+   ],
+   "operational_requirement": [
+    "Yes",
+    "A fix is available (0:2.41-12+deb13u6). Applying it means rebuilding the Jenkins image and redeploying it on the lab fleet, which was torn down at the end of Phase 3 under the lab's teardown rule (cost control). The rebuild plan is scheduled before the due date."
+   ],
+   "risk_accepted": false,
+   "acceptance": null,
+   "deviation_rationale": "None requested: remediation is scheduled before the due date (2027-01-08).",
+   "milestones": [
+    [
+     "2026-12-26",
+     "apt-get upgrade in the root layer of jenkins/Dockerfile (Debian's fixed glibc, openssl, shadow, zlib, libzstd)"
+    ],
+    [
+     "2026-12-29",
+     "Upgrade pip in /opt/pp to a hash-pinned fixed version"
+    ],
+    [
+     "2027-01-01",
+     "Remove /usr/local/bin/git-lfs (unused by the pipeline; carries every Go finding)"
+    ],
+    [
+     "2027-01-04",
+     "CI builds, scans and pushes the image; restart pp-jenkins (it pulls the newest image); retire the old image"
+    ],
+    [
+     "2027-01-08",
+     "Inspector rescan shows the findings CLOSED; the GitHub issue (or tracking row) closes by itself (U-7af0182383)"
+    ]
+   ],
+   "issues": [
+    54
+   ],
+   "evidence": [
+    "p4-units-after.json",
+    "p3-after-run-followup.json",
+    "p4-github-issues.json"
+   ],
+   "comments": ""
+  },
+  {
+   "poam_id": "PP-U-08",
+   "kind": "unit",
+   "status": "open",
+   "name": "Rebuild the image on a base with zlib 1:1.3.dfsg+really1.3.1-1+deb13u1",
+   "description": "2 open finding(s) in 1 remediation unit(s) on patchproof-jenkins:2.580.3-788ccd21ca8a (patch group image-rebuild-jenkins, debian_13). Fix: zlib \u2192 1:1.3.dfsg+really1.3.1-1+deb13u1. Top CVEs: CVE-2026-85091, CVE-2026-27171.",
+   "controls": [
+    "RA-5",
+    "SI-2"
+   ],
+   "source": "Amazon Inspector (ECR enhanced scanning); Grype in CI for the app image",
+   "source_ids": [
+    "CVE-2026-85091",
+    "CVE-2026-27171"
+   ],
+   "asset": "patchproof-jenkins:2.580.3-788ccd21ca8a",
+   "patch_group": "image-rebuild-jenkins",
+   "units": [
+    "U-2aadd8be2c"
+   ],
+   "findings": 2,
+   "tier": "P2",
+   "kev": false,
+   "detected": "2026-12-25T01:46:17Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)",
+   "due": "2027-01-08",
+   "due_basis": "P2 tier (14 days)",
+   "reason": "operational requirement",
+   "reason_text": "A fix is available (1:1.3.dfsg+really1.3.1-1+deb13u1). Applying it means rebuilding the Jenkins image and redeploying it on the lab fleet, which was torn down at the end of Phase 3 under the lab's teardown rule (cost control). The rebuild plan is scheduled before the due date.",
+   "vendor_dependency": false,
+   "vendor": null,
+   "vendor_tracker": null,
+   "vendor_checked": null,
+   "vendor_checked_basis": null,
+   "risk_original": "High",
+   "risk_adjusted": "High",
+   "risk_adjustment": [
+    "No",
+    "Rated by scoring rule 2026-12-24.1 (tier P2); not adjusted."
+   ],
+   "false_positive": [
+    "No",
+    "Inspector reported the vulnerable package version on the asset; there is no proof of a false positive."
+   ],
+   "operational_requirement": [
+    "Yes",
+    "A fix is available (1:1.3.dfsg+really1.3.1-1+deb13u1). Applying it means rebuilding the Jenkins image and redeploying it on the lab fleet, which was torn down at the end of Phase 3 under the lab's teardown rule (cost control). The rebuild plan is scheduled before the due date."
+   ],
+   "risk_accepted": false,
+   "acceptance": null,
+   "deviation_rationale": "None requested: remediation is scheduled before the due date (2027-01-08).",
+   "milestones": [
+    [
+     "2026-12-26",
+     "apt-get upgrade in the root layer of jenkins/Dockerfile (Debian's fixed glibc, openssl, shadow, zlib, libzstd)"
+    ],
+    [
+     "2026-12-29",
+     "Upgrade pip in /opt/pp to a hash-pinned fixed version"
+    ],
+    [
+     "2027-01-01",
+     "Remove /usr/local/bin/git-lfs (unused by the pipeline; carries every Go finding)"
+    ],
+    [
+     "2027-01-04",
+     "CI builds, scans and pushes the image; restart pp-jenkins (it pulls the newest image); retire the old image"
+    ],
+    [
+     "2027-01-08",
+     "Inspector rescan shows the findings CLOSED; the GitHub issue (or tracking row) closes by itself (U-2aadd8be2c)"
+    ]
+   ],
+   "issues": [
+    55
+   ],
+   "evidence": [
+    "p4-units-after.json",
+    "p3-after-run-followup.json",
+    "p4-github-issues.json"
+   ],
+   "comments": ""
+  },
+  {
+   "poam_id": "PP-U-09",
+   "kind": "unit",
+   "status": "open",
+   "name": "Rebuild the image on a base with github.com/klauspost/compress 1.20.2",
+   "description": "1 open finding(s) in 1 remediation unit(s) on patchproof-jenkins:2.580.3-788ccd21ca8a (patch group image-rebuild-jenkins, debian_13). Fix: github.com/klauspost/compress \u2192 1.20.2. Top CVEs: CVE-2026-116591.",
+   "controls": [
+    "RA-5",
+    "SI-2"
+   ],
+   "source": "Amazon Inspector (ECR enhanced scanning); Grype in CI for the app image",
+   "source_ids": [
+    "CVE-2026-116591"
+   ],
+   "asset": "patchproof-jenkins:2.580.3-788ccd21ca8a",
+   "patch_group": "image-rebuild-jenkins",
+   "units": [
+    "U-49cb44b66d"
+   ],
+   "findings": 1,
+   "tier": "P2",
+   "kev": false,
+   "detected": "2026-12-25T01:46:17Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)",
+   "due": "2027-01-08",
+   "due_basis": "P2 tier (14 days)",
+   "reason": "operational requirement",
+   "reason_text": "A fix is available (1.20.2). Applying it means rebuilding the Jenkins image and redeploying it on the lab fleet, which was torn down at the end of Phase 3 under the lab's teardown rule (cost control). The rebuild plan is scheduled before the due date.",
+   "vendor_dependency": false,
+   "vendor": null,
+   "vendor_tracker": null,
+   "vendor_checked": null,
+   "vendor_checked_basis": null,
+   "risk_original": "High",
+   "risk_adjusted": "High",
+   "risk_adjustment": [
+    "No",
+    "Rated by scoring rule 2026-12-24.1 (tier P2); not adjusted."
+   ],
+   "false_positive": [
+    "No",
+    "Inspector reported the vulnerable package version on the asset; there is no proof of a false positive."
+   ],
+   "operational_requirement": [
+    "Yes",
+    "A fix is available (1.20.2). Applying it means rebuilding the Jenkins image and redeploying it on the lab fleet, which was torn down at the end of Phase 3 under the lab's teardown rule (cost control). The rebuild plan is scheduled before the due date."
+   ],
+   "risk_accepted": false,
+   "acceptance": null,
+   "deviation_rationale": "None requested: remediation is scheduled before the due date (2027-01-08).",
+   "milestones": [
+    [
+     "2026-12-26",
+     "apt-get upgrade in the root layer of jenkins/Dockerfile (Debian's fixed glibc, openssl, shadow, zlib, libzstd)"
+    ],
+    [
+     "2026-12-29",
+     "Upgrade pip in /opt/pp to a hash-pinned fixed version"
+    ],
+    [
+     "2027-01-01",
+     "Remove /usr/local/bin/git-lfs (unused by the pipeline; carries every Go finding)"
+    ],
+    [
+     "2027-01-04",
+     "CI builds, scans and pushes the image; restart pp-jenkins (it pulls the newest image); retire the old image"
+    ],
+    [
+     "2027-01-08",
+     "Inspector rescan shows the findings CLOSED; the GitHub issue (or tracking row) closes by itself (U-49cb44b66d)"
+    ]
+   ],
+   "issues": [
+    56
+   ],
+   "evidence": [
+    "p4-units-after.json",
+    "p3-after-run-followup.json",
+    "p4-github-issues.json"
+   ],
+   "comments": ""
+  },
+  {
+   "poam_id": "PP-U-10",
+   "kind": "unit",
+   "status": "open",
+   "name": "Rebuild the image on a base with perl NotAvailable",
+   "description": "7 open finding(s) in 1 remediation unit(s) on patchproof-jenkins:2.580.3-788ccd21ca8a (patch group image-rebuild-jenkins, debian_13). Fix: perl \u2192 NotAvailable. Top CVEs: CVE-2026-151128, CVE-2026-148636, CVE-2026-151129, CVE-2026-139842, CVE-2026-139841.",
+   "controls": [
+    "RA-5",
+    "SI-2"
+   ],
+   "source": "Amazon Inspector (ECR enhanced scanning); Grype in CI for the app image",
+   "source_ids": [
+    "CVE-2026-151128",
+    "CVE-2026-148636",
+    "CVE-2026-151129",
+    "CVE-2026-139842",
+    "CVE-2026-139841"
+   ],
+   "asset": "patchproof-jenkins:2.580.3-788ccd21ca8a",
+   "patch_group": "image-rebuild-jenkins",
+   "units": [
+    "U-4e44b585b1"
+   ],
+   "findings": 7,
+   "tier": "P2",
+   "kev": false,
+   "detected": "2026-12-25T01:46:17Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)",
+   "due": "2027-01-08",
+   "due_basis": "P2 tier (14 days)",
+   "reason": "vendor dependency",
+   "reason_text": "The vendor has no fixed version yet (Inspector: NotAvailable).",
+   "vendor_dependency": true,
+   "vendor": "Debian Security",
+   "vendor_tracker": "https://security-tracker.debian.org/tracker/source-package/perl",
+   "vendor_checked": "2026-12-25",
+   "vendor_checked_basis": "Inspector's fix status at the after-build-#6 scan",
+   "risk_original": "High",
+   "risk_adjusted": "High",
+   "risk_adjustment": [
+    "No",
+    "Rated by scoring rule 2026-12-24.1 (tier P2); not adjusted."
+   ],
+   "false_positive": [
+    "No",
+    "Inspector reported the vulnerable package version on the asset; there is no proof of a false positive."
+   ],
+   "operational_requirement": [
+    "No",
+    "No operational need keeps this open."
+   ],
+   "risk_accepted": false,
+   "acceptance": null,
+   "deviation_rationale": "None requested while within the due date (2027-01-08). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue.",
+   "milestones": [
+    [
+     "2027-01-01",
+     "Recheck the vendor tracker: https://security-tracker.debian.org/tracker/source-package/perl"
+    ],
+    [
+     "2027-01-07",
+     "When the fix is published: rebuild the image in CI on a base with the fix"
+    ],
+    [
+     "2027-01-08",
+     "Inspector rescan shows the findings CLOSED; the GitHub issue (or tracking row) closes by itself (U-4e44b585b1)"
+    ]
+   ],
+   "issues": [
+    58
+   ],
+   "evidence": [
+    "p4-units-after.json",
+    "p3-after-run-followup.json",
+    "p4-github-issues.json"
+   ],
+   "comments": ""
+  },
+  {
+   "poam_id": "PP-U-11",
+   "kind": "unit",
+   "status": "open",
+   "name": "Rebuild the image on a base with golang.org/x/net 0.64.0",
+   "description": "9 open finding(s) in 1 remediation unit(s) on patchproof-jenkins:2.580.3-788ccd21ca8a (patch group image-rebuild-jenkins, debian_13). Fix: golang.org/x/net \u2192 0.64.0. Top CVEs: CVE-2026-97044, CVE-2026-97047, CVE-2026-78663, CVE-2026-78659, CVE-2026-78660.",
+   "controls": [
+    "RA-5",
+    "SI-2"
+   ],
+   "source": "Amazon Inspector (ECR enhanced scanning); Grype in CI for the app image",
+   "source_ids": [
+    "CVE-2026-97044",
+    "CVE-2026-97047",
+    "CVE-2026-78663",
+    "CVE-2026-78659",
+    "CVE-2026-78660"
+   ],
+   "asset": "patchproof-jenkins:2.580.3-788ccd21ca8a",
+   "patch_group": "image-rebuild-jenkins",
+   "units": [
+    "U-42e58a5e26"
+   ],
+   "findings": 9,
+   "tier": "P2",
+   "kev": false,
+   "detected": "2026-12-25T01:46:17Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)",
+   "due": "2027-01-08",
+   "due_basis": "P2 tier (14 days)",
+   "reason": "operational requirement",
+   "reason_text": "A fix is available (0.64.0). Applying it means rebuilding the Jenkins image and redeploying it on the lab fleet, which was torn down at the end of Phase 3 under the lab's teardown rule (cost control). The rebuild plan is scheduled before the due date.",
+   "vendor_dependency": false,
+   "vendor": null,
+   "vendor_tracker": null,
+   "vendor_checked": null,
+   "vendor_checked_basis": null,
+   "risk_original": "High",
+   "risk_adjusted": "High",
+   "risk_adjustment": [
+    "No",
+    "Rated by scoring rule 2026-12-24.1 (tier P2); not adjusted."
+   ],
+   "false_positive": [
+    "No",
+    "Inspector reported the vulnerable package version on the asset; there is no proof of a false positive."
+   ],
+   "operational_requirement": [
+    "Yes",
+    "A fix is available (0.64.0). Applying it means rebuilding the Jenkins image and redeploying it on the lab fleet, which was torn down at the end of Phase 3 under the lab's teardown rule (cost control). The rebuild plan is scheduled before the due date."
+   ],
+   "risk_accepted": false,
+   "acceptance": null,
+   "deviation_rationale": "None requested: remediation is scheduled before the due date (2027-01-08).",
+   "milestones": [
+    [
+     "2026-12-26",
+     "apt-get upgrade in the root layer of jenkins/Dockerfile (Debian's fixed glibc, openssl, shadow, zlib, libzstd)"
+    ],
+    [
+     "2026-12-29",
+     "Upgrade pip in /opt/pp to a hash-pinned fixed version"
+    ],
+    [
+     "2027-01-01",
+     "Remove /usr/local/bin/git-lfs (unused by the pipeline; carries every Go finding)"
+    ],
+    [
+     "2027-01-04",
+     "CI builds, scans and pushes the image; restart pp-jenkins (it pulls the newest image); retire the old image"
+    ],
+    [
+     "2027-01-08",
+     "Inspector rescan shows the findings CLOSED; the GitHub issue (or tracking row) closes by itself (U-42e58a5e26)"
+    ]
+   ],
+   "issues": [
+    59
+   ],
+   "evidence": [
+    "p4-units-after.json",
+    "p3-after-run-followup.json",
+    "p4-github-issues.json"
+   ],
+   "comments": ""
+  },
+  {
+   "poam_id": "PP-U-12",
+   "kind": "unit",
+   "status": "open",
+   "name": "Rebuild the image on a base with sqlite3 NotAvailable",
+   "description": "19 open finding(s) in 1 remediation unit(s) on patchproof-app:078a25e999de (patch group image-rebuild, debian_13). Fix: sqlite3 \u2192 NotAvailable. Top CVEs: CVE-2026-159452, CVE-2026-159450, CVE-2026-159456, CVE-2026-159457, CVE-2026-159458.",
+   "controls": [
+    "RA-5",
+    "SI-2"
+   ],
+   "source": "Amazon Inspector (ECR enhanced scanning); Grype in CI for the app image",
+   "source_ids": [
+    "CVE-2026-159452",
+    "CVE-2026-159450",
+    "CVE-2026-159456",
+    "CVE-2026-159457",
+    "CVE-2026-159458"
+   ],
+   "asset": "patchproof-app:078a25e999de",
+   "patch_group": "image-rebuild",
+   "units": [
+    "U-601e27e817"
+   ],
+   "findings": 19,
+   "tier": "P2",
+   "kev": false,
+   "detected": "2026-12-25T20:37:37Z",
+   "detected_basis": "not saved: issue #63 created",
+   "due": "2027-01-08",
+   "due_basis": "BOD 26-04 row 7 (14 days)",
+   "reason": "vendor dependency",
+   "reason_text": "The vendor has no fixed version yet (Inspector: NotAvailable).",
+   "vendor_dependency": true,
+   "vendor": "Debian Security",
+   "vendor_tracker": "https://security-tracker.debian.org/tracker/source-package/sqlite3",
+   "vendor_checked": "2026-12-25",
+   "vendor_checked_basis": "Inspector's fix status at the after-build-#6 scan",
+   "risk_original": "High",
+   "risk_adjusted": "High",
+   "risk_adjustment": [
+    "No",
+    "Rated by scoring rule 2026-12-24.1 (tier P2); not adjusted."
+   ],
+   "false_positive": [
+    "No",
+    "Inspector reported the vulnerable package version on the asset; there is no proof of a false positive."
+   ],
+   "operational_requirement": [
+    "No",
+    "No operational need keeps this open."
+   ],
+   "risk_accepted": false,
+   "acceptance": null,
+   "deviation_rationale": "None requested while within the due date (2027-01-08). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue.",
+   "milestones": [
+    [
+     "2027-01-01",
+     "Recheck the vendor tracker: https://security-tracker.debian.org/tracker/source-package/sqlite3"
+    ],
+    [
+     "2027-01-07",
+     "When the fix is published: rebuild the image in CI on a base with the fix"
+    ],
+    [
+     "2027-01-08",
+     "Inspector rescan shows the findings CLOSED; the GitHub issue (or tracking row) closes by itself (U-601e27e817)"
+    ]
+   ],
+   "issues": [
+    63
+   ],
+   "evidence": [
+    "p4-units-after.json",
+    "p3-after-run-followup.json",
+    "p4-github-issues.json",
+    "p3-image.log"
+   ],
+   "comments": "Original detection date is the first PatchProof record of this unit (not saved: issue #63 created); the scanner's own first-observed time was not saved."
+  },
+  {
+   "poam_id": "PP-U-13",
+   "kind": "unit",
+   "status": "open",
+   "name": "Rebuild the image on a base with go/stdlib 1.27.5",
+   "description": "7 open finding(s) in 1 remediation unit(s) on patchproof-jenkins:2.580.3-788ccd21ca8a (patch group image-rebuild-jenkins, debian_13). Fix: go/stdlib \u2192 1.27.5. Top CVEs: CVE-2026-97044, CVE-2026-97047, CVE-2026-97048, CVE-2026-97050, CVE-2026-97049.",
+   "controls": [
+    "RA-5",
+    "SI-2"
+   ],
+   "source": "Amazon Inspector (ECR enhanced scanning); Grype in CI for the app image",
+   "source_ids": [
+    "CVE-2026-97044",
+    "CVE-2026-97047",
+    "CVE-2026-97048",
+    "CVE-2026-97050",
+    "CVE-2026-97049"
+   ],
+   "asset": "patchproof-jenkins:2.580.3-788ccd21ca8a",
+   "patch_group": "image-rebuild-jenkins",
+   "units": [
+    "U-b6cd7c0b64"
+   ],
+   "findings": 7,
+   "tier": "P2",
+   "kev": false,
+   "detected": "2026-12-25T01:46:17Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)",
+   "due": "2027-01-08",
+   "due_basis": "P2 tier (14 days)",
+   "reason": "operational requirement",
+   "reason_text": "A fix is available (1.27.5). Applying it means rebuilding the Jenkins image and redeploying it on the lab fleet, which was torn down at the end of Phase 3 under the lab's teardown rule (cost control). The rebuild plan is scheduled before the due date.",
+   "vendor_dependency": false,
+   "vendor": null,
+   "vendor_tracker": null,
+   "vendor_checked": null,
+   "vendor_checked_basis": null,
+   "risk_original": "High",
+   "risk_adjusted": "High",
+   "risk_adjustment": [
+    "No",
+    "Rated by scoring rule 2026-12-24.1 (tier P2); not adjusted."
+   ],
+   "false_positive": [
+    "No",
+    "Inspector reported the vulnerable package version on the asset; there is no proof of a false positive."
+   ],
+   "operational_requirement": [
+    "Yes",
+    "A fix is available (1.27.5). Applying it means rebuilding the Jenkins image and redeploying it on the lab fleet, which was torn down at the end of Phase 3 under the lab's teardown rule (cost control). The rebuild plan is scheduled before the due date."
+   ],
+   "risk_accepted": false,
+   "acceptance": null,
+   "deviation_rationale": "None requested: remediation is scheduled before the due date (2027-01-08).",
+   "milestones": [
+    [
+     "2026-12-26",
+     "apt-get upgrade in the root layer of jenkins/Dockerfile (Debian's fixed glibc, openssl, shadow, zlib, libzstd)"
+    ],
+    [
+     "2026-12-29",
+     "Upgrade pip in /opt/pp to a hash-pinned fixed version"
+    ],
+    [
+     "2027-01-01",
+     "Remove /usr/local/bin/git-lfs (unused by the pipeline; carries every Go finding)"
+    ],
+    [
+     "2027-01-04",
+     "CI builds, scans and pushes the image; restart pp-jenkins (it pulls the newest image); retire the old image"
+    ],
+    [
+     "2027-01-08",
+     "Inspector rescan shows the findings CLOSED; the GitHub issue (or tracking row) closes by itself (U-b6cd7c0b64)"
+    ]
+   ],
+   "issues": [
+    60
+   ],
+   "evidence": [
+    "p4-units-after.json",
+    "p3-after-run-followup.json",
+    "p4-github-issues.json"
+   ],
+   "comments": ""
+  },
+  {
+   "poam_id": "PP-U-14",
+   "kind": "unit",
+   "status": "open",
+   "name": "Update libyaml to 0:0.2.5-1ubuntu0.24.04.1~surge1 (pending) on patch group canary (ubuntu_24_04)",
+   "description": "1 open finding(s) in 1 remediation unit(s) on pp-canary-ubuntu24 (patch group canary, ubuntu_24_04). Fix: libyaml \u2192 0:0.2.5-1ubuntu0.24.04.1~surge1 (pending). Top CVEs: CVE-2026-44842.",
+   "controls": [
+    "RA-5",
+    "SI-2"
+   ],
+   "source": "Amazon Inspector (EC2, agent-based)",
+   "source_ids": [
+    "CVE-2026-44842"
+   ],
+   "asset": "pp-canary-ubuntu24",
+   "patch_group": "canary",
+   "units": [
+    "U-9f8054a83f"
+   ],
+   "findings": 1,
+   "tier": "P2",
+   "kev": false,
+   "detected": "2026-12-25T01:42:19Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)",
+   "due": "2027-01-08",
+   "due_basis": "BOD 26-04 row 6 (14 days)",
+   "reason": "vendor dependency",
+   "reason_text": "The vendor lists the fix as pending (0:0.2.5-1ubuntu0.24.04.1~surge1 (pending)); it is in no repository yet.",
+   "vendor_dependency": true,
+   "vendor": "Canonical (Ubuntu Security)",
+   "vendor_tracker": "https://ubuntu.com/security/cves?package=libyaml",
+   "vendor_checked": "2026-12-25",
+   "vendor_checked_basis": "Inspector's fix status at the after-build-#6 scan",
+   "risk_original": "Moderate",
+   "risk_adjusted": "Moderate",
+   "risk_adjustment": [
+    "No",
+    "Rated by scoring rule 2026-12-24.1 (tier P2); not adjusted."
+   ],
+   "false_positive": [
+    "No",
+    "Inspector reported the vulnerable package version on the asset; there is no proof of a false positive."
+   ],
+   "operational_requirement": [
+    "No",
+    "No operational need keeps this open."
+   ],
+   "risk_accepted": false,
+   "acceptance": null,
+   "deviation_rationale": "None requested while within the due date (2027-01-08). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue.",
+   "milestones": [
+    [
+     "2027-01-01",
+     "Recheck the vendor tracker: https://ubuntu.com/security/cves?package=libyaml"
+    ],
+    [
+     "2027-01-07",
+     "When the fix is published: patch through the Jenkins pipeline (approval gate, canary, then prod)"
+    ],
+    [
+     "2027-01-08",
+     "Inspector rescan shows the findings CLOSED; the GitHub issue (or tracking row) closes by itself (U-9f8054a83f)"
+    ]
+   ],
+   "issues": [
+    62
+   ],
+   "evidence": [
+    "p4-units-after.json",
+    "p3-after-run-followup.json",
+    "p4-github-issues.json"
+   ],
+   "comments": ""
+  },
+  {
+   "poam_id": "PP-G-01",
+   "kind": "group",
+   "status": "open",
+   "name": "Go modules on patchproof-jenkins:2.580.3-788ccd21ca8a: golang.org/x/crypto, golang.org/x/text",
+   "description": "4 open finding(s) in 2 remediation unit(s) on patchproof-jenkins:2.580.3-788ccd21ca8a (patch group image-rebuild-jenkins, debian_13). Fix: golang.org/x/text \u2192 0.41.0; golang.org/x/crypto \u2192 0.56.0. Top CVEs: CVE-2026-56851, CVE-2026-56854, CVE-2026-56855, CVE-2026-78662.",
+   "controls": [
+    "RA-5",
+    "SI-2"
+   ],
+   "source": "Amazon Inspector (ECR enhanced scanning); Grype in CI for the app image",
+   "source_ids": [
+    "CVE-2026-56851",
+    "CVE-2026-56854",
+    "CVE-2026-56855",
+    "CVE-2026-78662"
+   ],
+   "asset": "patchproof-jenkins:2.580.3-788ccd21ca8a",
+   "patch_group": "image-rebuild-jenkins",
+   "units": [
+    "U-547262dc0c",
+    "U-7ff4d8cd75"
+   ],
+   "findings": 4,
+   "tier": "P3",
+   "kev": false,
+   "detected": "2026-12-25T01:46:17Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)",
+   "due": "2027-01-24",
+   "due_basis": "High SLA (30 days)",
+   "reason": "operational requirement",
+   "reason_text": "A fix is available (0.41.0). Applying it means rebuilding the Jenkins image and redeploying it on the lab fleet, which was torn down at the end of Phase 3 under the lab's teardown rule (cost control). The rebuild plan is scheduled before the due date.",
+   "vendor_dependency": false,
+   "vendor": null,
+   "vendor_tracker": null,
+   "vendor_checked": null,
+   "vendor_checked_basis": null,
+   "risk_original": "High",
+   "risk_adjusted": "High",
+   "risk_adjustment": [
+    "No",
+    "Rated by scoring rule 2026-12-24.1 (tier P3); not adjusted."
+   ],
+   "false_positive": [
+    "No",
+    "Inspector reported the vulnerable package version on the asset; there is no proof of a false positive."
+   ],
+   "operational_requirement": [
+    "Yes",
+    "A fix is available (0.41.0). Applying it means rebuilding the Jenkins image and redeploying it on the lab fleet, which was torn down at the end of Phase 3 under the lab's teardown rule (cost control). The rebuild plan is scheduled before the due date."
+   ],
+   "risk_accepted": false,
+   "acceptance": null,
+   "deviation_rationale": "None requested: remediation is scheduled before the due date (2027-01-24).",
+   "milestones": [
+    [
+     "2026-12-26",
+     "apt-get upgrade in the root layer of jenkins/Dockerfile (Debian's fixed glibc, openssl, shadow, zlib, libzstd)"
+    ],
+    [
+     "2027-01-02",
+     "Upgrade pip in /opt/pp to a hash-pinned fixed version"
+    ],
+    [
+     "2027-01-09",
+     "Remove /usr/local/bin/git-lfs (unused by the pipeline; carries every Go finding)"
+    ],
+    [
+     "2027-01-16",
+     "CI builds, scans and pushes the image; restart pp-jenkins (it pulls the newest image); retire the old image"
+    ],
+    [
+     "2027-01-24",
+     "Inspector rescan shows the findings CLOSED; the GitHub issue (or tracking row) closes by itself (U-547262dc0c, U-7ff4d8cd75)"
+    ]
+   ],
+   "issues": [
+    46
+   ],
+   "evidence": [
+    "p4-units-after.json",
+    "p3-after-run-followup.json",
+    "p4-github-issues.json"
+   ],
+   "comments": ""
+  },
+  {
+   "poam_id": "PP-G-02",
+   "kind": "group",
+   "status": "open",
+   "name": "OS packages on patchproof-jenkins:2.580.3-788ccd21ca8a: libzstd, openssl, shadow",
+   "description": "16 open finding(s) in 3 remediation unit(s) on patchproof-jenkins:2.580.3-788ccd21ca8a (patch group image-rebuild-jenkins, debian_13). Fix: shadow \u2192 1:4.17.5-0+deb13u1; openssl \u2192 0:3.5.10-1~deb13u1; libzstd \u2192 0:1.5.7+dfsg-1+deb13u1. Top CVEs: CVE-2026-150246, CVE-2026-95691, CVE-2026-107493, CVE-2026-107494, CVE-2026-107496.",
+   "controls": [
+    "RA-5",
+    "SI-2"
+   ],
+   "source": "Amazon Inspector (ECR enhanced scanning); Grype in CI for the app image",
+   "source_ids": [
+    "CVE-2026-150246",
+    "CVE-2026-95691",
+    "CVE-2026-107493",
+    "CVE-2026-107494",
+    "CVE-2026-107496"
+   ],
+   "asset": "patchproof-jenkins:2.580.3-788ccd21ca8a",
+   "patch_group": "image-rebuild-jenkins",
+   "units": [
+    "U-a543f4c3eb",
+    "U-4b7426a197",
+    "U-f06356c2d1"
+   ],
+   "findings": 16,
+   "tier": "P3",
+   "kev": false,
+   "detected": "2026-12-25T01:46:17Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)",
+   "due": "2027-01-24",
+   "due_basis": "High SLA (30 days)",
+   "reason": "operational requirement",
+   "reason_text": "A fix is available (1:4.17.5-0+deb13u1). Applying it means rebuilding the Jenkins image and redeploying it on the lab fleet, which was torn down at the end of Phase 3 under the lab's teardown rule (cost control). The rebuild plan is scheduled before the due date.",
+   "vendor_dependency": false,
+   "vendor": null,
+   "vendor_tracker": null,
+   "vendor_checked": null,
+   "vendor_checked_basis": null,
+   "risk_original": "High",
+   "risk_adjusted": "High",
+   "risk_adjustment": [
+    "No",
+    "Rated by scoring rule 2026-12-24.1 (tier P3); not adjusted."
+   ],
+   "false_positive": [
+    "No",
+    "Inspector reported the vulnerable package version on the asset; there is no proof of a false positive."
+   ],
+   "operational_requirement": [
+    "Yes",
+    "A fix is available (1:4.17.5-0+deb13u1). Applying it means rebuilding the Jenkins image and redeploying it on the lab fleet, which was torn down at the end of Phase 3 under the lab's teardown rule (cost control). The rebuild plan is scheduled before the due date."
+   ],
+   "risk_accepted": false,
+   "acceptance": null,
+   "deviation_rationale": "None requested: remediation is scheduled before the due date (2027-01-24).",
+   "milestones": [
+    [
+     "2026-12-26",
+     "apt-get upgrade in the root layer of jenkins/Dockerfile (Debian's fixed glibc, openssl, shadow, zlib, libzstd)"
+    ],
+    [
+     "2027-01-02",
+     "Upgrade pip in /opt/pp to a hash-pinned fixed version"
+    ],
+    [
+     "2027-01-09",
+     "Remove /usr/local/bin/git-lfs (unused by the pipeline; carries every Go finding)"
+    ],
+    [
+     "2027-01-16",
+     "CI builds, scans and pushes the image; restart pp-jenkins (it pulls the newest image); retire the old image"
+    ],
+    [
+     "2027-01-24",
+     "Inspector rescan shows the findings CLOSED; the GitHub issue (or tracking row) closes by itself (U-a543f4c3eb, U-4b7426a197, U-f06356c2d1)"
+    ]
+   ],
+   "issues": [
+    46
+   ],
+   "evidence": [
+    "p4-units-after.json",
+    "p3-after-run-followup.json",
+    "p4-github-issues.json"
+   ],
+   "comments": ""
+  },
+  {
+   "poam_id": "PP-G-03",
+   "kind": "group",
+   "status": "open",
+   "name": "OS packages on patchproof-jenkins:2.580.3-788ccd21ca8a: cyrus-sasl2, dpkg, expat, gnutls28, liberror-perl, python3.13",
+   "description": "16 open finding(s) in 6 remediation unit(s) on patchproof-jenkins:2.580.3-788ccd21ca8a (patch group image-rebuild-jenkins, debian_13). Fix: expat \u2192 NotAvailable; cyrus-sasl2 \u2192 NotAvailable; liberror-perl \u2192 NotAvailable; python3.13 \u2192 NotAvailable; gnutls28 \u2192 NotAvailable; dpkg \u2192 NotAvailable. Top CVEs: CVE-2026-118370, CVE-2026-107161, CVE-2026-117610, CVE-2026-119252, CVE-2026-137992.",
+   "controls": [
+    "RA-5",
+    "SI-2"
+   ],
+   "source": "Amazon Inspector (ECR enhanced scanning); Grype in CI for the app image",
+   "source_ids": [
+    "CVE-2026-118370",
+    "CVE-2026-107161",
+    "CVE-2026-117610",
+    "CVE-2026-119252",
+    "CVE-2026-137992"
+   ],
+   "asset": "patchproof-jenkins:2.580.3-788ccd21ca8a",
+   "patch_group": "image-rebuild-jenkins",
+   "units": [
+    "U-607d4b9ae8",
+    "U-c1fd5d9a66",
+    "U-e69ae6bbcd",
+    "U-88cb590c34",
+    "U-b30c841840",
+    "U-864b6f6833"
+   ],
+   "findings": 16,
+   "tier": "P3",
+   "kev": false,
+   "detected": "2026-12-25T01:46:17Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)",
+   "due": "2027-01-24",
+   "due_basis": "High SLA (30 days)",
+   "reason": "vendor dependency",
+   "reason_text": "The vendor has no fixed version yet (Inspector: NotAvailable).",
+   "vendor_dependency": true,
+   "vendor": "Debian Security",
+   "vendor_tracker": "https://security-tracker.debian.org/tracker/source-package/expat",
+   "vendor_checked": "2026-12-25",
+   "vendor_checked_basis": "Inspector's fix status at the after-build-#6 scan",
+   "risk_original": "High",
+   "risk_adjusted": "High",
+   "risk_adjustment": [
+    "No",
+    "Rated by scoring rule 2026-12-24.1 (tier P3); not adjusted."
+   ],
+   "false_positive": [
+    "No",
+    "Inspector reported the vulnerable package version on the asset; there is no proof of a false positive."
+   ],
+   "operational_requirement": [
+    "No",
+    "No operational need keeps this open."
+   ],
+   "risk_accepted": false,
+   "acceptance": null,
+   "deviation_rationale": "None requested while within the due date (2027-01-24). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue.",
+   "milestones": [
+    [
+     "2027-01-01",
+     "Recheck the vendor tracker: https://security-tracker.debian.org/tracker/source-package/expat"
+    ],
+    [
+     "2027-01-23",
+     "When the fix is published: rebuild the image in CI on a base with the fix"
+    ],
+    [
+     "2027-01-24",
+     "Inspector rescan shows the findings CLOSED; the GitHub issue (or tracking row) closes by itself (U-607d4b9ae8, U-c1fd5d9a66, U-e69ae6bbcd, U-88cb590c34, U-b30c841840, U-864b6f6833)"
+    ]
+   ],
+   "issues": [
+    46
+   ],
+   "evidence": [
+    "p4-units-after.json",
+    "p3-after-run-followup.json",
+    "p4-github-issues.json"
+   ],
+   "comments": ""
+  },
+  {
+   "poam_id": "PP-G-04",
+   "kind": "group",
+   "status": "open",
+   "name": "OS packages on patchproof-app:078a25e999de: dpkg",
+   "description": "1 open finding(s) in 1 remediation unit(s) on patchproof-app:078a25e999de (patch group image-rebuild, debian_13). Fix: dpkg \u2192 NotAvailable. Top CVEs: CVE-2026-91094.",
+   "controls": [
+    "RA-5",
+    "SI-2"
+   ],
+   "source": "Amazon Inspector (ECR enhanced scanning); Grype in CI for the app image",
+   "source_ids": [
+    "CVE-2026-91094"
+   ],
+   "asset": "patchproof-app:078a25e999de",
+   "patch_group": "image-rebuild",
+   "units": [
+    "U-0b39680eed"
+   ],
+   "findings": 1,
+   "tier": "P3",
+   "kev": false,
+   "detected": "2026-12-24T06:49:44Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)",
+   "due": "2027-02-23",
+   "due_basis": "BOD 26-04 row 8 (60 days)",
+   "reason": "vendor dependency",
+   "reason_text": "The vendor has no fixed version yet (Inspector: NotAvailable).",
+   "vendor_dependency": true,
+   "vendor": "Debian Security",
+   "vendor_tracker": "https://security-tracker.debian.org/tracker/source-package/dpkg",
+   "vendor_checked": "2026-12-25",
+   "vendor_checked_basis": "Inspector's fix status at the after-build-#6 scan",
+   "risk_original": "Moderate",
+   "risk_adjusted": "Moderate",
+   "risk_adjustment": [
+    "No",
+    "Rated by scoring rule 2026-12-24.1 (tier P3); not adjusted."
+   ],
+   "false_positive": [
+    "No",
+    "Inspector reported the vulnerable package version on the asset; there is no proof of a false positive."
+   ],
+   "operational_requirement": [
+    "No",
+    "No operational need keeps this open."
+   ],
+   "risk_accepted": false,
+   "acceptance": null,
+   "deviation_rationale": "None requested while within the due date (2027-02-23). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue.",
+   "milestones": [
+    [
+     "2027-01-01",
+     "Recheck the vendor tracker: https://security-tracker.debian.org/tracker/source-package/dpkg"
+    ],
+    [
+     "2027-02-22",
+     "When the fix is published: rebuild the image in CI on a base with the fix"
+    ],
+    [
+     "2027-02-23",
+     "Inspector rescan shows the findings CLOSED; the GitHub issue (or tracking row) closes by itself (U-0b39680eed)"
+    ]
+   ],
+   "issues": [
+    46
+   ],
+   "evidence": [
+    "p4-units-after.json",
+    "p3-after-run-followup.json",
+    "p4-github-issues.json",
+    "p3-image.log"
+   ],
+   "comments": ""
+  },
+  {
+   "poam_id": "PP-G-05",
+   "kind": "group",
+   "status": "open",
+   "name": "Java (Maven) components on patchproof-jenkins:2.580.3-788ccd21ca8a: commons-lang:commons-lang, org.json:json",
+   "description": "2 open finding(s) in 2 remediation unit(s) on patchproof-jenkins:2.580.3-788ccd21ca8a (patch group image-rebuild-jenkins, debian_13). Fix: commons-lang:commons-lang \u2192 NotAvailable; org.json:json \u2192 20260719. Top CVEs: CVE-2025-48924, CVE-2026-59171.",
+   "controls": [
+    "RA-5",
+    "SI-2"
+   ],
+   "source": "Amazon Inspector (ECR enhanced scanning); Grype in CI for the app image",
+   "source_ids": [
+    "CVE-2025-48924",
+    "CVE-2026-59171"
+   ],
+   "asset": "patchproof-jenkins:2.580.3-788ccd21ca8a",
+   "patch_group": "image-rebuild-jenkins",
+   "units": [
+    "U-7a78f3729e",
+    "U-48feb70016"
+   ],
+   "findings": 2,
+   "tier": "P3",
+   "kev": false,
+   "detected": "2026-12-25T01:46:17Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)",
+   "due": "2027-02-23",
+   "due_basis": "BOD 26-04 row 14 (60 days)",
+   "reason": "vendor dependency",
+   "reason_text": "commons-lang:commons-lang ships inside jenkins.war; the fixed version (NotAvailable) reaches the image only through a Jenkins LTS release, and upstream jenkins/jenkins:lts-jdk21 still points to the pinned 2.580.3.",
+   "vendor_dependency": true,
+   "vendor": "Jenkins project (bundled in jenkins.war, jenkins/jenkins:2.580.3-lts-jdk21)",
+   "vendor_tracker": "https://www.jenkins.io/security/advisories/",
+   "vendor_checked": "2026-12-25",
+   "vendor_checked_basis": "Inspector's fix status at the after-build-#6 scan",
+   "risk_original": "Moderate",
+   "risk_adjusted": "Moderate",
+   "risk_adjustment": [
+    "No",
+    "Rated by scoring rule 2026-12-24.1 (tier P3); not adjusted."
+   ],
+   "false_positive": [
+    "No",
+    "Inspector reported the vulnerable package version on the asset; there is no proof of a false positive."
+   ],
+   "operational_requirement": [
+    "No",
+    "No operational need keeps this open."
+   ],
+   "risk_accepted": false,
+   "acceptance": null,
+   "deviation_rationale": "None requested while within the due date (2027-02-23). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue.",
+   "milestones": [
+    [
+     "2027-01-01",
+     "Recheck the vendor tracker: https://www.jenkins.io/security/advisories/"
+    ],
+    [
+     "2027-02-22",
+     "When the fix is published: rebuild the image in CI on a base with the fix"
+    ],
+    [
+     "2027-02-23",
+     "Inspector rescan shows the findings CLOSED; the GitHub issue (or tracking row) closes by itself (U-7a78f3729e, U-48feb70016)"
+    ]
+   ],
+   "issues": [
+    46
+   ],
+   "evidence": [
+    "p4-units-after.json",
+    "p3-after-run-followup.json",
+    "p4-github-issues.json"
+   ],
+   "comments": ""
+  },
+  {
+   "poam_id": "PP-G-06",
+   "kind": "group",
+   "status": "open",
+   "name": "OS packages on pp-canary-ubuntu24: ansible",
+   "description": "2 open finding(s) in 1 remediation unit(s) on pp-canary-ubuntu24 (patch group canary, ubuntu_24_04). Fix: ansible \u2192 0:9.2.0+dfsg-0ubuntu5+esm1. Top CVEs: CVE-2021-20191, CVE-2021-3447.",
+   "controls": [
+    "RA-5",
+    "SI-2"
+   ],
+   "source": "Amazon Inspector (EC2, agent-based)",
+   "source_ids": [
+    "CVE-2021-20191",
+    "CVE-2021-3447"
+   ],
+   "asset": "pp-canary-ubuntu24",
+   "patch_group": "canary",
+   "units": [
+    "U-c83653bcc8"
+   ],
+   "findings": 2,
+   "tier": "P3",
+   "kev": false,
+   "detected": "2026-12-25T15:10:03Z",
+   "detected_basis": "not saved: first in build-6 units",
+   "due": "2027-02-23",
+   "due_basis": "BOD 26-04 row 8 (60 days)",
+   "reason": "risk accepted",
+   "reason_text": "The fix (0:9.2.0+dfsg-0ubuntu5+esm1) is published only in Ubuntu Pro Expanded Security Maintenance (ESM), which is out of scope for this lab (no Ubuntu Pro subscription).",
+   "vendor_dependency": false,
+   "vendor": null,
+   "vendor_tracker": null,
+   "vendor_checked": null,
+   "vendor_checked_basis": null,
+   "risk_original": "Moderate",
+   "risk_adjusted": "Moderate",
+   "risk_adjustment": [
+    "No",
+    "Rated by scoring rule 2026-12-24.1 (tier P3); not adjusted."
+   ],
+   "false_positive": [
+    "No",
+    "Inspector reported the vulnerable package version on the asset; there is no proof of a false positive."
+   ],
+   "operational_requirement": [
+    "No",
+    "No operational need keeps this open."
+   ],
+   "risk_accepted": true,
+   "acceptance": {
+    "owner": "PatchProof system owner (the lab's owner)",
+    "expires": "2027-02-23",
+    "compensating_controls": "no inbound security group rules on any instance; management only through AWS Systems Manager (no SSH); IMDSv2 required; encrypted EBS; and since 2026-12-25 the lab fleet is torn down (no running asset)"
+   },
+   "deviation_rationale": "Risk acceptance (deviation request) for the out-of-scope ESM fix, with an owner, an expiry and compensating controls.",
+   "milestones": [
+    [
+     "2026-12-25",
+     "Risk accepted by PatchProof system owner (the lab's owner), with compensating controls"
+    ],
+    [
+     "2027-02-23",
+     "Acceptance expires: re-review (take ESM, or the fix in the standard archive, or renew the acceptance)"
+    ]
+   ],
+   "issues": [
+    46
+   ],
+   "evidence": [
+    "p4-units-after.json",
+    "p3-after-run-followup.json",
+    "p4-github-issues.json"
+   ],
+   "comments": "Original detection date is the first PatchProof record of this unit (not saved: first in build-6 units); the scanner's own first-observed time was not saved."
+  },
+  {
+   "poam_id": "PP-G-07",
+   "kind": "group",
+   "status": "open",
+   "name": "OS packages on pp-canary-ubuntu24: appstream, git, glib2.0, gnutls28, libtirpc, openssl, sqlite3",
+   "description": "14 open finding(s) in 7 remediation unit(s) on pp-canary-ubuntu24 (patch group canary, ubuntu_24_04). Fix: openssl \u2192 0:3.0.13-0ubuntu3.19~surge1 (pending); glib2.0 \u2192 0:2.80.0-6ubuntu3.11~surge1 (pending); libtirpc \u2192 0:1.3.4+ds-1.1ubuntu0.24.04.1~surge1 (pending); gnutls28 \u2192 0:3.8.3-1.1ubuntu3.7~surge1 (pending); git \u2192 1:2.43.0-1ubuntu7.6~surge2 (pending); sqlite3 \u2192 0:3.45.1-1ubuntu2.13~surge1 (pending); appstream \u2192 0:1.0.2-1ubuntu0.24.04.1~surge1 (pending). Top CVEs: CVE-2026-120666, CVE-2026-140063, CVE-2026-140124, CVE-2026-85231, CVE-2026-127039.",
+   "controls": [
+    "RA-5",
+    "SI-2"
+   ],
+   "source": "Amazon Inspector (EC2, agent-based)",
+   "source_ids": [
+    "CVE-2026-120666",
+    "CVE-2026-140063",
+    "CVE-2026-140124",
+    "CVE-2026-85231",
+    "CVE-2026-127039"
+   ],
+   "asset": "pp-canary-ubuntu24",
+   "patch_group": "canary",
+   "units": [
+    "U-1f907ec987",
+    "U-70572b06ed",
+    "U-a4805aecbc",
+    "U-2974538f84",
+    "U-0ffd199cd1",
+    "U-2eb8505642",
+    "U-24a737a364"
+   ],
+   "findings": 14,
+   "tier": "P3",
+   "kev": false,
+   "detected": "2026-12-25T01:42:19Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)",
+   "due": "2027-02-23",
+   "due_basis": "BOD 26-04 row 8 (60 days)",
+   "reason": "vendor dependency",
+   "reason_text": "The vendor lists the fix as pending (0:3.0.13-0ubuntu3.19~surge1 (pending)); it is in no repository yet.",
+   "vendor_dependency": true,
+   "vendor": "Canonical (Ubuntu Security)",
+   "vendor_tracker": "https://ubuntu.com/security/cves?package=openssl",
+   "vendor_checked": "2026-12-25",
+   "vendor_checked_basis": "Inspector's fix status at the after-build-#6 scan",
+   "risk_original": "Moderate",
+   "risk_adjusted": "Moderate",
+   "risk_adjustment": [
+    "No",
+    "Rated by scoring rule 2026-12-24.1 (tier P3); not adjusted."
+   ],
+   "false_positive": [
+    "No",
+    "Inspector reported the vulnerable package version on the asset; there is no proof of a false positive."
+   ],
+   "operational_requirement": [
+    "No",
+    "No operational need keeps this open."
+   ],
+   "risk_accepted": false,
+   "acceptance": null,
+   "deviation_rationale": "None requested while within the due date (2027-02-23). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue.",
+   "milestones": [
+    [
+     "2027-01-01",
+     "Recheck the vendor tracker: https://ubuntu.com/security/cves?package=openssl"
+    ],
+    [
+     "2027-02-22",
+     "When the fix is published: patch through the Jenkins pipeline (approval gate, canary, then prod)"
+    ],
+    [
+     "2027-02-23",
+     "Inspector rescan shows the findings CLOSED; the GitHub issue (or tracking row) closes by itself (U-1f907ec987, U-70572b06ed, U-a4805aecbc, U-2974538f84, U-0ffd199cd1, U-2eb8505642, U-24a737a364)"
+    ]
+   ],
+   "issues": [
+    46
+   ],
+   "evidence": [
+    "p4-units-after.json",
+    "p3-after-run-followup.json",
+    "p4-github-issues.json"
+   ],
+   "comments": ""
+  },
+  {
+   "poam_id": "PP-G-08",
+   "kind": "group",
+   "status": "open",
+   "name": "OS packages on pp-prod-ubuntu22: python-xmltodict",
+   "description": "1 open finding(s) in 1 remediation unit(s) on pp-prod-ubuntu22 (patch group prod, ubuntu_22_04). Fix: python-xmltodict \u2192 0:0.12.0-2ubuntu0.1~esm1. Top CVEs: CVE-2025-9375.",
+   "controls": [
+    "RA-5",
+    "SI-2"
+   ],
+   "source": "Amazon Inspector (EC2, agent-based)",
+   "source_ids": [
+    "CVE-2025-9375"
+   ],
+   "asset": "pp-prod-ubuntu22",
+   "patch_group": "prod",
+   "units": [
+    "U-71a476becf"
+   ],
+   "findings": 1,
+   "tier": "P3",
+   "kev": false,
+   "detected": "2026-12-25T15:10:03Z",
+   "detected_basis": "not saved: first in build-6 units",
+   "due": "2027-02-23",
+   "due_basis": "BOD 26-04 row 14 (60 days)",
+   "reason": "risk accepted",
+   "reason_text": "The fix (0:0.12.0-2ubuntu0.1~esm1) is published only in Ubuntu Pro Expanded Security Maintenance (ESM), which is out of scope for this lab (no Ubuntu Pro subscription).",
+   "vendor_dependency": false,
+   "vendor": null,
+   "vendor_tracker": null,
+   "vendor_checked": null,
+   "vendor_checked_basis": null,
+   "risk_original": "Moderate",
+   "risk_adjusted": "Moderate",
+   "risk_adjustment": [
+    "No",
+    "Rated by scoring rule 2026-12-24.1 (tier P3); not adjusted."
+   ],
+   "false_positive": [
+    "No",
+    "Inspector reported the vulnerable package version on the asset; there is no proof of a false positive."
+   ],
+   "operational_requirement": [
+    "No",
+    "No operational need keeps this open."
+   ],
+   "risk_accepted": true,
+   "acceptance": {
+    "owner": "PatchProof system owner (the lab's owner)",
+    "expires": "2027-02-23",
+    "compensating_controls": "no inbound security group rules on any instance; management only through AWS Systems Manager (no SSH); IMDSv2 required; encrypted EBS; and since 2026-12-25 the lab fleet is torn down (no running asset)"
+   },
+   "deviation_rationale": "Risk acceptance (deviation request) for the out-of-scope ESM fix, with an owner, an expiry and compensating controls.",
+   "milestones": [
+    [
+     "2026-12-25",
+     "Risk accepted by PatchProof system owner (the lab's owner), with compensating controls"
+    ],
+    [
+     "2027-02-23",
+     "Acceptance expires: re-review (take ESM, or the fix in the standard archive, or renew the acceptance)"
+    ]
+   ],
+   "issues": [
+    46
+   ],
+   "evidence": [
+    "p4-units-after.json",
+    "p3-after-run-followup.json",
+    "p4-github-issues.json"
+   ],
+   "comments": "Original detection date is the first PatchProof record of this unit (not saved: first in build-6 units); the scanner's own first-observed time was not saved."
+  },
+  {
+   "poam_id": "PP-G-09",
+   "kind": "group",
+   "status": "open",
+   "name": "OS packages on pp-prod-ubuntu22: appstream, git, glib2.0, gnutls28, libtirpc, libyaml, openssl, sqlite3",
+   "description": "13 open finding(s) in 8 remediation unit(s) on pp-prod-ubuntu22 (patch group prod, ubuntu_22_04). Fix: libyaml \u2192 0:0.2.2-1ubuntu0.22.04.1~surge1 (pending); openssl \u2192 0:3.0.2-0ubuntu1.32~surge1 (pending); glib2.0 \u2192 0:2.72.4-0ubuntu2.12~surge1 (pending); libtirpc \u2192 0:1.3.2-2ubuntu0.2~surge1 (pending); gnutls28 \u2192 0:3.7.3-4ubuntu1.10~surge1 (pending); git \u2192 1:2.34.1-1ubuntu1.21~surge1 (pending); appstream \u2192 0:0.15.2-2ubuntu0.22.04.1~surge1 (pending); sqlite3 \u2192 0:3.37.2-2ubuntu0.11~surge1 (pending). Top CVEs: CVE-2026-44842, CVE-2026-120666, CVE-2026-140063, CVE-2026-140124, CVE-2026-85231.",
+   "controls": [
+    "RA-5",
+    "SI-2"
+   ],
+   "source": "Amazon Inspector (EC2, agent-based)",
+   "source_ids": [
+    "CVE-2026-44842",
+    "CVE-2026-120666",
+    "CVE-2026-140063",
+    "CVE-2026-140124",
+    "CVE-2026-85231"
+   ],
+   "asset": "pp-prod-ubuntu22",
+   "patch_group": "prod",
+   "units": [
+    "U-87bfad0bb2",
+    "U-4c986646f5",
+    "U-da1e876af3",
+    "U-e8cc1f1017",
+    "U-87e2b223af",
+    "U-b94786f3fc",
+    "U-4b0b9eb51a",
+    "U-eb61b59e96"
+   ],
+   "findings": 13,
+   "tier": "P3",
+   "kev": false,
+   "detected": "2026-12-25T01:42:09Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)",
+   "due": "2027-02-23",
+   "due_basis": "BOD 26-04 row 14 (60 days)",
+   "reason": "vendor dependency",
+   "reason_text": "The vendor lists the fix as pending (0:0.2.2-1ubuntu0.22.04.1~surge1 (pending)); it is in no repository yet.",
+   "vendor_dependency": true,
+   "vendor": "Canonical (Ubuntu Security)",
+   "vendor_tracker": "https://ubuntu.com/security/cves?package=libyaml",
+   "vendor_checked": "2026-12-25",
+   "vendor_checked_basis": "Inspector's fix status at the after-build-#6 scan",
+   "risk_original": "Moderate",
+   "risk_adjusted": "Moderate",
+   "risk_adjustment": [
+    "No",
+    "Rated by scoring rule 2026-12-24.1 (tier P3); not adjusted."
+   ],
+   "false_positive": [
+    "No",
+    "Inspector reported the vulnerable package version on the asset; there is no proof of a false positive."
+   ],
+   "operational_requirement": [
+    "No",
+    "No operational need keeps this open."
+   ],
+   "risk_accepted": false,
+   "acceptance": null,
+   "deviation_rationale": "None requested while within the due date (2027-02-23). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue.",
+   "milestones": [
+    [
+     "2027-01-01",
+     "Recheck the vendor tracker: https://ubuntu.com/security/cves?package=libyaml"
+    ],
+    [
+     "2027-02-22",
+     "When the fix is published: patch through the Jenkins pipeline (approval gate, canary, then prod)"
+    ],
+    [
+     "2027-02-23",
+     "Inspector rescan shows the findings CLOSED; the GitHub issue (or tracking row) closes by itself (U-87bfad0bb2, U-4c986646f5, U-da1e876af3, U-e8cc1f1017, U-87e2b223af, U-b94786f3fc, U-4b0b9eb51a, U-eb61b59e96)"
+    ]
+   ],
+   "issues": [
+    46
+   ],
+   "evidence": [
+    "p4-units-after.json",
+    "p3-after-run-followup.json",
+    "p4-github-issues.json"
+   ],
+   "comments": ""
+  },
+  {
+   "poam_id": "PP-G-10",
+   "kind": "group",
+   "status": "open",
+   "name": "Python packages on patchproof-jenkins:2.580.3-788ccd21ca8a: pip",
+   "description": "6 open finding(s) in 1 remediation unit(s) on patchproof-jenkins:2.580.3-788ccd21ca8a (patch group image-rebuild-jenkins, debian_13). Fix: pip \u2192 26.2.0. Top CVEs: CVE-2026-8643, CVE-2025-8869, CVE-2026-13346, CVE-2026-6357, CVE-2026-1703.",
+   "controls": [
+    "RA-5",
+    "SI-2"
+   ],
+   "source": "Amazon Inspector (ECR enhanced scanning); Grype in CI for the app image",
+   "source_ids": [
+    "CVE-2026-8643",
+    "CVE-2025-8869",
+    "CVE-2026-13346",
+    "CVE-2026-6357",
+    "CVE-2026-1703"
+   ],
+   "asset": "patchproof-jenkins:2.580.3-788ccd21ca8a",
+   "patch_group": "image-rebuild-jenkins",
+   "units": [
+    "U-25a5ef4033"
+   ],
+   "findings": 6,
+   "tier": "P3",
+   "kev": false,
+   "detected": "2026-12-25T01:46:17Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)",
+   "due": "2027-03-25",
+   "due_basis": "Moderate SLA (90 days)",
+   "reason": "operational requirement",
+   "reason_text": "A fix is available (26.2.0). Applying it means rebuilding the Jenkins image and redeploying it on the lab fleet, which was torn down at the end of Phase 3 under the lab's teardown rule (cost control). The rebuild plan is scheduled before the due date.",
+   "vendor_dependency": false,
+   "vendor": null,
+   "vendor_tracker": null,
+   "vendor_checked": null,
+   "vendor_checked_basis": null,
+   "risk_original": "Moderate",
+   "risk_adjusted": "Moderate",
+   "risk_adjustment": [
+    "No",
+    "Rated by scoring rule 2026-12-24.1 (tier P3); not adjusted."
+   ],
+   "false_positive": [
+    "No",
+    "Inspector reported the vulnerable package version on the asset; there is no proof of a false positive."
+   ],
+   "operational_requirement": [
+    "Yes",
+    "A fix is available (26.2.0). Applying it means rebuilding the Jenkins image and redeploying it on the lab fleet, which was torn down at the end of Phase 3 under the lab's teardown rule (cost control). The rebuild plan is scheduled before the due date."
+   ],
+   "risk_accepted": false,
+   "acceptance": null,
+   "deviation_rationale": "None requested: remediation is scheduled before the due date (2027-03-25).",
+   "milestones": [
+    [
+     "2026-12-26",
+     "apt-get upgrade in the root layer of jenkins/Dockerfile (Debian's fixed glibc, openssl, shadow, zlib, libzstd)"
+    ],
+    [
+     "2027-01-17",
+     "Upgrade pip in /opt/pp to a hash-pinned fixed version"
+    ],
+    [
+     "2027-02-08",
+     "Remove /usr/local/bin/git-lfs (unused by the pipeline; carries every Go finding)"
+    ],
+    [
+     "2027-03-02",
+     "CI builds, scans and pushes the image; restart pp-jenkins (it pulls the newest image); retire the old image"
+    ],
+    [
+     "2027-03-25",
+     "Inspector rescan shows the findings CLOSED; the GitHub issue (or tracking row) closes by itself (U-25a5ef4033)"
+    ]
+   ],
+   "issues": [
+    46
+   ],
+   "evidence": [
+    "p4-units-after.json",
+    "p3-after-run-followup.json",
+    "p4-github-issues.json"
+   ],
+   "comments": ""
+  },
+  {
+   "poam_id": "PP-G-11",
+   "kind": "group",
+   "status": "open",
+   "name": "Python packages on patchproof-jenkins:2.580.3-788ccd21ca8a: setuptools",
+   "description": "1 open finding(s) in 1 remediation unit(s) on patchproof-jenkins:2.580.3-788ccd21ca8a (patch group image-rebuild-jenkins, debian_13). Fix: setuptools \u2192 NotAvailable. Top CVEs: CVE-2026-145817.",
+   "controls": [
+    "RA-5",
+    "SI-2"
+   ],
+   "source": "Amazon Inspector (ECR enhanced scanning); Grype in CI for the app image",
+   "source_ids": [
+    "CVE-2026-145817"
+   ],
+   "asset": "patchproof-jenkins:2.580.3-788ccd21ca8a",
+   "patch_group": "image-rebuild-jenkins",
+   "units": [
+    "U-8b1df40beb"
+   ],
+   "findings": 1,
+   "tier": "P3",
+   "kev": false,
+   "detected": "2026-12-25T01:46:17Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)",
+   "due": "2027-03-25",
+   "due_basis": "Moderate SLA (90 days)",
+   "reason": "vendor dependency",
+   "reason_text": "The vendor has no fixed version yet (Inspector: NotAvailable).",
+   "vendor_dependency": true,
+   "vendor": "PyPA (setuptools)",
+   "vendor_tracker": "https://pypi.org/project/setuptools/",
+   "vendor_checked": "2026-12-25",
+   "vendor_checked_basis": "Inspector's fix status at the after-build-#6 scan",
+   "risk_original": "Moderate",
+   "risk_adjusted": "Moderate",
+   "risk_adjustment": [
+    "No",
+    "Rated by scoring rule 2026-12-24.1 (tier P3); not adjusted."
+   ],
+   "false_positive": [
+    "No",
+    "Inspector reported the vulnerable package version on the asset; there is no proof of a false positive."
+   ],
+   "operational_requirement": [
+    "No",
+    "No operational need keeps this open."
+   ],
+   "risk_accepted": false,
+   "acceptance": null,
+   "deviation_rationale": "None requested while within the due date (2027-03-25). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue.",
+   "milestones": [
+    [
+     "2027-01-01",
+     "Recheck the vendor tracker: https://pypi.org/project/setuptools/"
+    ],
+    [
+     "2027-03-24",
+     "When the fix is published: rebuild the image in CI on a base with the fix"
+    ],
+    [
+     "2027-03-25",
+     "Inspector rescan shows the findings CLOSED; the GitHub issue (or tracking row) closes by itself (U-8b1df40beb)"
+    ]
+   ],
+   "issues": [
+    46
+   ],
+   "evidence": [
+    "p4-units-after.json",
+    "p3-after-run-followup.json",
+    "p4-github-issues.json"
+   ],
+   "comments": ""
+  }
+ ],
+ "closed": {
+  "units": 393,
+  "units_by_tier": {
+   "P1": 23,
+   "P2": 173,
+   "P3": 182,
+   "P4": 15
+  },
+  "issues": 48,
+  "issues_by_reason": {
+   "completed": 46,
+   "not_planned": 2
+  },
+  "issue_numbers": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   9,
+   10,
+   11,
+   12,
+   13,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   41,
+   42,
+   43,
+   44,
+   45,
+   47,
+   48,
+   49,
+   53,
+   57,
+   61
+  ],
+  "open_issues": [
+   8,
+   14,
+   40,
+   46,
+   50,
+   51,
+   52,
+   54,
+   55,
+   56,
+   58,
+   59,
+   60,
+   62,
+   63
+  ]
+ }
+}

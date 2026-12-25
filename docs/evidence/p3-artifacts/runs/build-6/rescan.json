@@ -1,0 +1,87 @@
+{
+ "run": "build-6",
+ "after": {
+  "at": "2026-12-25T19:13:21Z",
+  "inspector": {
+   "i-038ebe028a5f436d7": {
+    "all": 14,
+    "medium": 11,
+    "high": 0,
+    "critical": 0,
+    "low": 3,
+    "informational": 0,
+    "untriaged": 0
+   }
+  },
+  "table": {
+   "i-038ebe028a5f436d7": {
+    "tiers": {
+     "P3": 2442,
+     "P4": 2146,
+     "P2": 41,
+     "P1": 5
+    },
+    "kev_findings": 3,
+    "kev_cves": [
+     "CVE-2026-52910",
+     "CVE-2026-53266",
+     "CVE-2026-53362"
+    ]
+   }
+  }
+ },
+ "instances": [
+  {
+   "name": "pp-prod-ubuntu22",
+   "instance": "i-038ebe028a5f436d7",
+   "patched_at": "2026-12-25T16:07:49Z",
+   "rescanned_at": "2026-12-25T19:07:55Z",
+   "inspector_before": {
+    "all": 408,
+    "medium": 22,
+    "high": 98,
+    "critical": 1,
+    "low": 3,
+    "informational": 0,
+    "untriaged": 284
+   },
+   "inspector_after": {
+    "all": 14,
+    "medium": 11,
+    "high": 0,
+    "critical": 0,
+    "low": 3,
+    "informational": 0,
+    "untriaged": 0
+   },
+   "table_before": {
+    "tiers": {
+     "P3": 2554,
+     "P4": 2425,
+     "P2": 43,
+     "P1": 6
+    },
+    "kev_findings": 3,
+    "kev_cves": [
+     "CVE-2026-52910",
+     "CVE-2026-53266",
+     "CVE-2026-53362"
+    ]
+   },
+   "table_after": {
+    "tiers": {
+     "P3": 2442,
+     "P4": 2146,
+     "P2": 41,
+     "P1": 5
+    },
+    "kev_findings": 3,
+    "kev_cves": [
+     "CVE-2026-52910",
+     "CVE-2026-53266",
+     "CVE-2026-53362"
+    ]
+   }
+  }
+ ]
+}

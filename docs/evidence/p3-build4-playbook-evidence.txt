@@ -1,0 +1,39 @@
+Build #4 (bad-change drill) on pp-canary-al2023: each step's output read whole from its SSM S3 output
+(the run's own record had no evidence for playbook steps: see README issue 36)
+
+tooling                          Success    10 s  AWS-RunShellScript  68320c14-51af-42bf-a8c5-4153e7a20a40  (51 chars)
+    evidence: ansible=ansible-playbook_[core_2.15.3]
+pkg-digest-before                Success    10 s  AWS-RunShellScript  0405fd05-9c7b-41f2-a25f-eccb17994112  (176 chars)
+    evidence: pkg_sha256=cd76f2930e28bf55e1c36c8add83e21857e925968fdd724c1d0ee22b4cfb1435 packages=500 kernel=6.1.186-228.374.amzn2023.x86_64 release=2023.12.20260917-0.amzn2023
+prepatch-ami                     Success        EC2/SSM API
+patch-scan                       Success   110 s  AWS-RunPatchBaseline  3675ddfc-3c69-4cc5-9988-c59fd964db92  (63569 chars)
+patch-install                    Success   451 s  AWS-RunPatchBaseline  ed59d497-7e91-4bd5-961c-40eaabd634e7  (168485 chars)
+pkg-digest-after-patch-manager   Success    10 s  AWS-RunShellScript  d5accf28-4d16-4019-8754-a0fcc6b0fe65  (176 chars)
+    evidence: pkg_sha256=1dd82fcebae85752be5b5dc0d5249ef68a9810b06d0c4c7b3280893de83f69f0 packages=503 kernel=6.1.193-244.422.amzn2023.x86_64 release=2023.12.20261219-0.amzn2023
+fix-beyond-patch-1               Success    20 s  AWS-ApplyAnsiblePlaybooks  8c1651c1-5591-4af0-b098-55bdf2ec2216  (77375 chars)
+    evidence: al2023_release_before=2023.12.20261219-0.amzn2023 newest=current moved=False old_kernels=1 running=6.1.193-244.422.amzn2023.x86_64 remove=kernel-6.1.186-228.374.amzn2023.x86_64
+    recap:    localhost : ok=9 changed=4 unreachable=0 failed=0 skipped=3 rescued=0 ignored=0
+reboot-1                         Success    90 s  AWS-RunShellScript  b42b36c4-2b3e-4eec-8ce5-84a0700dc5a4  (128 chars)
+    evidence: reboot=done kernel=6.1.193-244.422.amzn2023.x86_64
+fix-beyond-patch-2               Success    20 s  AWS-ApplyAnsiblePlaybooks  64250f04-ec75-4358-919b-655a2cc43541  (76215 chars)
+    evidence: al2023_release_before=2023.12.20261219-0.amzn2023 newest=current moved=False old_kernels=0 running=6.1.193-244.422.amzn2023.x86_64 remove=none
+    recap:    localhost : ok=8 changed=0 unreachable=0 failed=0 skipped=3 rescued=0 ignored=0
+reboot-2                         Success    10 s  AWS-RunShellScript  51d9146e-6fee-4057-a111-3e06e556606e  (69 chars)
+    evidence: reboot=not-needed kernel=6.1.193-244.422.amzn2023.x86_64
+restart-and-health               Success    10 s  AWS-ApplyAnsiblePlaybooks  a26b9c40-da22-46a6-bd7b-b419f2383602  (37413 chars)
+    evidence: health=ok name=pp-canary-al2023 kernel=6.1.193-244.422.amzn2023.x86_64 uptime_s=2
+    recap:    localhost : ok=6 changed=1 unreachable=0 failed=0 skipped=0 rescued=0 ignored=0
+restart-and-health-aws           ok             EC2/SSM API
+bad-change                       Success    10 s  AWS-ApplyAnsiblePlaybooks  6945a997-ee82-4de9-80e5-65009ef65b54  (10910 chars)
+    evidence: bad_change=applied port=8089
+    recap:    localhost : ok=5 changed=3 unreachable=0 failed=0 skipped=0 rescued=0 ignored=0
+health-after-release             Failed     40 s  AWS-ApplyAnsiblePlaybooks  c1098106-07e9-4d30-9c17-d73e36943b55  (29175 chars)
+    recap:    localhost : ok=3 changed=0 unreachable=0 failed=1 skipped=0 rescued=0 ignored=0
+    failure:  fatal: [localhost]: FAILED! => {"attempts": 6, "changed": false, "elapsed": 0, "msg": "Status code was -1 and not [200]: Request failed: <urlopen error [Errno 111] Connection refused>", "redirected": false, "status": -1, "url": "http://127.0.0.1:8080/health"}
+health-after-release-aws         ok             EC2/SSM API
+
+rollback: task replacevol-010ea88aa89ebf837 succeeded 30 s; total 51 s; verify Success; expected pkg_sha256 cd76f2930e28bf55e1c36c8add83e21857e925968fdd724c1d0ee22b4cfb1435
+  pp-canary-ubuntu24: unchanged=True
+  pp-prod-al2023: unchanged=True
+  pp-prod-rhel9: unchanged=True
+  pp-prod-ubuntu22: unchanged=True

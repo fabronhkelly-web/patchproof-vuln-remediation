@@ -17,6 +17,12 @@ ignore = ["S101"] # assert is how pytest tests are written
 "app/fleet/pp_web.py" = ["S104"] # binds all interfaces on purpose; the security group has no inbound rules
 "tests/**" = ["S105", "S106"]
 "ansible/playbooks/files/old_kernels.py" = ["S603", "S607"] # fixed rpm/dnf/apt commands, no shell; runs as root on the host
+# Phase 4 generators: most of their lines are the prose of the documents they write (POA&M text, OSCAL
+# descriptions, evidence index); wrapping each sentence across string fragments would hide it
+"scripts/evidence.py" = ["E501"]
+"scripts/sla.py" = ["E501"]
+"scripts/poam.py" = ["E501"]
+"scripts/oscal.py" = ["E501"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -1,0 +1,822 @@
+{
+  "assessment-plan": {
+    "uuid": "34c65663-e1b3-56cd-a0bd-f50f55fcfc0c",
+    "metadata": {
+      "title": "PatchProof assessment plan: remediation controls",
+      "last-modified": "2026-12-25T23:32:02Z",
+      "version": "phase4-2026-12-25",
+      "oscal-version": "1.2.3",
+      "roles": [
+        {
+          "id": "system-owner",
+          "title": "System Owner"
+        },
+        {
+          "id": "assessor",
+          "title": "Assessor"
+        }
+      ],
+      "parties": [
+        {
+          "uuid": "2c5140cc-c7d8-5647-8583-ba763f3be073",
+          "type": "person",
+          "name": "PatchProof lab owner",
+          "remarks": "The owner of this lab project (an AWS lab account, us-east-1)."
+        },
+        {
+          "uuid": "bc50596b-f721-5bff-92c8-e7d36e86d050",
+          "type": "organization",
+          "name": "PatchProof (lab)",
+          "links": [
+            {
+              "href": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation",
+              "rel": "homepage"
+            }
+          ]
+        }
+      ],
+      "responsible-parties": [
+        {
+          "role-id": "system-owner",
+          "party-uuids": [
+            "2c5140cc-c7d8-5647-8583-ba763f3be073"
+          ]
+        }
+      ],
+      "remarks": "Lab system. The evidence is from Phases 1-3 (2026-12-23 to 2026-12-25); the fleet was torn down after the after-build-#6 scan of 2026-12-25T20:35:49Z. This document is as of that scan."
+    },
+    "import-ssp": {
+      "href": "ssp.json"
+    },
+    "local-definitions": {
+      "activities": [
+        {
+          "uuid": "04323674-db13-510e-a4ea-d2bf61c3c390",
+          "title": "Amazon Inspector scan",
+          "description": "Inspector scanned every instance and image; the findings table was reconciled against it.",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            }
+          ],
+          "links": [
+            {
+              "href": "#3d592ee9-c1d1-5c4b-ba31-0fe26f41348c",
+              "rel": "reference",
+              "text": "p3-baseline.json"
+            },
+            {
+              "href": "#78229ecf-ca8d-5be3-9d8a-a221e7c0f88e",
+              "rel": "reference",
+              "text": "p3-after-run-followup.json"
+            }
+          ]
+        },
+        {
+          "uuid": "b92e996f-6bd7-5840-99c4-63cdb099e15f",
+          "title": "Grype scan in CI",
+          "description": "CI scanned each image with Grype from a Syft SBOM, before and after the app image rebuild.",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            }
+          ],
+          "links": [
+            {
+              "href": "#6feb9148-f4ae-5855-bd09-c18c0f7365f7",
+              "rel": "reference",
+              "text": "p3-image.log"
+            }
+          ]
+        },
+        {
+          "uuid": "156290f3-c209-588f-82d9-02e929446ad9",
+          "title": "Bad-change drill (build #4)",
+          "description": "A planted bad change on the first canary; expected: health check fails, halt, rollback from the pre-patch AMI, prod untouched.",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            }
+          ],
+          "links": [
+            {
+              "href": "#9e789b62-8dce-5dcc-8965-98ab4ca9e4b3",
+              "rel": "reference",
+              "text": "p3-artifacts/runs/build-4/halt.json"
+            },
+            {
+              "href": "#139001a3-350f-5666-a674-3b9c0b089fbd",
+              "rel": "reference",
+              "text": "p3-artifacts/runs/build-4/rollback.json"
+            }
+          ]
+        },
+        {
+          "uuid": "b07a7f36-da3e-58a6-9179-ad0fb79e5741",
+          "title": "Approval gate records",
+          "description": "Examine each approved build's approval.json: approver, time, the plan's S3 version and SHA-256, and compare that SHA-256 with the plan file.",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            }
+          ],
+          "links": [
+            {
+              "href": "#362b320f-e053-57e3-be83-cda69f1459e8",
+              "rel": "reference",
+              "text": "p3-artifacts/runs/build-3/approval.json"
+            },
+            {
+              "href": "#4460d457-467d-5500-b0d4-cdf5aa305560",
+              "rel": "reference",
+              "text": "p3-artifacts/runs/build-4/approval.json"
+            },
+            {
+              "href": "#344caed8-8870-501b-af5a-a21daa02e139",
+              "rel": "reference",
+              "text": "p3-artifacts/runs/build-5/approval.json"
+            },
+            {
+              "href": "#8b36d41c-4a77-585d-b8a7-a9eda5e21c64",
+              "rel": "reference",
+              "text": "p3-artifacts/runs/build-6/approval.json"
+            }
+          ]
+        },
+        {
+          "uuid": "d15b0aef-b3f9-589d-9b6d-f03f1210fa9f",
+          "title": "Before/after comparison and SLA metrics",
+          "description": "Examine the before/after counts per resource and tier, unit closure times and SLA results on both clocks.",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            }
+          ],
+          "links": [
+            {
+              "href": "#b47fb98c-ced3-5b0e-9369-261cfd41b949",
+              "rel": "reference",
+              "text": "p3-compare-run-followup.json"
+            },
+            {
+              "href": "#a0330248-1fb1-531e-a6a4-c27491d53f72",
+              "rel": "reference",
+              "text": "sla.json"
+            }
+          ]
+        },
+        {
+          "uuid": "9e0f6a41-16e1-5e5c-9138-d09db1f81a94",
+          "title": "Teardown checks",
+          "description": "Examine the leftovers checks after each phase.",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            }
+          ],
+          "links": [
+            {
+              "href": "#1f3458af-30ed-5060-a7a8-f3b55567cb27",
+              "rel": "reference",
+              "text": "p1-teardown.txt"
+            },
+            {
+              "href": "#9f66f4dd-48b6-5bb2-b68a-ee312daa3897",
+              "rel": "reference",
+              "text": "p2-teardown.txt"
+            },
+            {
+              "href": "#413598e1-336a-5524-9c9f-2460c9616f34",
+              "rel": "reference",
+              "text": "p3-teardown.txt"
+            }
+          ]
+        }
+      ]
+    },
+    "reviewed-controls": {
+      "control-selections": [
+        {
+          "include-controls": [
+            {
+              "control-id": "ra-5"
+            },
+            {
+              "control-id": "ra-5.2"
+            },
+            {
+              "control-id": "si-2"
+            },
+            {
+              "control-id": "si-2.2"
+            },
+            {
+              "control-id": "cm-3"
+            },
+            {
+              "control-id": "cm-4"
+            },
+            {
+              "control-id": "cm-6"
+            },
+            {
+              "control-id": "ca-5"
+            },
+            {
+              "control-id": "ca-7"
+            },
+            {
+              "control-id": "sa-11"
+            }
+          ]
+        }
+      ]
+    },
+    "assessment-subjects": [
+      {
+        "type": "component",
+        "include-all": {},
+        "description": "Every component of the SSP extract."
+      },
+      {
+        "type": "inventory-item",
+        "include-all": {},
+        "description": "The 6 hosts and 2 images."
+      }
+    ],
+    "tasks": [
+      {
+        "uuid": "193b12e0-340c-597f-87a0-9442614c3806",
+        "type": "action",
+        "title": "Amazon Inspector scan",
+        "associated-activities": [
+          {
+            "activity-uuid": "04323674-db13-510e-a4ea-d2bf61c3c390",
+            "subjects": [
+              {
+                "type": "component",
+                "include-all": {}
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "4c0e9a4a-c539-5da7-97b8-07e2978f912d",
+        "type": "action",
+        "title": "Grype scan in CI",
+        "associated-activities": [
+          {
+            "activity-uuid": "b92e996f-6bd7-5840-99c4-63cdb099e15f",
+            "subjects": [
+              {
+                "type": "component",
+                "include-all": {}
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "3317fc6f-701f-5cec-bba7-a8d564df40eb",
+        "type": "action",
+        "title": "Bad-change drill (build #4)",
+        "associated-activities": [
+          {
+            "activity-uuid": "156290f3-c209-588f-82d9-02e929446ad9",
+            "subjects": [
+              {
+                "type": "component",
+                "include-all": {}
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "9fc1355b-b18f-5ef4-a27a-619a0ba068b4",
+        "type": "action",
+        "title": "Approval gate records",
+        "associated-activities": [
+          {
+            "activity-uuid": "b07a7f36-da3e-58a6-9179-ad0fb79e5741",
+            "subjects": [
+              {
+                "type": "component",
+                "include-all": {}
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "a861540a-a246-58b1-9086-d7edfc9840fd",
+        "type": "action",
+        "title": "Before/after comparison and SLA metrics",
+        "associated-activities": [
+          {
+            "activity-uuid": "d15b0aef-b3f9-589d-9b6d-f03f1210fa9f",
+            "subjects": [
+              {
+                "type": "component",
+                "include-all": {}
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "025aa60a-f7b8-50b9-8984-77e8b3146636",
+        "type": "action",
+        "title": "Teardown checks",
+        "associated-activities": [
+          {
+            "activity-uuid": "9e0f6a41-16e1-5e5c-9138-d09db1f81a94",
+            "subjects": [
+              {
+                "type": "component",
+                "include-all": {}
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "back-matter": {
+      "resources": [
+        {
+          "uuid": "1f3458af-30ed-5060-a7a8-f3b55567cb27",
+          "title": "p1-teardown.txt",
+          "description": "Masked copy of ../.pp-logs/p1-teardown.txt",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/p1-teardown.txt",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "original-sha256",
+              "value": "17355fe09851086f9427e79b594ce03857f764244f0d5096dafd2a6ae80f871f",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "written",
+              "value": "2026-12-24T16:57:26Z",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/p1-teardown.txt",
+              "media-type": "text/plain",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "cc3cc95f8af77b87ffab0db82f14397c31eef9f1fa83b30d441a40171d93a223"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "9f66f4dd-48b6-5bb2-b68a-ee312daa3897",
+          "title": "p2-teardown.txt",
+          "description": "Masked copy of ../.pp-logs/p2-teardown.txt",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/p2-teardown.txt",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "original-sha256",
+              "value": "336ae3a8ed0b28a3e15845064f0e66bb8d7c69921615d06e27134e9f79f838bc",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "written",
+              "value": "2026-12-24T23:32:32Z",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/p2-teardown.txt",
+              "media-type": "text/plain",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "2e0d5358b6bb0dc960208670876ddca2393def3d61f9353745a971adf670ea26"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "78229ecf-ca8d-5be3-9d8a-a221e7c0f88e",
+          "title": "p3-after-run-followup.json",
+          "description": "Masked copy of ../.pp-logs/p3-after-run-followup.json",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/p3-after-run-followup.json",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "original-sha256",
+              "value": "74fc3f1bd573d4ec29addc3630a588245224a7c879624aacb9ed85a870494859",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "written",
+              "value": "2026-12-25T20:35:49Z",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/p3-after-run-followup.json",
+              "media-type": "application/json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "74fc3f1bd573d4ec29addc3630a588245224a7c879624aacb9ed85a870494859"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "362b320f-e053-57e3-be83-cda69f1459e8",
+          "title": "p3-artifacts/runs/build-3/approval.json",
+          "description": "Masked copy of ../.pp-logs/p3-artifacts/runs/build-3/approval.json",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/p3-artifacts/runs/build-3/approval.json",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "original-sha256",
+              "value": "93cf78c99cc281694bf518beb11a6cf02b8f9a1203fbccd9a2d762dadbf4f489",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "written",
+              "value": "2026-12-25T04:11:18Z",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/p3-artifacts/runs/build-3/approval.json",
+              "media-type": "application/json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "93cf78c99cc281694bf518beb11a6cf02b8f9a1203fbccd9a2d762dadbf4f489"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "4460d457-467d-5500-b0d4-cdf5aa305560",
+          "title": "p3-artifacts/runs/build-4/approval.json",
+          "description": "Masked copy of ../.pp-logs/p3-artifacts/runs/build-4/approval.json",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/p3-artifacts/runs/build-4/approval.json",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "original-sha256",
+              "value": "4e2efb119a867507cfa2a1ff55935e4f86eef69daf407c4de091898e95b4547e",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "written",
+              "value": "2026-12-25T05:40:41Z",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/p3-artifacts/runs/build-4/approval.json",
+              "media-type": "application/json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "4e2efb119a867507cfa2a1ff55935e4f86eef69daf407c4de091898e95b4547e"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "9e789b62-8dce-5dcc-8965-98ab4ca9e4b3",
+          "title": "p3-artifacts/runs/build-4/halt.json",
+          "description": "Masked copy of ../.pp-logs/p3-artifacts/runs/build-4/halt.json",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/p3-artifacts/runs/build-4/halt.json",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "original-sha256",
+              "value": "8f67d664bfebfc8c111c536fe723c0be587e96e7a17c784b349eca1153670df3",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "written",
+              "value": "2026-12-25T05:55:53Z",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/p3-artifacts/runs/build-4/halt.json",
+              "media-type": "application/json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "8f67d664bfebfc8c111c536fe723c0be587e96e7a17c784b349eca1153670df3"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "139001a3-350f-5666-a674-3b9c0b089fbd",
+          "title": "p3-artifacts/runs/build-4/rollback.json",
+          "description": "Masked copy of ../.pp-logs/p3-artifacts/runs/build-4/rollback.json",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/p3-artifacts/runs/build-4/rollback.json",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "original-sha256",
+              "value": "27478e2f44ef7d2281e342be2ea637c119ee9c2b2ed4a268f5db8ffae35bb266",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "written",
+              "value": "2026-12-25T05:57:26Z",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/p3-artifacts/runs/build-4/rollback.json",
+              "media-type": "application/json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "27478e2f44ef7d2281e342be2ea637c119ee9c2b2ed4a268f5db8ffae35bb266"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "344caed8-8870-501b-af5a-a21daa02e139",
+          "title": "p3-artifacts/runs/build-5/approval.json",
+          "description": "Masked copy of ../.pp-logs/p3-artifacts/runs/build-5/approval.json",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/p3-artifacts/runs/build-5/approval.json",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "original-sha256",
+              "value": "e1f73fddc2f66b9e379f7f9e4f767bf4f3113acd81c36823f4305792c29b6242",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "written",
+              "value": "2026-12-25T06:10:34Z",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/p3-artifacts/runs/build-5/approval.json",
+              "media-type": "application/json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "e1f73fddc2f66b9e379f7f9e4f767bf4f3113acd81c36823f4305792c29b6242"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "8b36d41c-4a77-585d-b8a7-a9eda5e21c64",
+          "title": "p3-artifacts/runs/build-6/approval.json",
+          "description": "Masked copy of ../.pp-logs/p3-artifacts/runs/build-6/approval.json",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/p3-artifacts/runs/build-6/approval.json",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "original-sha256",
+              "value": "550d25181658dbe0f4f986bfc01a66cc40f0d822f36f7e90a448b1f3b37bc7b9",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "written",
+              "value": "2026-12-25T15:47:26Z",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/p3-artifacts/runs/build-6/approval.json",
+              "media-type": "application/json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "550d25181658dbe0f4f986bfc01a66cc40f0d822f36f7e90a448b1f3b37bc7b9"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "3d592ee9-c1d1-5c4b-ba31-0fe26f41348c",
+          "title": "p3-baseline.json",
+          "description": "Masked copy of ../.pp-logs/p3-baseline.json",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/p3-baseline.json",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "original-sha256",
+              "value": "48e2151e7ccc5b8547a8459f25b8c3ec1193c68cb9078dfc81523969463e74d6",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "written",
+              "value": "2026-12-25T02:49:02Z",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/p3-baseline.json",
+              "media-type": "application/json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "48e2151e7ccc5b8547a8459f25b8c3ec1193c68cb9078dfc81523969463e74d6"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "b47fb98c-ced3-5b0e-9369-261cfd41b949",
+          "title": "p3-compare-run-followup.json",
+          "description": "Masked copy of ../.pp-logs/p3-compare-run-followup.json",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/p3-compare-run-followup.json",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "original-sha256",
+              "value": "32bfe604386e5e526c662ba55af2788198c4ee8aeecb10dd8f02e3ca1217d8cd",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "written",
+              "value": "2026-12-25T20:36:18Z",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/p3-compare-run-followup.json",
+              "media-type": "application/json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "32bfe604386e5e526c662ba55af2788198c4ee8aeecb10dd8f02e3ca1217d8cd"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "6feb9148-f4ae-5855-bd09-c18c0f7365f7",
+          "title": "p3-image.log",
+          "description": "Masked copy of ../.pp-logs/p3-image.log",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/p3-image.log",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "original-sha256",
+              "value": "add9f703998295defbebbadc78f2fbdfac863a8b995a6aa2f0e9c4b8fb384972",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "written",
+              "value": "2026-12-25T17:23:03Z",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/p3-image.log",
+              "media-type": "text/plain",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "cf4f788feab0e66819479d3ce04af8f9787125105d7514a0090d2feeb57afb83"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "413598e1-336a-5524-9c9f-2460c9616f34",
+          "title": "p3-teardown.txt",
+          "description": "Masked copy of ../.pp-logs/p3-teardown.txt",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/p3-teardown.txt",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "original-sha256",
+              "value": "68eaa7e88c0570bd27dbf0a457f8009c6c7bb1058e934da09ed6f852dcfa0781",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "written",
+              "value": "2026-12-25T21:50:28Z",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/p3-teardown.txt",
+              "media-type": "text/plain",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "f8edc27abd78b45738d963badecaf4808c9a15ea907697aa5bff9ee9f707393d"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "a0330248-1fb1-531e-a6a4-c27491d53f72",
+          "title": "sla.json",
+          "description": "Generated by the Phase 4 reports from the masked evidence",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/sla.json",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/sla.json",
+              "media-type": "application/json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "672be98d720a1a2d739054277ecd4c96e5ea4551cbbdff4a1dd4aa7e896ca4f5"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

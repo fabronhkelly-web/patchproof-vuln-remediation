@@ -1,0 +1,3273 @@
+{
+ "as_of": "2026-12-25T20:34:02Z",
+ "sources": {
+  "github": "p4-github-issues.json (open unit issues and the tracking issue's rows)",
+  "untracked_p4": "p3-compare-run-followup.json (state open, tier P4)",
+  "details": [
+   "p3-artifacts/runs/build-6/state.json units_doc",
+   "p3-units-before.json"
+  ],
+  "check": "p3-after-run-followup-units.json tier_summary"
+ },
+ "tier_summary": {
+  "P1": {
+   "units": 2,
+   "findings": 185
+  },
+  "P2": {
+   "units": 12,
+   "findings": 85
+  },
+  "P3": {
+   "units": 32,
+   "findings": 75
+  },
+  "P4": {
+   "units": 1,
+   "findings": 1
+  }
+ },
+ "expected_tier_summary": {
+  "P1": {
+   "units": 2,
+   "findings": 185
+  },
+  "P2": {
+   "units": 12,
+   "findings": 85
+  },
+  "P3": {
+   "units": 32,
+   "findings": 75
+  },
+  "P4": {
+   "units": 1,
+   "findings": 1
+  }
+ },
+ "matches_expected": true,
+ "units": [
+  {
+   "unit_id": "U-1c224f3e46",
+   "tier": "P1",
+   "score": 60,
+   "due_date": "2026-12-28",
+   "due_basis": "BOD 26-04 row 5 (3 days)",
+   "patch_group": "canary",
+   "platform": "ubuntu_24_04",
+   "family": "kernel",
+   "action": "Update kernel to 0:7.0.0-1024.25~24.04.1 (pending) on patch group canary (ubuntu_24_04)",
+   "target_version": "0:7.0.0-1024.25~24.04.1 (pending)",
+   "package_names": [
+    "linux-image-aws"
+   ],
+   "findings": 178,
+   "resources": [
+    "pp-canary-ubuntu24"
+   ],
+   "reason": "EPSS 0.02 (p77) + internet-facing + medium criticality + CVSS 9.1 + no fix available",
+   "kev": false,
+   "top_cves": [
+    {
+     "cve": "CVE-2026-139281",
+     "severity": "HIGH",
+     "cvss": 9.1,
+     "epss": 0.0163,
+     "kev": false,
+     "score": 60,
+     "tier": "P1"
+    },
+    {
+     "cve": "CVE-2026-99567",
+     "severity": "HIGH",
+     "cvss": 7.8,
+     "epss": 0.0023,
+     "kev": false,
+     "score": 57,
+     "tier": "P2"
+    },
+    {
+     "cve": "CVE-2026-99590",
+     "severity": "HIGH",
+     "cvss": 9.8,
+     "epss": 0.0063,
+     "kev": false,
+     "score": 55,
+     "tier": "P1"
+    },
+    {
+     "cve": "CVE-2026-99634",
+     "severity": "HIGH",
+     "cvss": 9.8,
+     "epss": 0.006,
+     "kev": false,
+     "score": 55,
+     "tier": "P1"
+    },
+    {
+     "cve": "CVE-2026-99676",
+     "severity": "HIGH",
+     "cvss": 9.8,
+     "epss": 0.0056,
+     "kev": false,
+     "score": 55,
+     "tier": "P1"
+    },
+    {
+     "cve": "CVE-2026-142872",
+     "severity": "MEDIUM",
+     "cvss": 7.5,
+     "epss": 0.0116,
+     "kev": false,
+     "score": 54,
+     "tier": "P2"
+    },
+    {
+     "cve": "CVE-2026-99320",
+     "severity": "HIGH",
+     "cvss": 7.0,
+     "epss": 0.0023,
+     "kev": false,
+     "score": 54,
+     "tier": "P2"
+    },
+    {
+     "cve": "CVE-2026-99679",
+     "severity": "HIGH",
+     "cvss": 9.4,
+     "epss": 0.0051,
+     "kev": false,
+     "score": 54,
+     "tier": "P2"
+    },
+    {
+     "cve": "CVE-2026-99792",
+     "severity": "HIGH",
+     "cvss": 8.8,
+     "epss": 0.0039,
+     "kev": false,
+     "score": 51,
+     "tier": "P2"
+    },
+    {
+     "cve": "CVE-2026-99586",
+     "severity": "HIGH",
+     "cvss": 8.2,
+     "epss": 0.0016,
+     "kev": false,
+     "score": 49,
+     "tier": "P2"
+    },
+    {
+     "cve": "CVE-2026-99794",
+     "severity": "HIGH",
+     "cvss": 8.3,
+     "epss": 0.0032,
+     "kev": false,
+     "score": 49,
+     "tier": "P2"
+    },
+    {
+     "cve": "CVE-2026-99317",
+     "severity": "HIGH",
+     "cvss": 7.8,
+     "epss": 0.0019,
+     "kev": false,
+     "score": 47,
+     "tier": "P2"
+    },
+    {
+     "cve": "CVE-2026-99574",
+     "severity": "HIGH",
+     "cvss": 7.8,
+     "epss": 0.002,
+     "kev": false,
+     "score": 47,
+     "tier": "P2"
+    },
+    {
+     "cve": "CVE-2026-99580",
+     "severity": "HIGH",
+     "cvss": 7.8,
+     "epss": 0.0016,
+     "kev": false,
+     "score": 47,
+     "tier": "P2"
+    },
+    {
+     "cve": "CVE-2026-99582",
+     "severity": "HIGH",
+     "cvss": 7.8,
+     "epss": 0.0018,
+     "kev": false,
+     "score": 47,
+     "tier": "P2"
+    },
+    {
+     "cve": "CVE-2026-99583",
+     "severity": "HIGH",
+     "cvss": 7.8,
+     "epss": 0.0018,
+     "kev": false,
+     "score": 47,
+     "tier": "P2"
+    },
+    {
+     "cve": "CVE-2026-99591",
+     "severity": "HIGH",
+     "cvss": 7.8,
+     "epss": 0.0015,
+     "kev": false,
+     "score": 47,
+     "tier": "P2"
+    },
+    {
+     "cve": "CVE-2026-99592",
+     "severity": "HIGH",
+     "cvss": 7.8,
+     "epss": 0.0016,
+     "kev": false,
+     "score": 47,
+     "tier": "P2"
+    },
+    {
+     "cve": "CVE-2026-99601",
+     "severity": "HIGH",
+     "cvss": 7.8,
+     "epss": 0.0017,
+     "kev": false,
+     "score": 47,
+     "tier": "P2"
+    },
+    {
+     "cve": "CVE-2026-99603",
+     "severity": "HIGH",
+     "cvss": 7.8,
+     "epss": 0.0016,
+     "kev": false,
+     "score": 47,
+     "tier": "P2"
+    }
+   ],
+   "issue": 8,
+   "source": "GitHub issue #8",
+   "details_source": "p3-artifacts/runs/build-6/state.json units_doc",
+   "detected_at": "2026-12-25T01:42:19Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)"
+  },
+  {
+   "unit_id": "U-594dc26d55",
+   "tier": "P1",
+   "score": 59,
+   "due_date": "2026-12-28",
+   "due_basis": "BOD 26-04 row 5 (3 days)",
+   "patch_group": "image-rebuild",
+   "platform": "debian_13",
+   "family": "perl",
+   "action": "Rebuild the image on a base with perl NotAvailable",
+   "target_version": "NotAvailable",
+   "package_names": [
+    "perl"
+   ],
+   "findings": 7,
+   "resources": [
+    "patchproof-app:078a25e999de"
+   ],
+   "reason": "internet-facing + high criticality + CVSS 9.8 + no exploitation signal + no fix available",
+   "kev": false,
+   "top_cves": [
+    {
+     "cve": "CVE-2026-151128",
+     "severity": "CRITICAL",
+     "cvss": 9.8,
+     "epss": 0.0075,
+     "kev": false,
+     "score": 59,
+     "tier": "P1"
+    },
+    {
+     "cve": "CVE-2026-148636",
+     "severity": "HIGH",
+     "cvss": 7.5,
+     "epss": 0.011,
+     "kev": false,
+     "score": 58,
+     "tier": "P2"
+    },
+    {
+     "cve": "CVE-2026-151129",
+     "severity": "CRITICAL",
+     "cvss": 9.1,
+     "epss": 0.0082,
+     "kev": false,
+     "score": 56,
+     "tier": "P1"
+    },
+    {
+     "cve": "CVE-2026-139842",
+     "severity": "MEDIUM",
+     "cvss": 6.2,
+     "epss": 0.0023,
+     "kev": false,
+     "score": 45,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-139841",
+     "severity": "MEDIUM",
+     "cvss": 5.5,
+     "epss": 0.0016,
+     "kev": false,
+     "score": 42,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-139843",
+     "severity": "MEDIUM",
+     "cvss": 5.5,
+     "epss": 0.002,
+     "kev": false,
+     "score": 42,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-139845",
+     "severity": "MEDIUM",
+     "cvss": 5.5,
+     "epss": 0.0016,
+     "kev": false,
+     "score": 42,
+     "tier": "P3"
+    }
+   ],
+   "issue": 14,
+   "source": "GitHub issue #14",
+   "details_source": "p3-artifacts/runs/build-6/state.json units_doc",
+   "detected_at": "2026-12-24T06:49:44Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)"
+  },
+  {
+   "unit_id": "U-a4c64d7c25",
+   "tier": "P2",
+   "score": 62,
+   "due_date": "2027-01-08",
+   "due_basis": "P2 tier (14 days)",
+   "patch_group": "image-rebuild",
+   "platform": "debian_13",
+   "family": "util-linux",
+   "action": "Rebuild the image on a base with util-linux NotAvailable",
+   "target_version": "NotAvailable",
+   "package_names": [
+    "util-linux"
+   ],
+   "findings": 5,
+   "resources": [
+    "patchproof-app:078a25e999de"
+   ],
+   "reason": "public exploit + internet-facing + high criticality + CVSS 7.9 + no fix available",
+   "kev": false,
+   "top_cves": [
+    {
+     "cve": "CVE-2026-78408",
+     "severity": "HIGH",
+     "cvss": 7.9,
+     "epss": 0.0024,
+     "kev": false,
+     "score": 62,
+     "tier": "P2"
+    },
+    {
+     "cve": "CVE-2026-76642",
+     "severity": "HIGH",
+     "cvss": 7.8,
+     "epss": 0.0022,
+     "kev": false,
+     "score": 61,
+     "tier": "P2"
+    },
+    {
+     "cve": "CVE-2026-78410",
+     "severity": "HIGH",
+     "cvss": 7.8,
+     "epss": 0.002,
+     "kev": false,
+     "score": 51,
+     "tier": "P2"
+    },
+    {
+     "cve": "CVE-2026-78409",
+     "severity": "HIGH",
+     "cvss": 7.0,
+     "epss": 0.0023,
+     "kev": false,
+     "score": 48,
+     "tier": "P2"
+    },
+    {
+     "cve": "CVE-2026-3184",
+     "severity": "MEDIUM",
+     "cvss": 5.3,
+     "epss": 0.0052,
+     "kev": false,
+     "score": 41,
+     "tier": "P2"
+    }
+   ],
+   "issue": 40,
+   "source": "GitHub issue #40",
+   "details_source": "p3-artifacts/runs/build-6/state.json units_doc",
+   "detected_at": "2026-12-24T06:49:44Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)"
+  },
+  {
+   "unit_id": "U-2a7e4adefb",
+   "tier": "P2",
+   "score": 57,
+   "due_date": "2027-01-08",
+   "due_basis": "P2 tier (14 days)",
+   "patch_group": "image-rebuild-jenkins",
+   "platform": "debian_13",
+   "family": "org.springframework.security:spring-security-web",
+   "action": "Rebuild the image on a base with org.springframework.security:spring-security-web 7.1.3",
+   "target_version": "7.1.3",
+   "package_names": [
+    "org.springframework.security:spring-security-web"
+   ],
+   "findings": 1,
+   "resources": [
+    "patchproof-jenkins:2.580.3-788ccd21ca8a"
+   ],
+   "reason": "EPSS 0.01 (p72) + public exploit + internal + high criticality + CVSS 6.6",
+   "kev": false,
+   "top_cves": [
+    {
+     "cve": "CVE-2026-59273",
+     "severity": "MEDIUM",
+     "cvss": 6.6,
+     "epss": 0.0134,
+     "kev": false,
+     "score": 57,
+     "tier": "P2"
+    }
+   ],
+   "issue": 50,
+   "source": "GitHub issue #50",
+   "details_source": "p3-artifacts/runs/build-6/state.json units_doc",
+   "detected_at": "2026-12-25T01:46:17Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)"
+  },
+  {
+   "unit_id": "U-9423da8564",
+   "tier": "P2",
+   "score": 55,
+   "due_date": "2027-01-08",
+   "due_basis": "P2 tier (14 days)",
+   "patch_group": "image-rebuild-jenkins",
+   "platform": "debian_13",
+   "family": "git",
+   "action": "Rebuild the image on a base with git NotAvailable",
+   "target_version": "NotAvailable",
+   "package_names": [
+    "git"
+   ],
+   "findings": 6,
+   "resources": [
+    "patchproof-jenkins:2.580.3-788ccd21ca8a"
+   ],
+   "reason": "public exploit + internal + high criticality + CVSS 8 + no fix available",
+   "kev": false,
+   "top_cves": [
+    {
+     "cve": "CVE-2026-111760",
+     "severity": "HIGH",
+     "cvss": 8.0,
+     "epss": 0.0066,
+     "kev": false,
+     "score": 55,
+     "tier": "P2"
+    },
+    {
+     "cve": "CVE-2026-105437",
+     "severity": "HIGH",
+     "cvss": 7.5,
+     "epss": 0.0051,
+     "kev": false,
+     "score": 53,
+     "tier": "P2"
+    },
+    {
+     "cve": "CVE-2026-113408",
+     "severity": "LOW",
+     "cvss": 3.3,
+     "epss": 0.0028,
+     "kev": false,
+     "score": 36,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-114467",
+     "severity": "LOW",
+     "cvss": 3.3,
+     "epss": 0.0026,
+     "kev": false,
+     "score": 36,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-114466",
+     "severity": "MEDIUM",
+     "cvss": 4.4,
+     "epss": 0.0025,
+     "kev": false,
+     "score": 31,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-114469",
+     "severity": "MEDIUM",
+     "cvss": 4.4,
+     "epss": 0.0028,
+     "kev": false,
+     "score": 31,
+     "tier": "P3"
+    }
+   ],
+   "issue": 51,
+   "source": "GitHub issue #51",
+   "details_source": "p3-artifacts/runs/build-6/state.json units_doc",
+   "detected_at": "2026-12-25T01:46:17Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)"
+  },
+  {
+   "unit_id": "U-9a99f48ba6",
+   "tier": "P2",
+   "score": 55,
+   "due_date": "2027-01-08",
+   "due_basis": "P2 tier (14 days)",
+   "patch_group": "image-rebuild-jenkins",
+   "platform": "debian_13",
+   "family": "util-linux",
+   "action": "Rebuild the image on a base with util-linux NotAvailable",
+   "target_version": "NotAvailable",
+   "package_names": [
+    "util-linux"
+   ],
+   "findings": 5,
+   "resources": [
+    "patchproof-jenkins:2.580.3-788ccd21ca8a"
+   ],
+   "reason": "public exploit + internal + high criticality + CVSS 7.9 + no fix available",
+   "kev": false,
+   "top_cves": [
+    {
+     "cve": "CVE-2026-78408",
+     "severity": "HIGH",
+     "cvss": 7.9,
+     "epss": 0.0024,
+     "kev": false,
+     "score": 55,
+     "tier": "P2"
+    },
+    {
+     "cve": "CVE-2026-76642",
+     "severity": "HIGH",
+     "cvss": 7.8,
+     "epss": 0.0022,
+     "kev": false,
+     "score": 54,
+     "tier": "P2"
+    },
+    {
+     "cve": "CVE-2026-78410",
+     "severity": "HIGH",
+     "cvss": 7.8,
+     "epss": 0.002,
+     "kev": false,
+     "score": 44,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-78409",
+     "severity": "HIGH",
+     "cvss": 7.0,
+     "epss": 0.0023,
+     "kev": false,
+     "score": 41,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-3184",
+     "severity": "MEDIUM",
+     "cvss": 5.3,
+     "epss": 0.0052,
+     "kev": false,
+     "score": 34,
+     "tier": "P3"
+    }
+   ],
+   "issue": 52,
+   "source": "GitHub issue #52",
+   "details_source": "p3-artifacts/runs/build-6/state.json units_doc",
+   "detected_at": "2026-12-25T01:46:17Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)"
+  },
+  {
+   "unit_id": "U-7af0182383",
+   "tier": "P2",
+   "score": 54,
+   "due_date": "2027-01-08",
+   "due_basis": "P2 tier (14 days)",
+   "patch_group": "image-rebuild-jenkins",
+   "platform": "debian_13",
+   "family": "glibc",
+   "action": "Rebuild the image on a base with glibc 0:2.41-12+deb13u6",
+   "target_version": "0:2.41-12+deb13u6",
+   "package_names": [
+    "glibc"
+   ],
+   "findings": 22,
+   "resources": [
+    "patchproof-jenkins:2.580.3-788ccd21ca8a"
+   ],
+   "reason": "public exploit + internal + high criticality + CVSS 7.8",
+   "kev": false,
+   "top_cves": [
+    {
+     "cve": "CVE-2026-136270",
+     "severity": "HIGH",
+     "cvss": 7.8,
+     "epss": 0.0024,
+     "kev": false,
+     "score": 54,
+     "tier": "P2"
+    },
+    {
+     "cve": "CVE-2026-19499",
+     "severity": "HIGH",
+     "cvss": 7.7,
+     "epss": 0.003,
+     "kev": false,
+     "score": 44,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-5435",
+     "severity": "HIGH",
+     "cvss": 7.3,
+     "epss": 0.0028,
+     "kev": false,
+     "score": 42,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-84243",
+     "severity": "HIGH",
+     "cvss": 7.0,
+     "epss": 0.0029,
+     "kev": false,
+     "score": 41,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-6238",
+     "severity": "MEDIUM",
+     "cvss": 6.5,
+     "epss": 0.004,
+     "kev": false,
+     "score": 39,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-6791",
+     "severity": "MEDIUM",
+     "cvss": 6.6,
+     "epss": 0.0022,
+     "kev": false,
+     "score": 39,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-86805",
+     "severity": "MEDIUM",
+     "cvss": 6.3,
+     "epss": 0.0009,
+     "kev": false,
+     "score": 38,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-121757",
+     "severity": "MEDIUM",
+     "cvss": 5.9,
+     "epss": 0.004,
+     "kev": false,
+     "score": 37,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-121758",
+     "severity": "MEDIUM",
+     "cvss": 5.9,
+     "epss": 0.0042,
+     "kev": false,
+     "score": 37,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-124024",
+     "severity": "MEDIUM",
+     "cvss": 5.9,
+     "epss": 0.0044,
+     "kev": false,
+     "score": 37,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-77117",
+     "severity": "MEDIUM",
+     "cvss": 5.9,
+     "epss": 0.0036,
+     "kev": false,
+     "score": 37,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-80489",
+     "severity": "MEDIUM",
+     "cvss": 5.9,
+     "epss": 0.0034,
+     "kev": false,
+     "score": 37,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-19542",
+     "severity": "MEDIUM",
+     "cvss": 5.6,
+     "epss": 0.0023,
+     "kev": false,
+     "score": 35,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-8674",
+     "severity": "MEDIUM",
+     "cvss": 5.3,
+     "epss": 0.0032,
+     "kev": false,
+     "score": 34,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-18374",
+     "severity": "MEDIUM",
+     "cvss": 4.9,
+     "epss": 0.0014,
+     "kev": false,
+     "score": 33,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-115819",
+     "severity": "MEDIUM",
+     "cvss": 4.8,
+     "epss": 0.0029,
+     "kev": false,
+     "score": 32,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-89092",
+     "severity": "MEDIUM",
+     "cvss": 4.2,
+     "epss": 0.0024,
+     "kev": false,
+     "score": 30,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-100290",
+     "severity": "LOW",
+     "cvss": 3.7,
+     "epss": 0.0038,
+     "kev": false,
+     "score": 28,
+     "tier": "P4"
+    },
+    {
+     "cve": "CVE-2026-126765",
+     "severity": "LOW",
+     "cvss": 3.7,
+     "epss": 0.0043,
+     "kev": false,
+     "score": 28,
+     "tier": "P4"
+    },
+    {
+     "cve": "CVE-2026-97399",
+     "severity": "LOW",
+     "cvss": 3.7,
+     "epss": 0.0028,
+     "kev": false,
+     "score": 28,
+     "tier": "P4"
+    }
+   ],
+   "issue": 54,
+   "source": "GitHub issue #54",
+   "details_source": "p3-artifacts/runs/build-6/state.json units_doc",
+   "detected_at": "2026-12-25T01:46:17Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)"
+  },
+  {
+   "unit_id": "U-2aadd8be2c",
+   "tier": "P2",
+   "score": 53,
+   "due_date": "2027-01-08",
+   "due_basis": "P2 tier (14 days)",
+   "patch_group": "image-rebuild-jenkins",
+   "platform": "debian_13",
+   "family": "zlib",
+   "action": "Rebuild the image on a base with zlib 1:1.3.dfsg+really1.3.1-1+deb13u1",
+   "target_version": "1:1.3.dfsg+really1.3.1-1+deb13u1",
+   "package_names": [
+    "zlib"
+   ],
+   "findings": 2,
+   "resources": [
+    "patchproof-jenkins:2.580.3-788ccd21ca8a"
+   ],
+   "reason": "public exploit + internal + high criticality + CVSS 7.4",
+   "kev": false,
+   "top_cves": [
+    {
+     "cve": "CVE-2026-85091",
+     "severity": "HIGH",
+     "cvss": 7.4,
+     "epss": 0.0053,
+     "kev": false,
+     "score": 53,
+     "tier": "P2"
+    },
+    {
+     "cve": "CVE-2026-27171",
+     "severity": "MEDIUM",
+     "cvss": 5.5,
+     "epss": 0.0024,
+     "kev": false,
+     "score": 45,
+     "tier": "P3"
+    }
+   ],
+   "issue": 55,
+   "source": "GitHub issue #55",
+   "details_source": "p3-artifacts/runs/build-6/state.json units_doc",
+   "detected_at": "2026-12-25T01:46:17Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)"
+  },
+  {
+   "unit_id": "U-49cb44b66d",
+   "tier": "P2",
+   "score": 53,
+   "due_date": "2027-01-08",
+   "due_basis": "P2 tier (14 days)",
+   "patch_group": "image-rebuild-jenkins",
+   "platform": "debian_13",
+   "family": "github.com/klauspost/compress",
+   "action": "Rebuild the image on a base with github.com/klauspost/compress 1.20.2",
+   "target_version": "1.20.2",
+   "package_names": [
+    "github.com/klauspost/compress"
+   ],
+   "findings": 1,
+   "resources": [
+    "patchproof-jenkins:2.580.3-788ccd21ca8a"
+   ],
+   "reason": "public exploit + internal + high criticality + CVSS 7.5",
+   "kev": false,
+   "top_cves": [
+    {
+     "cve": "CVE-2026-116591",
+     "severity": "HIGH",
+     "cvss": 7.5,
+     "epss": 0.0057,
+     "kev": false,
+     "score": 53,
+     "tier": "P2"
+    }
+   ],
+   "issue": 56,
+   "source": "GitHub issue #56",
+   "details_source": "p3-artifacts/runs/build-6/state.json units_doc",
+   "detected_at": "2026-12-25T01:46:17Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)"
+  },
+  {
+   "unit_id": "U-4e44b585b1",
+   "tier": "P2",
+   "score": 52,
+   "due_date": "2027-01-08",
+   "due_basis": "P2 tier (14 days)",
+   "patch_group": "image-rebuild-jenkins",
+   "platform": "debian_13",
+   "family": "perl",
+   "action": "Rebuild the image on a base with perl NotAvailable",
+   "target_version": "NotAvailable",
+   "package_names": [
+    "perl"
+   ],
+   "findings": 7,
+   "resources": [
+    "patchproof-jenkins:2.580.3-788ccd21ca8a"
+   ],
+   "reason": "internal + high criticality + CVSS 9.8 + no exploitation signal + no fix available",
+   "kev": false,
+   "top_cves": [
+    {
+     "cve": "CVE-2026-151128",
+     "severity": "CRITICAL",
+     "cvss": 9.8,
+     "epss": 0.0075,
+     "kev": false,
+     "score": 52,
+     "tier": "P2"
+    },
+    {
+     "cve": "CVE-2026-148636",
+     "severity": "HIGH",
+     "cvss": 7.5,
+     "epss": 0.011,
+     "kev": false,
+     "score": 51,
+     "tier": "P2"
+    },
+    {
+     "cve": "CVE-2026-151129",
+     "severity": "CRITICAL",
+     "cvss": 9.1,
+     "epss": 0.0082,
+     "kev": false,
+     "score": 49,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-139842",
+     "severity": "MEDIUM",
+     "cvss": 6.2,
+     "epss": 0.0023,
+     "kev": false,
+     "score": 38,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-139841",
+     "severity": "MEDIUM",
+     "cvss": 5.5,
+     "epss": 0.0016,
+     "kev": false,
+     "score": 35,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-139843",
+     "severity": "MEDIUM",
+     "cvss": 5.5,
+     "epss": 0.002,
+     "kev": false,
+     "score": 35,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-139845",
+     "severity": "MEDIUM",
+     "cvss": 5.5,
+     "epss": 0.0016,
+     "kev": false,
+     "score": 35,
+     "tier": "P3"
+    }
+   ],
+   "issue": 58,
+   "source": "GitHub issue #58",
+   "details_source": "p3-artifacts/runs/build-6/state.json units_doc",
+   "detected_at": "2026-12-25T01:46:17Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)"
+  },
+  {
+   "unit_id": "U-42e58a5e26",
+   "tier": "P2",
+   "score": 51,
+   "due_date": "2027-01-08",
+   "due_basis": "P2 tier (14 days)",
+   "patch_group": "image-rebuild-jenkins",
+   "platform": "debian_13",
+   "family": "golang.org/x/net",
+   "action": "Rebuild the image on a base with golang.org/x/net 0.64.0",
+   "target_version": "0.64.0",
+   "package_names": [
+    "golang.org/x/net"
+   ],
+   "findings": 9,
+   "resources": [
+    "patchproof-jenkins:2.580.3-788ccd21ca8a"
+   ],
+   "reason": "EPSS 0.01 (p71) + internal + high criticality + CVSS 7.5",
+   "kev": false,
+   "top_cves": [
+    {
+     "cve": "CVE-2026-97044",
+     "severity": "HIGH",
+     "cvss": 7.5,
+     "epss": 0.0125,
+     "kev": false,
+     "score": 51,
+     "tier": "P2"
+    },
+    {
+     "cve": "CVE-2026-97047",
+     "severity": "HIGH",
+     "cvss": 7.5,
+     "epss": 0.0125,
+     "kev": false,
+     "score": 51,
+     "tier": "P2"
+    },
+    {
+     "cve": "CVE-2026-78663",
+     "severity": "CRITICAL",
+     "cvss": 9.1,
+     "epss": 0.0083,
+     "kev": false,
+     "score": 49,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-78659",
+     "severity": "HIGH",
+     "cvss": 7.5,
+     "epss": 0.0085,
+     "kev": false,
+     "score": 43,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-78660",
+     "severity": "HIGH",
+     "cvss": 7.5,
+     "epss": 0.0052,
+     "kev": false,
+     "score": 43,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-78661",
+     "severity": "HIGH",
+     "cvss": 7.5,
+     "epss": 0.0048,
+     "kev": false,
+     "score": 43,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-78669",
+     "severity": "HIGH",
+     "cvss": 7.5,
+     "epss": 0.0082,
+     "kev": false,
+     "score": 43,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-97032",
+     "severity": "HIGH",
+     "cvss": 7.5,
+     "epss": 0.0065,
+     "kev": false,
+     "score": 43,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-97045",
+     "severity": "MEDIUM",
+     "cvss": 6.1,
+     "epss": 0.0031,
+     "kev": false,
+     "score": 37,
+     "tier": "P3"
+    }
+   ],
+   "issue": 59,
+   "source": "GitHub issue #59",
+   "details_source": "p3-artifacts/runs/build-6/state.json units_doc",
+   "detected_at": "2026-12-25T01:46:17Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)"
+  },
+  {
+   "unit_id": "U-601e27e817",
+   "tier": "P2",
+   "score": 51,
+   "due_date": "2027-01-08",
+   "due_basis": "BOD 26-04 row 7 (14 days)",
+   "patch_group": "image-rebuild",
+   "platform": "debian_13",
+   "family": "sqlite3",
+   "action": "Rebuild the image on a base with sqlite3 NotAvailable",
+   "target_version": "NotAvailable",
+   "package_names": [
+    "sqlite3"
+   ],
+   "findings": 19,
+   "resources": [
+    "patchproof-app:078a25e999de"
+   ],
+   "reason": "internet-facing + high criticality + CVSS 7.8 + no exploitation signal + no fix available",
+   "kev": false,
+   "top_cves": [
+    {
+     "cve": "CVE-2026-159452",
+     "severity": "HIGH",
+     "cvss": 7.8,
+     "epss": null,
+     "kev": false,
+     "score": 51,
+     "tier": "P2"
+    },
+    {
+     "cve": "CVE-2026-159450",
+     "severity": "MEDIUM",
+     "cvss": 6.1,
+     "epss": null,
+     "kev": false,
+     "score": 44,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-159456",
+     "severity": "MEDIUM",
+     "cvss": 6.1,
+     "epss": null,
+     "kev": false,
+     "score": 44,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-159457",
+     "severity": "MEDIUM",
+     "cvss": 6.1,
+     "epss": null,
+     "kev": false,
+     "score": 44,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-159458",
+     "severity": "MEDIUM",
+     "cvss": 6.1,
+     "epss": null,
+     "kev": false,
+     "score": 44,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-159459",
+     "severity": "MEDIUM",
+     "cvss": 6.1,
+     "epss": null,
+     "kev": false,
+     "score": 44,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-159445",
+     "severity": "MEDIUM",
+     "cvss": 5.5,
+     "epss": null,
+     "kev": false,
+     "score": 42,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-159447",
+     "severity": "MEDIUM",
+     "cvss": 5.5,
+     "epss": null,
+     "kev": false,
+     "score": 42,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-159448",
+     "severity": "MEDIUM",
+     "cvss": 5.5,
+     "epss": null,
+     "kev": false,
+     "score": 42,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-159449",
+     "severity": "MEDIUM",
+     "cvss": 5.5,
+     "epss": null,
+     "kev": false,
+     "score": 42,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-159451",
+     "severity": "MEDIUM",
+     "cvss": 5.5,
+     "epss": null,
+     "kev": false,
+     "score": 42,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-159454",
+     "severity": "MEDIUM",
+     "cvss": 5.5,
+     "epss": null,
+     "kev": false,
+     "score": 42,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-159460",
+     "severity": "MEDIUM",
+     "cvss": 5.5,
+     "epss": null,
+     "kev": false,
+     "score": 42,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-159502",
+     "severity": "MEDIUM",
+     "cvss": 5.5,
+     "epss": null,
+     "kev": false,
+     "score": 42,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-159504",
+     "severity": "MEDIUM",
+     "cvss": 5.5,
+     "epss": null,
+     "kev": false,
+     "score": 42,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-159503",
+     "severity": "MEDIUM",
+     "cvss": 5.3,
+     "epss": null,
+     "kev": false,
+     "score": 41,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-159453",
+     "severity": "MEDIUM",
+     "cvss": 4.7,
+     "epss": null,
+     "kev": false,
+     "score": 39,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-159446",
+     "severity": "MEDIUM",
+     "cvss": 4.4,
+     "epss": null,
+     "kev": false,
+     "score": 38,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-159455",
+     "severity": "MEDIUM",
+     "cvss": 4.4,
+     "epss": null,
+     "kev": false,
+     "score": 38,
+     "tier": "P3"
+    }
+   ],
+   "issue": 63,
+   "source": "GitHub issue #63",
+   "details_source": "GitHub issue title and body",
+   "detected_at": null,
+   "detected_basis": "not saved: issue #63 created",
+   "first_recorded_at": "2026-12-25T20:37:37Z"
+  },
+  {
+   "unit_id": "U-b6cd7c0b64",
+   "tier": "P2",
+   "score": 51,
+   "due_date": "2027-01-08",
+   "due_basis": "P2 tier (14 days)",
+   "patch_group": "image-rebuild-jenkins",
+   "platform": "debian_13",
+   "family": "go/stdlib",
+   "action": "Rebuild the image on a base with go/stdlib 1.27.5",
+   "target_version": "1.27.5",
+   "package_names": [
+    "go/stdlib"
+   ],
+   "findings": 7,
+   "resources": [
+    "patchproof-jenkins:2.580.3-788ccd21ca8a"
+   ],
+   "reason": "EPSS 0.01 (p71) + internal + high criticality + CVSS 7.5",
+   "kev": false,
+   "top_cves": [
+    {
+     "cve": "CVE-2026-97044",
+     "severity": "HIGH",
+     "cvss": 7.5,
+     "epss": 0.0125,
+     "kev": false,
+     "score": 51,
+     "tier": "P2"
+    },
+    {
+     "cve": "CVE-2026-97047",
+     "severity": "HIGH",
+     "cvss": 7.5,
+     "epss": 0.0125,
+     "kev": false,
+     "score": 51,
+     "tier": "P2"
+    },
+    {
+     "cve": "CVE-2026-97048",
+     "severity": "HIGH",
+     "cvss": 7.5,
+     "epss": 0.0114,
+     "kev": false,
+     "score": 51,
+     "tier": "P2"
+    },
+    {
+     "cve": "CVE-2026-97050",
+     "severity": "HIGH",
+     "cvss": 7.5,
+     "epss": 0.0114,
+     "kev": false,
+     "score": 51,
+     "tier": "P2"
+    },
+    {
+     "cve": "CVE-2026-97049",
+     "severity": "MEDIUM",
+     "cvss": 5.9,
+     "epss": 0.0097,
+     "kev": false,
+     "score": 37,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-97054",
+     "severity": "MEDIUM",
+     "cvss": 5.9,
+     "epss": 0.0048,
+     "kev": false,
+     "score": 37,
+     "tier": "P3"
+    },
+    {
+     "cve": "CVE-2026-97053",
+     "severity": "LOW",
+     "cvss": 3.7,
+     "epss": 0.007,
+     "kev": false,
+     "score": 28,
+     "tier": "P4"
+    }
+   ],
+   "issue": 60,
+   "source": "GitHub issue #60",
+   "details_source": "p3-artifacts/runs/build-6/state.json units_doc",
+   "detected_at": "2026-12-25T01:46:17Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)"
+  },
+  {
+   "unit_id": "U-9f8054a83f",
+   "tier": "P2",
+   "score": 46,
+   "due_date": "2027-01-08",
+   "due_basis": "BOD 26-04 row 6 (14 days)",
+   "patch_group": "canary",
+   "platform": "ubuntu_24_04",
+   "family": "libyaml",
+   "action": "Update libyaml to 0:0.2.5-1ubuntu0.24.04.1~surge1 (pending) on patch group canary (ubuntu_24_04)",
+   "target_version": "0:0.2.5-1ubuntu0.24.04.1~surge1 (pending)",
+   "package_names": [
+    "libyaml"
+   ],
+   "findings": 1,
+   "resources": [
+    "pp-canary-ubuntu24"
+   ],
+   "reason": "internet-facing + medium criticality + CVSS 7.5 + no exploitation signal + no fix available",
+   "kev": false,
+   "top_cves": [
+    {
+     "cve": "CVE-2026-44842",
+     "severity": "MEDIUM",
+     "cvss": 7.5,
+     "epss": null,
+     "kev": false,
+     "score": 46,
+     "tier": "P2"
+    }
+   ],
+   "issue": 62,
+   "source": "GitHub issue #62",
+   "details_source": "p3-artifacts/runs/build-6/state.json units_doc",
+   "detected_at": "2026-12-25T01:42:19Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)"
+  },
+  {
+   "unit_id": "U-a543f4c3eb",
+   "tier": "P3",
+   "score": 48,
+   "due_date": "2027-01-24",
+   "due_basis": "High SLA (30 days)",
+   "patch_group": "image-rebuild-jenkins",
+   "platform": "debian_13",
+   "family": "shadow",
+   "action": "Rebuild the image on a base with shadow 1:4.17.5-0+deb13u1",
+   "target_version": "1:4.17.5-0+deb13u1",
+   "package_names": [
+    "shadow"
+   ],
+   "findings": 2,
+   "resources": [
+    "patchproof-jenkins:2.580.3-788ccd21ca8a"
+   ],
+   "reason": "internal + high criticality + CVSS 8.8 + no exploitation signal",
+   "kev": false,
+   "top_cves": [
+    {
+     "cve": "CVE-2026-150246",
+     "score": 48,
+     "tier": "P3",
+     "severity": "HIGH",
+     "cvss": 8.8,
+     "epss": 0.00489,
+     "epss_percentile": 0.43698,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    },
+    {
+     "cve": "CVE-2026-135901",
+     "score": 31,
+     "tier": "P3",
+     "severity": "MEDIUM",
+     "cvss": 4.4,
+     "epss": 0.00303,
+     "epss_percentile": 0.24401,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    }
+   ],
+   "issue": 46,
+   "source": "GitHub issue #46 (tracking row)",
+   "details_source": "p3-artifacts/runs/build-6/state.json units_doc",
+   "detected_at": "2026-12-25T01:46:17Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)"
+  },
+  {
+   "unit_id": "U-607d4b9ae8",
+   "tier": "P3",
+   "score": 46,
+   "due_date": "2027-01-24",
+   "due_basis": "High SLA (30 days)",
+   "patch_group": "image-rebuild-jenkins",
+   "platform": "debian_13",
+   "family": "expat",
+   "action": "Rebuild the image on a base with expat NotAvailable",
+   "target_version": "NotAvailable",
+   "package_names": [
+    "expat"
+   ],
+   "findings": 10,
+   "resources": [
+    "patchproof-jenkins:2.580.3-788ccd21ca8a"
+   ],
+   "reason": "internal + high criticality + CVSS 8.2 + no exploitation signal + no fix available",
+   "kev": false,
+   "top_cves": [
+    {
+     "cve": "CVE-2026-118370",
+     "score": 46,
+     "tier": "P3",
+     "severity": "HIGH",
+     "cvss": 8.2,
+     "epss": 0.00498,
+     "epss_percentile": 0.44276,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    },
+    {
+     "cve": "CVE-2026-117610",
+     "score": 43,
+     "tier": "P3",
+     "severity": "HIGH",
+     "cvss": 7.5,
+     "epss": 0.00553,
+     "epss_percentile": 0.47796,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    },
+    {
+     "cve": "CVE-2026-137992",
+     "score": 43,
+     "tier": "P3",
+     "severity": "HIGH",
+     "cvss": 7.5,
+     "epss": 0.00791,
+     "epss_percentile": 0.58273,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    },
+    {
+     "cve": "CVE-2026-141595",
+     "score": 43,
+     "tier": "P3",
+     "severity": "HIGH",
+     "cvss": 7.5,
+     "epss": 0.00775,
+     "epss_percentile": 0.57749,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    },
+    {
+     "cve": "CVE-2026-141596",
+     "score": 37,
+     "tier": "P3",
+     "severity": "MEDIUM",
+     "cvss": 5.9,
+     "epss": 0.0074,
+     "epss_percentile": 0.56543,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    },
+    {
+     "cve": "CVE-2026-124317",
+     "score": 32,
+     "tier": "P3",
+     "severity": "MEDIUM",
+     "cvss": 4.8,
+     "epss": 0.00346,
+     "epss_percentile": 0.29809,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    },
+    {
+     "cve": "CVE-2026-137951",
+     "score": 32,
+     "tier": "P3",
+     "severity": "MEDIUM",
+     "cvss": 4.8,
+     "epss": 0.00673,
+     "epss_percentile": 0.53927,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    },
+    {
+     "cve": "CVE-2026-128241",
+     "score": 31,
+     "tier": "P3",
+     "severity": "MEDIUM",
+     "cvss": 4.4,
+     "epss": 0.00147,
+     "epss_percentile": 0.03836,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    },
+    {
+     "cve": "CVE-2026-134703",
+     "score": 28,
+     "tier": "P4",
+     "severity": "LOW",
+     "cvss": 3.7,
+     "epss": 0.00518,
+     "epss_percentile": 0.45646,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    },
+    {
+     "cve": "CVE-2026-139881",
+     "score": 28,
+     "tier": "P4",
+     "severity": "LOW",
+     "cvss": 3.7,
+     "epss": 0.00637,
+     "epss_percentile": 0.52308,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    }
+   ],
+   "issue": 46,
+   "source": "GitHub issue #46 (tracking row)",
+   "details_source": "p3-artifacts/runs/build-6/state.json units_doc",
+   "detected_at": "2026-12-25T01:46:17Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)"
+  },
+  {
+   "unit_id": "U-4b7426a197",
+   "tier": "P3",
+   "score": 45,
+   "due_date": "2027-01-24",
+   "due_basis": "High SLA (30 days)",
+   "patch_group": "image-rebuild-jenkins",
+   "platform": "debian_13",
+   "family": "openssl",
+   "action": "Rebuild the image on a base with openssl 0:3.5.10-1~deb13u1",
+   "target_version": "0:3.5.10-1~deb13u1",
+   "package_names": [
+    "openssl"
+   ],
+   "findings": 13,
+   "resources": [
+    "patchproof-jenkins:2.580.3-788ccd21ca8a"
+   ],
+   "reason": "internal + high criticality + CVSS 8.1 + no exploitation signal",
+   "kev": false,
+   "top_cves": [
+    {
+     "cve": "CVE-2026-95691",
+     "score": 45,
+     "tier": "P3",
+     "severity": "HIGH",
+     "cvss": 8.1,
+     "epss": 0.0029,
+     "epss_percentile": 0.22712,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    },
+    {
+     "cve": "CVE-2026-107493",
+     "score": 44,
+     "tier": "P3",
+     "severity": "HIGH",
+     "cvss": 7.7,
+     "epss": 0.0015,
+     "epss_percentile": 0.04156,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    },
+    {
+     "cve": "CVE-2026-107494",
+     "score": 43,
+     "tier": "P3",
+     "severity": "HIGH",
+     "cvss": 7.5,
+     "epss": 0.00499,
+     "epss_percentile": 0.44375,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    },
+    {
+     "cve": "CVE-2026-107496",
+     "score": 43,
+     "tier": "P3",
+     "severity": "HIGH",
+     "cvss": 7.5,
+     "epss": 0.00399,
+     "epss_percentile": 0.36049,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    },
+    {
+     "cve": "CVE-2026-121482",
+     "score": 43,
+     "tier": "P3",
+     "severity": "HIGH",
+     "cvss": 7.5,
+     "epss": 0.00319,
+     "epss_percentile": 0.26507,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    },
+    {
+     "cve": "CVE-2026-124709",
+     "score": 43,
+     "tier": "P3",
+     "severity": "HIGH",
+     "cvss": 7.5,
+     "epss": 0.00518,
+     "epss_percentile": 0.45646,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    },
+    {
+     "cve": "CVE-2026-84786",
+     "score": 43,
+     "tier": "P3",
+     "severity": "HIGH",
+     "cvss": 7.5,
+     "epss": 0.00319,
+     "epss_percentile": 0.26507,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    },
+    {
+     "cve": "CVE-2026-88823",
+     "score": 43,
+     "tier": "P3",
+     "severity": "HIGH",
+     "cvss": 7.5,
+     "epss": 0.0034,
+     "epss_percentile": 0.29149,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    },
+    {
+     "cve": "CVE-2026-95692",
+     "score": 43,
+     "tier": "P3",
+     "severity": "HIGH",
+     "cvss": 7.5,
+     "epss": 0.00449,
+     "epss_percentile": 0.40656,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    },
+    {
+     "cve": "CVE-2026-120666",
+     "score": 39,
+     "tier": "P3",
+     "severity": "MEDIUM",
+     "cvss": 6.5,
+     "epss": 0.00411,
+     "epss_percentile": 0.37282,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    },
+    {
+     "cve": "CVE-2026-84785",
+     "score": 39,
+     "tier": "P3",
+     "severity": "MEDIUM",
+     "cvss": 6.5,
+     "epss": 0.00719,
+     "epss_percentile": 0.55779,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    },
+    {
+     "cve": "CVE-2026-88822",
+     "score": 39,
+     "tier": "P3",
+     "severity": "MEDIUM",
+     "cvss": 6.5,
+     "epss": 0.00305,
+     "epss_percentile": 0.24734,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    },
+    {
+     "cve": "CVE-2026-35190",
+     "score": 34,
+     "tier": "P3",
+     "severity": "MEDIUM",
+     "cvss": 5.3,
+     "epss": 0.00254,
+     "epss_percentile": 0.17577,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    }
+   ],
+   "issue": 46,
+   "source": "GitHub issue #46 (tracking row)",
+   "details_source": "p3-artifacts/runs/build-6/state.json units_doc",
+   "detected_at": "2026-12-25T01:46:17Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)"
+  },
+  {
+   "unit_id": "U-547262dc0c",
+   "tier": "P3",
+   "score": 43,
+   "due_date": "2027-01-24",
+   "due_basis": "High SLA (30 days)",
+   "patch_group": "image-rebuild-jenkins",
+   "platform": "debian_13",
+   "family": "golang.org/x/text",
+   "action": "Rebuild the image on a base with golang.org/x/text 0.41.0",
+   "target_version": "0.41.0",
+   "package_names": [
+    "golang.org/x/text"
+   ],
+   "findings": 1,
+   "resources": [
+    "patchproof-jenkins:2.580.3-788ccd21ca8a"
+   ],
+   "reason": "internal + high criticality + CVSS 7.5 + no exploitation signal",
+   "kev": false,
+   "top_cves": [
+    {
+     "cve": "CVE-2026-56851",
+     "score": 43,
+     "tier": "P3",
+     "severity": "HIGH",
+     "cvss": 7.5,
+     "epss": 0.00466,
+     "epss_percentile": 0.41928,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    }
+   ],
+   "issue": 46,
+   "source": "GitHub issue #46 (tracking row)",
+   "details_source": "p3-artifacts/runs/build-6/state.json units_doc",
+   "detected_at": "2026-12-25T01:46:17Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)"
+  },
+  {
+   "unit_id": "U-7ff4d8cd75",
+   "tier": "P3",
+   "score": 43,
+   "due_date": "2027-01-24",
+   "due_basis": "High SLA (30 days)",
+   "patch_group": "image-rebuild-jenkins",
+   "platform": "debian_13",
+   "family": "golang.org/x/crypto",
+   "action": "Rebuild the image on a base with golang.org/x/crypto 0.56.0",
+   "target_version": "0.56.0",
+   "package_names": [
+    "golang.org/x/crypto"
+   ],
+   "findings": 3,
+   "resources": [
+    "patchproof-jenkins:2.580.3-788ccd21ca8a"
+   ],
+   "reason": "internal + high criticality + CVSS 7.5 + no exploitation signal",
+   "kev": false,
+   "top_cves": [
+    {
+     "cve": "CVE-2026-56854",
+     "score": 43,
+     "tier": "P3",
+     "severity": "HIGH",
+     "cvss": 7.5,
+     "epss": 0.00446,
+     "epss_percentile": 0.4039,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    },
+    {
+     "cve": "CVE-2026-56855",
+     "score": 43,
+     "tier": "P3",
+     "severity": "HIGH",
+     "cvss": 7.5,
+     "epss": 0.00491,
+     "epss_percentile": 0.43827,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    },
+    {
+     "cve": "CVE-2026-78662",
+     "score": 43,
+     "tier": "P3",
+     "severity": "HIGH",
+     "cvss": 7.5,
+     "epss": 0.00508,
+     "epss_percentile": 0.44981,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    }
+   ],
+   "issue": 46,
+   "source": "GitHub issue #46 (tracking row)",
+   "details_source": "p3-artifacts/runs/build-6/state.json units_doc",
+   "detected_at": "2026-12-25T01:46:17Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)"
+  },
+  {
+   "unit_id": "U-c1fd5d9a66",
+   "tier": "P3",
+   "score": 43,
+   "due_date": "2027-01-24",
+   "due_basis": "High SLA (30 days)",
+   "patch_group": "image-rebuild-jenkins",
+   "platform": "debian_13",
+   "family": "cyrus-sasl2",
+   "action": "Rebuild the image on a base with cyrus-sasl2 NotAvailable",
+   "target_version": "NotAvailable",
+   "package_names": [
+    "cyrus-sasl2"
+   ],
+   "findings": 1,
+   "resources": [
+    "patchproof-jenkins:2.580.3-788ccd21ca8a"
+   ],
+   "reason": "internal + high criticality + CVSS 7.5 + no exploitation signal + no fix available",
+   "kev": false,
+   "top_cves": [
+    {
+     "cve": "CVE-2026-107161",
+     "score": 43,
+     "tier": "P3",
+     "severity": "HIGH",
+     "cvss": 7.5,
+     "epss": 0.00376,
+     "epss_percentile": 0.33392,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    }
+   ],
+   "issue": 46,
+   "source": "GitHub issue #46 (tracking row)",
+   "details_source": "p3-artifacts/runs/build-6/state.json units_doc",
+   "detected_at": "2026-12-25T01:46:17Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)"
+  },
+  {
+   "unit_id": "U-e69ae6bbcd",
+   "tier": "P3",
+   "score": 43,
+   "due_date": "2027-01-24",
+   "due_basis": "High SLA (30 days)",
+   "patch_group": "image-rebuild-jenkins",
+   "platform": "debian_13",
+   "family": "liberror-perl",
+   "action": "Rebuild the image on a base with liberror-perl NotAvailable",
+   "target_version": "NotAvailable",
+   "package_names": [
+    "liberror-perl"
+   ],
+   "findings": 1,
+   "resources": [
+    "patchproof-jenkins:2.580.3-788ccd21ca8a"
+   ],
+   "reason": "internal + high criticality + CVSS 7.5 + no exploitation signal + no fix available",
+   "kev": false,
+   "top_cves": [
+    {
+     "cve": "CVE-2026-119252",
+     "score": 43,
+     "tier": "P3",
+     "severity": "HIGH",
+     "cvss": 7.5,
+     "epss": 0.00883,
+     "epss_percentile": 0.61171,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    }
+   ],
+   "issue": 46,
+   "source": "GitHub issue #46 (tracking row)",
+   "details_source": "p3-artifacts/runs/build-6/state.json units_doc",
+   "detected_at": "2026-12-25T01:46:17Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)"
+  },
+  {
+   "unit_id": "U-7a78f3729e",
+   "tier": "P3",
+   "score": 47,
+   "due_date": "2027-02-23",
+   "due_basis": "BOD 26-04 row 14 (60 days)",
+   "patch_group": "image-rebuild-jenkins",
+   "platform": "debian_13",
+   "family": "commons-lang:commons-lang",
+   "action": "Rebuild the image on a base with commons-lang:commons-lang NotAvailable",
+   "target_version": "NotAvailable",
+   "package_names": [
+    "commons-lang:commons-lang"
+   ],
+   "findings": 1,
+   "resources": [
+    "patchproof-jenkins:2.580.3-788ccd21ca8a"
+   ],
+   "reason": "EPSS 0.03 (p87) + internal + high criticality + CVSS 6.5 + no fix available",
+   "kev": false,
+   "top_cves": [
+    {
+     "cve": "CVE-2025-48924",
+     "score": 47,
+     "tier": "P3",
+     "severity": "MEDIUM",
+     "cvss": 6.5,
+     "epss": 0.02828,
+     "epss_percentile": 0.87422,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    }
+   ],
+   "issue": 46,
+   "source": "GitHub issue #46 (tracking row)",
+   "details_source": "p3-artifacts/runs/build-6/state.json units_doc",
+   "detected_at": "2026-12-25T01:46:17Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)"
+  },
+  {
+   "unit_id": "U-0b39680eed",
+   "tier": "P3",
+   "score": 42,
+   "due_date": "2027-02-23",
+   "due_basis": "BOD 26-04 row 8 (60 days)",
+   "patch_group": "image-rebuild",
+   "platform": "debian_13",
+   "family": "dpkg",
+   "action": "Rebuild the image on a base with dpkg NotAvailable",
+   "target_version": "NotAvailable",
+   "package_names": [
+    "dpkg"
+   ],
+   "findings": 1,
+   "resources": [
+    "patchproof-app:788ccd21ca8a"
+   ],
+   "reason": "internet-facing + high criticality + CVSS 5.5 + no exploitation signal + no fix available",
+   "kev": false,
+   "top_cves": [
+    {
+     "cve": "CVE-2026-91094",
+     "score": 42,
+     "tier": "P3",
+     "severity": "MEDIUM",
+     "cvss": 5.5,
+     "epss": 0.0025,
+     "epss_percentile": 0.17075,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    }
+   ],
+   "issue": 46,
+   "source": "GitHub issue #46 (tracking row)",
+   "details_source": "p3-artifacts/runs/build-6/state.json units_doc",
+   "detected_at": "2026-12-24T06:49:44Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)"
+  },
+  {
+   "unit_id": "U-1f907ec987",
+   "tier": "P3",
+   "score": 42,
+   "due_date": "2027-02-23",
+   "due_basis": "BOD 26-04 row 8 (60 days)",
+   "patch_group": "canary",
+   "platform": "ubuntu_24_04",
+   "family": "openssl",
+   "action": "Update openssl to 0:3.0.13-0ubuntu3.19~surge1 (pending) on patch group canary (ubuntu_24_04)",
+   "target_version": "0:3.0.13-0ubuntu3.19~surge1 (pending)",
+   "package_names": [
+    "openssl"
+   ],
+   "findings": 1,
+   "resources": [
+    "pp-canary-ubuntu24"
+   ],
+   "reason": "internet-facing + medium criticality + CVSS 6.5 + no exploitation signal + no fix available",
+   "kev": false,
+   "top_cves": [
+    {
+     "cve": "CVE-2026-120666",
+     "score": 42,
+     "tier": "P3",
+     "severity": "MEDIUM",
+     "cvss": 6.5,
+     "epss": 0.00411,
+     "epss_percentile": 0.37282,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    }
+   ],
+   "issue": 46,
+   "source": "GitHub issue #46 (tracking row)",
+   "details_source": "p3-artifacts/runs/build-6/state.json units_doc",
+   "detected_at": "2026-12-25T01:42:19Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)"
+  },
+  {
+   "unit_id": "U-70572b06ed",
+   "tier": "P3",
+   "score": 42,
+   "due_date": "2027-02-23",
+   "due_basis": "BOD 26-04 row 8 (60 days)",
+   "patch_group": "canary",
+   "platform": "ubuntu_24_04",
+   "family": "glib2.0",
+   "action": "Update glib2.0 to 0:2.80.0-6ubuntu3.11~surge1 (pending) on patch group canary (ubuntu_24_04)",
+   "target_version": "0:2.80.0-6ubuntu3.11~surge1 (pending)",
+   "package_names": [
+    "glib2.0"
+   ],
+   "findings": 2,
+   "resources": [
+    "pp-canary-ubuntu24"
+   ],
+   "reason": "internet-facing + medium criticality + CVSS 6.5 + no exploitation signal + no fix available",
+   "kev": false,
+   "top_cves": [
+    {
+     "cve": "CVE-2026-140063",
+     "score": 42,
+     "tier": "P3",
+     "severity": "MEDIUM",
+     "cvss": 6.5,
+     "epss": 0.00842,
+     "epss_percentile": 0.59934,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    },
+    {
+     "cve": "CVE-2026-140124",
+     "score": 42,
+     "tier": "P3",
+     "severity": "MEDIUM",
+     "cvss": 6.5,
+     "epss": 0.00642,
+     "epss_percentile": 0.52547,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    }
+   ],
+   "issue": 46,
+   "source": "GitHub issue #46 (tracking row)",
+   "details_source": "p3-artifacts/runs/build-6/state.json units_doc",
+   "detected_at": "2026-12-25T01:42:19Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)"
+  },
+  {
+   "unit_id": "U-a4805aecbc",
+   "tier": "P3",
+   "score": 42,
+   "due_date": "2027-02-23",
+   "due_basis": "BOD 26-04 row 8 (60 days)",
+   "patch_group": "canary",
+   "platform": "ubuntu_24_04",
+   "family": "libtirpc",
+   "action": "Update libtirpc to 0:1.3.4+ds-1.1ubuntu0.24.04.1~surge1 (pending) on patch group canary (ubuntu_24_04)",
+   "target_version": "0:1.3.4+ds-1.1ubuntu0.24.04.1~surge1 (pending)",
+   "package_names": [
+    "libtirpc"
+   ],
+   "findings": 2,
+   "resources": [
+    "pp-canary-ubuntu24"
+   ],
+   "reason": "internet-facing + medium criticality + CVSS 6.5 + no exploitation signal + no fix available",
+   "kev": false,
+   "top_cves": [
+    {
+     "cve": "CVE-2026-85231",
+     "score": 42,
+     "tier": "P3",
+     "severity": "MEDIUM",
+     "cvss": 6.5,
+     "epss": 0.00516,
+     "epss_percentile": 0.45537,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    },
+    {
+     "cve": "CVE-2026-85977",
+     "score": 37,
+     "tier": "P3",
+     "severity": "MEDIUM",
+     "cvss": 5.3,
+     "epss": 0.00453,
+     "epss_percentile": 0.40958,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    }
+   ],
+   "issue": 46,
+   "source": "GitHub issue #46 (tracking row)",
+   "details_source": "p3-artifacts/runs/build-6/state.json units_doc",
+   "detected_at": "2026-12-25T01:42:19Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)"
+  },
+  {
+   "unit_id": "U-2974538f84",
+   "tier": "P3",
+   "score": 40,
+   "due_date": "2027-02-23",
+   "due_basis": "BOD 26-04 row 8 (60 days)",
+   "patch_group": "canary",
+   "platform": "ubuntu_24_04",
+   "family": "gnutls28",
+   "action": "Update gnutls28 to 0:3.8.3-1.1ubuntu3.7~surge1 (pending) on patch group canary (ubuntu_24_04)",
+   "target_version": "0:3.8.3-1.1ubuntu3.7~surge1 (pending)",
+   "package_names": [
+    "gnutls28"
+   ],
+   "findings": 2,
+   "resources": [
+    "pp-canary-ubuntu24"
+   ],
+   "reason": "internet-facing + medium criticality + CVSS 5.9 + no exploitation signal + no fix available",
+   "kev": false,
+   "top_cves": [
+    {
+     "cve": "CVE-2026-127039",
+     "score": 40,
+     "tier": "P3",
+     "severity": "MEDIUM",
+     "cvss": 5.9,
+     "epss": 0.00411,
+     "epss_percentile": 0.37241,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    },
+    {
+     "cve": "CVE-2026-127040",
+     "score": 40,
+     "tier": "P3",
+     "severity": "MEDIUM",
+     "cvss": 5.9,
+     "epss": 0.00587,
+     "epss_percentile": 0.49752,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    }
+   ],
+   "issue": 46,
+   "source": "GitHub issue #46 (tracking row)",
+   "details_source": "p3-artifacts/runs/build-6/state.json units_doc",
+   "detected_at": "2026-12-25T01:42:19Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)"
+  },
+  {
+   "unit_id": "U-0ffd199cd1",
+   "tier": "P3",
+   "score": 39,
+   "due_date": "2027-02-23",
+   "due_basis": "BOD 26-04 row 8 (60 days)",
+   "patch_group": "canary",
+   "platform": "ubuntu_24_04",
+   "family": "git",
+   "action": "Update git to 1:2.43.0-1ubuntu7.6~surge2 (pending) on patch group canary (ubuntu_24_04)",
+   "target_version": "1:2.43.0-1ubuntu7.6~surge2 (pending)",
+   "package_names": [
+    "git"
+   ],
+   "findings": 4,
+   "resources": [
+    "pp-canary-ubuntu24"
+   ],
+   "reason": "public exploit + internet-facing + medium criticality + CVSS 3.3 + no fix available",
+   "kev": false,
+   "top_cves": [
+    {
+     "cve": "CVE-2026-113408",
+     "score": 39,
+     "tier": "P3",
+     "severity": "LOW",
+     "cvss": 3.3,
+     "epss": 0.00283,
+     "epss_percentile": 0.21879,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    },
+    {
+     "cve": "CVE-2026-114467",
+     "score": 39,
+     "tier": "P3",
+     "severity": "LOW",
+     "cvss": 3.3,
+     "epss": 0.00264,
+     "epss_percentile": 0.19091,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    },
+    {
+     "cve": "CVE-2026-114466",
+     "score": 34,
+     "tier": "P3",
+     "severity": "MEDIUM",
+     "cvss": 4.4,
+     "epss": 0.00254,
+     "epss_percentile": 0.17687,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    },
+    {
+     "cve": "CVE-2026-114469",
+     "score": 34,
+     "tier": "P3",
+     "severity": "MEDIUM",
+     "cvss": 4.4,
+     "epss": 0.00283,
+     "epss_percentile": 0.21843,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    }
+   ],
+   "issue": 46,
+   "source": "GitHub issue #46 (tracking row)",
+   "details_source": "p3-artifacts/runs/build-6/state.json units_doc",
+   "detected_at": "2026-12-25T01:42:19Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)"
+  },
+  {
+   "unit_id": "U-2eb8505642",
+   "tier": "P3",
+   "score": 39,
+   "due_date": "2027-02-23",
+   "due_basis": "BOD 26-04 row 8 (60 days)",
+   "patch_group": "canary",
+   "platform": "ubuntu_24_04",
+   "family": "sqlite3",
+   "action": "Update sqlite3 to 0:3.45.1-1ubuntu2.13~surge1 (pending) on patch group canary (ubuntu_24_04)",
+   "target_version": "0:3.45.1-1ubuntu2.13~surge1 (pending)",
+   "package_names": [
+    "sqlite3"
+   ],
+   "findings": 2,
+   "resources": [
+    "pp-canary-ubuntu24"
+   ],
+   "reason": "public exploit + internet-facing + medium criticality + CVSS 3.3 + no fix available",
+   "kev": false,
+   "top_cves": [
+    {
+     "cve": "CVE-2026-145576",
+     "score": 39,
+     "tier": "P3",
+     "severity": "LOW",
+     "cvss": 3.3,
+     "epss": 0.00306,
+     "epss_percentile": 0.24873,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    },
+    {
+     "cve": "CVE-2026-145577",
+     "score": 36,
+     "tier": "P3",
+     "severity": "LOW",
+     "cvss": 2.5,
+     "epss": 0.00181,
+     "epss_percentile": 0.07631,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    }
+   ],
+   "issue": 46,
+   "source": "GitHub issue #46 (tracking row)",
+   "details_source": "p3-artifacts/runs/build-6/state.json units_doc",
+   "detected_at": "2026-12-25T01:42:19Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)"
+  },
+  {
+   "unit_id": "U-87bfad0bb2",
+   "tier": "P3",
+   "score": 39,
+   "due_date": "2027-02-23",
+   "due_basis": "BOD 26-04 row 14 (60 days)",
+   "patch_group": "prod",
+   "platform": "ubuntu_22_04",
+   "family": "libyaml",
+   "action": "Update libyaml to 0:0.2.2-1ubuntu0.22.04.1~surge1 (pending) on patch group prod (ubuntu_22_04)",
+   "target_version": "0:0.2.2-1ubuntu0.22.04.1~surge1 (pending)",
+   "package_names": [
+    "libyaml"
+   ],
+   "findings": 1,
+   "resources": [
+    "pp-prod-ubuntu22"
+   ],
+   "reason": "internal + medium criticality + CVSS 7.5 + no exploitation signal + no fix available",
+   "kev": false,
+   "top_cves": [
+    {
+     "cve": "CVE-2026-44842",
+     "score": 39,
+     "tier": "P3",
+     "severity": "MEDIUM",
+     "cvss": 7.5,
+     "epss": null,
+     "epss_percentile": null,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    }
+   ],
+   "issue": 46,
+   "source": "GitHub issue #46 (tracking row)",
+   "details_source": "p3-artifacts/runs/build-6/state.json units_doc",
+   "detected_at": "2026-12-25T01:42:09Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)"
+  },
+  {
+   "unit_id": "U-24a737a364",
+   "tier": "P3",
+   "score": 38,
+   "due_date": "2027-02-23",
+   "due_basis": "BOD 26-04 row 8 (60 days)",
+   "patch_group": "canary",
+   "platform": "ubuntu_24_04",
+   "family": "appstream",
+   "action": "Update appstream to 0:1.0.2-1ubuntu0.24.04.1~surge1 (pending) on patch group canary (ubuntu_24_04)",
+   "target_version": "0:1.0.2-1ubuntu0.24.04.1~surge1 (pending)",
+   "package_names": [
+    "appstream"
+   ],
+   "findings": 1,
+   "resources": [
+    "pp-canary-ubuntu24"
+   ],
+   "reason": "internet-facing + medium criticality + CVSS 5.5 + no exploitation signal + no fix available",
+   "kev": false,
+   "top_cves": [
+    {
+     "cve": "CVE-2026-136413",
+     "score": 38,
+     "tier": "P3",
+     "severity": "MEDIUM",
+     "cvss": 5.5,
+     "epss": 0.00287,
+     "epss_percentile": 0.22342,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    }
+   ],
+   "issue": 46,
+   "source": "GitHub issue #46 (tracking row)",
+   "details_source": "p3-artifacts/runs/build-6/state.json units_doc",
+   "detected_at": "2026-12-25T01:42:19Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)"
+  },
+  {
+   "unit_id": "U-c83653bcc8",
+   "tier": "P3",
+   "score": 38,
+   "due_date": "2027-02-23",
+   "due_basis": "BOD 26-04 row 8 (60 days)",
+   "patch_group": "canary",
+   "platform": "ubuntu_24_04",
+   "family": "ansible",
+   "action": "Update ansible to 0:9.2.0+dfsg-0ubuntu5+esm1 on patch group canary (ubuntu_24_04)",
+   "target_version": "0:9.2.0+dfsg-0ubuntu5+esm1",
+   "package_names": [
+    "ansible"
+   ],
+   "findings": 2,
+   "resources": [
+    "pp-canary-ubuntu24"
+   ],
+   "reason": "internet-facing + medium criticality + CVSS 5.5 + no exploitation signal",
+   "kev": false,
+   "top_cves": [
+    {
+     "cve": "CVE-2021-20191",
+     "score": 38,
+     "tier": "P3",
+     "severity": "MEDIUM",
+     "cvss": 5.5,
+     "epss": 0.00349,
+     "epss_percentile": null,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    },
+    {
+     "cve": "CVE-2021-3447",
+     "score": 38,
+     "tier": "P3",
+     "severity": "MEDIUM",
+     "cvss": 5.5,
+     "epss": 0.00333,
+     "epss_percentile": null,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    }
+   ],
+   "issue": 46,
+   "source": "GitHub issue #46 (tracking row)",
+   "details_source": "p3-artifacts/runs/build-6/state.json units_doc",
+   "detected_at": null,
+   "detected_basis": "not saved: first in build-6 units",
+   "first_recorded_at": "2026-12-25T15:10:03Z"
+  },
+  {
+   "unit_id": "U-71a476becf",
+   "tier": "P3",
+   "score": 37,
+   "due_date": "2027-02-23",
+   "due_basis": "BOD 26-04 row 14 (60 days)",
+   "patch_group": "prod",
+   "platform": "ubuntu_22_04",
+   "family": "python-xmltodict",
+   "action": "Update python-xmltodict and 1 related package to 0:0.12.0-2ubuntu0.1~esm1 on patch group prod (ubuntu_22_04)",
+   "target_version": "0:0.12.0-2ubuntu0.1~esm1",
+   "package_names": [
+    "python-xmltodict",
+    "python3-xmltodict"
+   ],
+   "findings": 1,
+   "resources": [
+    "pp-prod-ubuntu22"
+   ],
+   "reason": "internal + medium criticality + CVSS 6.9 + no exploitation signal",
+   "kev": false,
+   "top_cves": [
+    {
+     "cve": "CVE-2025-9375",
+     "score": 37,
+     "tier": "P3",
+     "severity": "MEDIUM",
+     "cvss": 6.9,
+     "epss": 0.00556,
+     "epss_percentile": null,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    }
+   ],
+   "issue": 46,
+   "source": "GitHub issue #46 (tracking row)",
+   "details_source": "p3-artifacts/runs/build-6/state.json units_doc",
+   "detected_at": null,
+   "detected_basis": "not saved: first in build-6 units",
+   "first_recorded_at": "2026-12-25T15:10:03Z"
+  },
+  {
+   "unit_id": "U-25a5ef4033",
+   "tier": "P3",
+   "score": 45,
+   "due_date": "2027-03-25",
+   "due_basis": "Moderate SLA (90 days)",
+   "patch_group": "image-rebuild-jenkins",
+   "platform": "debian_13",
+   "family": "pip",
+   "action": "Rebuild the image on a base with pip 26.2.0",
+   "target_version": "26.2.0",
+   "package_names": [
+    "pip"
+   ],
+   "findings": 6,
+   "resources": [
+    "patchproof-jenkins:2.580.3-788ccd21ca8a"
+   ],
+   "reason": "internal + high criticality + CVSS 8 + no exploitation signal",
+   "kev": false,
+   "top_cves": [
+    {
+     "cve": "CVE-2026-8643",
+     "score": 45,
+     "tier": "P3",
+     "severity": "MEDIUM",
+     "cvss": 8.0,
+     "epss": 0.0032,
+     "epss_percentile": 0.2657,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    },
+    {
+     "cve": "CVE-2025-8869",
+     "score": 39,
+     "tier": "P3",
+     "severity": "MEDIUM",
+     "cvss": 6.5,
+     "epss": 0.00588,
+     "epss_percentile": 0.49794,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    },
+    {
+     "cve": "CVE-2026-13346",
+     "score": 39,
+     "tier": "P3",
+     "severity": "MEDIUM",
+     "cvss": 6.5,
+     "epss": 0.00292,
+     "epss_percentile": 0.23054,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    },
+    {
+     "cve": "CVE-2026-6357",
+     "score": 36,
+     "tier": "P3",
+     "severity": "MEDIUM",
+     "cvss": 5.8,
+     "epss": 0.00143,
+     "epss_percentile": 0.03563,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    },
+    {
+     "cve": "CVE-2026-1703",
+     "score": 27,
+     "tier": "P4",
+     "severity": "LOW",
+     "cvss": 3.5,
+     "epss": 0.00436,
+     "epss_percentile": 0.39557,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    },
+    {
+     "cve": "CVE-2026-3219",
+     "score": 26,
+     "tier": "P4",
+     "severity": "MEDIUM",
+     "cvss": 3.3,
+     "epss": 0.00154,
+     "epss_percentile": 0.0452,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    }
+   ],
+   "issue": 46,
+   "source": "GitHub issue #46 (tracking row)",
+   "details_source": "p3-artifacts/runs/build-6/state.json units_doc",
+   "detected_at": "2026-12-25T01:46:17Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)"
+  },
+  {
+   "unit_id": "U-88cb590c34",
+   "tier": "P3",
+   "score": 41,
+   "due_date": "2027-03-25",
+   "due_basis": "Moderate SLA (90 days)",
+   "patch_group": "image-rebuild-jenkins",
+   "platform": "debian_13",
+   "family": "python3.13",
+   "action": "Rebuild the image on a base with python3.13 NotAvailable",
+   "target_version": "NotAvailable",
+   "package_names": [
+    "python3.13"
+   ],
+   "findings": 1,
+   "resources": [
+    "patchproof-jenkins:2.580.3-788ccd21ca8a"
+   ],
+   "reason": "internal + high criticality + CVSS 6.9 + no exploitation signal + no fix available",
+   "kev": false,
+   "top_cves": [
+    {
+     "cve": "CVE-2026-147483",
+     "score": 41,
+     "tier": "P3",
+     "severity": "MEDIUM",
+     "cvss": 6.9,
+     "epss": 0.00772,
+     "epss_percentile": 0.57677,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    }
+   ],
+   "issue": 46,
+   "source": "GitHub issue #46 (tracking row)",
+   "details_source": "p3-artifacts/runs/build-6/state.json units_doc",
+   "detected_at": "2026-12-25T01:46:17Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)"
+  },
+  {
+   "unit_id": "U-48feb70016",
+   "tier": "P3",
+   "score": 37,
+   "due_date": "2027-03-25",
+   "due_basis": "Moderate SLA (90 days)",
+   "patch_group": "image-rebuild-jenkins",
+   "platform": "debian_13",
+   "family": "org.json:json",
+   "action": "Rebuild the image on a base with org.json:json 20260719",
+   "target_version": "20260719",
+   "package_names": [
+    "org.json:json"
+   ],
+   "findings": 1,
+   "resources": [
+    "patchproof-jenkins:2.580.3-788ccd21ca8a"
+   ],
+   "reason": "internal + high criticality + CVSS 5.9 + no exploitation signal",
+   "kev": false,
+   "top_cves": [
+    {
+     "cve": "CVE-2026-59171",
+     "score": 37,
+     "tier": "P3",
+     "severity": "MEDIUM",
+     "cvss": 5.9,
+     "epss": 0.00631,
+     "epss_percentile": 0.52005,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    }
+   ],
+   "issue": 46,
+   "source": "GitHub issue #46 (tracking row)",
+   "details_source": "p3-artifacts/runs/build-6/state.json units_doc",
+   "detected_at": "2026-12-25T01:46:17Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)"
+  },
+  {
+   "unit_id": "U-b30c841840",
+   "tier": "P3",
+   "score": 37,
+   "due_date": "2027-03-25",
+   "due_basis": "Moderate SLA (90 days)",
+   "patch_group": "image-rebuild-jenkins",
+   "platform": "debian_13",
+   "family": "gnutls28",
+   "action": "Rebuild the image on a base with gnutls28 NotAvailable",
+   "target_version": "NotAvailable",
+   "package_names": [
+    "gnutls28"
+   ],
+   "findings": 2,
+   "resources": [
+    "patchproof-jenkins:2.580.3-788ccd21ca8a"
+   ],
+   "reason": "internal + high criticality + CVSS 5.9 + no exploitation signal + no fix available",
+   "kev": false,
+   "top_cves": [
+    {
+     "cve": "CVE-2026-127039",
+     "score": 37,
+     "tier": "P3",
+     "severity": "MEDIUM",
+     "cvss": 5.9,
+     "epss": 0.00411,
+     "epss_percentile": 0.37241,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    },
+    {
+     "cve": "CVE-2026-127040",
+     "score": 37,
+     "tier": "P3",
+     "severity": "MEDIUM",
+     "cvss": 5.9,
+     "epss": 0.00587,
+     "epss_percentile": 0.49752,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    }
+   ],
+   "issue": 46,
+   "source": "GitHub issue #46 (tracking row)",
+   "details_source": "p3-artifacts/runs/build-6/state.json units_doc",
+   "detected_at": "2026-12-25T01:46:17Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)"
+  },
+  {
+   "unit_id": "U-4c986646f5",
+   "tier": "P3",
+   "score": 35,
+   "due_date": "2027-03-25",
+   "due_basis": "Moderate SLA (90 days)",
+   "patch_group": "prod",
+   "platform": "ubuntu_22_04",
+   "family": "openssl",
+   "action": "Update openssl to 0:3.0.2-0ubuntu1.32~surge1 (pending) on patch group prod (ubuntu_22_04)",
+   "target_version": "0:3.0.2-0ubuntu1.32~surge1 (pending)",
+   "package_names": [
+    "openssl"
+   ],
+   "findings": 1,
+   "resources": [
+    "pp-prod-ubuntu22"
+   ],
+   "reason": "internal + medium criticality + CVSS 6.5 + no exploitation signal + no fix available",
+   "kev": false,
+   "top_cves": [
+    {
+     "cve": "CVE-2026-120666",
+     "score": 35,
+     "tier": "P3",
+     "severity": "MEDIUM",
+     "cvss": 6.5,
+     "epss": 0.00411,
+     "epss_percentile": 0.37282,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    }
+   ],
+   "issue": 46,
+   "source": "GitHub issue #46 (tracking row)",
+   "details_source": "p3-artifacts/runs/build-6/state.json units_doc",
+   "detected_at": "2026-12-25T01:42:09Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)"
+  },
+  {
+   "unit_id": "U-864b6f6833",
+   "tier": "P3",
+   "score": 35,
+   "due_date": "2027-03-25",
+   "due_basis": "Moderate SLA (90 days)",
+   "patch_group": "image-rebuild-jenkins",
+   "platform": "debian_13",
+   "family": "dpkg",
+   "action": "Rebuild the image on a base with dpkg NotAvailable",
+   "target_version": "NotAvailable",
+   "package_names": [
+    "dpkg"
+   ],
+   "findings": 1,
+   "resources": [
+    "patchproof-jenkins:2.580.3-788ccd21ca8a"
+   ],
+   "reason": "internal + high criticality + CVSS 5.5 + no exploitation signal + no fix available",
+   "kev": false,
+   "top_cves": [
+    {
+     "cve": "CVE-2026-91094",
+     "score": 35,
+     "tier": "P3",
+     "severity": "MEDIUM",
+     "cvss": 5.5,
+     "epss": 0.0025,
+     "epss_percentile": 0.17075,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    }
+   ],
+   "issue": 46,
+   "source": "GitHub issue #46 (tracking row)",
+   "details_source": "p3-artifacts/runs/build-6/state.json units_doc",
+   "detected_at": "2026-12-25T01:46:17Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)"
+  },
+  {
+   "unit_id": "U-da1e876af3",
+   "tier": "P3",
+   "score": 35,
+   "due_date": "2027-03-25",
+   "due_basis": "Moderate SLA (90 days)",
+   "patch_group": "prod",
+   "platform": "ubuntu_22_04",
+   "family": "glib2.0",
+   "action": "Update glib2.0 to 0:2.72.4-0ubuntu2.12~surge1 (pending) on patch group prod (ubuntu_22_04)",
+   "target_version": "0:2.72.4-0ubuntu2.12~surge1 (pending)",
+   "package_names": [
+    "glib2.0"
+   ],
+   "findings": 2,
+   "resources": [
+    "pp-prod-ubuntu22"
+   ],
+   "reason": "internal + medium criticality + CVSS 6.5 + no exploitation signal + no fix available",
+   "kev": false,
+   "top_cves": [
+    {
+     "cve": "CVE-2026-140063",
+     "score": 35,
+     "tier": "P3",
+     "severity": "MEDIUM",
+     "cvss": 6.5,
+     "epss": 0.00842,
+     "epss_percentile": 0.59934,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    },
+    {
+     "cve": "CVE-2026-140124",
+     "score": 35,
+     "tier": "P3",
+     "severity": "MEDIUM",
+     "cvss": 6.5,
+     "epss": 0.00642,
+     "epss_percentile": 0.52547,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    }
+   ],
+   "issue": 46,
+   "source": "GitHub issue #46 (tracking row)",
+   "details_source": "p3-artifacts/runs/build-6/state.json units_doc",
+   "detected_at": "2026-12-25T01:42:09Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)"
+  },
+  {
+   "unit_id": "U-e8cc1f1017",
+   "tier": "P3",
+   "score": 35,
+   "due_date": "2027-03-25",
+   "due_basis": "Moderate SLA (90 days)",
+   "patch_group": "prod",
+   "platform": "ubuntu_22_04",
+   "family": "libtirpc",
+   "action": "Update libtirpc to 0:1.3.2-2ubuntu0.2~surge1 (pending) on patch group prod (ubuntu_22_04)",
+   "target_version": "0:1.3.2-2ubuntu0.2~surge1 (pending)",
+   "package_names": [
+    "libtirpc"
+   ],
+   "findings": 2,
+   "resources": [
+    "pp-prod-ubuntu22"
+   ],
+   "reason": "internal + medium criticality + CVSS 6.5 + no exploitation signal + no fix available",
+   "kev": false,
+   "top_cves": [
+    {
+     "cve": "CVE-2026-85231",
+     "score": 35,
+     "tier": "P3",
+     "severity": "MEDIUM",
+     "cvss": 6.5,
+     "epss": 0.00516,
+     "epss_percentile": 0.45537,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    },
+    {
+     "cve": "CVE-2026-85977",
+     "score": 30,
+     "tier": "P3",
+     "severity": "MEDIUM",
+     "cvss": 5.3,
+     "epss": 0.00453,
+     "epss_percentile": 0.40958,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    }
+   ],
+   "issue": 46,
+   "source": "GitHub issue #46 (tracking row)",
+   "details_source": "p3-artifacts/runs/build-6/state.json units_doc",
+   "detected_at": "2026-12-25T01:42:09Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)"
+  },
+  {
+   "unit_id": "U-87e2b223af",
+   "tier": "P3",
+   "score": 33,
+   "due_date": "2027-03-25",
+   "due_basis": "Moderate SLA (90 days)",
+   "patch_group": "prod",
+   "platform": "ubuntu_22_04",
+   "family": "gnutls28",
+   "action": "Update gnutls28 to 0:3.7.3-4ubuntu1.10~surge1 (pending) on patch group prod (ubuntu_22_04)",
+   "target_version": "0:3.7.3-4ubuntu1.10~surge1 (pending)",
+   "package_names": [
+    "gnutls28"
+   ],
+   "findings": 1,
+   "resources": [
+    "pp-prod-ubuntu22"
+   ],
+   "reason": "internal + medium criticality + CVSS 5.9 + no exploitation signal + no fix available",
+   "kev": false,
+   "top_cves": [
+    {
+     "cve": "CVE-2026-127039",
+     "score": 33,
+     "tier": "P3",
+     "severity": "MEDIUM",
+     "cvss": 5.9,
+     "epss": 0.00411,
+     "epss_percentile": 0.37241,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    }
+   ],
+   "issue": 46,
+   "source": "GitHub issue #46 (tracking row)",
+   "details_source": "p3-artifacts/runs/build-6/state.json units_doc",
+   "detected_at": "2026-12-25T01:42:09Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)"
+  },
+  {
+   "unit_id": "U-8b1df40beb",
+   "tier": "P3",
+   "score": 32,
+   "due_date": "2027-03-25",
+   "due_basis": "Moderate SLA (90 days)",
+   "patch_group": "image-rebuild-jenkins",
+   "platform": "debian_13",
+   "family": "setuptools",
+   "action": "Rebuild the image on a base with setuptools NotAvailable",
+   "target_version": "NotAvailable",
+   "package_names": [
+    "setuptools"
+   ],
+   "findings": 1,
+   "resources": [
+    "patchproof-jenkins:2.580.3-788ccd21ca8a"
+   ],
+   "reason": "internal + high criticality + CVSS 4.7 + no exploitation signal + no fix available",
+   "kev": false,
+   "top_cves": [
+    {
+     "cve": "CVE-2026-145817",
+     "score": 32,
+     "tier": "P3",
+     "severity": "MEDIUM",
+     "cvss": 4.7,
+     "epss": 0.00212,
+     "epss_percentile": 0.11852,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    }
+   ],
+   "issue": 46,
+   "source": "GitHub issue #46 (tracking row)",
+   "details_source": "p3-artifacts/runs/build-6/state.json units_doc",
+   "detected_at": "2026-12-25T01:46:17Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)"
+  },
+  {
+   "unit_id": "U-b94786f3fc",
+   "tier": "P3",
+   "score": 32,
+   "due_date": "2027-03-25",
+   "due_basis": "Moderate SLA (90 days)",
+   "patch_group": "prod",
+   "platform": "ubuntu_22_04",
+   "family": "git",
+   "action": "Update git to 1:2.34.1-1ubuntu1.21~surge1 (pending) on patch group prod (ubuntu_22_04)",
+   "target_version": "1:2.34.1-1ubuntu1.21~surge1 (pending)",
+   "package_names": [
+    "git"
+   ],
+   "findings": 3,
+   "resources": [
+    "pp-prod-ubuntu22"
+   ],
+   "reason": "public exploit + internal + medium criticality + CVSS 3.3 + no fix available",
+   "kev": false,
+   "top_cves": [
+    {
+     "cve": "CVE-2026-113408",
+     "score": 32,
+     "tier": "P3",
+     "severity": "LOW",
+     "cvss": 3.3,
+     "epss": 0.00283,
+     "epss_percentile": 0.21879,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    },
+    {
+     "cve": "CVE-2026-114466",
+     "score": 27,
+     "tier": "P4",
+     "severity": "MEDIUM",
+     "cvss": 4.4,
+     "epss": 0.00254,
+     "epss_percentile": 0.17687,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    },
+    {
+     "cve": "CVE-2026-114469",
+     "score": 27,
+     "tier": "P4",
+     "severity": "MEDIUM",
+     "cvss": 4.4,
+     "epss": 0.00283,
+     "epss_percentile": 0.21843,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    }
+   ],
+   "issue": 46,
+   "source": "GitHub issue #46 (tracking row)",
+   "details_source": "p3-artifacts/runs/build-6/state.json units_doc",
+   "detected_at": "2026-12-25T01:42:09Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)"
+  },
+  {
+   "unit_id": "U-4b0b9eb51a",
+   "tier": "P3",
+   "score": 31,
+   "due_date": "2027-03-25",
+   "due_basis": "Moderate SLA (90 days)",
+   "patch_group": "prod",
+   "platform": "ubuntu_22_04",
+   "family": "appstream",
+   "action": "Update appstream to 0:0.15.2-2ubuntu0.22.04.1~surge1 (pending) on patch group prod (ubuntu_22_04)",
+   "target_version": "0:0.15.2-2ubuntu0.22.04.1~surge1 (pending)",
+   "package_names": [
+    "appstream"
+   ],
+   "findings": 1,
+   "resources": [
+    "pp-prod-ubuntu22"
+   ],
+   "reason": "internal + medium criticality + CVSS 5.5 + no exploitation signal + no fix available",
+   "kev": false,
+   "top_cves": [
+    {
+     "cve": "CVE-2026-136413",
+     "score": 31,
+     "tier": "P3",
+     "severity": "MEDIUM",
+     "cvss": 5.5,
+     "epss": 0.00287,
+     "epss_percentile": 0.22342,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    }
+   ],
+   "issue": 46,
+   "source": "GitHub issue #46 (tracking row)",
+   "details_source": "p3-artifacts/runs/build-6/state.json units_doc",
+   "detected_at": "2026-12-25T01:42:09Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)"
+  },
+  {
+   "unit_id": "U-eb61b59e96",
+   "tier": "P3",
+   "score": 32,
+   "due_date": "2027-06-23",
+   "due_basis": "Low SLA (180 days)",
+   "patch_group": "prod",
+   "platform": "ubuntu_22_04",
+   "family": "sqlite3",
+   "action": "Update sqlite3 to 0:3.37.2-2ubuntu0.11~surge1 (pending) on patch group prod (ubuntu_22_04)",
+   "target_version": "0:3.37.2-2ubuntu0.11~surge1 (pending)",
+   "package_names": [
+    "sqlite3"
+   ],
+   "findings": 2,
+   "resources": [
+    "pp-prod-ubuntu22"
+   ],
+   "reason": "public exploit + internal + medium criticality + CVSS 3.3 + no fix available",
+   "kev": false,
+   "top_cves": [
+    {
+     "cve": "CVE-2026-145576",
+     "score": 32,
+     "tier": "P3",
+     "severity": "LOW",
+     "cvss": 3.3,
+     "epss": 0.00306,
+     "epss_percentile": 0.24873,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    },
+    {
+     "cve": "CVE-2026-145577",
+     "score": 29,
+     "tier": "P4",
+     "severity": "LOW",
+     "cvss": 2.5,
+     "epss": 0.00181,
+     "epss_percentile": 0.07631,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    }
+   ],
+   "issue": 46,
+   "source": "GitHub issue #46 (tracking row)",
+   "details_source": "p3-artifacts/runs/build-6/state.json units_doc",
+   "detected_at": "2026-12-25T01:42:09Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)"
+  },
+  {
+   "unit_id": "U-f06356c2d1",
+   "tier": "P4",
+   "score": 28,
+   "due_date": "2027-06-23",
+   "due_basis": "Low SLA (180 days)",
+   "patch_group": "image-rebuild-jenkins",
+   "platform": "debian_13",
+   "family": "libzstd",
+   "action": "Rebuild the image on a base with libzstd 0:1.5.7+dfsg-1+deb13u1",
+   "target_version": "0:1.5.7+dfsg-1+deb13u1",
+   "package_names": [
+    "libzstd"
+   ],
+   "findings": 1,
+   "resources": [
+    "patchproof-jenkins:2.580.3-788ccd21ca8a"
+   ],
+   "reason": "internal + high criticality + CVSS 3.7 + no exploitation signal",
+   "kev": false,
+   "top_cves": [
+    {
+     "cve": "CVE-2026-124851",
+     "score": 28,
+     "tier": "P4",
+     "severity": "LOW",
+     "cvss": 3.7,
+     "epss": 0.00711,
+     "epss_percentile": 0.5547,
+     "kev": false,
+     "kev_due_date": null,
+     "kev_ransomware": false
+    }
+   ],
+   "issue": null,
+   "source": "p3-compare-run-followup.json (P4 units are not ticketed)",
+   "details_source": "p3-artifacts/runs/build-6/state.json units_doc",
+   "detected_at": "2026-12-25T01:46:17Z",
+   "detected_basis": "earliest Inspector firstObservedAt of its findings (p3-compare-run-followup.json)"
+  }
+ ]
+}

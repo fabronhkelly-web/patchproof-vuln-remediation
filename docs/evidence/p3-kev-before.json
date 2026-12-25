@@ -1,0 +1,99 @@
+{
+  "kev_cves": 8,
+  "open_cves": 8044,
+  "rows": [
+    [
+      "CVE-2020-11023",
+      "2025-01-23",
+      "2025-02-13",
+      "",
+      "MEDIUM",
+      "libgcc,libgomp,libstdc++",
+      "pp-prod-rhel9"
+    ],
+    [
+      "CVE-2026-31431",
+      "2026-05-01",
+      "2026-05-15",
+      "",
+      "HIGH",
+      "kernel,kernel-core,kernel-modules,kernel",
+      "pp-prod-rhel9"
+    ],
+    [
+      "CVE-2026-53362",
+      "2026-08-27",
+      "2026-08-30",
+      "",
+      "HIGH",
+      "linux-image-aws",
+      "pp-prod-ubuntu22"
+    ],
+    [
+      "CVE-2025-39964",
+      "2026-09-18",
+      "2026-09-21",
+      "",
+      "HIGH",
+      "kernel,kernel-core,kernel-modules,kernel",
+      "pp-prod-rhel9"
+    ],
+    [
+      "CVE-2026-53266",
+      "2026-09-18",
+      "2026-09-21",
+      "",
+      "HIGH",
+      "kernel,kernel-core,kernel-modules,kernel",
+      "pp-prod-rhel9,pp-prod-ubuntu22"
+    ],
+    [
+      "CVE-2026-46300",
+      "2026-10-28",
+      "2026-10-31",
+      "",
+      "HIGH",
+      "kernel,kernel-core,kernel-modules,kernel",
+      "pp-prod-rhel9"
+    ],
+    [
+      "CVE-2026-111497",
+      "2026-10-27",
+      "2026-11-10",
+      "",
+      "CRITICAL",
+      "brotli,libbrotli,libbrotli1",
+      "pp-canary-ubuntu24,pp-prod-rhel9,pp-prod-ubuntu22"
+    ],
+    [
+      "CVE-2026-52910",
+      "2026-12-09",
+      "2026-12-12",
+      "",
+      "HIGH",
+      "kernel,kernel-core,kernel-modules,kernel",
+      "pp-prod-rhel9,pp-prod-ubuntu22"
+    ]
+  ],
+  "by_package": {
+    "kernel-modules": 5,
+    "libgomp": 1,
+    "python3-perf": 5,
+    "kernel-tools": 5,
+    "kernel-tools-libs": 5,
+    "libbrotli": 1,
+    "kernel-core": 5,
+    "kernel-modules-core": 5,
+    "kernel": 5,
+    "libgcc": 1,
+    "linux-image-aws": 3,
+    "brotli": 2,
+    "libstdc++": 1,
+    "libbrotli1": 2
+  },
+  "by_resource": {
+    "pp-prod-rhel9": 39,
+    "pp-prod-ubuntu22": 5,
+    "pp-canary-ubuntu24": 2
+  }
+}

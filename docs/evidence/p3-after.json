@@ -1,0 +1,103 @@
+{
+  "at": "2026-12-25T15:12:38Z",
+  "resources": {
+    "patchproof-app:788ccd21ca8a": {
+      "type": "ECR_IMAGE",
+      "patch_group": "image-rebuild",
+      "open": 68,
+      "tiers": {
+        "P3": 29,
+        "P2": 36,
+        "P1": 2,
+        "P4": 1
+      },
+      "severity": {
+        "MEDIUM": 30,
+        "HIGH": 26,
+        "LOW": 10,
+        "CRITICAL": 2
+      },
+      "kev_findings": 0,
+      "kev_cves": []
+    },
+    "patchproof-jenkins:2.580.3-788ccd21ca8a": {
+      "type": "ECR_IMAGE",
+      "patch_group": "image-rebuild-jenkins",
+      "open": 103,
+      "tiers": {
+        "P3": 78,
+        "P2": 14,
+        "P4": 11
+      },
+      "severity": {
+        "MEDIUM": 46,
+        "HIGH": 42,
+        "LOW": 12,
+        "CRITICAL": 3
+      },
+      "kev_findings": 0,
+      "kev_cves": []
+    },
+    "pp-canary-ubuntu24": {
+      "type": "EC2",
+      "patch_group": "canary",
+      "open": 195,
+      "tiers": {
+        "P2": 169,
+        "P3": 22,
+        "P1": 4
+      },
+      "severity": {
+        "UNTRIAGED": 127,
+        "HIGH": 45,
+        "MEDIUM": 19,
+        "LOW": 4
+      },
+      "kev_findings": 0,
+      "kev_cves": []
+    },
+    "pp-prod-ubuntu22": {
+      "type": "EC2",
+      "patch_group": "prod",
+      "open": 4630,
+      "tiers": {
+        "P3": 2439,
+        "P4": 2145,
+        "P2": 41,
+        "P1": 5
+      },
+      "severity": {
+        "HIGH": 1667,
+        "MEDIUM": 507,
+        "UNTRIAGED": 2131,
+        "CRITICAL": 318,
+        "LOW": 7
+      },
+      "kev_findings": 3,
+      "kev_cves": [
+        "CVE-2026-52910",
+        "CVE-2026-53266",
+        "CVE-2026-53362"
+      ]
+    }
+  },
+  "totals": {
+    "open": 4996,
+    "P1": 11,
+    "P2": 260,
+    "P3": 2568,
+    "P4": 2157,
+    "kev_findings": 3,
+    "kev_cves": 3
+  },
+  "units": {
+    "total": 54,
+    "by_tier": {
+      "P1": 3,
+      "P2": 17,
+      "P3": 33,
+      "P4": 1
+    },
+    "generated_at": "2026-12-25T15:10:03Z"
+  }
+}

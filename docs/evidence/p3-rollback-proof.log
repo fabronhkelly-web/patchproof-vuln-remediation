@@ -1,0 +1,152 @@
+
+===== PatchProof Phase 3 | rollback-proof: halt, rollback, canary healthy, prod unchanged | 2026-12-24 22:42:13 =====
+Waiting for build #4 to finish (it should FAIL: halted and rolled back)...
+  22:45:43 build #4 running: [2026-12-25T05:44:57.148Z] [05:44:49]   AWS-RunPatchBaseline install -> command ed59d497-7e91-4bd5-961c-40eaabd634e7
+  22:49:49 build #4 running: [2026-12-25T05:44:57.148Z] [05:44:49]   AWS-RunPatchBaseline install -> command ed59d497-7e91-4bd5-961c-40eaabd634e7
+  22:53:56 build #4 running: [2026-12-25T05:52:51.373Z] [05:52:51]   AWS-RunShellScript reboot if needed (1) -> command b42b36c4-2b3e-4eec-8ce5-84a0700dc5a4
+{"_class":"org.jenkinsci.plugins.workflow.job.WorkflowRun","building":false,"duration":1292805,"number":4,"result":"FAILURE","timestamp":1798176955161,"url":"http://localhost:8080/job/patchproof-remediation/4/","inProgress":false}
+
+  Declarative: Checkout SCM SUCCESS           0 s
+  Preflight            SUCCESS          55 s
+  Change request       SUCCESS           1 s
+  Approval gate        SUCCESS         227 s
+  Canary               FAILED          911 s
+  Prod                 NOT_EXECUTED      0 s
+  Halt and rollback    FAILED           94 s
+  Rescan               FAILED            0 s
+  Declarative: Post Actions SUCCESS           0 s
+
+$ .venv/Scripts/python scripts/report3.py run --run build-4 --json-out ../.pp-logs/p3-rollback-proof.json
+
+=== Run build-4: scope P1,P2 canary,prod, bad change True =====================
+Change request: 2026-12-25T05:36:53Z  plan SHA-256 b2b114ad321220c2d24e7ec9020596113a7c79cb9ef91d9daf44233952d1e2de
+Approved by admin at 2026-12-25T05:40:40Z (plan SHA-256 b2b114ad321220c2d24e7ec9020596113a7c79cb9ef91d9daf44233952d1e2de)
+
+=== Steps (each through SSM Run Command, or an EC2 API call) ==================
+instance          step                            status   s    evidence                                                                                                      
+----------------  ------------------------------  -------  ---  --------------------------------------------------------------------------------------------------------------
+pp-canary-al2023  tooling                         Success  10   ansible=ansible-playbook_[core_2.15.3]                                                                        
+pp-canary-al2023  pkg-digest-before               Success  10   pkg_sha256=cd76f2930e28bf55e1c36c8add83e21857e925968fdd724c1d0ee22b4cfb1435 packages=500 kernel=6.1.186-228.37
+pp-canary-al2023  prepatch-ami                    Success  106                                                                                                                
+pp-canary-al2023  patch-scan                      Success  110                                                                                                                
+pp-canary-al2023  patch-install                   Success  451                                                                                                                
+pp-canary-al2023  pkg-digest-after-patch-manager  Success  10   pkg_sha256=1dd82fcebae85752be5b5dc0d5249ef68a9810b06d0c4c7b3280893de83f69f0 packages=503 kernel=6.1.193-244.42
+pp-canary-al2023  fix-beyond-patch-1              Success  20                                                                                                                 
+pp-canary-al2023  reboot-1                        Success  90   reboot=done kernel=6.1.193-244.422.amzn2023.x86_64                                                            
+pp-canary-al2023  fix-beyond-patch-2              Success  20                                                                                                                 
+pp-canary-al2023  reboot-2                        Success  10   reboot=not-needed kernel=6.1.193-244.422.amzn2023.x86_64                                                      
+pp-canary-al2023  restart-and-health              Success  10                                                                                                                 
+pp-canary-al2023  restart-and-health-aws          ok                                                                                                                          
+pp-canary-al2023  bad-change                      Success  10                                                                                                                 
+pp-canary-al2023  health-after-release            Failed   40                                                                                                                 
+pp-canary-al2023  health-after-release-aws        ok                                                                                                                          
+instance          started               patched/finished      hours  pre-patch AMI        
+----------------  --------------------  --------------------  -----  ---------------------
+pp-canary-al2023  2026-12-25T05:40:42Z  2026-12-25T05:55:52Z  0.25   ami-0c709115add588837
+
+=== Halt ======================================================================
+{
+ "group": "canary",
+ "instance": "i-036af5f8fe8e6a8eb",
+ "name": "pp-canary-al2023",
+ "reason": "health.yml failed: ",
+ "at": "2026-12-25T05:55:52Z"
+}
+
+=== Rollback ==================================================================
+{
+ "name": "pp-canary-al2023",
+ "task_id": "replacevol-010ea88aa89ebf837",
+ "image_id": "ami-0c709115add588837",
+ "task_state": "succeeded",
+ "task_seconds": 30,
+ "ssm_online": true,
+ "ec2_status_ok": true,
+ "verify": "Success",
+ "verify_evidence": {},
+ "expected_pkg_sha256": "cd76f2930e28bf55e1c36c8add83e21857e925968fdd724c1d0ee22b4cfb1435",
+ "total_seconds": 51,
+ "untouched_targets": {
+  "pp-canary-ubuntu24": {
+   "before": "a35c005d655a454976cca55fdc11ca7a5a9501604e46dfff9c96a51f4dab7c32",
+   "now": "a35c005d655a454976cca55fdc11ca7a5a9501604e46dfff9c96a51f4dab7c32",
+   "unchanged": true
+  },
+  "pp-prod-al2023": {
+   "before": "553520b09b1e37e36c9456e93d226a8b6a170cb2c4dfb884145f44c492ce328b",
+   "now": "553520b09b1e37e36c9456e93d226a8b6a170cb2c4dfb884145f44c492ce328b",
+   "unchanged": true
+  },
+  "pp-prod-rhel9": {
+   "before": "07c0a68bfb9a917de68f52441bafd6ebff759f2db12c09ae277a7f50e8be2259",
+   "now": "07c0a68bfb9a917de68f52441bafd6ebff759f2db12c09ae277a7f50e8be2259",
+   "unchanged": true
+  },
+  "pp-prod-ubuntu22": {
+   "before": "12ccf04f9f45db941d69cd68cc3a16f76d3a24e900bfea71c429bd45ab617ee0",
+   "now": "12ccf04f9f45db941d69cd68cc3a16f76d3a24e900bfea71c429bd45ab617ee0",
+   "unchanged": true
+  }
+ }
+}
+Halt detected at 2026-12-25T05:55:52Z; rollback verified at 2026-12-25T05:56:44Z (0.01 h)
+
+$ aws ec2 describe-replace-root-volume-tasks --filters Name=instance-id,Values=i-036af5f8fe8e6a8eb --query 'ReplaceRootVolumeTasks[].{task:ReplaceRootVolumeTaskId,state:TaskState,started:StartTime,completed:CompleteTime,deleteOld:DeleteReplacedRootVolume,image:ImageId}' --output table
+-------------------------------------------------------------------------------------------------------------------------------------
+|                                                  DescribeReplaceRootVolumeTasks                                                   |
++----------------------+------------+------------------------+-----------------------+-------------+--------------------------------+
+|       completed      | deleteOld  |         image          |        started        |    state    |             task               |
++----------------------+------------+------------------------+-----------------------+-------------+--------------------------------+
+|  2026-12-25T05:56:17Z|  True      |  ami-0c709115add588837 |  2026-12-25T05:55:54Z |  succeeded  |  replacevol-010ea88aa89ebf837  |
+|  2026-12-25T05:20:30Z|  True      |  ami-0043b68fe1b33e4ac |  2026-12-25T05:16:13Z |  succeeded  |  replacevol-0cd4b926ea4dcb7ee  |
++----------------------+------------+------------------------+-----------------------+-------------+--------------------------------+
+
+$ aws ec2 describe-images --owners self --filters Name=tag:Purpose,Values=prepatch --query 'Images[].{ami:ImageId,instance:Tags[?Key==`Instance`]|[0].Value,run:Tags[?Key==`Run`]|[0].Value,created:CreationDate}' --output table
+--------------------------------------------------------------------------------------
+|                                   DescribeImages                                   |
++------------------------+----------------------------+-------------------+----------+
+|           ami          |          created           |     instance      |   run    |
++------------------------+----------------------------+-------------------+----------+
+|  ami-0c709115add588837 |  2026-12-25T05:41:13.000Z  |  pp-canary-al2023 |  build-4 |
+|  ami-0043b68fe1b33e4ac |  2026-12-25T04:11:49.000Z  |  pp-canary-al2023 |  build-3 |
++------------------------+----------------------------+-------------------+----------+
+Canary health now (through SSM):
+{"status": "ok", "name": "pp-canary-al2023", "os": "Amazon Linux 2023.12.20260917", "kernel": "6.1.186-228.374.amzn2023.x86_64", "uptime_s": 123}
+no drop-ins (bad release gone)
+
+$ aws ec2 describe-instance-status --instance-ids i-036af5f8fe8e6a8eb --include-all-instances --query 'InstanceStatuses[0].{instance:InstanceStatus.Status,system:SystemStatus.Status}' --output table
+------------------------
+|DescribeInstanceStatus|
++-----------+----------+
+| instance  | system   |
++-----------+----------+
+|  ok       |  ok      |
++-----------+----------+
+Build #4 console, the halt and rollback part:
+[2026-12-25T05:35:56.321Z] Commit message: "Fleet on t3.small; rollback keeps Terraform state (ignore ami); full SSM stdout from S3"
+[2026-12-25T05:36:53.418Z] Rollback: CreateReplaceRootVolumeTask, pre-patch ImageId: same instance ID, tags and Terraform state
+[2026-12-25T05:36:53.832Z] Rollback: CreateReplaceRootVolumeTask, pre-patch ImageId: same instance ID, tags and Terraform state
+[2026-12-25T05:55:02.135Z] [05:55:01]   restart-and-health: Success 
+[2026-12-25T05:55:02.135Z] [05:55:01]   restart-and-health-aws: ok 
+[2026-12-25T05:55:14.237Z] [05:55:12]   AWS-ApplyAnsiblePlaybooks health.yml -> command c1098106-07e9-4d30-9c17-d73e36943b55
+[2026-12-25T05:55:52.792Z] [05:55:52]   health-after-release: Failed 
+[2026-12-25T05:55:52.792Z] [05:55:52]   health-after-release-aws: ok 
+[2026-12-25T05:55:52.792Z] [05:55:52] HALT canary pp-canary-al2023: health.yml failed: 
+[2026-12-25T05:55:53.073Z] [Pipeline] { (Halt and rollback)
+[2026-12-25T05:55:53.378Z] + /opt/pp/bin/python -u scripts/remediate.py rollback
+[2026-12-25T05:55:54.722Z] [05:55:54] Rollback pp-canary-al2023: replace-root-volume task replacevol-010ea88aa89ebf837 from ami-0c709115add588837
+[2026-12-25T05:56:09.485Z] [05:56:09]   task pending
+[2026-12-25T05:56:27.446Z] [05:56:24]   task succeeded
+[2026-12-25T05:56:27.446Z] [05:56:24]   AWS-ApplyAnsiblePlaybooks rollback_verify.yml -> command a19da777-73ca-41d4-ac69-6987f36ebb13
+[2026-12-25T05:56:45.406Z] [05:56:44]   AWS-RunShellScript pkg digest (after rollback) -> command 5a2392db-b001-480f-bac5-1b07e30c941e
+[2026-12-25T05:56:55.281Z] [05:56:54]   AWS-RunShellScript pkg digest (after rollback) -> command a839be2c-3a05-4644-89d5-f9d39019c002
+[2026-12-25T05:57:05.158Z] [05:57:04]   AWS-RunShellScript pkg digest (after rollback) -> command b104f90e-eaa4-45c8-9443-5b903aca4c78
+[2026-12-25T05:57:17.255Z] [05:57:15]   AWS-RunShellScript pkg digest (after rollback) -> command 672b1f2e-7629-48ea-be96-c65ddabba4bb
+[2026-12-25T05:57:27.130Z] [05:57:25] Rollback verify: Success {}; SSM Online=True, EC2 status ok=True; 51 s from task start
+[2026-12-25T05:57:27.131Z] [05:57:25]   pp-canary-ubuntu24: packages UNCHANGED since preflight
+[2026-12-25T05:57:27.131Z] [05:57:25]   pp-prod-al2023: packages UNCHANGED since preflight
+[2026-12-25T05:57:27.131Z] [05:57:25]   pp-prod-rhel9: packages UNCHANGED since preflight
+[2026-12-25T05:57:27.131Z] [05:57:25]   pp-prod-ubuntu22: packages UNCHANGED since preflight
+[2026-12-25T05:57:27.971Z] ERROR: Halted at canary pp-canary-al2023: health.yml failed: . Rolled back to the pre-patch AMI; later groups not touched.
+
+✔ Drill evidence saved: ../.pp-logs/p3-rollback-proof.json

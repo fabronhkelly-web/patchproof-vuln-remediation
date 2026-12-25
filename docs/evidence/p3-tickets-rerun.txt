@@ -1,0 +1,34 @@
+
+[1;36m$ gh workflow run tickets.yml --repo fabronhkelly-web/patchproof-vuln-remediation --ref main -f mode=sync[0m
+https://github.com/fabronhkelly-web/patchproof-vuln-remediation/actions/runs/51844735533
+
+[1;36m$ gh run watch 51844735533 --repo fabronhkelly-web/patchproof-vuln-remediation --exit-status --interval 10 > /dev/null; R=$?; gh run view 51844735533 --repo fabronhkelly-web/patchproof-vuln-remediation --log | grep -E 'Sync GitHub Issues' | cut -f3- | sed -E 's/^[0-9TZ:.-]+ //' | grep -vE '^##\[|^\s*$' | tail -n 90; exit $R[0m
+﻿2026-12-25T20:38:23.5107041Z ##[group]Run args=(--mode "$MODE" --max-writes "$MAX_WRITES")
+^[[36;1margs=(--mode "$MODE" --max-writes "$MAX_WRITES")^[[0m
+^[[36;1m[ -f units.json ] && args+=(--units units.json)^[[0m
+^[[36;1m[ -n "$DROP" ] && args+=(--drop "$DROP")^[[0m
+^[[36;1mpython scripts/tickets.py "${args[@]}"^[[0m
+shell: /usr/bin/bash -e {0}
+env:
+  HAS_ROLE: true
+  MODE: sync
+  DROP: 
+  MAX_WRITES: 60
+  pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+  AWS_DEFAULT_REGION: us-east-1
+  AWS_REGION: us-east-1
+  AWS_ACCESS_KEY_ID: ***
+  AWS_SECRET_ACCESS_KEY: ***
+  AWS_SESSION_TOKEN: ***
+  GITHUB_TOKEN: ***
+63 existing PatchProof issues; 0 writes planned, 0 deferred
+### PatchProof tickets (sync)
+Units file: generated 2026-12-25T20:34:02Z, rule 2026-12-24.1, 47 units.
+Own issues: 14 (every P1 + the top 20 P2, at most 60); tracking issue rows: 32. By tier: P1 2 units / 185 findings, P2 12 units / 85 findings, P3 32 units / 75 findings, P4 1 units / 1 findings
+Writes: none (everything up to date)
+Run: https://github.com/fabronhkelly-web/patchproof-vuln-remediation/actions/runs/51844735533

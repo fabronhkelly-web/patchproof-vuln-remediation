@@ -1,0 +1,41 @@
+
+===== PatchProof Phase 3 | patch-jenkins: the tools group (Jenkins itself), patched outside its own pipeline | 2026-12-25 13:39:36 =====
+
+$ aws inspector2 list-finding-aggregations --aggregation-type AWS_EC2_INSTANCE --aggregation-request '{"ec2InstanceAggregation":{"instanceIds":[{"comparison":"EQUALS","value":"i-03844bc54b331422a"}]}}' --query 'responses[0].ec2InstanceAggregation.severityCounts' --output table | tee ../.pp-logs/p3-jenkins-before.txt
+
+$ aws inspector2 list-finding-aggregations --aggregation-type AWS_ECR_CONTAINER --aggregation-request '{"awsEcrContainerAggregation":{"repositories":[{"comparison":"EQUALS","value":"patchproof-jenkins"}]}}' --query 'responses[].awsEcrContainerAggregation.{tag:imageTags[0],all:severityCounts.all,critical:severityCounts.critical,high:severityCounts.high}' --output table
+-----------------------------------------------------
+|              ListFindingAggregations              |
++-----+-----------+-------+-------------------------+
+| all | critical  | high  |           tag           |
++-----+-----------+-------+-------------------------+
+|  103|  3        |  42   |  2.580.3-788ccd21ca8a   |
++-----+-----------+-------+-------------------------+
+PP-EVIDENCE pkg_sha256=c73dc569ca4174e409941292b6224962c86a706307a51aad3b5c52e0c67e44b8 packages=510 kernel=6.1.193-244.422.amzn2023.x86_64 release=2023.12.20261219-0.amzn2023
+AWS-RunPatchBaseline Install (RebootIfNeeded) on pp-tools-jenkins: command 83553617-5035-459b-b318-ad2b146db3fa
+13:40:13  +  23s  InProgress
+13:40:34  +  44s  InProgress
+13:40:56  +  66s  InProgress
+13:41:17  +  87s  InProgress
+13:41:39  + 109s  InProgress
+13:42:00  + 130s  InProgress
+13:42:21  + 151s  InProgress
+13:42:43  + 173s  Success
+
+$ aws ssm describe-instance-patch-states --instance-ids i-03844bc54b331422a --query 'InstancePatchStates[0].{baseline:BaselineId,installed:InstalledCount,missing:MissingCount,failed:FailedCount,rebootPending:InstalledPendingRebootCount,operation:Operation,end:OperationEndTime}' --output table
+------------------------------------------------
+|          DescribeInstancePatchStates         |
++----------------+-----------------------------+
+|  baseline      |  pb-003f3182b9eaf4e07       |
+|  end           |  2026-12-25T13:40:37-07:00  |
+|  failed        |  0                          |
+|  installed     |  169                        |
+|  missing       |  0                          |
+|  operation     |  Install                    |
+|  rebootPending |  0                          |
++----------------+-----------------------------+
+PP-EVIDENCE pkg_sha256=c73dc569ca4174e409941292b6224962c86a706307a51aad3b5c52e0c67e44b8 packages=510 kernel=6.1.193-244.422.amzn2023.x86_64 release=2023.12.20261219-0.amzn2023
+Jenkins healthy again after patching
+Waiting for Inspector to rescan pp-tools-jenkins (after 2026-12-25T20:39:50Z)...
+
+$ aws ssm start-associations-once --association-ids fe61dfe6-a267-437a-9288-843d467c3c03

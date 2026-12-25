@@ -1,0 +1,8 @@
+Time from launch (EC2) or push (ECR) to Inspector's first finding, from the findings table
+resource              launched/pushed (UTC)   first finding (UTC)     minutes
+patchproof-app:28bb866436592026-12-24 07:15:40     2026-12-24 07:16:03       0.4
+pp-canary-al2023      2026-12-24 06:47:03     2026-12-24 06:48:29       1.4
+pp-canary-ubuntu24    2026-12-24 06:47:06     2026-12-24 06:48:04       1.0
+pp-prod-al2023        2026-12-24 06:47:03     2026-12-24 06:48:21       1.3
+pp-prod-rhel9         2026-12-24 07:04:33     2026-12-24 07:06:10       1.6
+pp-prod-ubuntu22      2026-12-24 06:47:03     2026-12-24 06:48:12       1.1

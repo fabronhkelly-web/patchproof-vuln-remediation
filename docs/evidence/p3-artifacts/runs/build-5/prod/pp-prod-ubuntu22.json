@@ -1,0 +1,172 @@
+{
+ "instance": "i-038ebe028a5f436d7",
+ "name": "pp-prod-ubuntu22",
+ "started_at": "2026-12-25T08:08:21Z",
+ "steps": [
+  {
+   "step": "tooling",
+   "at": "2026-12-25T08:09:01Z",
+   "document": "AWS-RunShellScript",
+   "command_id": "3df41194-c815-4213-b8e8-0286d50f04c9",
+   "status": "Success",
+   "seconds": 40,
+   "evidence": {
+    "ansible": "ansible-playbook_[core_2.12.0]"
+   }
+  },
+  {
+   "step": "pkg-digest-before",
+   "at": "2026-12-25T08:09:11Z",
+   "document": "AWS-RunShellScript",
+   "command_id": "d51a9f35-5599-44e7-a8be-e7cb6cfff922",
+   "status": "Success",
+   "seconds": 10,
+   "evidence": {
+    "pkg_sha256": "c9f2e3234144b597c0a896904a6644c8ec871419f56350d7dd2db1fe5735b34a",
+    "packages": "631",
+    "kernel": "6.8.0-1063-aws",
+    "release": "22.04"
+   }
+  },
+  {
+   "step": "prepatch-ami",
+   "at": "2026-12-25T08:18:54Z",
+   "status": "Success",
+   "image_id": "ami-05a52b7d3d8f396ea",
+   "seconds": 572
+  },
+  {
+   "step": "patch-scan",
+   "at": "2026-12-25T08:21:35Z",
+   "document": "AWS-RunPatchBaseline",
+   "command_id": "f29ef5b2-2b60-4eb3-bf6a-f63d6a4b8587",
+   "status": "Success",
+   "seconds": 160,
+   "evidence": {}
+  },
+  {
+   "step": "patch-install",
+   "at": "2026-12-25T08:36:58Z",
+   "document": "AWS-RunPatchBaseline",
+   "command_id": "27024c05-146e-4b33-9f6d-62bd9e5ffa2f",
+   "status": "Success",
+   "seconds": 922,
+   "evidence": {}
+  },
+  {
+   "step": "pkg-digest-after-patch-manager",
+   "at": "2026-12-25T08:37:08Z",
+   "document": "AWS-RunShellScript",
+   "command_id": "2b7b8399-c0a9-4190-bcc3-344cb2f318cf",
+   "status": "Success",
+   "seconds": 10,
+   "evidence": {
+    "pkg_sha256": "79d5137baa8e70ab0c272033accaa9c9cdd03c133d948dcd5fcc17f8fd58bbf7",
+    "packages": "637",
+    "kernel": "6.8.0-1073-aws",
+    "release": "22.04"
+   }
+  },
+  {
+   "step": "fix-beyond-patch-1",
+   "at": "2026-12-25T08:38:18Z",
+   "document": "AWS-ApplyAnsiblePlaybooks",
+   "command_id": "2b219b36-f333-4de1-bf9b-a6bb1a2f270b",
+   "status": "Success",
+   "seconds": 70,
+   "evidence": {
+    "old_kernels": "4",
+    "running": "6.8.0-1073-aws",
+    "remove": "linux-headers-6.8.0-1063-aws,linux-image-6.8.0-1063-aws,linux-modules-6.8.0-1063-aws,linux-tools-6.8.0-1063-aws"
+   }
+  },
+  {
+   "step": "reboot-1",
+   "at": "2026-12-25T08:39:49Z",
+   "document": "AWS-RunShellScript",
+   "command_id": "45c29b6d-5b83-4018-b0c5-3ce0a81d61ad",
+   "status": "Success",
+   "seconds": 90,
+   "evidence": {
+    "reboot": "done",
+    "kernel": "6.8.0-1073-aws"
+   }
+  },
+  {
+   "step": "fix-beyond-patch-2",
+   "at": "2026-12-25T08:40:39Z",
+   "document": "AWS-ApplyAnsiblePlaybooks",
+   "command_id": "ab5c8ae5-aac9-4b20-8b36-9959572bfc2a",
+   "status": "Success",
+   "seconds": 50,
+   "evidence": {
+    "old_kernels": "0",
+    "running": "6.8.0-1073-aws",
+    "remove": "none"
+   }
+  },
+  {
+   "step": "reboot-2",
+   "at": "2026-12-25T08:40:49Z",
+   "document": "AWS-RunShellScript",
+   "command_id": "e61904a1-f7c2-4126-b4b9-02630dac9db8",
+   "status": "Success",
+   "seconds": 10,
+   "evidence": {
+    "reboot": "not-needed",
+    "kernel": "6.8.0-1073-aws"
+   }
+  },
+  {
+   "step": "restart-and-health",
+   "at": "2026-12-25T08:40:59Z",
+   "document": "AWS-ApplyAnsiblePlaybooks",
+   "command_id": "f08d09aa-2a96-45a7-97c7-fdd40e30dd78",
+   "status": "Success",
+   "seconds": 10,
+   "evidence": {
+    "health": "ok",
+    "name": "pp-prod-ubuntu22",
+    "kernel": "6.8.0-1073-aws",
+    "uptime_s": "3"
+   }
+  },
+  {
+   "step": "restart-and-health-aws",
+   "at": "2026-12-25T08:40:59Z",
+   "status": "ok",
+   "ec2_status_ok": true,
+   "ssm_online": true
+  },
+  {
+   "step": "pkg-digest-after",
+   "at": "2026-12-25T08:41:09Z",
+   "document": "AWS-RunShellScript",
+   "command_id": "dd5c0a36-35f1-4a85-af15-46e06f6635bf",
+   "status": "Success",
+   "seconds": 10,
+   "evidence": {
+    "pkg_sha256": "a5ff575f00d42f5dd02b15c04c7923fb2dbb61bf13c85106136e9f36f2ab5146",
+    "packages": "633",
+    "kernel": "6.8.0-1073-aws",
+    "release": "22.04"
+   }
+  }
+ ],
+ "pre_pkg": {
+  "pkg_sha256": "c9f2e3234144b597c0a896904a6644c8ec871419f56350d7dd2db1fe5735b34a",
+  "packages": "631",
+  "kernel": "6.8.0-1063-aws",
+  "release": "22.04"
+ },
+ "prepatch_ami": "ami-05a52b7d3d8f396ea",
+ "patch_started_at": "2026-12-25T08:18:54Z",
+ "post_pkg": {
+  "pkg_sha256": "a5ff575f00d42f5dd02b15c04c7923fb2dbb61bf13c85106136e9f36f2ab5146",
+  "packages": "633",
+  "kernel": "6.8.0-1073-aws",
+  "release": "22.04"
+ },
+ "patched_at": "2026-12-25T08:41:09Z",
+ "finished_at": "2026-12-25T08:41:09Z"
+}

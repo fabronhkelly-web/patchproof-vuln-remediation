@@ -1,0 +1,3765 @@
+{
+ "source": "../.pp-logs/ (the run logs; not in Git)",
+ "excluded": "p4-*.log (Phase 4's own step logs, written while the inventory runs)",
+ "masking": "account IDs, IPv4 addresses, SSO ids (d-xxxxxxxxxx), hosted zone ids; see scripts/evidence.py",
+ "accounts_masked": 1,
+ "totals": {
+  "files": 450,
+  "bytes": 33955217,
+  "copied": 65
+ },
+ "by_phase": {
+  "p1": {
+   "files": 26,
+   "bytes": 4339177,
+   "copied": 4
+  },
+  "p2": {
+   "files": 64,
+   "bytes": 1201068,
+   "copied": 5
+  },
+  "p3": {
+   "files": 358,
+   "bytes": 28177512,
+   "copied": 54
+  },
+  "p4": {
+   "files": 2,
+   "bytes": 237460,
+   "copied": 2
+  }
+ },
+ "files": [
+  {
+   "path": "p1-apply.log",
+   "phase": "p1",
+   "step": "apply",
+   "size": 3065,
+   "sha256": "e00938e9f404cf241ce0d15a4e4f3160c45d1b4e6dc486a71a8e991ef417e5dc",
+   "written": "2026-12-24T07:13:37Z"
+  },
+  {
+   "path": "p1-backfill-invoke.json",
+   "phase": "p1",
+   "step": "backfill-invoke",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "written": "2026-12-24T08:23:08Z"
+  },
+  {
+   "path": "p1-baseline-checks.txt",
+   "phase": "p1",
+   "step": "baseline-checks",
+   "size": 943,
+   "sha256": "7cdb7df7bc4790cd6510f9e496b41f85bb86ba56f24f28cbf7cf81918ba47ef0",
+   "written": "2026-12-24T08:39:54Z"
+  },
+  {
+   "path": "p1-baseline.json",
+   "phase": "p1",
+   "step": "baseline",
+   "size": 6525,
+   "sha256": "1b122398b27003581d0fcd4bebd6f5893247b9d468a7684984a1f3766bd711b9",
+   "written": "2026-12-24T08:40:56Z",
+   "masked_copy": "docs/evidence/p1-baseline.json",
+   "masked_sha256": "1b122398b27003581d0fcd4bebd6f5893247b9d468a7684984a1f3766bd711b9"
+  },
+  {
+   "path": "p1-baseline.log",
+   "phase": "p1",
+   "step": "baseline",
+   "size": 5682,
+   "sha256": "336be29e882ecbe1563d4ba9f58c02778323a606056172bee91107431cede878",
+   "written": "2026-12-24T08:40:56Z"
+  },
+  {
+   "path": "p1-bootstrap-apply.log",
+   "phase": "p1",
+   "step": "bootstrap-apply",
+   "size": 3343,
+   "sha256": "52bc9e54c2f9aea21dcc7690d247bccf568ea079e5897d5b0df9404fc0bddc3f",
+   "written": "2026-12-24T06:42:06Z"
+  },
+  {
+   "path": "p1-bootstrap-plan.txt",
+   "phase": "p1",
+   "step": "bootstrap-plan",
+   "size": 11273,
+   "sha256": "8178b78033a5f28504c8ed9dc9f0b01028d3c7c5bc3dc1a89c240d34f13fc516",
+   "written": "2026-12-24T06:39:53Z"
+  },
+  {
+   "path": "p1-bootstrap.log",
+   "phase": "p1",
+   "step": "bootstrap",
+   "size": 2288,
+   "sha256": "1a672b822edb71f779a296d2b07b73d895f46e59b32da383c30cad3ea802e2fb",
+   "written": "2026-12-24T06:39:53Z"
+  },
+  {
+   "path": "p1-destroy-count.txt",
+   "phase": "p1",
+   "step": "destroy-count",
+   "size": 549,
+   "sha256": "74b4646a37dd6309c19de780c28636d74c523c1c85f58b8c2635f4b28a8e07d1",
+   "written": "2026-12-24T17:03:19Z",
+   "masked_copy": "docs/evidence/p1-destroy-count.txt",
+   "masked_sha256": "74b4646a37dd6309c19de780c28636d74c523c1c85f58b8c2635f4b28a8e07d1"
+  },
+  {
+   "path": "p1-destroy-plan.txt",
+   "phase": "p1",
+   "step": "destroy-plan",
+   "size": 2103,
+   "sha256": "0fc7fd9ec39cfc9eefdb73920892d7f7dc73e887671b783f0c7e587c9dcc9132",
+   "written": "2026-12-24T16:45:42Z"
+  },
+  {
+   "path": "p1-destroy.txt",
+   "phase": "p1",
+   "step": "destroy",
+   "size": 189,
+   "sha256": "4e01110f7993f78ee756163649d1b540058a7b3ca7c3c16e94ad8b4381e6887e",
+   "written": "2026-12-24T16:50:31Z"
+  },
+  {
+   "path": "p1-fleet-apply.txt",
+   "phase": "p1",
+   "step": "fleet-apply",
+   "size": 2281,
+   "sha256": "ec743927b41791c40946d2b9a82d913142b4916604c706eeb4113d75259a1ae2",
+   "written": "2026-12-24T07:13:32Z"
+  },
+  {
+   "path": "p1-fleet-check.log",
+   "phase": "p1",
+   "step": "fleet-check",
+   "size": 5525,
+   "sha256": "d611a9aaa88f48fa9185fecbdea037324ba475c694b2e37279175b593b38fe66",
+   "written": "2026-12-24T07:05:42Z"
+  },
+  {
+   "path": "p1-fleet-plan.json",
+   "phase": "p1",
+   "step": "fleet-plan",
+   "size": 334317,
+   "sha256": "4820375315c518161ef025b6f782b36da94686841351a010c496aa26a4b50913",
+   "written": "2026-12-24T07:11:34Z"
+  },
+  {
+   "path": "p1-fleet-plan.txt",
+   "phase": "p1",
+   "step": "fleet-plan",
+   "size": 4669,
+   "sha256": "8008998b9577de81a3581a74939688be91e6c2076fa9cf09ca85de199847d29b",
+   "written": "2026-12-24T07:11:32Z"
+  },
+  {
+   "path": "p1-leftovers.log",
+   "phase": "p1",
+   "step": "leftovers",
+   "size": 1039,
+   "sha256": "96a963c498e5a9ea017b915081f5662f2f6f676c59e2fbc1b6e652c5b7c43f18",
+   "written": "2026-12-24T16:57:26Z"
+  },
+  {
+   "path": "p1-none.20261223-232803.log",
+   "phase": "p1",
+   "step": "none",
+   "size": 1201,
+   "sha256": "a17da3066ec3a885b71c3d9480d7c4e58cdd2d6e1be1bd51ba8bfabf8b514bbf",
+   "written": "2026-12-24T06:28:03Z"
+  },
+  {
+   "path": "p1-none.log",
+   "phase": "p1",
+   "step": "none",
+   "size": 1201,
+   "sha256": "a17da3066ec3a885b71c3d9480d7c4e58cdd2d6e1be1bd51ba8bfabf8b514bbf",
+   "written": "2026-12-24T17:53:31Z"
+  },
+  {
+   "path": "p1-plan.log",
+   "phase": "p1",
+   "step": "plan",
+   "size": 1235,
+   "sha256": "043ee0ac8a2a04112b55661c5d2e0bd1aa631de97e080bed6d39fabfc52534a1",
+   "written": "2026-12-24T07:11:34Z"
+  },
+  {
+   "path": "p1-scan-wait.log",
+   "phase": "p1",
+   "step": "scan-wait",
+   "size": 6635,
+   "sha256": "6a6f631d7d0b30c81dc1576643321d33e57c961d772b81fb474631f23bce0236",
+   "written": "2026-12-24T08:37:23Z"
+  },
+  {
+   "path": "p1-teardown.txt",
+   "phase": "p1",
+   "step": "teardown",
+   "size": 882,
+   "sha256": "17355fe09851086f9427e79b594ce03857f764244f0d5096dafd2a6ae80f871f",
+   "written": "2026-12-24T16:57:26Z",
+   "masked_copy": "docs/evidence/p1-teardown.txt",
+   "masked_sha256": "cc3cc95f8af77b87ffab0db82f14397c31eef9f1fa83b30d441a40171d93a223"
+  },
+  {
+   "path": "p1-time-to-detect.txt",
+   "phase": "p1",
+   "step": "time-to-detect",
+   "size": 638,
+   "sha256": "1dfb225903b17c89e5175f4eec53c5a2a053b5193ad4f7a9fe1937dcaddaa4f6",
+   "written": "2026-12-24T08:21:54Z",
+   "masked_copy": "docs/evidence/p1-time-to-detect.txt",
+   "masked_sha256": "1dfb225903b17c89e5175f4eec53c5a2a053b5193ad4f7a9fe1937dcaddaa4f6"
+  },
+  {
+   "path": "p1-ui.log",
+   "phase": "p1",
+   "step": "ui",
+   "size": 1628,
+   "sha256": "d25b3550a8e26edc2ebb39541615eecb81cef0f5b93172a6883f306d9f37c494",
+   "written": "2026-12-24T08:41:07Z"
+  },
+  {
+   "path": "p2-apply.20261224-110607.log",
+   "phase": "p2",
+   "step": "apply",
+   "size": 6631,
+   "sha256": "f04ed047b7c4f478fb72b66b98b9576a1f4f2704f935c3f810427c697bbabe3d",
+   "written": "2026-12-24T18:06:07Z"
+  },
+  {
+   "path": "p2-apply.20261224-121636.log",
+   "phase": "p2",
+   "step": "apply",
+   "size": 4240,
+   "sha256": "fa97495cd512f7aedb62342ea5ce6b598023541c76944967db09a591e6fe3196",
+   "written": "2026-12-24T19:16:36Z"
+  },
+  {
+   "path": "p2-apply.log",
+   "phase": "p2",
+   "step": "apply",
+   "size": 3065,
+   "sha256": "7c7c3a6e405f9064d756725125898b1c64a2a7ae754c43903cd98ff20fb96882",
+   "written": "2026-12-24T19:53:31Z"
+  },
+  {
+   "path": "p2-backfill-invoke.json",
+   "phase": "p2",
+   "step": "backfill-invoke",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "written": "2026-12-24T19:21:07Z"
+  },
+  {
+   "path": "p2-bootstrap-apply.log",
+   "phase": "p2",
+   "step": "bootstrap-apply",
+   "size": 3684,
+   "sha256": "b57203bf085dd164bfe3bb0489b4639678caf2471e5cadb50db4d87153f97783",
+   "written": "2026-12-24T18:03:01Z"
+  },
+  {
+   "path": "p2-bootstrap-plan.txt",
+   "phase": "p2",
+   "step": "bootstrap-plan",
+   "size": 5589,
+   "sha256": "5ddcba6ad54ae9dea20f39980a8b932bb6ea1afdb67df64baa25aaadd97bbcaa",
+   "written": "2026-12-24T18:02:06Z"
+  },
+  {
+   "path": "p2-bootstrap.log",
+   "phase": "p2",
+   "step": "bootstrap",
+   "size": 1145,
+   "sha256": "80bd172f4d6d69ace191024c3a05361fb7869cc74b28fe402c35eae02daa9e47",
+   "written": "2026-12-24T18:02:06Z"
+  },
+  {
+   "path": "p2-destroy-plan.txt",
+   "phase": "p2",
+   "step": "destroy-plan",
+   "size": 119779,
+   "sha256": "96a87fb255db3f6755259171d6d1624a6f2df8cde5c48e7583c09d908c2dbf62",
+   "written": "2026-12-24T22:51:54Z"
+  },
+  {
+   "path": "p2-destroy.txt",
+   "phase": "p2",
+   "step": "destroy",
+   "size": 9068,
+   "sha256": "377f6b9254bddc1544e1f6a92236f7ba2059bac3a65bc1221d328db88513e9ad",
+   "written": "2026-12-24T22:54:35Z",
+   "masked_copy": "docs/evidence/p2-destroy.txt",
+   "masked_sha256": "e848bfcd08353a4679bfaa99fb857719c7db2b473fd9f7312c5878302fb31e74"
+  },
+  {
+   "path": "p2-enrich-result.json",
+   "phase": "p2",
+   "step": "enrich-result",
+   "size": 300,
+   "sha256": "b2ed51febcb5648873e687c4917ad54afac4ce33201365b3e77b9b504ba411fc",
+   "written": "2026-12-24T19:41:21Z"
+  },
+  {
+   "path": "p2-enrich-result.json.invoke",
+   "phase": "p2",
+   "step": "enrich-result.json",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "written": "2026-12-24T19:35:48Z"
+  },
+  {
+   "path": "p2-enrich.json",
+   "phase": "p2",
+   "step": "enrich",
+   "size": 374,
+   "sha256": "a2ed35d7305e7ac21c5ad4cbaeb8c7541fda1e05673536e1f13b45aa0681974c",
+   "written": "2026-12-24T19:41:38Z"
+  },
+  {
+   "path": "p2-enrich.log",
+   "phase": "p2",
+   "step": "enrich",
+   "size": 2845,
+   "sha256": "c1535ac05f67bd4aa304845650f352f3c02a711c14ae972feb169aaa4144096f",
+   "written": "2026-12-24T19:41:38Z"
+  },
+  {
+   "path": "p2-feeds-result.json",
+   "phase": "p2",
+   "step": "feeds-result",
+   "size": 474,
+   "sha256": "9ebbbc2c77834c4aa09fedfebe09f84a35336ee6925476167dc97ca55f2e8251",
+   "written": "2026-12-24T19:35:27Z"
+  },
+  {
+   "path": "p2-feeds-result.json.invoke",
+   "phase": "p2",
+   "step": "feeds-result.json",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "written": "2026-12-24T19:34:20Z"
+  },
+  {
+   "path": "p2-feeds.json",
+   "phase": "p2",
+   "step": "feeds",
+   "size": 923,
+   "sha256": "6f1677acf4324896b64c40b5989eaecfc9fa8a96d6668d5f20e53918bbe9ee50",
+   "written": "2026-12-24T19:35:32Z"
+  },
+  {
+   "path": "p2-feeds.log",
+   "phase": "p2",
+   "step": "feeds",
+   "size": 4583,
+   "sha256": "4099f55355f09ae2a2d047156512d8e873f562866406196184889060e1330910",
+   "written": "2026-12-24T19:35:37Z"
+  },
+  {
+   "path": "p2-fleet-apply.20261224-110408.txt",
+   "phase": "p2",
+   "step": "fleet-apply",
+   "size": 9352,
+   "sha256": "7f9fa47cbe9ace7a351a2fb32bfc1b4c9054eccb94b86d0e2ad56af577c0efe9",
+   "written": "2026-12-24T18:04:08Z"
+  },
+  {
+   "path": "p2-fleet-apply.20261224-121631.txt",
+   "phase": "p2",
+   "step": "fleet-apply",
+   "size": 5081,
+   "sha256": "f4e2d9ed4378bda9b3e06426cee991834ddd1d448f1758a42fac3f103096117c",
+   "written": "2026-12-24T19:16:31Z"
+  },
+  {
+   "path": "p2-fleet-apply.txt",
+   "phase": "p2",
+   "step": "fleet-apply",
+   "size": 2304,
+   "sha256": "9af5369cceaac558f4496ec300e32bf20f56ab47dda17e376f9049f872242ed0",
+   "written": "2026-12-24T19:53:25Z"
+  },
+  {
+   "path": "p2-fleet-check.20261224-110650.log",
+   "phase": "p2",
+   "step": "fleet-check",
+   "size": 5522,
+   "sha256": "d5f2f4e2c7e75f870a670d11b972a9ba85e8ae1223985b76189ec9ee2c7a804c",
+   "written": "2026-12-24T18:06:50Z"
+  },
+  {
+   "path": "p2-fleet-check.log",
+   "phase": "p2",
+   "step": "fleet-check",
+   "size": 5517,
+   "sha256": "bce54448f7fdbd6fbf110dd4ffe6db7ba99fed9595b21592c8a54bdc86cc0158",
+   "written": "2026-12-24T19:17:28Z"
+  },
+  {
+   "path": "p2-fleet-plan.20261224-110225.txt",
+   "phase": "p2",
+   "step": "fleet-plan",
+   "size": 89657,
+   "sha256": "c3db69aa4a561ebe65a4038a614a569e1900f4d737593fe47fc0501a2c73207f",
+   "written": "2026-12-24T18:02:25Z"
+  },
+  {
+   "path": "p2-fleet-plan.20261224-110227.json",
+   "phase": "p2",
+   "step": "fleet-plan",
+   "size": 182176,
+   "sha256": "c4ad7fba6fb00510b68795d8bcc41c58986015b7c5b0c4c99d0503b724b3a78a",
+   "written": "2026-12-24T18:02:27Z"
+  },
+  {
+   "path": "p2-fleet-plan.json",
+   "phase": "p2",
+   "step": "fleet-plan",
+   "size": 493185,
+   "sha256": "bed4e91ac32f2096de19ed1589e809371f67d46f3c1260809e2d136cbf4252ba",
+   "written": "2026-12-24T19:50:13Z"
+  },
+  {
+   "path": "p2-fleet-plan.txt",
+   "phase": "p2",
+   "step": "fleet-plan",
+   "size": 6094,
+   "sha256": "c72e7a882d42520399369a37d0bea4473590bf0680f71fb03a888cf492e5d975",
+   "written": "2026-12-24T19:50:10Z"
+  },
+  {
+   "path": "p2-kev.json",
+   "phase": "p2",
+   "step": "kev",
+   "size": 1997,
+   "sha256": "ef8638873163f99cfe260dcc6ee87444ed0f1a0f1e4dfb58e7af773dd30eb7d1",
+   "written": "2026-12-24T20:01:26Z",
+   "masked_copy": "docs/evidence/p2-kev.json",
+   "masked_sha256": "ef8638873163f99cfe260dcc6ee87444ed0f1a0f1e4dfb58e7af773dd30eb7d1"
+  },
+  {
+   "path": "p2-kev.log",
+   "phase": "p2",
+   "step": "kev",
+   "size": 2227,
+   "sha256": "6efd9283764ac44f6e7f459939382bcbd53a1de8d19c3bd8b5ec5e106a941cfc",
+   "written": "2026-12-24T20:01:26Z"
+  },
+  {
+   "path": "p2-leftovers.20261224-163207.log",
+   "phase": "p2",
+   "step": "leftovers",
+   "size": 1866,
+   "sha256": "49c57e58e885ac695b7a6b437245ee08fd6e9c99e253e56d12087ac5fe4d98d8",
+   "written": "2026-12-24T23:32:33Z"
+  },
+  {
+   "path": "p2-leftovers.log",
+   "phase": "p2",
+   "step": "leftovers",
+   "size": 1144,
+   "sha256": "1bf29cd09307cd9b8662e8339ff3db06442291ad21b1998d37ca0a09971f3188",
+   "written": "2026-12-24T23:32:32Z"
+  },
+  {
+   "path": "p2-plan.20261224-110227.log",
+   "phase": "p2",
+   "step": "plan",
+   "size": 2883,
+   "sha256": "caf2b5471720796a1e622955759ff5d738093f77e6f12d6467026a30870f4dc2",
+   "written": "2026-12-24T18:02:27Z"
+  },
+  {
+   "path": "p2-plan.log",
+   "phase": "p2",
+   "step": "plan",
+   "size": 1235,
+   "sha256": "bdc7afd6d851b2036b1d75100ce61549d771ca9f5d744b615496420fbd0412f0",
+   "written": "2026-12-24T19:50:13Z"
+  },
+  {
+   "path": "p2-rank.20261224-125812.log",
+   "phase": "p2",
+   "step": "rank",
+   "size": 4255,
+   "sha256": "b7bf18aad6c5204913e730aa5c753c96b4e640829bfec8cca72751e5171bb94e",
+   "written": "2026-12-24T19:58:12Z"
+  },
+  {
+   "path": "p2-rank.json",
+   "phase": "p2",
+   "step": "rank",
+   "size": 890,
+   "sha256": "da49243c126102dd42723cec50c764846d50bd8389d88597be7027bd08f0a217",
+   "written": "2026-12-24T19:58:51Z"
+  },
+  {
+   "path": "p2-rank.log",
+   "phase": "p2",
+   "step": "rank",
+   "size": 4282,
+   "sha256": "dc76b3c5db8a4ff63d9d0d0347da292a10eec683eed9ccc287a1dcd0e2aa03ae",
+   "written": "2026-12-24T19:58:51Z"
+  },
+  {
+   "path": "p2-rebuild-apply.console.txt",
+   "phase": "p2",
+   "step": "rebuild-apply.console",
+   "size": 22503,
+   "sha256": "2a32e9e70bf306b46ee1391ff6741f903643904c8fb371750ff494d728b62164",
+   "written": "2026-12-24T19:07:35Z"
+  },
+  {
+   "path": "p2-rebuild-apply.log",
+   "phase": "p2",
+   "step": "rebuild-apply",
+   "size": 22122,
+   "sha256": "e23ad24d0749b7bf205071557d865bf19c0e61ebfaeadc87ee9b7dac88598c67",
+   "written": "2026-12-24T19:07:35Z"
+  },
+  {
+   "path": "p2-rebuild.log",
+   "phase": "p2",
+   "step": "rebuild",
+   "size": 5899,
+   "sha256": "396d311d1b898b58893a8587d5bc3a867e85491956d935e77a3e333285d797c5",
+   "written": "2026-12-24T18:02:28Z"
+  },
+  {
+   "path": "p2-replace-plan.txt",
+   "phase": "p2",
+   "step": "replace-plan",
+   "size": 32144,
+   "sha256": "bc66204984fd6b4794929df7f2d13f58e2ee9c27f75e2dc571e0d421d763300f",
+   "written": "2026-12-24T18:58:54Z"
+  },
+  {
+   "path": "p2-replace.console.txt",
+   "phase": "p2",
+   "step": "replace.console",
+   "size": 16353,
+   "sha256": "7cb5f1fe34b85397156cbc612bf43b3d00595f13972d9c816f37b1071911fc8c",
+   "written": "2026-12-24T19:33:30Z"
+  },
+  {
+   "path": "p2-scan-wait.20261224-120735.log",
+   "phase": "p2",
+   "step": "scan-wait",
+   "size": 6144,
+   "sha256": "444ef27e6e933724b84a25561c5108479f2c977d080650c251e457ca224414b6",
+   "written": "2026-12-24T19:07:35Z"
+  },
+  {
+   "path": "p2-scan-wait.log",
+   "phase": "p2",
+   "step": "scan-wait",
+   "size": 6369,
+   "sha256": "73df81714a76f7cb6aecf7daba994cd84f857bce61d74ff4510141fcc5d909a0",
+   "written": "2026-12-24T19:33:30Z"
+  },
+  {
+   "path": "p2-score-result.json",
+   "phase": "p2",
+   "step": "score-result",
+   "size": 446,
+   "sha256": "8c630acd1b94c02b6a1927c10de3e7b5edc1241a32815aa2d690108b411f3973",
+   "written": "2026-12-24T19:57:17Z"
+  },
+  {
+   "path": "p2-score-result.json.invoke",
+   "phase": "p2",
+   "step": "score-result.json",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "written": "2026-12-24T19:56:10Z"
+  },
+  {
+   "path": "p2-score.20261224-124800.log",
+   "phase": "p2",
+   "step": "score",
+   "size": 5280,
+   "sha256": "256a63618e5d7210b2921fd756d608ed2076ef5004e66123c9226d06804a2267",
+   "written": "2026-12-24T19:48:00Z"
+  },
+  {
+   "path": "p2-score.json",
+   "phase": "p2",
+   "step": "score",
+   "size": 976,
+   "sha256": "ab7cc2ee7dca32aaee031ac99d2c60a059a822c4822f47f73adc353d29cf7e48",
+   "written": "2026-12-24T19:57:36Z",
+   "masked_copy": "docs/evidence/p2-score.json",
+   "masked_sha256": "ab7cc2ee7dca32aaee031ac99d2c60a059a822c4822f47f73adc353d29cf7e48"
+  },
+  {
+   "path": "p2-score.log",
+   "phase": "p2",
+   "step": "score",
+   "size": 4373,
+   "sha256": "51671e4c1fb618f1a0b48c3f94f9eb1b3d354b592c3bdb86b10d5a60ee7aa8af",
+   "written": "2026-12-24T19:57:36Z"
+  },
+  {
+   "path": "p2-teardown.txt",
+   "phase": "p2",
+   "step": "teardown",
+   "size": 979,
+   "sha256": "336ae3a8ed0b28a3e15845064f0e66bb8d7c69921615d06e27134e9f79f838bc",
+   "written": "2026-12-24T23:32:32Z",
+   "masked_copy": "docs/evidence/p2-teardown.txt",
+   "masked_sha256": "2e0d5358b6bb0dc960208670876ddca2393def3d61f9353745a971adf670ea26"
+  },
+  {
+   "path": "p2-tickets-close-test.claude.txt",
+   "phase": "p2",
+   "step": "tickets-close-test.claude",
+   "size": 5936,
+   "sha256": "cfd030543046af0c39149f66cbc22fbfa1194c7a5944593b407d0b481ce9677f",
+   "written": "2026-12-24T20:08:30Z"
+  },
+  {
+   "path": "p2-tickets-close-test.log",
+   "phase": "p2",
+   "step": "tickets-close-test",
+   "size": 5848,
+   "sha256": "9b29bf701e618fa557204bfb27d4c7266875496e99191097bd68e8f29b2bc977",
+   "written": "2026-12-24T20:08:30Z"
+  },
+  {
+   "path": "p2-tickets-pass1.txt",
+   "phase": "p2",
+   "step": "tickets-pass1",
+   "size": 5921,
+   "sha256": "bd241237b1c4371735a313b1c1a76a3fec819e415821ddb2424d38fc3f954f33",
+   "written": "2026-12-24T20:06:22Z"
+  },
+  {
+   "path": "p2-tickets-rerun.txt",
+   "phase": "p2",
+   "step": "tickets-rerun",
+   "size": 1985,
+   "sha256": "cfbea9aa6f581bfff7bfc79d6ce8f282f660e790e7bea7383a97dbc147faf973",
+   "written": "2026-12-24T20:06:48Z"
+  },
+  {
+   "path": "p2-tickets-teardown.claude.txt",
+   "phase": "p2",
+   "step": "tickets-teardown.claude",
+   "size": 13327,
+   "sha256": "e2213f30f16ddb72e37bd555da92ae26faf5af2cee6850dce20a7c3d410e311f",
+   "written": "2026-12-24T23:55:32Z"
+  },
+  {
+   "path": "p2-tickets-teardown.log",
+   "phase": "p2",
+   "step": "tickets-teardown",
+   "size": 13283,
+   "sha256": "530d28e912a4fe201673944ac1b16307af008bcfa4f2740a4b0453e1a9d58e19",
+   "written": "2026-12-24T23:55:32Z"
+  },
+  {
+   "path": "p2-tickets.20261224-130332.log",
+   "phase": "p2",
+   "step": "tickets",
+   "size": 1684,
+   "sha256": "db1c46f861f0b596fc5f1da1918ff7e80151dc9459e35148500112ebd8ad9545",
+   "written": "2026-12-24T20:03:32Z"
+  },
+  {
+   "path": "p2-tickets.claude.txt",
+   "phase": "p2",
+   "step": "tickets.claude",
+   "size": 14386,
+   "sha256": "2fb8d919cd8bc01c6309705188f426e1a4d413b977129ccb05352e4ab47bfc2f",
+   "written": "2026-12-24T20:06:50Z"
+  },
+  {
+   "path": "p2-tickets.log",
+   "phase": "p2",
+   "step": "tickets",
+   "size": 14298,
+   "sha256": "5630fabe648b8a1c6fdda2318633bdb2c80d39d7943f26f8219e8411695c1a0a",
+   "written": "2026-12-24T20:06:50Z"
+  },
+  {
+   "path": "p2-ui.log",
+   "phase": "p2",
+   "step": "ui",
+   "size": 1557,
+   "sha256": "58f828d98c33e93de23a2f1671f0eb2cfa44ec56caff81356bc187b5ed8780bc",
+   "written": "2026-12-24T20:08:39Z"
+  },
+  {
+   "path": "p2-units.20261224-124821.log",
+   "phase": "p2",
+   "step": "units",
+   "size": 4619,
+   "sha256": "d34ca3828e947ba8048f7397fbedea2dcc9d6636b81d5f2d7b2045863cf62e13",
+   "written": "2026-12-24T19:48:21Z"
+  },
+  {
+   "path": "p2-units.json",
+   "phase": "p2",
+   "step": "units",
+   "size": 3439,
+   "sha256": "29e3d0ca14b5755956fd0124fd237172aeef4d960340dca38d7110fc58808d7f",
+   "written": "2026-12-24T19:57:48Z",
+   "masked_copy": "docs/evidence/p2-units.json",
+   "masked_sha256": "29e3d0ca14b5755956fd0124fd237172aeef4d960340dca38d7110fc58808d7f"
+  },
+  {
+   "path": "p2-units.log",
+   "phase": "p2",
+   "step": "units",
+   "size": 4763,
+   "sha256": "1e225716a2e7c1753b71e6a86817bb569c060e7aa4f27dbb1d14eaae57953b77",
+   "written": "2026-12-24T19:57:51Z"
+  },
+  {
+   "path": "p2-workload.20261224-130046.log",
+   "phase": "p2",
+   "step": "workload",
+   "size": 1494,
+   "sha256": "89964a93f58b1af70143c9719d3542b7fe8aafb3d433e74d08aecdce7de34256",
+   "written": "2026-12-24T20:00:46Z"
+  },
+  {
+   "path": "p2-workload.json",
+   "phase": "p2",
+   "step": "workload",
+   "size": 1015,
+   "sha256": "01584a5133707ef3fdc0424a3fcd6ec705a9afd1d359688d75e33bd72a0d45ee",
+   "written": "2026-12-24T20:02:10Z"
+  },
+  {
+   "path": "p2-workload.log",
+   "phase": "p2",
+   "step": "workload",
+   "size": 1558,
+   "sha256": "737c17da642ab887e48a565d6bfc1aa4bfddcae0661fed4d25e06d556d1896f0",
+   "written": "2026-12-24T20:02:10Z"
+  },
+  {
+   "path": "p3-after-enrich-result.json",
+   "phase": "p3",
+   "step": "after-enrich-result",
+   "size": 296,
+   "sha256": "631822375c7c77f72b49714ea0c53ebc031d9f6856b9cbb06703afdbb23d6d37",
+   "written": "2026-12-25T15:08:46Z"
+  },
+  {
+   "path": "p3-after-enrich-result.json.invoke",
+   "phase": "p3",
+   "step": "after-enrich-result.json",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "written": "2026-12-25T15:07:40Z"
+  },
+  {
+   "path": "p3-after-enrich.json",
+   "phase": "p3",
+   "step": "after-enrich",
+   "size": 369,
+   "sha256": "d544ce22f714777455b7e6be12db64ba1b40d3c97861bcd8a5d15b46d107c2c1",
+   "written": "2026-12-25T15:09:13Z"
+  },
+  {
+   "path": "p3-after-enrich.log",
+   "phase": "p3",
+   "step": "after-enrich",
+   "size": 1992,
+   "sha256": "b031ff16005eaba6e4dcbb7943389226aa211ee43d1da367345496512cfb3a82",
+   "written": "2026-12-25T15:09:13Z"
+  },
+  {
+   "path": "p3-after-rank.json",
+   "phase": "p3",
+   "step": "after-rank",
+   "size": 888,
+   "sha256": "3360720c46243849bfde16948249cff66aba0a87aa83b91aa7183be718daf2bc",
+   "written": "2026-12-25T15:12:12Z"
+  },
+  {
+   "path": "p3-after-rank.log",
+   "phase": "p3",
+   "step": "after-rank",
+   "size": 4407,
+   "sha256": "6d59046c78ac1c83eb1437c07df83729fb6a651912b1d49e9240570dc2914ddb",
+   "written": "2026-12-25T15:12:12Z"
+  },
+  {
+   "path": "p3-after-run-followup-enrich-result.json",
+   "phase": "p3",
+   "step": "after-run-followup-enrich-result",
+   "size": 298,
+   "sha256": "e2a1d68d2712a296ac4d4a86b511258af3524f1fce41183652d51b7e2fbf70c6",
+   "written": "2026-12-25T20:32:46Z"
+  },
+  {
+   "path": "p3-after-run-followup-enrich-result.json.invoke",
+   "phase": "p3",
+   "step": "after-run-followup-enrich-result.json",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "written": "2026-12-25T20:31:39Z"
+  },
+  {
+   "path": "p3-after-run-followup-enrich.20261225-121556.log",
+   "phase": "p3",
+   "step": "after-run-followup-enrich",
+   "size": 2020,
+   "sha256": "3a8521a24d30518bea078623e809d5383c0b80ba0394fcad7ba58753881ef333",
+   "written": "2026-12-25T19:15:56Z"
+  },
+  {
+   "path": "p3-after-run-followup-enrich.json",
+   "phase": "p3",
+   "step": "after-run-followup-enrich",
+   "size": 367,
+   "sha256": "babd3cae44643540713e5ee8b9e33bbb7b3365200c56ce255af75b5a2d1f56c3",
+   "written": "2026-12-25T20:33:10Z"
+  },
+  {
+   "path": "p3-after-run-followup-enrich.log",
+   "phase": "p3",
+   "step": "after-run-followup-enrich",
+   "size": 2020,
+   "sha256": "cf84b58182be14d60f285ba2b8f096151162ac85ab07d8afa13e25802b535072",
+   "written": "2026-12-25T20:33:10Z"
+  },
+  {
+   "path": "p3-after-run-followup-rank.20261225-121759.log",
+   "phase": "p3",
+   "step": "after-run-followup-rank",
+   "size": 4420,
+   "sha256": "dfa2d3be543c5c270630b0e8b5e7092afcc3623da3f7b1aea60d99d0b899faff",
+   "written": "2026-12-25T19:17:59Z"
+  },
+  {
+   "path": "p3-after-run-followup-rank.json",
+   "phase": "p3",
+   "step": "after-run-followup-rank",
+   "size": 508,
+   "sha256": "7cb8f7678c917a1c63d01c4ed2dc3230e3b03c45e4d6bd8ab060d70e388d5117",
+   "written": "2026-12-25T20:35:26Z"
+  },
+  {
+   "path": "p3-after-run-followup-rank.log",
+   "phase": "p3",
+   "step": "after-run-followup-rank",
+   "size": 4947,
+   "sha256": "e4489b64e9817998f14ff48019e0d5e5a2e3373de563ffaac19fcab001ba4eae",
+   "written": "2026-12-25T20:35:26Z"
+  },
+  {
+   "path": "p3-after-run-followup-score-result.json",
+   "phase": "p3",
+   "step": "after-run-followup-score-result",
+   "size": 439,
+   "sha256": "d3400f6cd53c505357dfec3dde881a9979c623c5012c3d38e4401fbf1af063d1",
+   "written": "2026-12-25T20:34:24Z"
+  },
+  {
+   "path": "p3-after-run-followup-score-result.json.invoke",
+   "phase": "p3",
+   "step": "after-run-followup-score-result.json",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "written": "2026-12-25T20:33:18Z"
+  },
+  {
+   "path": "p3-after-run-followup-score.20261225-121730.log",
+   "phase": "p3",
+   "step": "after-run-followup-score",
+   "size": 4604,
+   "sha256": "9cbd96e19b943bf390f4dde78ca8b903aab0c481528845f9c6d9c7f18ed7a22f",
+   "written": "2026-12-25T19:17:30Z"
+  },
+  {
+   "path": "p3-after-run-followup-score.json",
+   "phase": "p3",
+   "step": "after-run-followup-score",
+   "size": 777,
+   "sha256": "31cdada91bee45621979c38e78b453af021e53b116e5b11fdad443156159c306",
+   "written": "2026-12-25T20:34:52Z"
+  },
+  {
+   "path": "p3-after-run-followup-score.log",
+   "phase": "p3",
+   "step": "after-run-followup-score",
+   "size": 4280,
+   "sha256": "471f6a1c9188601713906e04c1cc6677e66bed97872e0dfdb7140c386b5e7401",
+   "written": "2026-12-25T20:34:52Z"
+  },
+  {
+   "path": "p3-after-run-followup-units.20261225-121738.log",
+   "phase": "p3",
+   "step": "after-run-followup-units",
+   "size": 5331,
+   "sha256": "3f1b9455e9c37a9c7ae8ef55256232f0255f0283a24ee98fc8abc23ad3e21fed",
+   "written": "2026-12-25T19:17:38Z"
+  },
+  {
+   "path": "p3-after-run-followup-units.json",
+   "phase": "p3",
+   "step": "after-run-followup-units",
+   "size": 3517,
+   "sha256": "c98a48038a8954a54bd96bba32da68c49e2ec7b45e3f0b6a954d1ca998d4ef97",
+   "written": "2026-12-25T20:34:57Z",
+   "masked_copy": "docs/evidence/p3-after-run-followup-units.json",
+   "masked_sha256": "c98a48038a8954a54bd96bba32da68c49e2ec7b45e3f0b6a954d1ca998d4ef97"
+  },
+  {
+   "path": "p3-after-run-followup-units.log",
+   "phase": "p3",
+   "step": "after-run-followup-units",
+   "size": 5333,
+   "sha256": "35e8723683f48c29b844fca7d436f290cd239bdc20a7a757b8136c6e8811d7fb",
+   "written": "2026-12-25T20:35:01Z"
+  },
+  {
+   "path": "p3-after-run-followup.json",
+   "phase": "p3",
+   "step": "after-run-followup",
+   "size": 1790,
+   "sha256": "74fc3f1bd573d4ec29addc3630a588245224a7c879624aacb9ed85a870494859",
+   "written": "2026-12-25T20:35:49Z",
+   "masked_copy": "docs/evidence/p3-after-run-followup.json",
+   "masked_sha256": "74fc3f1bd573d4ec29addc3630a588245224a7c879624aacb9ed85a870494859"
+  },
+  {
+   "path": "p3-after-score-result.json",
+   "phase": "p3",
+   "step": "after-score-result",
+   "size": 441,
+   "sha256": "480a83ab20b9dc32709b0309e52d500fd580e166929b353cf2268634de58bbe1",
+   "written": "2026-12-25T15:10:26Z"
+  },
+  {
+   "path": "p3-after-score-result.json.invoke",
+   "phase": "p3",
+   "step": "after-score-result.json",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "written": "2026-12-25T15:09:20Z"
+  },
+  {
+   "path": "p3-after-score.json",
+   "phase": "p3",
+   "step": "after-score",
+   "size": 921,
+   "sha256": "2d79467fefe647b9870b5bed2243148bc83c80c3a42e574bec3fdc81856b91b7",
+   "written": "2026-12-25T15:10:56Z"
+  },
+  {
+   "path": "p3-after-score.log",
+   "phase": "p3",
+   "step": "after-score",
+   "size": 4576,
+   "sha256": "4db8cc823637a997e571f1c05e0fc4b7db0d319832cb9c3fd14da1400bacd82c",
+   "written": "2026-12-25T15:10:56Z"
+  },
+  {
+   "path": "p3-after-units.json",
+   "phase": "p3",
+   "step": "after-units",
+   "size": 3504,
+   "sha256": "a48cbbba0752e0992d459c472777ecfe67c765068a4c26ae40ec9980185c1911",
+   "written": "2026-12-25T15:11:07Z",
+   "masked_copy": "docs/evidence/p3-after-units.json",
+   "masked_sha256": "a48cbbba0752e0992d459c472777ecfe67c765068a4c26ae40ec9980185c1911"
+  },
+  {
+   "path": "p3-after-units.log",
+   "phase": "p3",
+   "step": "after-units",
+   "size": 5318,
+   "sha256": "a34338d3a4bf06f616121523375d2f3ffd7aba6f1e9acf5ff51d49329d06268a",
+   "written": "2026-12-25T15:11:10Z"
+  },
+  {
+   "path": "p3-after.20261225-051640.log",
+   "phase": "p3",
+   "step": "after",
+   "size": 162407,
+   "sha256": "7d6896e677ed4b9c3d90a908a2072df1d5019375d1d1584928b3dc246d5c00c1",
+   "written": "2026-12-25T12:16:40Z"
+  },
+  {
+   "path": "p3-after.20261225-081356.log",
+   "phase": "p3",
+   "step": "after",
+   "size": 41609,
+   "sha256": "a7d53b7820c8d2c829a0057f2b4f786b875f7b66c16008781aec49da463d306f",
+   "written": "2026-12-25T15:13:56Z"
+  },
+  {
+   "path": "p3-after.20261225-121932.log",
+   "phase": "p3",
+   "step": "after",
+   "size": 35737,
+   "sha256": "67ca3ce3a19ac394c090aa56f616a51c556f50f2b49c524e6e380e39b6896a7c",
+   "written": "2026-12-25T19:19:32Z"
+  },
+  {
+   "path": "p3-after.json",
+   "phase": "p3",
+   "step": "after",
+   "size": 2045,
+   "sha256": "43ca047157cd85360bc1656fef3c00417d282fd09e2fdfc2a90732f4d54d3f93",
+   "written": "2026-12-25T15:12:38Z",
+   "masked_copy": "docs/evidence/p3-after.json",
+   "masked_sha256": "43ca047157cd85360bc1656fef3c00417d282fd09e2fdfc2a90732f4d54d3f93"
+  },
+  {
+   "path": "p3-after.log",
+   "phase": "p3",
+   "step": "after",
+   "size": 28649,
+   "sha256": "094b092af5baddfb3eca6bfdeb6610311b4b9ae31273f152545912126bcb79dd",
+   "written": "2026-12-25T20:37:02Z"
+  },
+  {
+   "path": "p3-ansible-bundle.log",
+   "phase": "p3",
+   "step": "ansible-bundle",
+   "size": 3264,
+   "sha256": "7a4cd5738b6d6aac72206048feacaf87ef5e14051cd1abd643af72e558e7db11",
+   "written": "2026-12-25T02:50:26Z"
+  },
+  {
+   "path": "p3-apply.20261224-184353.log",
+   "phase": "p3",
+   "step": "apply",
+   "size": 7069,
+   "sha256": "21b4c77228c89d3753e7863e338a688bed211b63d800c1fbd8236194d633e944",
+   "written": "2026-12-25T01:43:53Z"
+  },
+  {
+   "path": "p3-apply.20261224-210652.log",
+   "phase": "p3",
+   "step": "apply",
+   "size": 3389,
+   "sha256": "6b271b1eff9bda941c075c73e6be890383cba294d943a62fd18fb780ed3c0552",
+   "written": "2026-12-25T04:06:52Z"
+  },
+  {
+   "path": "p3-apply.20261224-223444.log",
+   "phase": "p3",
+   "step": "apply",
+   "size": 3646,
+   "sha256": "4bac22ecd55bdb171fea45e8ee641ea9e2fcea6889b47a0ee1c982f979e286c9",
+   "written": "2026-12-25T05:34:44Z"
+  },
+  {
+   "path": "p3-apply.20261225-083259.log",
+   "phase": "p3",
+   "step": "apply",
+   "size": 3647,
+   "sha256": "63731abf79362298e732dfa43feb94269925bca8632d2a64fe3fea4830543f6c",
+   "written": "2026-12-25T15:32:59Z"
+  },
+  {
+   "path": "p3-apply.log",
+   "phase": "p3",
+   "step": "apply",
+   "size": 3647,
+   "sha256": "11c30203a74534db3e59c50045c2ef5ac0474518c523555475aeeea295ba3966",
+   "written": "2026-12-25T20:11:01Z"
+  },
+  {
+   "path": "p3-artifacts/ansible/latest.json",
+   "phase": "p3",
+   "step": "p3-artifacts",
+   "size": 495,
+   "sha256": "756b189e7d2d07e2280f779a39c48ffa81ad3ecf6be54846dd2cabbc2363ca43",
+   "written": "2026-12-25T02:50:26Z"
+  },
+  {
+   "path": "p3-artifacts/ansible/patchproof-ansible-a0fb602c7b29.zip",
+   "phase": "p3",
+   "step": "p3-artifacts",
+   "size": 8580,
+   "sha256": "a0fb602c7b29f8d92389bd93bd24ff202cd939c96cffd9bd1850ec1f07adba19",
+   "written": "2026-12-25T02:50:25Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-1/ssm/pp-canary-al2023/e700f551-b69b-452a-ae73-a136d0f07c38/i-036af5f8fe8e6a8eb/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-1/ssm",
+   "size": 176,
+   "sha256": "a7397a35c8d336f6ec826d821f250fbe8239a2b3dcbef3d1814cb498b655dbd7",
+   "written": "2026-12-25T02:51:00Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-1/ssm/pp-canary-ubuntu24/4da63d65-3dbc-46c1-bfa9-9ff34a93566e/i-0eac836011af429bd/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-1/ssm",
+   "size": 137,
+   "sha256": "950a8d7f23c9e0a7b76732f7db7e86cc388f4cf21d92dbbe8cc0500a97415516",
+   "written": "2026-12-25T02:51:10Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-1/ssm/pp-prod-al2023/1243ef13-3f61-4dde-82a6-aab7a1081c86/i-0491d1f013bb492bb/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-1/ssm",
+   "size": 176,
+   "sha256": "a7397a35c8d336f6ec826d821f250fbe8239a2b3dcbef3d1814cb498b655dbd7",
+   "written": "2026-12-25T02:51:20Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-1/ssm/pp-prod-rhel9/2ffc3b4b-88e6-4c64-a1a8-1beabba440fb/i-0e9680f6d42723223/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-1/ssm",
+   "size": 198,
+   "sha256": "e02645d6975cb624116292433b2a156a06d5034a806f2fc61da3c59f6c3fabd9",
+   "written": "2026-12-25T02:51:31Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-1/ssm/pp-prod-ubuntu22/0a2411a0-7f3e-4f52-ae4b-f270d598ef43/i-038ebe028a5f436d7/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-1/ssm",
+   "size": 137,
+   "sha256": "899dc67ef751bf7c733a99139949db9185bd72c3e68ca0034c7fbd618f03c3d8",
+   "written": "2026-12-25T02:51:40Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-2/before.json",
+   "phase": "p3",
+   "step": "build-2/before.json",
+   "size": 1890,
+   "sha256": "59252f45cc2f996f359a31d44dfd027df6d93102d743f34ef1c431fb04d783c1",
+   "written": "2026-12-25T02:55:15Z",
+   "masked_copy": "docs/evidence/p3-artifacts/runs/build-2/before.json",
+   "masked_sha256": "59252f45cc2f996f359a31d44dfd027df6d93102d743f34ef1c431fb04d783c1"
+  },
+  {
+   "path": "p3-artifacts/runs/build-2/plan.json",
+   "phase": "p3",
+   "step": "build-2/plan.json",
+   "size": 68319,
+   "sha256": "c0bb45ec060ead4ef25317c0004d0f7b0fe5495775a7e92b76df7b7ecd1ffbf3",
+   "written": "2026-12-25T02:55:17Z",
+   "masked_copy": "docs/evidence/p3-artifacts/runs/build-2/plan.json",
+   "masked_sha256": "c0bb45ec060ead4ef25317c0004d0f7b0fe5495775a7e92b76df7b7ecd1ffbf3"
+  },
+  {
+   "path": "p3-artifacts/runs/build-2/ssm/pp-canary-al2023/d427b13b-1956-4504-80d0-976b028acef9/i-036af5f8fe8e6a8eb/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-2/ssm",
+   "size": 176,
+   "sha256": "a7397a35c8d336f6ec826d821f250fbe8239a2b3dcbef3d1814cb498b655dbd7",
+   "written": "2026-12-25T02:54:23Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-2/ssm/pp-canary-ubuntu24/93349f92-8f9c-4acf-b31c-06133c783e90/i-0eac836011af429bd/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-2/ssm",
+   "size": 137,
+   "sha256": "950a8d7f23c9e0a7b76732f7db7e86cc388f4cf21d92dbbe8cc0500a97415516",
+   "written": "2026-12-25T02:54:33Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-2/ssm/pp-prod-al2023/3c64eda3-4eba-4232-8956-a6c3a5ce45c2/i-0491d1f013bb492bb/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-2/ssm",
+   "size": 176,
+   "sha256": "a7397a35c8d336f6ec826d821f250fbe8239a2b3dcbef3d1814cb498b655dbd7",
+   "written": "2026-12-25T02:54:43Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-2/ssm/pp-prod-rhel9/d15aea7f-edd3-4401-993f-0024c8ec8f60/i-0e9680f6d42723223/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-2/ssm",
+   "size": 198,
+   "sha256": "e02645d6975cb624116292433b2a156a06d5034a806f2fc61da3c59f6c3fabd9",
+   "written": "2026-12-25T02:54:53Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-2/ssm/pp-prod-ubuntu22/ed4934d3-62bc-4003-a31f-e630d7239de9/i-038ebe028a5f436d7/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-2/ssm",
+   "size": 137,
+   "sha256": "899dc67ef751bf7c733a99139949db9185bd72c3e68ca0034c7fbd618f03c3d8",
+   "written": "2026-12-25T02:55:03Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-2/state.json",
+   "phase": "p3",
+   "step": "build-2/state.json",
+   "size": 1023161,
+   "sha256": "98bb857f8ec1f4da079d0fbc32e72669692b8237a5068a883d86e99fcbda94f3",
+   "written": "2026-12-25T02:55:17Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-3/approval.json",
+   "phase": "p3",
+   "step": "build-3/approval.json",
+   "size": 380,
+   "sha256": "93cf78c99cc281694bf518beb11a6cf02b8f9a1203fbccd9a2d762dadbf4f489",
+   "written": "2026-12-25T04:11:18Z",
+   "masked_copy": "docs/evidence/p3-artifacts/runs/build-3/approval.json",
+   "masked_sha256": "93cf78c99cc281694bf518beb11a6cf02b8f9a1203fbccd9a2d762dadbf4f489"
+  },
+  {
+   "path": "p3-artifacts/runs/build-3/before.json",
+   "phase": "p3",
+   "step": "build-3/before.json",
+   "size": 1890,
+   "sha256": "6603d6064ea20ae150a1bbf0848e5eb576bf48acf8982c6f5338a8675ec673d1",
+   "written": "2026-12-25T04:08:41Z",
+   "masked_copy": "docs/evidence/p3-artifacts/runs/build-3/before.json",
+   "masked_sha256": "6603d6064ea20ae150a1bbf0848e5eb576bf48acf8982c6f5338a8675ec673d1"
+  },
+  {
+   "path": "p3-artifacts/runs/build-3/canary/pp-canary-al2023.json",
+   "phase": "p3",
+   "step": "build-3/canary",
+   "size": 1769,
+   "sha256": "2ee30117764ca18e48d303428c1abcf715a233dc6f1300296293c77378771db9",
+   "written": "2026-12-25T05:16:03Z",
+   "masked_copy": "docs/evidence/p3-artifacts/runs/build-3/canary/pp-canary-al2023.json",
+   "masked_sha256": "2ee30117764ca18e48d303428c1abcf715a233dc6f1300296293c77378771db9"
+  },
+  {
+   "path": "p3-artifacts/runs/build-3/halt.json",
+   "phase": "p3",
+   "step": "build-3/halt.json",
+   "size": 157,
+   "sha256": "d3d92c9273e33a1f5e3a1df7caed9b72c02640df91cc99c55cd56e2abd6684bb",
+   "written": "2026-12-25T05:16:03Z",
+   "masked_copy": "docs/evidence/p3-artifacts/runs/build-3/halt.json",
+   "masked_sha256": "d3d92c9273e33a1f5e3a1df7caed9b72c02640df91cc99c55cd56e2abd6684bb"
+  },
+  {
+   "path": "p3-artifacts/runs/build-3/plan.json",
+   "phase": "p3",
+   "step": "build-3/plan.json",
+   "size": 68319,
+   "sha256": "a3169bb4ee47f04d73e92e8e40f32ff23a4918bbd12f0205d3f37bef409b4685",
+   "written": "2026-12-25T04:08:44Z",
+   "masked_copy": "docs/evidence/p3-artifacts/runs/build-3/plan.json",
+   "masked_sha256": "a3169bb4ee47f04d73e92e8e40f32ff23a4918bbd12f0205d3f37bef409b4685"
+  },
+  {
+   "path": "p3-artifacts/runs/build-3/rollback.json",
+   "phase": "p3",
+   "step": "build-3/rollback.json",
+   "size": 1402,
+   "sha256": "f861e867e898b5ed1fa573e20864d21116d56229fc766f3a3adf8a3a1f572740",
+   "written": "2026-12-25T05:21:35Z",
+   "masked_copy": "docs/evidence/p3-artifacts/runs/build-3/rollback.json",
+   "masked_sha256": "f861e867e898b5ed1fa573e20864d21116d56229fc766f3a3adf8a3a1f572740"
+  },
+  {
+   "path": "p3-artifacts/runs/build-3/ssm/pp-canary-al2023/47dfc729-7be4-4482-839b-c69d871c429c/i-036af5f8fe8e6a8eb/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-3/ssm",
+   "size": 176,
+   "sha256": "a7397a35c8d336f6ec826d821f250fbe8239a2b3dcbef3d1814cb498b655dbd7",
+   "written": "2026-12-25T04:07:49Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-3/ssm/pp-canary-al2023/72c3df85-9cef-4e04-af35-03c4dd0fce8b/i-036af5f8fe8e6a8eb/awsdownloadContent/downloadContent/stdout",
+   "phase": "p3",
+   "step": "build-3/ssm",
+   "size": 132,
+   "sha256": "1dda94932b3681d9e25f87edbe592fff0b8b96cb9fa30ceab8ba3b97bd89cc15",
+   "written": "2026-12-25T05:20:46Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-3/ssm/pp-canary-al2023/72c3df85-9cef-4e04-af35-03c4dd0fce8b/i-036af5f8fe8e6a8eb/awsrunShellScript/runShellScript/stdout",
+   "phase": "p3",
+   "step": "build-3/ssm",
+   "size": 30111,
+   "sha256": "a4a7bad37a65be21e977f47ef14e3b74c8f8c69d40a2c3f122988f74a56debf9",
+   "written": "2026-12-25T05:20:53Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-3/ssm/pp-canary-al2023/a8f3bad3-d20e-4508-a7c4-6e8ad9f571f5/i-036af5f8fe8e6a8eb/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-3/ssm",
+   "size": 307,
+   "sha256": "685f27c6a282095a51a2df5e67e3415bb9f0a32fdbc7d9e86288fa52ea9be552",
+   "written": "2026-12-25T04:11:24Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-3/ssm/pp-canary-al2023/ea5e907e-f172-4dc1-9781-bdeb2218a7c9/i-036af5f8fe8e6a8eb/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-3/ssm",
+   "size": 176,
+   "sha256": "06f836c5c476044ec07d052c430c5595d99942ea79fdc74b2d304c1f3c2e4fca",
+   "written": "2026-12-25T04:11:30Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-3/ssm/pp-canary-al2023/ed9dd72d-86b5-4e5b-839d-3975ffadce51/i-036af5f8fe8e6a8eb/awsrunShellScript/PatchLinux/stderr",
+   "phase": "p3",
+   "step": "build-3/ssm",
+   "size": 547,
+   "sha256": "de1121fe94dc709e5fd85f091f0ace5b8baa67debb779960be25dc48043a7630",
+   "written": "2026-12-25T04:16:00Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-3/ssm/pp-canary-al2023/ed9dd72d-86b5-4e5b-839d-3975ffadce51/i-036af5f8fe8e6a8eb/awsrunShellScript/PatchLinux/stdout",
+   "phase": "p3",
+   "step": "build-3/ssm",
+   "size": 62207,
+   "sha256": "d3df1d5306e4a6916db6db42c9f78547c0cb2ae32a19768efd972e4a2a0e9a2f",
+   "written": "2026-12-25T04:16:00Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-3/ssm/pp-canary-ubuntu24/c0f15410-dfec-4488-a9ec-16e873369d99/i-0eac836011af429bd/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-3/ssm",
+   "size": 137,
+   "sha256": "950a8d7f23c9e0a7b76732f7db7e86cc388f4cf21d92dbbe8cc0500a97415516",
+   "written": "2026-12-25T05:20:55Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-3/ssm/pp-canary-ubuntu24/c929e6fd-4099-42d8-bfc6-b62543d89362/i-0eac836011af429bd/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-3/ssm",
+   "size": 137,
+   "sha256": "950a8d7f23c9e0a7b76732f7db7e86cc388f4cf21d92dbbe8cc0500a97415516",
+   "written": "2026-12-25T04:07:59Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-3/ssm/pp-prod-al2023/23eb8076-3889-4cbd-a356-fcd8c48e0330/i-0491d1f013bb492bb/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-3/ssm",
+   "size": 176,
+   "sha256": "a7397a35c8d336f6ec826d821f250fbe8239a2b3dcbef3d1814cb498b655dbd7",
+   "written": "2026-12-25T05:21:06Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-3/ssm/pp-prod-al2023/e488c979-fdc5-412c-9770-23966013a806/i-0491d1f013bb492bb/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-3/ssm",
+   "size": 176,
+   "sha256": "a7397a35c8d336f6ec826d821f250fbe8239a2b3dcbef3d1814cb498b655dbd7",
+   "written": "2026-12-25T04:08:09Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-3/ssm/pp-prod-rhel9/7ab3af83-34ae-4e8e-8c2d-edad7f61abc2/i-0e9680f6d42723223/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-3/ssm",
+   "size": 198,
+   "sha256": "e02645d6975cb624116292433b2a156a06d5034a806f2fc61da3c59f6c3fabd9",
+   "written": "2026-12-25T04:08:20Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-3/ssm/pp-prod-rhel9/85937b33-4885-4659-ad33-b9419eb63527/i-0e9680f6d42723223/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-3/ssm",
+   "size": 198,
+   "sha256": "e02645d6975cb624116292433b2a156a06d5034a806f2fc61da3c59f6c3fabd9",
+   "written": "2026-12-25T05:21:16Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-3/ssm/pp-prod-ubuntu22/7e5aaeaa-78e6-4cf3-9197-cdbda4937a3c/i-038ebe028a5f436d7/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-3/ssm",
+   "size": 137,
+   "sha256": "899dc67ef751bf7c733a99139949db9185bd72c3e68ca0034c7fbd618f03c3d8",
+   "written": "2026-12-25T05:21:26Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-3/ssm/pp-prod-ubuntu22/d6423fa3-eb85-4af7-8586-740897d0927a/i-038ebe028a5f436d7/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-3/ssm",
+   "size": 137,
+   "sha256": "899dc67ef751bf7c733a99139949db9185bd72c3e68ca0034c7fbd618f03c3d8",
+   "written": "2026-12-25T04:08:29Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-3/state.json",
+   "phase": "p3",
+   "step": "build-3/state.json",
+   "size": 1027135,
+   "sha256": "e96656ab053c278e7f3f7784bd1b0f54cdc0b5c0baf33da124f6e0448ff4479f",
+   "written": "2026-12-25T05:21:36Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-4/approval.json",
+   "phase": "p3",
+   "step": "build-4/approval.json",
+   "size": 380,
+   "sha256": "4e2efb119a867507cfa2a1ff55935e4f86eef69daf407c4de091898e95b4547e",
+   "written": "2026-12-25T05:40:41Z",
+   "masked_copy": "docs/evidence/p3-artifacts/runs/build-4/approval.json",
+   "masked_sha256": "4e2efb119a867507cfa2a1ff55935e4f86eef69daf407c4de091898e95b4547e"
+  },
+  {
+   "path": "p3-artifacts/runs/build-4/before.json",
+   "phase": "p3",
+   "step": "build-4/before.json",
+   "size": 1890,
+   "sha256": "86020e39c907cbd49dea3c7ded58933b310043865bb77446f56ef3663cccbeac",
+   "written": "2026-12-25T05:36:51Z",
+   "masked_copy": "docs/evidence/p3-artifacts/runs/build-4/before.json",
+   "masked_sha256": "86020e39c907cbd49dea3c7ded58933b310043865bb77446f56ef3663cccbeac"
+  },
+  {
+   "path": "p3-artifacts/runs/build-4/canary/pp-canary-al2023.json",
+   "phase": "p3",
+   "step": "build-4/canary",
+   "size": 4275,
+   "sha256": "d831276ffd7def04e0e41d8ee780dad7c352777981d20f442e2f1b4520ed5a05",
+   "written": "2026-12-25T05:55:53Z",
+   "masked_copy": "docs/evidence/p3-artifacts/runs/build-4/canary/pp-canary-al2023.json",
+   "masked_sha256": "d831276ffd7def04e0e41d8ee780dad7c352777981d20f442e2f1b4520ed5a05"
+  },
+  {
+   "path": "p3-artifacts/runs/build-4/halt.json",
+   "phase": "p3",
+   "step": "build-4/halt.json",
+   "size": 152,
+   "sha256": "8f67d664bfebfc8c111c536fe723c0be587e96e7a17c784b349eca1153670df3",
+   "written": "2026-12-25T05:55:53Z",
+   "masked_copy": "docs/evidence/p3-artifacts/runs/build-4/halt.json",
+   "masked_sha256": "8f67d664bfebfc8c111c536fe723c0be587e96e7a17c784b349eca1153670df3"
+  },
+  {
+   "path": "p3-artifacts/runs/build-4/plan.json",
+   "phase": "p3",
+   "step": "build-4/plan.json",
+   "size": 68319,
+   "sha256": "b2b114ad321220c2d24e7ec9020596113a7c79cb9ef91d9daf44233952d1e2de",
+   "written": "2026-12-25T05:36:54Z",
+   "masked_copy": "docs/evidence/p3-artifacts/runs/build-4/plan.json",
+   "masked_sha256": "b2b114ad321220c2d24e7ec9020596113a7c79cb9ef91d9daf44233952d1e2de"
+  },
+  {
+   "path": "p3-artifacts/runs/build-4/rollback.json",
+   "phase": "p3",
+   "step": "build-4/rollback.json",
+   "size": 1395,
+   "sha256": "27478e2f44ef7d2281e342be2ea637c119ee9c2b2ed4a268f5db8ffae35bb266",
+   "written": "2026-12-25T05:57:26Z",
+   "masked_copy": "docs/evidence/p3-artifacts/runs/build-4/rollback.json",
+   "masked_sha256": "27478e2f44ef7d2281e342be2ea637c119ee9c2b2ed4a268f5db8ffae35bb266"
+  },
+  {
+   "path": "p3-artifacts/runs/build-4/ssm/pp-canary-al2023/0405fd05-9c7b-41f2-a25f-eccb17994112/i-036af5f8fe8e6a8eb/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-4/ssm",
+   "size": 176,
+   "sha256": "06f836c5c476044ec07d052c430c5595d99942ea79fdc74b2d304c1f3c2e4fca",
+   "written": "2026-12-25T05:40:54Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-4/ssm/pp-canary-al2023/3675ddfc-3c69-4cc5-9988-c59fd964db92/i-036af5f8fe8e6a8eb/awsrunShellScript/PatchLinux/stderr",
+   "phase": "p3",
+   "step": "build-4/ssm",
+   "size": 641,
+   "sha256": "7e9ed3f407f68e3aac97d6e1fd7113c889efe88106ee4d6778ad2ccbb1aee183",
+   "written": "2026-12-25T05:44:48Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-4/ssm/pp-canary-al2023/3675ddfc-3c69-4cc5-9988-c59fd964db92/i-036af5f8fe8e6a8eb/awsrunShellScript/PatchLinux/stdout",
+   "phase": "p3",
+   "step": "build-4/ssm",
+   "size": 63569,
+   "sha256": "7aac2a40a8357b003e4bde1aae17da92b8c97e7f712238bcc0b5f5f8bd974426",
+   "written": "2026-12-25T05:44:48Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-4/ssm/pp-canary-al2023/3e0d413a-d082-4f38-bfe5-6a6ad1b96b59/i-036af5f8fe8e6a8eb/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-4/ssm",
+   "size": 176,
+   "sha256": "06f836c5c476044ec07d052c430c5595d99942ea79fdc74b2d304c1f3c2e4fca",
+   "written": "2026-12-25T05:35:59Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-4/ssm/pp-canary-al2023/51d9146e-6fee-4057-a111-3e06e556606e/i-036af5f8fe8e6a8eb/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-4/ssm",
+   "size": 69,
+   "sha256": "939d94295b382b24d1db7c2514533c372a7a777326851d639783b9efa80356ee",
+   "written": "2026-12-25T05:54:43Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-4/ssm/pp-canary-al2023/64250f04-ec75-4358-919b-655a2cc43541/i-036af5f8fe8e6a8eb/awsdownloadContent/downloadContent/stdout",
+   "phase": "p3",
+   "step": "build-4/ssm",
+   "size": 132,
+   "sha256": "a5d8b74227e91aaba765f804f01ad72673915d27ed582f736ea591a0320d224d",
+   "written": "2026-12-25T05:54:22Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-4/ssm/pp-canary-al2023/64250f04-ec75-4358-919b-655a2cc43541/i-036af5f8fe8e6a8eb/awsrunShellScript/runShellScript/stdout",
+   "phase": "p3",
+   "step": "build-4/ssm",
+   "size": 76083,
+   "sha256": "f37c2393ec96eaf554959bc050f48ca5a804c81b2d51f2aa9ced0dee5a2a3a39",
+   "written": "2026-12-25T05:54:34Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-4/ssm/pp-canary-al2023/68320c14-51af-42bf-a8c5-4153e7a20a40/i-036af5f8fe8e6a8eb/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-4/ssm",
+   "size": 51,
+   "sha256": "0d0a4394e73a4181a9466f23e2406c4e3442de8ed336b63d706e122f6e9016d5",
+   "written": "2026-12-25T05:40:44Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-4/ssm/pp-canary-al2023/6945a997-ee82-4de9-80e5-65009ef65b54/i-036af5f8fe8e6a8eb/awsdownloadContent/downloadContent/stdout",
+   "phase": "p3",
+   "step": "build-4/ssm",
+   "size": 132,
+   "sha256": "7b3f4cc6b73d0d9dcf0a2daa09ebdcf4c7b9188163ac97a6c8c634de7be7d230",
+   "written": "2026-12-25T05:55:03Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-4/ssm/pp-canary-al2023/6945a997-ee82-4de9-80e5-65009ef65b54/i-036af5f8fe8e6a8eb/awsrunShellScript/runShellScript/stdout",
+   "phase": "p3",
+   "step": "build-4/ssm",
+   "size": 10778,
+   "sha256": "c08e94d02c1702e647d97c011eb3113cb188990c506f2ef7b14d44b065aefe7b",
+   "written": "2026-12-25T05:55:06Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-4/ssm/pp-canary-al2023/8c1651c1-5591-4af0-b098-55bdf2ec2216/i-036af5f8fe8e6a8eb/awsdownloadContent/downloadContent/stdout",
+   "phase": "p3",
+   "step": "build-4/ssm",
+   "size": 132,
+   "sha256": "6e972b512896d69c546bc62635e2fbc2e4c80b90cedbe729eb9d95c7b8373a92",
+   "written": "2026-12-25T05:52:32Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-4/ssm/pp-canary-al2023/8c1651c1-5591-4af0-b098-55bdf2ec2216/i-036af5f8fe8e6a8eb/awsrunShellScript/runShellScript/stdout",
+   "phase": "p3",
+   "step": "build-4/ssm",
+   "size": 77243,
+   "sha256": "8670b84bc50ae07f9829f9237662f76ff2a5ce04f8925869a17abdd92e7e587d",
+   "written": "2026-12-25T05:52:47Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-4/ssm/pp-canary-al2023/a19da777-73ca-41d4-ac69-6987f36ebb13/i-036af5f8fe8e6a8eb/awsdownloadContent/downloadContent/stdout",
+   "phase": "p3",
+   "step": "build-4/ssm",
+   "size": 132,
+   "sha256": "125e74eaec56b4ae69ed322a81c118fdb86ca1a5c4b5f72f5f46526def3d6c9d",
+   "written": "2026-12-25T05:56:39Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-4/ssm/pp-canary-al2023/a19da777-73ca-41d4-ac69-6987f36ebb13/i-036af5f8fe8e6a8eb/awsrunShellScript/runShellScript/stdout",
+   "phase": "p3",
+   "step": "build-4/ssm",
+   "size": 30111,
+   "sha256": "286bcbaf63a1d8aa31f0a08b8ece55a2901480f86416a299ccf73aaec7a35cb7",
+   "written": "2026-12-25T05:56:44Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-4/ssm/pp-canary-al2023/a26b9c40-da22-46a6-bd7b-b419f2383602/i-036af5f8fe8e6a8eb/awsdownloadContent/downloadContent/stdout",
+   "phase": "p3",
+   "step": "build-4/ssm",
+   "size": 132,
+   "sha256": "8e3a4272cac95cd0907344bc35b1fe9b0ff85ef1c14fff7b16bf041ebec66127",
+   "written": "2026-12-25T05:54:53Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-4/ssm/pp-canary-al2023/a26b9c40-da22-46a6-bd7b-b419f2383602/i-036af5f8fe8e6a8eb/awsrunShellScript/runShellScript/stdout",
+   "phase": "p3",
+   "step": "build-4/ssm",
+   "size": 37281,
+   "sha256": "ba9c239b155ba8c49c5f93efa96e618f5bcc690c1335f73d439bb581edda1a39",
+   "written": "2026-12-25T05:54:57Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-4/ssm/pp-canary-al2023/b42b36c4-2b3e-4eec-8ce5-84a0700dc5a4/i-036af5f8fe8e6a8eb/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-4/ssm",
+   "size": 128,
+   "sha256": "479f0bf6e4a71ddf628966a182bc75ef5c43bca38ed5f1176f366ef0b8cc5906",
+   "written": "2026-12-25T05:54:14Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-4/ssm/pp-canary-al2023/c1098106-07e9-4d30-9c17-d73e36943b55/i-036af5f8fe8e6a8eb/awsdownloadContent/downloadContent/stdout",
+   "phase": "p3",
+   "step": "build-4/ssm",
+   "size": 132,
+   "sha256": "2bd524908b9cd80bc925de996d6f58a2b71aa6b73730ad135811c69cc2f6689b",
+   "written": "2026-12-25T05:55:13Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-4/ssm/pp-canary-al2023/c1098106-07e9-4d30-9c17-d73e36943b55/i-036af5f8fe8e6a8eb/awsrunShellScript/runShellScript/stderr",
+   "phase": "p3",
+   "step": "build-4/ssm",
+   "size": 37,
+   "sha256": "10e49f651951c6301a6bef739b6ad5a32d5c0e7798a1e1148a9eecb41507822f",
+   "written": "2026-12-25T05:55:49Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-4/ssm/pp-canary-al2023/c1098106-07e9-4d30-9c17-d73e36943b55/i-036af5f8fe8e6a8eb/awsrunShellScript/runShellScript/stdout",
+   "phase": "p3",
+   "step": "build-4/ssm",
+   "size": 29043,
+   "sha256": "7a67dbe4712dfb1b6286b28452ba9b23fc44d4daeca792fafe0d491c69abc17d",
+   "written": "2026-12-25T05:55:49Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-4/ssm/pp-canary-al2023/d5accf28-4d16-4019-8754-a0fcc6b0fe65/i-036af5f8fe8e6a8eb/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-4/ssm",
+   "size": 176,
+   "sha256": "9f4f34caf6d2f2cb4efdf32cff4d44c05554a2c247029a17b707f06a08c5d4a0",
+   "written": "2026-12-25T05:52:22Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-4/ssm/pp-canary-al2023/ed59d497-7e91-4bd5-961c-40eaabd634e7/i-036af5f8fe8e6a8eb/awsrunShellScript/PatchLinux/stderr",
+   "phase": "p3",
+   "step": "build-4/ssm",
+   "size": 50,
+   "sha256": "3999263ec53d43a4ecf6f4541e2b3ad688bab161910fae3682680b9782926752",
+   "written": "2026-12-25T05:52:20Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-4/ssm/pp-canary-al2023/ed59d497-7e91-4bd5-961c-40eaabd634e7/i-036af5f8fe8e6a8eb/awsrunShellScript/PatchLinux/stdout",
+   "phase": "p3",
+   "step": "build-4/ssm",
+   "size": 168485,
+   "sha256": "b7c6627162ff963a4171f55141c464af5b5c74ceb91a99d4c38a5330b6921a2c",
+   "written": "2026-12-25T05:52:20Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-4/ssm/pp-canary-ubuntu24/17581018-b7f3-402d-8ccf-22c82f972cfc/i-0eac836011af429bd/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-4/ssm",
+   "size": 137,
+   "sha256": "950a8d7f23c9e0a7b76732f7db7e86cc388f4cf21d92dbbe8cc0500a97415516",
+   "written": "2026-12-25T05:36:09Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-4/ssm/pp-canary-ubuntu24/5a2392db-b001-480f-bac5-1b07e30c941e/i-0eac836011af429bd/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-4/ssm",
+   "size": 137,
+   "sha256": "950a8d7f23c9e0a7b76732f7db7e86cc388f4cf21d92dbbe8cc0500a97415516",
+   "written": "2026-12-25T05:56:46Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-4/ssm/pp-prod-al2023/a839be2c-3a05-4644-89d5-f9d39019c002/i-0491d1f013bb492bb/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-4/ssm",
+   "size": 176,
+   "sha256": "a7397a35c8d336f6ec826d821f250fbe8239a2b3dcbef3d1814cb498b655dbd7",
+   "written": "2026-12-25T05:56:56Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-4/ssm/pp-prod-al2023/bd74c059-dc99-4429-b69c-348efd5ab58a/i-0491d1f013bb492bb/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-4/ssm",
+   "size": 176,
+   "sha256": "a7397a35c8d336f6ec826d821f250fbe8239a2b3dcbef3d1814cb498b655dbd7",
+   "written": "2026-12-25T05:36:19Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-4/ssm/pp-prod-rhel9/97c50ed3-9c91-4504-8124-7154c62b7449/i-0e9680f6d42723223/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-4/ssm",
+   "size": 198,
+   "sha256": "e02645d6975cb624116292433b2a156a06d5034a806f2fc61da3c59f6c3fabd9",
+   "written": "2026-12-25T05:36:30Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-4/ssm/pp-prod-rhel9/b104f90e-eaa4-45c8-9443-5b903aca4c78/i-0e9680f6d42723223/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-4/ssm",
+   "size": 198,
+   "sha256": "e02645d6975cb624116292433b2a156a06d5034a806f2fc61da3c59f6c3fabd9",
+   "written": "2026-12-25T05:57:06Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-4/ssm/pp-prod-ubuntu22/672b1f2e-7629-48ea-be96-c65ddabba4bb/i-038ebe028a5f436d7/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-4/ssm",
+   "size": 137,
+   "sha256": "899dc67ef751bf7c733a99139949db9185bd72c3e68ca0034c7fbd618f03c3d8",
+   "written": "2026-12-25T05:57:16Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-4/ssm/pp-prod-ubuntu22/fb8c4841-b768-46f3-a5aa-544608e1c6b0/i-038ebe028a5f436d7/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-4/ssm",
+   "size": 137,
+   "sha256": "899dc67ef751bf7c733a99139949db9185bd72c3e68ca0034c7fbd618f03c3d8",
+   "written": "2026-12-25T05:36:39Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-4/state.json",
+   "phase": "p3",
+   "step": "build-4/state.json",
+   "size": 1029823,
+   "sha256": "5a3ca708c3f2bda6000117de16ec73ed9c1ccfa8a51382d375e83b8448db63a4",
+   "written": "2026-12-25T05:57:26Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/approval.json",
+   "phase": "p3",
+   "step": "build-5/approval.json",
+   "size": 380,
+   "sha256": "e1f73fddc2f66b9e379f7f9e4f767bf4f3113acd81c36823f4305792c29b6242",
+   "written": "2026-12-25T06:10:34Z",
+   "masked_copy": "docs/evidence/p3-artifacts/runs/build-5/approval.json",
+   "masked_sha256": "e1f73fddc2f66b9e379f7f9e4f767bf4f3113acd81c36823f4305792c29b6242"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/before.json",
+   "phase": "p3",
+   "step": "build-5/before.json",
+   "size": 1890,
+   "sha256": "059d3c7d88bf88ccb876063f9b1dea9432b2a12816b5227cf3a48a660b1f2d4c",
+   "written": "2026-12-25T06:04:41Z",
+   "masked_copy": "docs/evidence/p3-artifacts/runs/build-5/before.json",
+   "masked_sha256": "059d3c7d88bf88ccb876063f9b1dea9432b2a12816b5227cf3a48a660b1f2d4c"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/canary/pp-canary-al2023.json",
+   "phase": "p3",
+   "step": "build-5/canary",
+   "size": 4920,
+   "sha256": "58c641be4e0c24fd3a3b77fc284468b50c158200b9b82ff7bd2822b8639ac10a",
+   "written": "2026-12-25T06:25:06Z",
+   "masked_copy": "docs/evidence/p3-artifacts/runs/build-5/canary/pp-canary-al2023.json",
+   "masked_sha256": "58c641be4e0c24fd3a3b77fc284468b50c158200b9b82ff7bd2822b8639ac10a"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/canary/pp-canary-ubuntu24.json",
+   "phase": "p3",
+   "step": "build-5/canary",
+   "size": 4503,
+   "sha256": "ed66aef152a623fb590905550ba522a3e8d1db0474b5af29827aea12c17317dc",
+   "written": "2026-12-25T06:54:53Z",
+   "masked_copy": "docs/evidence/p3-artifacts/runs/build-5/canary/pp-canary-ubuntu24.json",
+   "masked_sha256": "ed66aef152a623fb590905550ba522a3e8d1db0474b5af29827aea12c17317dc"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/plan.json",
+   "phase": "p3",
+   "step": "build-5/plan.json",
+   "size": 68937,
+   "sha256": "fca43c1d6718f4dad1417ea81cfeffe75ed7a74f06ed6a557da1ea48b70f0ec4",
+   "written": "2026-12-25T06:04:44Z",
+   "masked_copy": "docs/evidence/p3-artifacts/runs/build-5/plan.json",
+   "masked_sha256": "fca43c1d6718f4dad1417ea81cfeffe75ed7a74f06ed6a557da1ea48b70f0ec4"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/prod/pp-prod-al2023.json",
+   "phase": "p3",
+   "step": "build-5/prod",
+   "size": 4916,
+   "sha256": "596a8a520bb9c6e1fea65fe1d40cd613930da1126c4be5b18f16e578698ef5ea",
+   "written": "2026-12-25T07:17:56Z",
+   "masked_copy": "docs/evidence/p3-artifacts/runs/build-5/prod/pp-prod-al2023.json",
+   "masked_sha256": "596a8a520bb9c6e1fea65fe1d40cd613930da1126c4be5b18f16e578698ef5ea"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/prod/pp-prod-rhel9.json",
+   "phase": "p3",
+   "step": "build-5/prod",
+   "size": 4711,
+   "sha256": "a5634995693fbad21e92d730d3c9c8ea2eb5f80da3b9768a74787e3af9690c06",
+   "written": "2026-12-25T08:08:22Z",
+   "masked_copy": "docs/evidence/p3-artifacts/runs/build-5/prod/pp-prod-rhel9.json",
+   "masked_sha256": "a5634995693fbad21e92d730d3c9c8ea2eb5f80da3b9768a74787e3af9690c06"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/prod/pp-prod-ubuntu22.json",
+   "phase": "p3",
+   "step": "build-5/prod",
+   "size": 4499,
+   "sha256": "d492efdb62484550f33d783b4d3086750f8b3b83922053e13fd922c1d3f431ac",
+   "written": "2026-12-25T08:41:11Z",
+   "masked_copy": "docs/evidence/p3-artifacts/runs/build-5/prod/pp-prod-ubuntu22.json",
+   "masked_sha256": "d492efdb62484550f33d783b4d3086750f8b3b83922053e13fd922c1d3f431ac"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/rescan.json",
+   "phase": "p3",
+   "step": "build-5/rescan.json",
+   "size": 5294,
+   "sha256": "7dca107b5b149ae0cfa656abfea368ec62a758b6fa320bad3e81365281d84135",
+   "written": "2026-12-25T15:07:30Z",
+   "masked_copy": "docs/evidence/p3-artifacts/runs/build-5/rescan.json",
+   "masked_sha256": "7dca107b5b149ae0cfa656abfea368ec62a758b6fa320bad3e81365281d84135"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-canary-al2023/257157cf-b87b-4625-9bbb-69d6e8708624/i-036af5f8fe8e6a8eb/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 176,
+   "sha256": "06f836c5c476044ec07d052c430c5595d99942ea79fdc74b2d304c1f3c2e4fca",
+   "written": "2026-12-25T06:10:46Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-canary-al2023/349699a1-15a6-49d9-9c45-c81b7d98c510/i-036af5f8fe8e6a8eb/awsdownloadContent/downloadContent/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 132,
+   "sha256": "7834393a0c857c4990754513e5d73a1506fbcae68c106f6d960e8ad13bb1d46f",
+   "written": "2026-12-25T06:24:15Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-canary-al2023/349699a1-15a6-49d9-9c45-c81b7d98c510/i-036af5f8fe8e6a8eb/awsrunShellScript/runShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 76300,
+   "sha256": "77b9bd0be9ab99b954807a61ecfb573f171d13ab5bc3fc7e05f32ee69323d7db",
+   "written": "2026-12-25T06:24:28Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-canary-al2023/4ca5e6a0-22ac-40c0-b87d-d7f43d062c93/i-036af5f8fe8e6a8eb/awsdownloadContent/downloadContent/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 132,
+   "sha256": "855822a6cd8186ea40af70c2f17decae6fb8c6c1ed694479b50d427da8857655",
+   "written": "2026-12-25T06:24:46Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-canary-al2023/4ca5e6a0-22ac-40c0-b87d-d7f43d062c93/i-036af5f8fe8e6a8eb/awsrunShellScript/runShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 37281,
+   "sha256": "33c46e633ad29c81713ae6412f7c7f3187d11c8e9062d0546803263298b07fe0",
+   "written": "2026-12-25T06:24:50Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-canary-al2023/72ae153a-df07-49be-924a-4ec256237d71/i-036af5f8fe8e6a8eb/awsrunShellScript/PatchLinux/stderr",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 50,
+   "sha256": "3999263ec53d43a4ecf6f4541e2b3ad688bab161910fae3682680b9782926752",
+   "written": "2026-12-25T06:22:12Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-canary-al2023/72ae153a-df07-49be-924a-4ec256237d71/i-036af5f8fe8e6a8eb/awsrunShellScript/PatchLinux/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 168380,
+   "sha256": "94241b79103a413ad66acd51d242e7984dab0a90de4190288cc8a75899130222",
+   "written": "2026-12-25T06:22:12Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-canary-al2023/954d4eaa-3e70-478e-8c90-79394edbc0e3/i-036af5f8fe8e6a8eb/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 176,
+   "sha256": "edcbb322c0b7f50b0d064b7a3a270e20479900eaeff3ef39277e08b5c22a52e9",
+   "written": "2026-12-25T06:24:56Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-canary-al2023/994464b3-bd4b-4256-b6b8-bc950010f657/i-036af5f8fe8e6a8eb/awsdownloadContent/downloadContent/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 132,
+   "sha256": "f156203a33e03407ea6004acf88acbd310ac7ef0af0228628efdbbdb92e55f4b",
+   "written": "2026-12-25T06:22:25Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-canary-al2023/994464b3-bd4b-4256-b6b8-bc950010f657/i-036af5f8fe8e6a8eb/awsrunShellScript/runShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 77460,
+   "sha256": "207e85e341f2652352223f94f4995ad11cb2f65b98345cb4a142f6e3ee5dea58",
+   "written": "2026-12-25T06:22:41Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-canary-al2023/b5bc2c3e-f68c-439d-a824-6d2ee269122e/i-036af5f8fe8e6a8eb/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 128,
+   "sha256": "479f0bf6e4a71ddf628966a182bc75ef5c43bca38ed5f1176f366ef0b8cc5906",
+   "written": "2026-12-25T06:24:05Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-canary-al2023/ce291b5e-0d7d-4284-ab52-3ed92b9845b0/i-036af5f8fe8e6a8eb/awsrunShellScript/PatchLinux/stderr",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 641,
+   "sha256": "eb3a1c7b1e91944fdd66d0bde94a50517a0005f1717d01dafc22bad3054dd37c",
+   "written": "2026-12-25T06:14:40Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-canary-al2023/ce291b5e-0d7d-4284-ab52-3ed92b9845b0/i-036af5f8fe8e6a8eb/awsrunShellScript/PatchLinux/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 63569,
+   "sha256": "9fe4d38b3beed1f3c81b7b0be72d6b87c1a1fd611ed82ebf8a3f1a0e3e32d468",
+   "written": "2026-12-25T06:14:40Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-canary-al2023/dd7a1845-7755-491b-a85c-410a7b585b4c/i-036af5f8fe8e6a8eb/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 176,
+   "sha256": "9f4f34caf6d2f2cb4efdf32cff4d44c05554a2c247029a17b707f06a08c5d4a0",
+   "written": "2026-12-25T06:22:14Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-canary-al2023/e2940302-bc99-43d1-9cfb-4e4ea62ee347/i-036af5f8fe8e6a8eb/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 69,
+   "sha256": "939d94295b382b24d1db7c2514533c372a7a777326851d639783b9efa80356ee",
+   "written": "2026-12-25T06:24:36Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-canary-al2023/e36f3a53-19d9-44be-9387-3b64f6769b92/i-036af5f8fe8e6a8eb/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 51,
+   "sha256": "0d0a4394e73a4181a9466f23e2406c4e3442de8ed336b63d706e122f6e9016d5",
+   "written": "2026-12-25T06:10:36Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-canary-al2023/e942434a-5484-4e99-9e6e-4c774e8bd59b/i-036af5f8fe8e6a8eb/awsdownloadContent/downloadContent/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 132,
+   "sha256": "9b1e52bbf537083bd8a2e555c3fef0b22bf582ce5c991c8a43e62e039f79a7c9",
+   "written": "2026-12-25T06:59:53Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-canary-al2023/e942434a-5484-4e99-9e6e-4c774e8bd59b/i-036af5f8fe8e6a8eb/awsrunShellScript/runShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 28931,
+   "sha256": "7c4c95afac68a01bd7d8c3518ed4d3560c6176599330a2fe18f643c58f507dd0",
+   "written": "2026-12-25T06:59:57Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-canary-al2023/f3d08019-0981-43cc-a984-9223b3c65b33/i-036af5f8fe8e6a8eb/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 176,
+   "sha256": "06f836c5c476044ec07d052c430c5595d99942ea79fdc74b2d304c1f3c2e4fca",
+   "written": "2026-12-25T06:03:49Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-canary-ubuntu24/00a084ef-70c1-4355-9934-79d1cbe6c282/i-0eac836011af429bd/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 137,
+   "sha256": "25b1094c401e9198c61323f80291639c084a89868e0539de4771191b90b97fc0",
+   "written": "2026-12-25T06:54:43Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-canary-ubuntu24/05e0d052-0c79-4f32-8e49-b67fda59bb7f/i-0eac836011af429bd/awsrunShellScript/PatchLinux/stderr",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 3993,
+   "sha256": "dd9759384bb2e0da5602cbbf71324d8923d7fd9c8cc500fe1af708831a55d6c7",
+   "written": "2026-12-25T06:50:20Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-canary-ubuntu24/05e0d052-0c79-4f32-8e49-b67fda59bb7f/i-0eac836011af429bd/awsrunShellScript/PatchLinux/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 1205470,
+   "sha256": "76adf1d3bde879628e00995f6805833421c2aec4c0bcdb191a9f9ec20b1c4acc",
+   "written": "2026-12-25T06:50:20Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-canary-ubuntu24/0d3c9dbe-bd35-486f-930a-d87ae4ebf1bd/i-0eac836011af429bd/awsdownloadContent/downloadContent/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 132,
+   "sha256": "8b32dc674d8bf72d97c7206ef53f0c682a165d71d9488b00276b1ce3af7ebc2f",
+   "written": "2026-12-25T07:00:04Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-canary-ubuntu24/0d3c9dbe-bd35-486f-930a-d87ae4ebf1bd/i-0eac836011af429bd/awsrunShellScript/runShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 39335,
+   "sha256": "2260f165e30261bdb0fbf4fa684f409424421f865192ba7b6abe020854c9b462",
+   "written": "2026-12-25T07:00:09Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-canary-ubuntu24/2450aa32-12a4-4402-83ce-7c7a0171a690/i-0eac836011af429bd/awsrunShellScript/PatchLinux/stderr",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 3161,
+   "sha256": "ce4266bc7727540efc2248d22237ebbe3dc783e12090bdab071d2e4cdf52bbc8",
+   "written": "2026-12-25T06:37:56Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-canary-ubuntu24/2450aa32-12a4-4402-83ce-7c7a0171a690/i-0eac836011af429bd/awsrunShellScript/PatchLinux/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 80054,
+   "sha256": "9050ab901480b9fe84e8d29b8db1838635617934ac654b99cdf862ecacd949f7",
+   "written": "2026-12-25T06:37:56Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-canary-ubuntu24/2f5ed219-47bc-4cdf-a7b2-0c1c42789d27/i-0eac836011af429bd/awsdownloadContent/downloadContent/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 132,
+   "sha256": "36a43140943863308ebf3f6750fb168a8cef21323e50e0117bcdeeca8ee7d96d",
+   "written": "2026-12-25T06:54:32Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-canary-ubuntu24/2f5ed219-47bc-4cdf-a7b2-0c1c42789d27/i-0eac836011af429bd/awsrunShellScript/runShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 49010,
+   "sha256": "cac2cbfeef50471f24c13b5bee48bb604c49e81c8b973a11773729f3c52cf41a",
+   "written": "2026-12-25T06:54:38Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-canary-ubuntu24/440c5615-31f6-4bda-9c9d-464dcdf91d19/i-0eac836011af429bd/awsrunShellScript/0.awsrunShellScript/stderr",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 237,
+   "sha256": "3b419c69ff321ee6851fa5489a2bb0c9a2ef093815a709dbd05391f89767267f",
+   "written": "2026-12-25T06:26:10Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-canary-ubuntu24/440c5615-31f6-4bda-9c9d-464dcdf91d19/i-0eac836011af429bd/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 13077,
+   "sha256": "f43332c250b432e81258f0b2d941cd178d3a32c4e57ca6a08db4276d6b1e9fed",
+   "written": "2026-12-25T06:26:09Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-canary-ubuntu24/44eb4b49-47f9-4d8c-90e4-4f28f85eedcc/i-0eac836011af429bd/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 137,
+   "sha256": "950a8d7f23c9e0a7b76732f7db7e86cc388f4cf21d92dbbe8cc0500a97415516",
+   "written": "2026-12-25T06:03:59Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-canary-ubuntu24/5219048b-4c0e-44bb-bbfe-38166342f5be/i-0eac836011af429bd/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 52,
+   "sha256": "2c297d68bdb3eb4f327b5a074d0e8e4e81a4cdea315dc9cb2c4cfa49fdc26d3b",
+   "written": "2026-12-25T06:54:22Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-canary-ubuntu24/6f05073f-4d29-43c9-ac66-acc0cedc3830/i-0eac836011af429bd/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 137,
+   "sha256": "f896f0bdab8495968e1d2254c86b363b3eec7ea8a812b0a877bd581f83549049",
+   "written": "2026-12-25T06:26:16Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-canary-ubuntu24/7e18b7ad-e02a-49a9-b8f4-13bc384cafa2/i-0eac836011af429bd/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 94,
+   "sha256": "89a3541aaddefbbb3f5179cc9a29c96523bff59a92969e0775682442bfc09e98",
+   "written": "2026-12-25T06:53:17Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-canary-ubuntu24/88f18e25-4dde-4cc7-952a-3b80067d06db/i-0eac836011af429bd/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 137,
+   "sha256": "14c111eeb88af488ebdddffbed5570241a0aeeec216254a331301a8c52c8afea",
+   "written": "2026-12-25T06:50:31Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-canary-ubuntu24/940cd4dc-4151-4351-80f2-12569c395101/i-0eac836011af429bd/awsdownloadContent/downloadContent/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 132,
+   "sha256": "c126605fd6293a6660792c4cc62e4ae79b091023976d7aff711d0f9127a020af",
+   "written": "2026-12-25T06:53:22Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-canary-ubuntu24/940cd4dc-4151-4351-80f2-12569c395101/i-0eac836011af429bd/awsrunShellScript/runShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 118648,
+   "sha256": "82902221706d0f9cda44da770e5c2412b6325b5e426ee5d6b5eb08a5ee5bdfa9",
+   "written": "2026-12-25T06:54:20Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-canary-ubuntu24/d693bd78-03d7-4fd3-a33d-4f25387b369f/i-0eac836011af429bd/awsdownloadContent/downloadContent/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 132,
+   "sha256": "e279be55e4da3aa746c4b141a2ae1993452de2b65a826d6d45d62b9acbf7860d",
+   "written": "2026-12-25T06:50:41Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-canary-ubuntu24/d693bd78-03d7-4fd3-a33d-4f25387b369f/i-0eac836011af429bd/awsrunShellScript/runShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 133576,
+   "sha256": "e5d77996b51f7f8ef4e3b513d9c7d8a2eb80f08974baf9257af7f18dbfa12dc7",
+   "written": "2026-12-25T06:51:47Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-prod-al2023/0827206d-951c-4dc2-86a7-f1d1c849153c/i-0491d1f013bb492bb/awsdownloadContent/downloadContent/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 132,
+   "sha256": "d90089c583474ac7b40fd84d2505ec52a94845e9e2a41c7ba67eeabfe35c32a3",
+   "written": "2026-12-25T07:12:55Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-prod-al2023/0827206d-951c-4dc2-86a7-f1d1c849153c/i-0491d1f013bb492bb/awsrunShellScript/runShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 90376,
+   "sha256": "f4ed278d1f97a30f3cec707eeb0025b54532026e2abb539bc82b5b4ea0bc774a",
+   "written": "2026-12-25T07:14:26Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-prod-al2023/0d470baa-af33-431e-b615-e61ed320f3cb/i-0491d1f013bb492bb/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 176,
+   "sha256": "4118d2512b7653812c658b2194608a5e2145abbaaea3f075bb4bfd8057e38e01",
+   "written": "2026-12-25T07:17:47Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-prod-al2023/15ec85e8-ba4e-47ef-af26-e2d4c98f39ee/i-0491d1f013bb492bb/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 176,
+   "sha256": "9f4f34caf6d2f2cb4efdf32cff4d44c05554a2c247029a17b707f06a08c5d4a0",
+   "written": "2026-12-25T07:12:45Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-prod-al2023/2450c13e-b41a-4bc5-bdd6-426618cf9d04/i-0491d1f013bb492bb/awsrunShellScript/PatchLinux/stderr",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 547,
+   "sha256": "71d50f3f6f4eb56de0d93504bce7fd714aff24c1e92233e70c11cee31ec049e6",
+   "written": "2026-12-25T07:05:07Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-prod-al2023/2450c13e-b41a-4bc5-bdd6-426618cf9d04/i-0491d1f013bb492bb/awsrunShellScript/PatchLinux/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 62197,
+   "sha256": "757db6710a6aa25796084af90b42fe898baa8c04d192cf6a1c865ca8357b8d7f",
+   "written": "2026-12-25T07:05:07Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-prod-al2023/76ef9bdf-30c3-40aa-a4cf-94b7e9d14b77/i-0491d1f013bb492bb/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 176,
+   "sha256": "a7397a35c8d336f6ec826d821f250fbe8239a2b3dcbef3d1814cb498b655dbd7",
+   "written": "2026-12-25T06:04:09Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-prod-al2023/8d4a90af-2b64-4556-91f9-251e7fdc2d3d/i-0491d1f013bb492bb/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 307,
+   "sha256": "685f27c6a282095a51a2df5e67e3415bb9f0a32fdbc7d9e86288fa52ea9be552",
+   "written": "2026-12-25T07:00:21Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-prod-al2023/99363778-64eb-4dae-a472-5b3edb7dca5d/i-0491d1f013bb492bb/awsdownloadContent/downloadContent/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 132,
+   "sha256": "d7c310352b26c946941242d9598d1cd6d12d257a7f59b5b9830b612da98d7de1",
+   "written": "2026-12-25T07:16:06Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-prod-al2023/99363778-64eb-4dae-a472-5b3edb7dca5d/i-0491d1f013bb492bb/awsrunShellScript/runShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 88418,
+   "sha256": "f6a22e55b3800044c7d3a84954a6a4ec0dbd087c31249f38c60204bc7de6a6ea",
+   "written": "2026-12-25T07:17:24Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-prod-al2023/b60e4102-0381-431e-8fed-9b035f7c257b/i-0491d1f013bb492bb/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 176,
+   "sha256": "06f836c5c476044ec07d052c430c5595d99942ea79fdc74b2d304c1f3c2e4fca",
+   "written": "2026-12-25T07:00:27Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-prod-al2023/dd8c93d2-9ef6-4b25-93a6-15dd1e738e2c/i-0491d1f013bb492bb/awsrunShellScript/PatchLinux/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 166956,
+   "sha256": "1393c5ace987e3962b0d4865da0be82db0d795b4e62b8000f4c805c670bef6e9",
+   "written": "2026-12-25T07:12:37Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-prod-al2023/df25f7cf-3944-4532-84f9-880542641662/i-0491d1f013bb492bb/awsdownloadContent/downloadContent/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 132,
+   "sha256": "8ac74adacdcaaeef61af3c65883eef72bc207dff3597b303047074748ade3cda",
+   "written": "2026-12-25T07:17:36Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-prod-al2023/df25f7cf-3944-4532-84f9-880542641662/i-0491d1f013bb492bb/awsrunShellScript/runShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 37275,
+   "sha256": "f921e95bb5a9a1ac7c6c8435b723c776fb95bd0896631f4726c16c076b1fe3fc",
+   "written": "2026-12-25T07:17:41Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-prod-al2023/e35a745a-1c26-4834-a7e0-91c16d30ba4e/i-0491d1f013bb492bb/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 128,
+   "sha256": "479f0bf6e4a71ddf628966a182bc75ef5c43bca38ed5f1176f366ef0b8cc5906",
+   "written": "2026-12-25T07:15:58Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-prod-al2023/fef5fee0-20e0-4f70-8541-2e0aa79eb5f9/i-0491d1f013bb492bb/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 69,
+   "sha256": "939d94295b382b24d1db7c2514533c372a7a777326851d639783b9efa80356ee",
+   "written": "2026-12-25T07:17:27Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-prod-rhel9/60cb3f69-1135-410c-8698-af484be9282e/i-0e9680f6d42723223/awsrunShellScript/PatchLinux/stderr",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 760,
+   "sha256": "de0face7e0abac5c1fc59e0a6d6a98d50eeb3ee9f124ca368f454e176c7ae526",
+   "written": "2026-12-25T07:56:51Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-prod-rhel9/60cb3f69-1135-410c-8698-af484be9282e/i-0e9680f6d42723223/awsrunShellScript/PatchLinux/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 171912,
+   "sha256": "e7722d87abb342adc072f994ea61f48990500565590aa8c152509509889bba51",
+   "written": "2026-12-25T07:56:51Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-prod-rhel9/7977a1f9-cb70-406e-a2e3-a31e3821703e/i-0e9680f6d42723223/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 197,
+   "sha256": "a4a1ffd5464d78d3c6be1d5515d1fbfce4049d354371cd3fd13beeeadfb87a82",
+   "written": "2026-12-25T07:57:00Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-prod-rhel9/7d89ed10-edf9-47d4-9522-b1705567869a/i-0e9680f6d42723223/awsdownloadContent/downloadContent/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 132,
+   "sha256": "9e2e5f042bcdd8a6887e99b1a04e026dd3fafe31375d219658965f96ee2b45b5",
+   "written": "2026-12-25T08:04:11Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-prod-rhel9/7d89ed10-edf9-47d4-9522-b1705567869a/i-0e9680f6d42723223/awsrunShellScript/runShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 88101,
+   "sha256": "caea474c7f0b1d49e705edb4d9814f02fdaa5610f739b20373be9f91e4eb6a07",
+   "written": "2026-12-25T08:07:43Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-prod-rhel9/7e4571e5-996f-4ad4-ba30-1fc8e2c81b22/i-0e9680f6d42723223/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 122,
+   "sha256": "30095f2833ef89fc05ebec7875f60f7c4a0623fcfb9ac63cdbcfed9f115fb5bf",
+   "written": "2026-12-25T08:04:09Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-prod-rhel9/7e7ba0db-cff0-44ae-ad10-638855755593/i-0e9680f6d42723223/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 198,
+   "sha256": "e02645d6975cb624116292433b2a156a06d5034a806f2fc61da3c59f6c3fabd9",
+   "written": "2026-12-25T06:04:19Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-prod-rhel9/84763038-c7b9-46c5-ad03-e2e7c006e7c4/i-0e9680f6d42723223/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 956,
+   "sha256": "7bce3d75efa4bf23284da3dd3e0cab966998b46ea5d4182f8ee79363c150b7f4",
+   "written": "2026-12-25T07:18:06Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-prod-rhel9/cfa3aced-6333-48f1-90f4-0a30c293e20d/i-0e9680f6d42723223/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 197,
+   "sha256": "0d576f7b3bbb02d4159c35ab1fa50424d373e05e65eb2581f90cc63d707ef138",
+   "written": "2026-12-25T08:08:12Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-prod-rhel9/d98cc1ae-2638-4503-855c-8f45a5ac355f/i-0e9680f6d42723223/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 66,
+   "sha256": "573f2c03f0d824feeb6bd488217a98db3bacda3c8f5cacef61a75fac4d58bacf",
+   "written": "2026-12-25T08:07:52Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-prod-rhel9/de50c88a-1327-4316-a29e-8be384948dc7/i-0e9680f6d42723223/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 198,
+   "sha256": "20543af67352d9df91000c6af9446365dbe55452b6f52de1b1ecd45922cdb1b5",
+   "written": "2026-12-25T07:18:17Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-prod-rhel9/e4a5d65b-8423-4e53-a05d-7a5164c6ccce/i-0e9680f6d42723223/awsdownloadContent/downloadContent/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 132,
+   "sha256": "e385d1b489a2e6f5ee16a3dc5d61aebc49cd0b8efed3eaf112e05726648c732c",
+   "written": "2026-12-25T08:08:02Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-prod-rhel9/e4a5d65b-8423-4e53-a05d-7a5164c6ccce/i-0e9680f6d42723223/awsrunShellScript/runShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 38789,
+   "sha256": "09c7deca316ac217ebd2459a156950f88079c4cbef2681d73603b15bf0b54db6",
+   "written": "2026-12-25T08:08:07Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-prod-rhel9/ef5586c8-21a6-4395-9583-b2889dd27e15/i-0e9680f6d42723223/awsrunShellScript/PatchLinux/stderr",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 975,
+   "sha256": "d7ff72b7193118dd4abc96491e806d41ea2803b5d19536d6d20f4d219ebc0d1c",
+   "written": "2026-12-25T07:34:20Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-prod-rhel9/ef5586c8-21a6-4395-9583-b2889dd27e15/i-0e9680f6d42723223/awsrunShellScript/PatchLinux/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 55129,
+   "sha256": "f7778cffa93b08115555976c3c26452767c7a1e423cb583cdac7734e7ab33987",
+   "written": "2026-12-25T07:34:20Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-prod-rhel9/f69584f3-3ea2-4725-bd71-55b3d995a38d/i-0e9680f6d42723223/awsdownloadContent/downloadContent/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 132,
+   "sha256": "6404a953549782435b8485e9f8bfed481b348af41c945b27d4acebd66ea7d7f4",
+   "written": "2026-12-25T07:57:10Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-prod-rhel9/f69584f3-3ea2-4725-bd71-55b3d995a38d/i-0e9680f6d42723223/awsrunShellScript/runShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 90988,
+   "sha256": "85d326c601afdb03a1cfdbc87c27784feca34a098fa3b9e664ce2840e5496697",
+   "written": "2026-12-25T08:02:39Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-prod-ubuntu22/27024c05-146e-4b33-9f6d-62bd9e5ffa2f/i-038ebe028a5f436d7/awsrunShellScript/PatchLinux/stderr",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 164,
+   "sha256": "3f2123950447c50997475dfa238d3cfce1d71b5d1ec904995f40900526d29c12",
+   "written": "2026-12-25T08:36:50Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-prod-ubuntu22/27024c05-146e-4b33-9f6d-62bd9e5ffa2f/i-038ebe028a5f436d7/awsrunShellScript/PatchLinux/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 954359,
+   "sha256": "767a547e39a0b87b6b85ac964480e8fada9b47256b44a11db5f3f27e56f425ba",
+   "written": "2026-12-25T08:36:50Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-prod-ubuntu22/2b219b36-f333-4de1-bf9b-a6bb1a2f270b/i-038ebe028a5f436d7/awsdownloadContent/downloadContent/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 132,
+   "sha256": "5675cc040376caef326f865090bf6d3f1f23595e78516c0e19d8fbaa15c69689",
+   "written": "2026-12-25T08:37:09Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-prod-ubuntu22/2b219b36-f333-4de1-bf9b-a6bb1a2f270b/i-038ebe028a5f436d7/awsrunShellScript/runShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 118479,
+   "sha256": "887cc7e48695e5193aae02483eaca32c5665bb64abd2943953cba1df13600bba",
+   "written": "2026-12-25T08:38:09Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-prod-ubuntu22/2b7b8399-c0a9-4190-bcc3-344cb2f318cf/i-038ebe028a5f436d7/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 137,
+   "sha256": "28a4aad64507d41ed3f0a1c103a870b89b88670da2f38dec200398d590fe2636",
+   "written": "2026-12-25T08:36:59Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-prod-ubuntu22/3df41194-c815-4213-b8e8-0286d50f04c9/i-038ebe028a5f436d7/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 12844,
+   "sha256": "46ba14ecdb5fccdf9421c27b2913007f23d1966c1d2e591335856af1aa6e1d7c",
+   "written": "2026-12-25T08:08:55Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-prod-ubuntu22/45c29b6d-5b83-4018-b0c5-3ce0a81d61ad/i-038ebe028a5f436d7/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 94,
+   "sha256": "e46b967fc10b7a19476d97939966053f9314132f28153826bd0bff7d77becc43",
+   "written": "2026-12-25T08:39:43Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-prod-ubuntu22/6b171abb-5686-434f-b189-4b80d2d75c1e/i-038ebe028a5f436d7/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 137,
+   "sha256": "899dc67ef751bf7c733a99139949db9185bd72c3e68ca0034c7fbd618f03c3d8",
+   "written": "2026-12-25T06:04:29Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-prod-ubuntu22/ab5c8ae5-aac9-4b20-8b36-9959572bfc2a/i-038ebe028a5f436d7/awsdownloadContent/downloadContent/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 132,
+   "sha256": "a3f082422eef541d36beec1dd94d02f268d0742f8e62cf0b2de2ffd03a881795",
+   "written": "2026-12-25T08:39:50Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-prod-ubuntu22/ab5c8ae5-aac9-4b20-8b36-9959572bfc2a/i-038ebe028a5f436d7/awsrunShellScript/runShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 105098,
+   "sha256": "1069370a94c2f75d93de93715e06d35fb5ffde3e1a161b3827cf34259d9d14eb",
+   "written": "2026-12-25T08:40:37Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-prod-ubuntu22/d51a9f35-5599-44e7-a8be-e7cb6cfff922/i-038ebe028a5f436d7/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 137,
+   "sha256": "37ee11cea6570dbd3ac608208cc6ad2eb431c744320ffc8c40253ee6c5560aa0",
+   "written": "2026-12-25T08:09:02Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-prod-ubuntu22/dd5c0a36-35f1-4a85-af15-46e06f6635bf/i-038ebe028a5f436d7/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 137,
+   "sha256": "0d631a79620abf7fd9047c9015fcffda53974cb29e684042842bda6c8fbc6f34",
+   "written": "2026-12-25T08:41:01Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-prod-ubuntu22/e61904a1-f7c2-4126-b4b9-02630dac9db8/i-038ebe028a5f436d7/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 52,
+   "sha256": "27754b54821726d98b2b49e005788b66d3aa035c817cff8ec95e8d29171a8213",
+   "written": "2026-12-25T08:40:40Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-prod-ubuntu22/f08d09aa-2a96-45a7-97c7-fdd40e30dd78/i-038ebe028a5f436d7/awsdownloadContent/downloadContent/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 132,
+   "sha256": "31751ee83ec7fea29d7da63dd32d09c0284d7bd44351d0837cf91c778fb0b108",
+   "written": "2026-12-25T08:40:51Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-prod-ubuntu22/f08d09aa-2a96-45a7-97c7-fdd40e30dd78/i-038ebe028a5f436d7/awsrunShellScript/runShellScript/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 42746,
+   "sha256": "b7847c338f3d3cf01306aa0b20183423b24b641cbe6c5a18ca301f1c0ed73c4f",
+   "written": "2026-12-25T08:40:56Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-prod-ubuntu22/f29ef5b2-2b60-4eb3-bf6a-f63d6a4b8587/i-038ebe028a5f436d7/awsrunShellScript/PatchLinux/stderr",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 629,
+   "sha256": "6170fbf5905972ac721aff71f1f82bbb9ce1cc3d3abb8f757a4eb447dffe31e0",
+   "written": "2026-12-25T08:21:32Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/ssm/pp-prod-ubuntu22/f29ef5b2-2b60-4eb3-bf6a-f63d6a4b8587/i-038ebe028a5f436d7/awsrunShellScript/PatchLinux/stdout",
+   "phase": "p3",
+   "step": "build-5/ssm",
+   "size": 76072,
+   "sha256": "a29a770cdd22ac9640e404f8a96df0bcb2577d14309f2c3f0a6c56fdb3284e28",
+   "written": "2026-12-25T08:21:32Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-5/state.json",
+   "phase": "p3",
+   "step": "build-5/state.json",
+   "size": 1056496,
+   "sha256": "7aee7fc8c48d9b32ea8630df3107e76185b00164a70068efddef85bd32c18cb2",
+   "written": "2026-12-25T15:07:30Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-6/approval.json",
+   "phase": "p3",
+   "step": "build-6/approval.json",
+   "size": 380,
+   "sha256": "550d25181658dbe0f4f986bfc01a66cc40f0d822f36f7e90a448b1f3b37bc7b9",
+   "written": "2026-12-25T15:47:26Z",
+   "masked_copy": "docs/evidence/p3-artifacts/runs/build-6/approval.json",
+   "masked_sha256": "550d25181658dbe0f4f986bfc01a66cc40f0d822f36f7e90a448b1f3b37bc7b9"
+  },
+  {
+   "path": "p3-artifacts/runs/build-6/before.json",
+   "phase": "p3",
+   "step": "build-6/before.json",
+   "size": 799,
+   "sha256": "6029b055df0708b6e8d7593407e9d4a756f1c87de3f9401f300647762ceaeb02",
+   "written": "2026-12-25T15:34:05Z",
+   "masked_copy": "docs/evidence/p3-artifacts/runs/build-6/before.json",
+   "masked_sha256": "6029b055df0708b6e8d7593407e9d4a756f1c87de3f9401f300647762ceaeb02"
+  },
+  {
+   "path": "p3-artifacts/runs/build-6/plan.json",
+   "phase": "p3",
+   "step": "build-6/plan.json",
+   "size": 2326,
+   "sha256": "484c98db221d95d40ce54921c7025274283e25cca3876d868316c4a04947c468",
+   "written": "2026-12-25T15:34:06Z",
+   "masked_copy": "docs/evidence/p3-artifacts/runs/build-6/plan.json",
+   "masked_sha256": "484c98db221d95d40ce54921c7025274283e25cca3876d868316c4a04947c468"
+  },
+  {
+   "path": "p3-artifacts/runs/build-6/prod/pp-prod-ubuntu22.json",
+   "phase": "p3",
+   "step": "build-6/prod",
+   "size": 4505,
+   "sha256": "1cac9dbddb86f376a7c9eb01c5995992b8a16ea11e507a7d43ca0aa8ed1b6108",
+   "written": "2026-12-25T16:07:50Z",
+   "masked_copy": "docs/evidence/p3-artifacts/runs/build-6/prod/pp-prod-ubuntu22.json",
+   "masked_sha256": "1cac9dbddb86f376a7c9eb01c5995992b8a16ea11e507a7d43ca0aa8ed1b6108"
+  },
+  {
+   "path": "p3-artifacts/runs/build-6/rescan.json",
+   "phase": "p3",
+   "step": "build-6/rescan.json",
+   "size": 1441,
+   "sha256": "0e6be5c02833724543e3b49cfb2cec67c56cc36da3e937f675a9fb2ed791ab3d",
+   "written": "2026-12-25T19:13:25Z",
+   "masked_copy": "docs/evidence/p3-artifacts/runs/build-6/rescan.json",
+   "masked_sha256": "0e6be5c02833724543e3b49cfb2cec67c56cc36da3e937f675a9fb2ed791ab3d"
+  },
+  {
+   "path": "p3-artifacts/runs/build-6/ssm/pp-prod-al2023/b9fabd6c-fa41-4c7a-a6e2-789a2b3dbbb9/i-0491d1f013bb492bb/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-6/ssm",
+   "size": 176,
+   "sha256": "4118d2512b7653812c658b2194608a5e2145abbaaea3f075bb4bfd8057e38e01",
+   "written": "2026-12-25T15:33:31Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-6/ssm/pp-prod-rhel9/27fa8884-9d1e-4908-a662-01aa74418b53/i-0e9680f6d42723223/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-6/ssm",
+   "size": 197,
+   "sha256": "0d576f7b3bbb02d4159c35ab1fa50424d373e05e65eb2581f90cc63d707ef138",
+   "written": "2026-12-25T15:33:42Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-6/ssm/pp-prod-ubuntu22/1a489111-affe-4f57-bd6f-d3825617005b/i-038ebe028a5f436d7/awsdownloadContent/downloadContent/stdout",
+   "phase": "p3",
+   "step": "build-6/ssm",
+   "size": 132,
+   "sha256": "75d96d6afe4ff39ffde195e40f7b7eb0fbedfa0fd3d40604f209d64c9f2b539e",
+   "written": "2026-12-25T16:07:10Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-6/ssm/pp-prod-ubuntu22/1a489111-affe-4f57-bd6f-d3825617005b/i-038ebe028a5f436d7/awsrunShellScript/runShellScript/stdout",
+   "phase": "p3",
+   "step": "build-6/ssm",
+   "size": 97899,
+   "sha256": "9c40e1dad87f3823fa2014a87fa866d77b9213f8aa10ffdb48442fb7842b9014",
+   "written": "2026-12-25T16:07:17Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-6/ssm/pp-prod-ubuntu22/2ee1c639-5e37-4512-94ee-f8f53c86800f/i-038ebe028a5f436d7/awsrunShellScript/PatchLinux/stderr",
+   "phase": "p3",
+   "step": "build-6/ssm",
+   "size": 164,
+   "sha256": "3f2123950447c50997475dfa238d3cfce1d71b5d1ec904995f40900526d29c12",
+   "written": "2026-12-25T16:06:19Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-6/ssm/pp-prod-ubuntu22/2ee1c639-5e37-4512-94ee-f8f53c86800f/i-038ebe028a5f436d7/awsrunShellScript/PatchLinux/stdout",
+   "phase": "p3",
+   "step": "build-6/ssm",
+   "size": 191285,
+   "sha256": "7b6c1f5b688a235c83a4ee8037fb608aa570589667a1734912a1c8e157e90125",
+   "written": "2026-12-25T16:06:19Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-6/ssm/pp-prod-ubuntu22/374a6580-fae4-41a8-bd3a-3180fa390fb6/i-038ebe028a5f436d7/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-6/ssm",
+   "size": 137,
+   "sha256": "0d631a79620abf7fd9047c9015fcffda53974cb29e684042842bda6c8fbc6f34",
+   "written": "2026-12-25T15:47:39Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-6/ssm/pp-prod-ubuntu22/4126105a-7e1b-40a3-b40c-c5720ca9cfab/i-038ebe028a5f436d7/awsdownloadContent/downloadContent/stdout",
+   "phase": "p3",
+   "step": "build-6/ssm",
+   "size": 132,
+   "sha256": "de9a5f6590e0e068d216bfb8ed2cc099be79df63ac0a23768369dbbcc5a6ff45",
+   "written": "2026-12-25T16:07:30Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-6/ssm/pp-prod-ubuntu22/4126105a-7e1b-40a3-b40c-c5720ca9cfab/i-038ebe028a5f436d7/awsrunShellScript/runShellScript/stdout",
+   "phase": "p3",
+   "step": "build-6/ssm",
+   "size": 42745,
+   "sha256": "eb49189f94f41593e35ad456e7788d5e204d92e15b778393abdac2f0f0b7933e",
+   "written": "2026-12-25T16:07:36Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-6/ssm/pp-prod-ubuntu22/6b88e08f-d06f-4222-b982-2695febbcddc/i-038ebe028a5f436d7/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-6/ssm",
+   "size": 51,
+   "sha256": "0a9531b7276dca54ddde4f50584d7f78fc8acf4947108cb54c8d44474a969952",
+   "written": "2026-12-25T15:47:29Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-6/ssm/pp-prod-ubuntu22/7132bce9-8e76-407b-aa4b-39c85bdf21f3/i-038ebe028a5f436d7/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-6/ssm",
+   "size": 137,
+   "sha256": "0d631a79620abf7fd9047c9015fcffda53974cb29e684042842bda6c8fbc6f34",
+   "written": "2026-12-25T15:33:51Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-6/ssm/pp-prod-ubuntu22/b3dd0707-f0cb-4ea6-b6b4-1dcdb88bc8b7/i-038ebe028a5f436d7/awsdownloadContent/downloadContent/stdout",
+   "phase": "p3",
+   "step": "build-6/ssm",
+   "size": 132,
+   "sha256": "e303c97be9dbfcae865bf42dc9e888489f8c03c1d8a65f88e061aeb8a61648e8",
+   "written": "2026-12-25T16:06:39Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-6/ssm/pp-prod-ubuntu22/b3dd0707-f0cb-4ea6-b6b4-1dcdb88bc8b7/i-038ebe028a5f436d7/awsrunShellScript/runShellScript/stdout",
+   "phase": "p3",
+   "step": "build-6/ssm",
+   "size": 106044,
+   "sha256": "c0efd89a438e9cda4a6079dd4f57afe56d8c534f1985bc2b40b8b2330fa30bd5",
+   "written": "2026-12-25T16:06:54Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-6/ssm/pp-prod-ubuntu22/bc2a06cb-9d5b-4ca0-87ad-586b0e4b3bb4/i-038ebe028a5f436d7/awsrunShellScript/PatchLinux/stderr",
+   "phase": "p3",
+   "step": "build-6/ssm",
+   "size": 82,
+   "sha256": "edda30e643eece0bdc48cca82d34b5b19ea9ae4f7bd97a7c76626ba7ba4b9045",
+   "written": "2026-12-25T15:56:31Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-6/ssm/pp-prod-ubuntu22/bc2a06cb-9d5b-4ca0-87ad-586b0e4b3bb4/i-038ebe028a5f436d7/awsrunShellScript/PatchLinux/stdout",
+   "phase": "p3",
+   "step": "build-6/ssm",
+   "size": 176225,
+   "sha256": "20258f03d16075f5b137bbb93140d37780347b97ce43cc3ac3324b7262f84f88",
+   "written": "2026-12-25T15:56:31Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-6/ssm/pp-prod-ubuntu22/ea5d2c62-37d1-4d4f-992f-0f138a84803f/i-038ebe028a5f436d7/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-6/ssm",
+   "size": 137,
+   "sha256": "50c603723a0fd3071c8a7955cb2b2cd28c6ef623fccd4b8001c11b7bf9d5045f",
+   "written": "2026-12-25T16:06:29Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-6/ssm/pp-prod-ubuntu22/ec392e61-35eb-4930-b632-dfae98d6ffc4/i-038ebe028a5f436d7/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-6/ssm",
+   "size": 52,
+   "sha256": "16346a54d5ddc466b6a07fd14eb7cf1ef22ef49116e0b8386f3807ff0c55e9de",
+   "written": "2026-12-25T16:06:59Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-6/ssm/pp-prod-ubuntu22/ecf5d4a4-6166-4932-9d98-f7c86926b25f/i-038ebe028a5f436d7/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-6/ssm",
+   "size": 52,
+   "sha256": "16346a54d5ddc466b6a07fd14eb7cf1ef22ef49116e0b8386f3807ff0c55e9de",
+   "written": "2026-12-25T16:07:20Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-6/ssm/pp-prod-ubuntu22/f3df48e1-4c1f-4c5f-9ff6-fc6d1841772d/i-038ebe028a5f436d7/awsrunShellScript/0.awsrunShellScript/stdout",
+   "phase": "p3",
+   "step": "build-6/ssm",
+   "size": 137,
+   "sha256": "1e6de2d0bb5f61da23da1305c4d575ea0a21a895e7af7758c0bc92ba61061d75",
+   "written": "2026-12-25T16:07:40Z"
+  },
+  {
+   "path": "p3-artifacts/runs/build-6/state.json",
+   "phase": "p3",
+   "step": "build-6/state.json",
+   "size": 116649,
+   "sha256": "56683b13b41bae63eef561782ca3eb3f07649769b9f5b95cb18e8f1efc60504d",
+   "written": "2026-12-25T19:13:25Z"
+  },
+  {
+   "path": "p3-backfill-invoke.json",
+   "phase": "p3",
+   "step": "backfill-invoke",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "written": "2026-12-25T02:26:21Z"
+  },
+  {
+   "path": "p3-baseline.at",
+   "phase": "p3",
+   "step": "baseline",
+   "size": 21,
+   "sha256": "bf2bcc43944a15b1447ddb494cb1b154104752263535e69e84cf681b146826e3",
+   "written": "2026-12-25T02:49:47Z",
+   "masked_copy": "docs/evidence/p3-baseline.at",
+   "masked_sha256": "bf2bcc43944a15b1447ddb494cb1b154104752263535e69e84cf681b146826e3"
+  },
+  {
+   "path": "p3-baseline.json",
+   "phase": "p3",
+   "step": "baseline",
+   "size": 3542,
+   "sha256": "48e2151e7ccc5b8547a8459f25b8c3ec1193c68cb9078dfc81523969463e74d6",
+   "written": "2026-12-25T02:49:02Z",
+   "masked_copy": "docs/evidence/p3-baseline.json",
+   "masked_sha256": "48e2151e7ccc5b8547a8459f25b8c3ec1193c68cb9078dfc81523969463e74d6"
+  },
+  {
+   "path": "p3-baseline.log",
+   "phase": "p3",
+   "step": "baseline",
+   "size": 5351,
+   "sha256": "fff17762ecfdab0a0b49a082b3ef289a8c1dab61f03bd00334660f912eb043d9",
+   "written": "2026-12-25T02:49:47Z"
+  },
+  {
+   "path": "p3-bootstrap-apply.log",
+   "phase": "p3",
+   "step": "bootstrap-apply",
+   "size": 3592,
+   "sha256": "fecd7c8cad0ef5eadfb170faa531f9cd11bc1835601069fba2bf11a5b4ed375c",
+   "written": "2026-12-25T01:40:24Z"
+  },
+  {
+   "path": "p3-bootstrap-plan.txt",
+   "phase": "p3",
+   "step": "bootstrap-plan",
+   "size": 3385,
+   "sha256": "62030ebae0abd3fdddd3dc971679ee90a790d8205cab7e8297bb50b891be7b24",
+   "written": "2026-12-25T01:36:51Z"
+  },
+  {
+   "path": "p3-bootstrap.log",
+   "phase": "p3",
+   "step": "bootstrap",
+   "size": 1104,
+   "sha256": "55e9437e450994f91ced7f635d5dcec57cbc10ea0ed9cba449ba9f1fdcd4e6c5",
+   "written": "2026-12-25T01:36:51Z"
+  },
+  {
+   "path": "p3-build4-playbook-evidence.txt",
+   "phase": "p3",
+   "step": "build4-playbook-evidence",
+   "size": 3980,
+   "sha256": "91672f47c8fa9c4ca3d738350224f7a15ae8e43fbcc8b0e250007bf3b96d5943",
+   "written": "2026-12-25T06:01:17Z",
+   "masked_copy": "docs/evidence/p3-build4-playbook-evidence.txt",
+   "masked_sha256": "91672f47c8fa9c4ca3d738350224f7a15ae8e43fbcc8b0e250007bf3b96d5943"
+  },
+  {
+   "path": "p3-compare-run-followup.json",
+   "phase": "p3",
+   "step": "compare-run-followup",
+   "size": 188435,
+   "sha256": "32bfe604386e5e526c662ba55af2788198c4ee8aeecb10dd8f02e3ca1217d8cd",
+   "written": "2026-12-25T20:36:18Z",
+   "masked_copy": "docs/evidence/p3-compare-run-followup.json",
+   "masked_sha256": "32bfe604386e5e526c662ba55af2788198c4ee8aeecb10dd8f02e3ca1217d8cd"
+  },
+  {
+   "path": "p3-compare.json",
+   "phase": "p3",
+   "step": "compare",
+   "size": 187682,
+   "sha256": "64c852f617d588706836a59c42ee779e540bbc32a6c7078ded2f82f14dc6bbba",
+   "written": "2026-12-25T15:13:07Z",
+   "masked_copy": "docs/evidence/p3-compare.json",
+   "masked_sha256": "64c852f617d588706836a59c42ee779e540bbc32a6c7078ded2f82f14dc6bbba"
+  },
+  {
+   "path": "p3-destroy-plan.txt",
+   "phase": "p3",
+   "step": "destroy-plan",
+   "size": 196276,
+   "sha256": "faa93ad6833aa7cbe662127e0aa7de5d1f8c76d26c48f5bf8b2af330724276f7",
+   "written": "2026-12-25T21:26:12Z"
+  },
+  {
+   "path": "p3-destroy.txt",
+   "phase": "p3",
+   "step": "destroy",
+   "size": 14352,
+   "sha256": "04395f0887fde9f4166843758dfa86dc3e1f0dab6a2067b183639a6c662340f3",
+   "written": "2026-12-25T21:31:37Z",
+   "masked_copy": "docs/evidence/p3-destroy.txt",
+   "masked_sha256": "70c1dcb7d7d916ae78692e960fccf2eb64136fabbf4356d02bd71dc385a7616b"
+  },
+  {
+   "path": "p3-enrich-result.json",
+   "phase": "p3",
+   "step": "enrich-result",
+   "size": 300,
+   "sha256": "deb6393f5808d2b8b13c33051f09b21b7bf8f48446a2467f665afd25da725c02",
+   "written": "2026-12-25T02:41:59Z"
+  },
+  {
+   "path": "p3-enrich-result.json.invoke",
+   "phase": "p3",
+   "step": "enrich-result.json",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "written": "2026-12-25T02:36:48Z"
+  },
+  {
+   "path": "p3-enrich.json",
+   "phase": "p3",
+   "step": "enrich",
+   "size": 374,
+   "sha256": "7c2771174c148f32bfe09892aa378a92f42def497f2f7fe2816ab57ba2dc7809",
+   "written": "2026-12-25T02:42:17Z"
+  },
+  {
+   "path": "p3-enrich.log",
+   "phase": "p3",
+   "step": "enrich",
+   "size": 2792,
+   "sha256": "d42d8f1337158270080c35e95eb87367eca4fdf510decf24a707288ec5aa3ec1",
+   "written": "2026-12-25T02:42:17Z"
+  },
+  {
+   "path": "p3-feeds-result.json",
+   "phase": "p3",
+   "step": "feeds-result",
+   "size": 474,
+   "sha256": "d893d93c088e270dc441a3910ca7575cdb943d9911773a30cfdb71be63209513",
+   "written": "2026-12-25T02:36:34Z"
+  },
+  {
+   "path": "p3-feeds-result.json.invoke",
+   "phase": "p3",
+   "step": "feeds-result.json",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "written": "2026-12-25T02:35:28Z"
+  },
+  {
+   "path": "p3-feeds.json",
+   "phase": "p3",
+   "step": "feeds",
+   "size": 923,
+   "sha256": "50161f295e8da560d0c18d077712bee50a84e526607239942b1ee7e8cd045cf2",
+   "written": "2026-12-25T02:36:38Z"
+  },
+  {
+   "path": "p3-feeds.log",
+   "phase": "p3",
+   "step": "feeds",
+   "size": 4583,
+   "sha256": "ef5f6c4fd98c4fb8ed90cf2aaf10ff15e3c1dacee5fc94b1151328c9bd560f1d",
+   "written": "2026-12-25T02:36:43Z"
+  },
+  {
+   "path": "p3-fix-backfill-invoke.json",
+   "phase": "p3",
+   "step": "fix-backfill-invoke",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "written": "2026-12-25T20:17:09Z"
+  },
+  {
+   "path": "p3-fix-scan-wait.log",
+   "phase": "p3",
+   "step": "fix-scan-wait",
+   "size": 8195,
+   "sha256": "1ee51530e51730361316313331da6359208f94648da9ba6af93ebb0d22eadb2c",
+   "written": "2026-12-25T20:29:26Z"
+  },
+  {
+   "path": "p3-fleet-apply.20261224-184133.txt",
+   "phase": "p3",
+   "step": "fleet-apply",
+   "size": 14791,
+   "sha256": "78930148f3d1d36c333a18e209ddbc4003234ffbdb48ffc984237ab9b9b661f2",
+   "written": "2026-12-25T01:41:33Z"
+  },
+  {
+   "path": "p3-fleet-apply.20261224-210647.txt",
+   "phase": "p3",
+   "step": "fleet-apply",
+   "size": 3135,
+   "sha256": "251f55526208b641e9e77768981769159b46691e51f4a75dcb71cb5f62b1fa8d",
+   "written": "2026-12-25T04:06:47Z"
+  },
+  {
+   "path": "p3-fleet-apply.20261224-223440.txt",
+   "phase": "p3",
+   "step": "fleet-apply",
+   "size": 5867,
+   "sha256": "f181e0da657d080d2b178e0d18df739d7c6ff45a8cfb5deea08bf70de15af8df",
+   "written": "2026-12-25T05:34:40Z"
+  },
+  {
+   "path": "p3-fleet-apply.20261225-083255.txt",
+   "phase": "p3",
+   "step": "fleet-apply",
+   "size": 3558,
+   "sha256": "d28d0ca43d2dfe021c0fa8852d4498667a2421369b7bfa07185a79253c420b2a",
+   "written": "2026-12-25T15:32:55Z"
+  },
+  {
+   "path": "p3-fleet-apply.txt",
+   "phase": "p3",
+   "step": "fleet-apply",
+   "size": 8168,
+   "sha256": "b3c2972af31e8863bc8dd25f36575f7e93c016077ba38f85b89abe4ed800270c",
+   "written": "2026-12-25T20:10:56Z"
+  },
+  {
+   "path": "p3-fleet-check.20261224-192031.log",
+   "phase": "p3",
+   "step": "fleet-check",
+   "size": 5868,
+   "sha256": "1b571e454d68d354ffc9ce67475ce301d79228f478c653197b6592048bf51cf7",
+   "written": "2026-12-25T02:20:31Z"
+  },
+  {
+   "path": "p3-fleet-check.log",
+   "phase": "p3",
+   "step": "fleet-check",
+   "size": 5876,
+   "sha256": "cb58e5d3c45937ef9da54221b318c4eebf6b572c3e5bad2361c116daec393f71",
+   "written": "2026-12-25T05:35:31Z"
+  },
+  {
+   "path": "p3-fleet-plan.20261224-183709.txt",
+   "phase": "p3",
+   "step": "fleet-plan",
+   "size": 112558,
+   "sha256": "c7696a8aa5933a9e14351f85c201673b34459005b7632b5835594d859323deaa",
+   "written": "2026-12-25T01:37:09Z"
+  },
+  {
+   "path": "p3-fleet-plan.20261224-183712.json",
+   "phase": "p3",
+   "step": "fleet-plan",
+   "size": 235555,
+   "sha256": "2f1373d060fb6112cbf85ae2f541999123a917ea410282e0fb6730f6001958b4",
+   "written": "2026-12-25T01:37:12Z"
+  },
+  {
+   "path": "p3-fleet-plan.20261224-202905.txt",
+   "phase": "p3",
+   "step": "fleet-plan",
+   "size": 9890,
+   "sha256": "3c2420457f5ce48a0b0cf76154b3e1f2de81c3900b311575677c10aa30e86cf0",
+   "written": "2026-12-25T03:29:05Z"
+  },
+  {
+   "path": "p3-fleet-plan.20261224-202909.json",
+   "phase": "p3",
+   "step": "fleet-plan",
+   "size": 776988,
+   "sha256": "bc543cd4c867bf2d9519e1073ddab0cd98fe0a342a4521d67f7e3e3e8839f011",
+   "written": "2026-12-25T03:29:09Z"
+  },
+  {
+   "path": "p3-fleet-plan.20261224-204855.txt",
+   "phase": "p3",
+   "step": "fleet-plan",
+   "size": 10126,
+   "sha256": "064e7e48ceef5a0dc970fefc787e645af6092d24e581e9bc8509acb79358d1e1",
+   "written": "2026-12-25T03:48:55Z"
+  },
+  {
+   "path": "p3-fleet-plan.20261224-204858.json",
+   "phase": "p3",
+   "step": "fleet-plan",
+   "size": 776666,
+   "sha256": "12dede6f8a108874b2ae65155ac4f4d115223b5e56a4b7eabd12921bd25667d8",
+   "written": "2026-12-25T03:48:58Z"
+  },
+  {
+   "path": "p3-fleet-plan.20261224-222425.txt",
+   "phase": "p3",
+   "step": "fleet-plan",
+   "size": 17293,
+   "sha256": "6c680dba67e9ef8126603ffbe2416d0858b0bda25af4ea6068d3be1ff25e6bbf",
+   "written": "2026-12-25T05:24:25Z"
+  },
+  {
+   "path": "p3-fleet-plan.20261224-222429.json",
+   "phase": "p3",
+   "step": "fleet-plan",
+   "size": 635454,
+   "sha256": "e4399f209771d0e7a5bee74158f90edacbf1b50171b0fc9eb5f43c72ecc12499",
+   "written": "2026-12-25T05:24:29Z"
+  },
+  {
+   "path": "p3-fleet-plan.20261224-222512.txt",
+   "phase": "p3",
+   "step": "fleet-plan",
+   "size": 12926,
+   "sha256": "f63791c80f3a7d1281a9ebf50d5942a7b1add695def0bc05158b7aca4a3c0c46",
+   "written": "2026-12-25T05:25:12Z"
+  },
+  {
+   "path": "p3-fleet-plan.20261224-222555.txt",
+   "phase": "p3",
+   "step": "fleet-plan",
+   "size": 13385,
+   "sha256": "e53ea7d662e6f1869a82bae5d24eea172158a1b95318f66865be148eb90ee1b2",
+   "written": "2026-12-25T05:25:55Z"
+  },
+  {
+   "path": "p3-fleet-plan.20261224-222558.json",
+   "phase": "p3",
+   "step": "fleet-plan",
+   "size": 642012,
+   "sha256": "2c6458bf94ab47db7b01e3838656512de7859536d439ba3c74765faedb3ec96c",
+   "written": "2026-12-25T05:25:58Z"
+  },
+  {
+   "path": "p3-fleet-plan.20261225-082353.txt",
+   "phase": "p3",
+   "step": "fleet-plan",
+   "size": 11974,
+   "sha256": "0499680bc035116f97d96d8fe7465e3d0ea55b71d896d01e6b2e7fa0302b09d9",
+   "written": "2026-12-25T15:23:53Z"
+  },
+  {
+   "path": "p3-fleet-plan.20261225-082356.json",
+   "phase": "p3",
+   "step": "fleet-plan",
+   "size": 626898,
+   "sha256": "41da45e1687ed370f7a79f85345746cabc42e965b730b1ae7578e8c307396a46",
+   "written": "2026-12-25T15:23:56Z"
+  },
+  {
+   "path": "p3-fleet-plan.json",
+   "phase": "p3",
+   "step": "fleet-plan",
+   "size": 615633,
+   "sha256": "e39337dcf63d07fe9ed3d18445bfcca37b0cf906486a6bb2cd57ea33da87988b",
+   "written": "2026-12-25T19:31:07Z"
+  },
+  {
+   "path": "p3-fleet-plan.txt",
+   "phase": "p3",
+   "step": "fleet-plan",
+   "size": 12566,
+   "sha256": "63412554e0f870618382bef97ea485173aecd3146a186a6be719706fc6febc54",
+   "written": "2026-12-25T19:31:04Z"
+  },
+  {
+   "path": "p3-image.log",
+   "phase": "p3",
+   "step": "image",
+   "size": 5626,
+   "sha256": "add9f703998295defbebbadc78f2fbdfac863a8b995a6aa2f0e9c4b8fb384972",
+   "written": "2026-12-25T17:23:03Z",
+   "masked_copy": "docs/evidence/p3-image.log",
+   "masked_sha256": "cf4f788feab0e66819479d3ce04af8f9787125105d7514a0090d2feeb57afb83"
+  },
+  {
+   "path": "p3-issues-notes.md",
+   "phase": "p3",
+   "step": "issues-notes",
+   "size": 1787,
+   "sha256": "2581fc0f5b2331bbf242f9b3e693af4e318444886f5aaf21060776d0a83de428",
+   "written": "2026-12-25T00:59:57Z"
+  },
+  {
+   "path": "p3-jenkins-before.txt",
+   "phase": "p3",
+   "step": "jenkins-before",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "written": "2026-12-25T20:39:41Z"
+  },
+  {
+   "path": "p3-jenkins-password.log",
+   "phase": "p3",
+   "step": "jenkins-password",
+   "size": 869,
+   "sha256": "87435f131dd9c8f4fca1416c1ff1e2d136ec61fa4f677b9e12e1b82e5d6ff9aa",
+   "written": "2026-12-25T02:47:35Z"
+  },
+  {
+   "path": "p3-jenkins-result.txt",
+   "phase": "p3",
+   "step": "jenkins-result",
+   "size": 923,
+   "sha256": "6c3958e6cc8b355a3105fad28c10870b7a5ca0ac20d10a1a1afe703c200c99a3",
+   "written": "2026-12-25T20:57:18Z"
+  },
+  {
+   "path": "p3-jenkins-tunnel.log",
+   "phase": "p3",
+   "step": "jenkins-tunnel",
+   "size": 561,
+   "sha256": "47585dc4fbe6e83feee2873a092a84cbe7ac0b461566ef3d2f299e51719cd971",
+   "written": "2026-12-25T21:01:14Z"
+  },
+  {
+   "path": "p3-jenkins-up.20261224-191644.log",
+   "phase": "p3",
+   "step": "jenkins-up",
+   "size": 5500,
+   "sha256": "90d468a5a4ea2bfe45084f32d38ef70898970ec16ab0cbf29fb3dddb410a71d8",
+   "written": "2026-12-25T02:16:44Z"
+  },
+  {
+   "path": "p3-jenkins-up.20261224-191951.log",
+   "phase": "p3",
+   "step": "jenkins-up",
+   "size": 2695,
+   "sha256": "d724a766e0dead1d2a6545f11756489b46bc30bc5368613f4fa6c3e0861300c3",
+   "written": "2026-12-25T02:19:51Z"
+  },
+  {
+   "path": "p3-jenkins-up.log",
+   "phase": "p3",
+   "step": "jenkins-up",
+   "size": 2701,
+   "sha256": "6af2ae4f186eec393297f16cc1466bf72ee9bf1fb455401e9f92483a33656904",
+   "written": "2026-12-25T20:43:15Z"
+  },
+  {
+   "path": "p3-kev-after-run-followup.json",
+   "phase": "p3",
+   "step": "kev-after-run-followup",
+   "size": 100,
+   "sha256": "c5c61e5655bfc52c2bd8d9fe3d268dbd43e1d38f6fd6760eb09461031a8c5809",
+   "written": "2026-12-25T20:37:01Z",
+   "masked_copy": "docs/evidence/p3-kev-after-run-followup.json",
+   "masked_sha256": "c5c61e5655bfc52c2bd8d9fe3d268dbd43e1d38f6fd6760eb09461031a8c5809"
+  },
+  {
+   "path": "p3-kev-after.json",
+   "phase": "p3",
+   "step": "kev-after",
+   "size": 645,
+   "sha256": "65367ca81fd0f79e43451e5b401bbba741155d78bd5830a9af5bd2ca39d90688",
+   "written": "2026-12-25T15:13:56Z",
+   "masked_copy": "docs/evidence/p3-kev-after.json",
+   "masked_sha256": "65367ca81fd0f79e43451e5b401bbba741155d78bd5830a9af5bd2ca39d90688"
+  },
+  {
+   "path": "p3-kev-before.json",
+   "phase": "p3",
+   "step": "kev-before",
+   "size": 1997,
+   "sha256": "bd6c6af8892289e590324f81c6ab252c2fefc14aed5b84096ba6a94f50ebcf91",
+   "written": "2026-12-25T02:49:42Z",
+   "masked_copy": "docs/evidence/p3-kev-before.json",
+   "masked_sha256": "bd6c6af8892289e590324f81c6ab252c2fefc14aed5b84096ba6a94f50ebcf91"
+  },
+  {
+   "path": "p3-kev-host-before-fix.txt",
+   "phase": "p3",
+   "step": "kev-host-before-fix",
+   "size": 666,
+   "sha256": "15663e33db5894da9e3517e85589e8adb9297e0cb8818ff0d86661bf71d6f034",
+   "written": "2026-12-25T19:38:15Z"
+  },
+  {
+   "path": "p3-kev-inspector-after-fix.txt",
+   "phase": "p3",
+   "step": "kev-inspector-after-fix",
+   "size": 330,
+   "sha256": "4a97049cc174cfe0a29e2ffdbf07e56e84943aee1143087e7d3949e13c9d1a7e",
+   "written": "2026-12-25T20:29:44Z",
+   "masked_copy": "docs/evidence/p3-kev-inspector-after-fix.txt",
+   "masked_sha256": "4a97049cc174cfe0a29e2ffdbf07e56e84943aee1143087e7d3949e13c9d1a7e"
+  },
+  {
+   "path": "p3-kev-inspector-before-fix.txt",
+   "phase": "p3",
+   "step": "kev-inspector-before-fix",
+   "size": 645,
+   "sha256": "c921cdf1228c700c8bbdd17885f4872a26f43cdec0e739a5c09b18c3e5815cc8",
+   "written": "2026-12-25T19:37:50Z",
+   "masked_copy": "docs/evidence/p3-kev-inspector-before-fix.txt",
+   "masked_sha256": "c921cdf1228c700c8bbdd17885f4872a26f43cdec0e739a5c09b18c3e5815cc8"
+  },
+  {
+   "path": "p3-kev-table-after-fix.txt",
+   "phase": "p3",
+   "step": "kev-table-after-fix",
+   "size": 1103,
+   "sha256": "a929a974595162872465d04272a6a19cfab16f97d9fa90cff6f1a24c4536db11",
+   "written": "2026-12-25T20:29:56Z",
+   "masked_copy": "docs/evidence/p3-kev-table-after-fix.txt",
+   "masked_sha256": "a929a974595162872465d04272a6a19cfab16f97d9fa90cff6f1a24c4536db11"
+  },
+  {
+   "path": "p3-kev-table-before-fix.txt",
+   "phase": "p3",
+   "step": "kev-table-before-fix",
+   "size": 986,
+   "sha256": "49c1d2ce76d73c1bdffe1cfa6581d55eec4ef0da64a1cb443ec8d25ac2314104",
+   "written": "2026-12-25T19:38:02Z",
+   "masked_copy": "docs/evidence/p3-kev-table-before-fix.txt",
+   "masked_sha256": "49c1d2ce76d73c1bdffe1cfa6581d55eec4ef0da64a1cb443ec8d25ac2314104"
+  },
+  {
+   "path": "p3-leftovers.20261225-143317.log",
+   "phase": "p3",
+   "step": "leftovers",
+   "size": 2715,
+   "sha256": "a850d5b1b53f81fd399a46b71defea2fbde1d332071915eff37708f4704bb7d6",
+   "written": "2026-12-25T21:33:55Z"
+  },
+  {
+   "path": "p3-leftovers.20261225-143320.log",
+   "phase": "p3",
+   "step": "leftovers",
+   "size": 1866,
+   "sha256": "240ae137495af713647f3592c3e82477ba427b8368e588c262673a6631bc2cf7",
+   "written": "2026-12-25T21:33:45Z"
+  },
+  {
+   "path": "p3-leftovers.20261225-143344.log",
+   "phase": "p3",
+   "step": "leftovers",
+   "size": 1144,
+   "sha256": "79201b4d6051125d60d180f140dff62704e4d5b16fff5cd013cc1c3e5eace4ae",
+   "written": "2026-12-25T21:33:44Z"
+  },
+  {
+   "path": "p3-leftovers.20261225-144934.log",
+   "phase": "p3",
+   "step": "leftovers",
+   "size": 2483,
+   "sha256": "5ed28e11013afb7075c5b10986f98d808498c82a946190786316000e6d7e939c",
+   "written": "2026-12-25T21:50:28Z"
+  },
+  {
+   "path": "p3-leftovers.20261225-144937.log",
+   "phase": "p3",
+   "step": "leftovers",
+   "size": 1866,
+   "sha256": "f7e79471f4533c51fd2d2cc0b343423a31eecf743251da4d89ef275ad40b775f",
+   "written": "2026-12-25T21:50:02Z"
+  },
+  {
+   "path": "p3-leftovers.log",
+   "phase": "p3",
+   "step": "leftovers",
+   "size": 1144,
+   "sha256": "2e8a90df92ba5a212f1f2d4198e36c0245b835bc1b94306dcedd6e133fdd2f87",
+   "written": "2026-12-25T21:50:01Z"
+  },
+  {
+   "path": "p3-none.log",
+   "phase": "p3",
+   "step": "none",
+   "size": 2250,
+   "sha256": "c42144d7665c8dedcf705b04d1381a52e01bdf6f6f0e304c570e571131dc5634",
+   "written": "2026-12-25T02:19:12Z"
+  },
+  {
+   "path": "p3-patch-jenkins.log",
+   "phase": "p3",
+   "step": "patch-jenkins",
+   "size": 2942,
+   "sha256": "a58697cab3625977e18f06e69bc468d0a1211cea5a28bf5f6e0d4cc8c02a49ec",
+   "written": "2026-12-25T20:43:16Z",
+   "masked_copy": "docs/evidence/p3-patch-jenkins.log",
+   "masked_sha256": "a58697cab3625977e18f06e69bc468d0a1211cea5a28bf5f6e0d4cc8c02a49ec"
+  },
+  {
+   "path": "p3-plan.20261224-183712.log",
+   "phase": "p3",
+   "step": "plan",
+   "size": 3054,
+   "sha256": "33ff56b86396010b29922a21e51d25efdd3b7a65e54672bf2c4259cfa1fd345d",
+   "written": "2026-12-25T01:37:12Z"
+  },
+  {
+   "path": "p3-plan.20261224-202909.log",
+   "phase": "p3",
+   "step": "plan",
+   "size": 1235,
+   "sha256": "e0834625f1b1ab1adf9277dbc3f7baa451c1bea8e3b7131bd3b3739b058c582d",
+   "written": "2026-12-25T03:29:09Z"
+  },
+  {
+   "path": "p3-plan.20261224-204858.log",
+   "phase": "p3",
+   "step": "plan",
+   "size": 1235,
+   "sha256": "e1fbc63fc8136197464d02faca15bb04f4099f444a7914d5496b21221bd14eb1",
+   "written": "2026-12-25T03:48:58Z"
+  },
+  {
+   "path": "p3-plan.20261224-222429.log",
+   "phase": "p3",
+   "step": "plan",
+   "size": 1421,
+   "sha256": "a59cd46ab2a034c02ebe41e600ee635fa6f3fe11c8c220becd3bf130c88eb675",
+   "written": "2026-12-25T05:24:29Z"
+  },
+  {
+   "path": "p3-plan.20261224-222512.log",
+   "phase": "p3",
+   "step": "plan",
+   "size": 1423,
+   "sha256": "888bd6bd6a3b5a280d14d4f263b758a32f3b677e1b76ad0287e4298aaeadd82b",
+   "written": "2026-12-25T05:25:12Z"
+  },
+  {
+   "path": "p3-plan.20261224-222558.log",
+   "phase": "p3",
+   "step": "plan",
+   "size": 1235,
+   "sha256": "15285b1a0dad3839e2bd8218b8c85a5007e3ecd3ed0ce2464e8c001c7c141d89",
+   "written": "2026-12-25T05:25:58Z"
+  },
+  {
+   "path": "p3-plan.20261225-082356.log",
+   "phase": "p3",
+   "step": "plan",
+   "size": 1235,
+   "sha256": "86c6526489a3a2b3d903204af5585f46eaf44d729c6d08327fddc4dc6eacd6e6",
+   "written": "2026-12-25T15:23:56Z"
+  },
+  {
+   "path": "p3-plan.log",
+   "phase": "p3",
+   "step": "plan",
+   "size": 1235,
+   "sha256": "ae2b1c592205dda988d81de1f69ee7a6febdc0104a0d07ba138a93f2c0204509",
+   "written": "2026-12-25T19:31:07Z"
+  },
+  {
+   "path": "p3-rebuild-apply.log",
+   "phase": "p3",
+   "step": "rebuild-apply",
+   "size": 17907,
+   "sha256": "fac1ad625d7c19b4ae9b8e0389066b55a5cbdcfb9e3e39c4af5b3aae624cc4f8",
+   "written": "2026-12-25T02:16:44Z"
+  },
+  {
+   "path": "p3-rebuild-continue.log",
+   "phase": "p3",
+   "step": "rebuild-continue",
+   "size": 33338,
+   "sha256": "fa1e6756b53f29594509fc1f9fd7f71358192a9a6e54c6a39136afa72a7dacfb",
+   "written": "2026-12-25T02:48:24Z"
+  },
+  {
+   "path": "p3-rebuild.20261224-182115.log",
+   "phase": "p3",
+   "step": "rebuild",
+   "size": 912,
+   "sha256": "684bda814339a83108bcdabf3cd5ae3cf51be1fe0118e7f560a9482d719de10b",
+   "written": "2026-12-25T01:21:15Z"
+  },
+  {
+   "path": "p3-rebuild.log",
+   "phase": "p3",
+   "step": "rebuild",
+   "size": 6197,
+   "sha256": "53220e452fb3f19d1d94d2e142ae8cf09a734b5d58a0ef0a6921f63108844f05",
+   "written": "2026-12-25T01:37:12Z"
+  },
+  {
+   "path": "p3-rescan-build-5/state.json",
+   "phase": "p3",
+   "step": "p3-rescan-build-5",
+   "size": 1100418,
+   "sha256": "a98780b003fecb4908611c1be62fb32d733f3f18d253563ec6c3d139cf871890",
+   "written": "2026-12-25T15:07:29Z"
+  },
+  {
+   "path": "p3-rollback-proof.20261224-202631.log",
+   "phase": "p3",
+   "step": "rollback-proof",
+   "size": 4242,
+   "sha256": "3cda3bef8b33b60d2d10e08959f29d930a4997b260562e6e651a08f36dec96fe",
+   "written": "2026-12-25T03:26:31Z"
+  },
+  {
+   "path": "p3-rollback-proof.20261224-222242.log",
+   "phase": "p3",
+   "step": "rollback-proof",
+   "size": 11142,
+   "sha256": "9f94f854cf36bfd210b5e2a038c0ee94cc40e16c85136bf3c8e6086fbacbd586",
+   "written": "2026-12-25T05:22:42Z"
+  },
+  {
+   "path": "p3-rollback-proof.json",
+   "phase": "p3",
+   "step": "rollback-proof",
+   "size": 1381909,
+   "sha256": "9fcb80fda6f59d13d8c293d35d939ee6288114d90ba03252f6bce2541b60cef4",
+   "written": "2026-12-25T05:58:30Z"
+  },
+  {
+   "path": "p3-rollback-proof.log",
+   "phase": "p3",
+   "step": "rollback-proof",
+   "size": 12245,
+   "sha256": "53add996b5686d19ad949a73cfdf699bafaa15e1fd100549e1f7eaa3c483d439",
+   "written": "2026-12-25T05:58:49Z",
+   "masked_copy": "docs/evidence/p3-rollback-proof.log",
+   "masked_sha256": "53add996b5686d19ad949a73cfdf699bafaa15e1fd100549e1f7eaa3c483d439"
+  },
+  {
+   "path": "p3-run-bad.20261224-195248.log",
+   "phase": "p3",
+   "step": "run-bad",
+   "size": 2592,
+   "sha256": "bee229c50a798e56cbb8f0705d577aa31dd6f44064091b630dec3f4d7cf88698",
+   "written": "2026-12-25T02:52:48Z"
+  },
+  {
+   "path": "p3-run-bad.20261224-195542.log",
+   "phase": "p3",
+   "step": "run-bad",
+   "size": 3986,
+   "sha256": "bc0d3b5ec0c54ce51798bda89a12a574e6440cce604b249ea6662711c5286d98",
+   "written": "2026-12-25T02:55:42Z"
+  },
+  {
+   "path": "p3-run-bad.20261224-210918.log",
+   "phase": "p3",
+   "step": "run-bad",
+   "size": 3986,
+   "sha256": "35466d9f4c679ce51485bad769b271f394cbf24dcca15e14249f3381fbee7a94",
+   "written": "2026-12-25T04:09:18Z"
+  },
+  {
+   "path": "p3-run-bad.build",
+   "phase": "p3",
+   "step": "run-bad",
+   "size": 2,
+   "sha256": "7de1555df0c2700329e815b93b32c571c3ea54dc967b89e81ab73b9972b72d1d",
+   "written": "2026-12-25T05:36:13Z"
+  },
+  {
+   "path": "p3-run-bad.log",
+   "phase": "p3",
+   "step": "run-bad",
+   "size": 3986,
+   "sha256": "fa5443bae85dfeda50357ec99b548ad97ab6fc0a2014170b726ec47cf590bb39",
+   "written": "2026-12-25T05:37:37Z"
+  },
+  {
+   "path": "p3-run-followup.build",
+   "phase": "p3",
+   "step": "run-followup",
+   "size": 2,
+   "sha256": "06e9d52c1720fca412803e3b07c4b228ff113e303f4c7ab94665319d832bbfb7",
+   "written": "2026-12-25T15:33:44Z"
+  },
+  {
+   "path": "p3-run-followup.json",
+   "phase": "p3",
+   "step": "run-followup",
+   "size": 156345,
+   "sha256": "98b5bc2caa77c5f74ff5f2463eef10ece7f5a759be803720e47428592dd7bb45",
+   "written": "2026-12-25T20:31:32Z"
+  },
+  {
+   "path": "p3-run-followup.log",
+   "phase": "p3",
+   "step": "run-followup",
+   "size": 1657,
+   "sha256": "1dc6f468f61bad4f128eab9ae9ff8fed94de394979ffe4a08ddd453ad5b855a2",
+   "written": "2026-12-25T15:34:37Z"
+  },
+  {
+   "path": "p3-run.build",
+   "phase": "p3",
+   "step": "run",
+   "size": 2,
+   "sha256": "f0b5c2c2211c8d67ed15e75e656c7862d086e9245420892a7de62cd9ec582a06",
+   "written": "2026-12-25T06:04:03Z"
+  },
+  {
+   "path": "p3-run.json",
+   "phase": "p3",
+   "step": "run",
+   "size": 1414681,
+   "sha256": "40d0a081529a582b4adaa13875647923128694bc96a96c20960762bc6efef6f0",
+   "written": "2026-12-25T15:07:33Z"
+  },
+  {
+   "path": "p3-run.log",
+   "phase": "p3",
+   "step": "run",
+   "size": 3894,
+   "sha256": "7fd058a4fd0b50d2f3e3815f1d1795f1ed40269b5af07b6b0b423854219ceb47",
+   "written": "2026-12-25T06:05:24Z",
+   "masked_copy": "docs/evidence/p3-run.log",
+   "masked_sha256": "7fd058a4fd0b50d2f3e3815f1d1795f1ed40269b5af07b6b0b423854219ceb47"
+  },
+  {
+   "path": "p3-scan-wait.log",
+   "phase": "p3",
+   "step": "scan-wait",
+   "size": 7021,
+   "sha256": "893805a0468887dac1ed5fc39207bf278a7846611d5c1ceb477d8387d1bf53bb",
+   "written": "2026-12-25T02:35:22Z"
+  },
+  {
+   "path": "p3-score-result.json",
+   "phase": "p3",
+   "step": "score-result",
+   "size": 450,
+   "sha256": "cd2e32b5bdff81a189c62e4afa49ce76dff967dd599336247996ced46cdb9138",
+   "written": "2026-12-25T02:47:53Z"
+  },
+  {
+   "path": "p3-score-result.json.invoke",
+   "phase": "p3",
+   "step": "score-result.json",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "written": "2026-12-25T02:42:24Z"
+  },
+  {
+   "path": "p3-score.json",
+   "phase": "p3",
+   "step": "score",
+   "size": 977,
+   "sha256": "22cd58d624c460cc0adbe70a54f98ce5ae3fbe4d44ce9ece7b73bf07eb7db8b2",
+   "written": "2026-12-25T02:48:14Z"
+  },
+  {
+   "path": "p3-score.log",
+   "phase": "p3",
+   "step": "score",
+   "size": 5364,
+   "sha256": "3d722ac7ab4f80ca3934270a6c36e8c670cfe7c85f6768770649755a6bce81c5",
+   "written": "2026-12-25T02:48:14Z"
+  },
+  {
+   "path": "p3-teardown.txt",
+   "phase": "p3",
+   "step": "teardown",
+   "size": 1400,
+   "sha256": "68eaa7e88c0570bd27dbf0a457f8009c6c7bb1058e934da09ed6f852dcfa0781",
+   "written": "2026-12-25T21:50:28Z",
+   "masked_copy": "docs/evidence/p3-teardown.txt",
+   "masked_sha256": "f8edc27abd78b45738d963badecaf4808c9a15ea907697aa5bff9ee9f707393d"
+  },
+  {
+   "path": "p3-tickets-pass1.txt",
+   "phase": "p3",
+   "step": "tickets-pass1",
+   "size": 3493,
+   "sha256": "d8216b225938347e9260bc110e3fb75a745b98acf31a55b8b1b8b23aab6b004d",
+   "written": "2026-12-25T20:38:06Z",
+   "masked_copy": "docs/evidence/p3-tickets-pass1.txt",
+   "masked_sha256": "d8216b225938347e9260bc110e3fb75a745b98acf31a55b8b1b8b23aab6b004d"
+  },
+  {
+   "path": "p3-tickets-rerun.txt",
+   "phase": "p3",
+   "step": "tickets-rerun",
+   "size": 1973,
+   "sha256": "c26792218b75496d732e27be01e87ed9d09236cd909b85eaab1c100342b45284",
+   "written": "2026-12-25T20:38:38Z",
+   "masked_copy": "docs/evidence/p3-tickets-rerun.txt",
+   "masked_sha256": "c26792218b75496d732e27be01e87ed9d09236cd909b85eaab1c100342b45284"
+  },
+  {
+   "path": "p3-tickets.20261225-104108.log",
+   "phase": "p3",
+   "step": "tickets",
+   "size": 20406,
+   "sha256": "6c0cff370cf5e022fdf202d489d5c8bc8bbbdb1b3f93ec54afcb6c99cbde7dd0",
+   "written": "2026-12-25T17:44:29Z"
+  },
+  {
+   "path": "p3-tickets.20261225-104426.log",
+   "phase": "p3",
+   "step": "tickets",
+   "size": 16875,
+   "sha256": "fc5c1f933187a3b21da8999ace81a932b5b7b19804fd946f40d0dc2501a658b8",
+   "written": "2026-12-25T17:44:26Z"
+  },
+  {
+   "path": "p3-tickets.20261225-133707.log",
+   "phase": "p3",
+   "step": "tickets",
+   "size": 18739,
+   "sha256": "ea69f8d30fae68569993f795ab3c37518c977f6747791d5b72d0a559a3a7f94b",
+   "written": "2026-12-25T20:38:43Z"
+  },
+  {
+   "path": "p3-tickets.log",
+   "phase": "p3",
+   "step": "tickets",
+   "size": 14663,
+   "sha256": "ce85f28bd2e853f8b0519750c1efe71cfe39486be81d6f86d3251403205d77bf",
+   "written": "2026-12-25T20:38:40Z"
+  },
+  {
+   "path": "p3-ui.log",
+   "phase": "p3",
+   "step": "ui",
+   "size": 2468,
+   "sha256": "d44db7b05b94fc042d50534ba74930a1f6f40a6495a7dee2dcb5a8b3858ecc23",
+   "written": "2026-12-25T20:57:22Z"
+  },
+  {
+   "path": "p3-units-before.json",
+   "phase": "p3",
+   "step": "units-before",
+   "size": 1100232,
+   "sha256": "5214c2cb0e23ce4f6df8481e8d9e8651674fe24e6ff355a4c5244077c3df0b26",
+   "written": "2026-12-25T02:49:02Z",
+   "masked_copy": "docs/evidence/p3-units-before.json",
+   "masked_sha256": "5214c2cb0e23ce4f6df8481e8d9e8651674fe24e6ff355a4c5244077c3df0b26"
+  },
+  {
+   "path": "p3-units.json",
+   "phase": "p3",
+   "step": "units",
+   "size": 3439,
+   "sha256": "0e24b67155becf0803d2ad5f842f204b4efde8055acd0ec7e2c33186cbd1f0de",
+   "written": "2026-12-25T02:48:20Z",
+   "masked_copy": "docs/evidence/p3-units.json",
+   "masked_sha256": "0e24b67155becf0803d2ad5f842f204b4efde8055acd0ec7e2c33186cbd1f0de"
+  },
+  {
+   "path": "p3-units.log",
+   "phase": "p3",
+   "step": "units",
+   "size": 4763,
+   "sha256": "6bed9f4ccd3831b508b3c1eb9b6cd5bfd4ee9a63dbb7a9b38b33213120d0558d",
+   "written": "2026-12-25T02:48:24Z"
+  },
+  {
+   "path": "p4-github-issues.json",
+   "phase": "p4",
+   "step": "github-issues",
+   "size": 153701,
+   "sha256": "2eddb4fa8778daf3a57d8e3a64d7c41b5ccc63657cf7ffa9a590ec5bc0ce5e2d",
+   "written": "2026-12-25T23:10:06Z",
+   "masked_copy": "docs/evidence/p4-github-issues.json",
+   "masked_sha256": "2eddb4fa8778daf3a57d8e3a64d7c41b5ccc63657cf7ffa9a590ec5bc0ce5e2d"
+  },
+  {
+   "path": "p4-units-after.json",
+   "phase": "p4",
+   "step": "units-after",
+   "size": 83759,
+   "sha256": "30f3aaff22ed62d1d09a7e7a79fbbeb0e7ee9566dffebfd22c65b15c29290e8f",
+   "written": "2026-12-25T23:18:24Z",
+   "masked_copy": "docs/evidence/p4-units-after.json",
+   "masked_sha256": "30f3aaff22ed62d1d09a7e7a79fbbeb0e7ee9566dffebfd22c65b15c29290e8f"
+  },
+  {
+   "path": "scan-078a25e999de/grype.json",
+   "phase": "p3",
+   "step": "scan-078a25e999de",
+   "size": 835366,
+   "sha256": "20a55379ae4c1e71846c9e94a820973a4c4d220b13844cb087b86651bf21d256",
+   "written": "2026-12-25T17:22:59Z"
+  },
+  {
+   "path": "scan-078a25e999de/image-digest.txt",
+   "phase": "p3",
+   "step": "scan-078a25e999de",
+   "size": 85,
+   "sha256": "4070ddcb29df5bf1c835d055f611d1f43029466f47735e689af891d4489c7b43",
+   "written": "2026-12-25T17:22:59Z"
+  },
+  {
+   "path": "scan-078a25e999de/sbom.spdx.json",
+   "phase": "p3",
+   "step": "scan-078a25e999de",
+   "size": 2324401,
+   "sha256": "7f0a7492812cb69d0569a87e7edb67a912bc1f54765f89c38eceedf265ca33af",
+   "written": "2026-12-25T17:22:59Z"
+  },
+  {
+   "path": "scan-28bb86643659/grype.json",
+   "phase": "p1",
+   "step": "scan-28bb86643659",
+   "size": 1616109,
+   "sha256": "5fc42f853455adf8befdf179ed8151420167110c1c9607d77c0c09fb826e35ec",
+   "written": "2026-12-24T08:40:44Z"
+  },
+  {
+   "path": "scan-28bb86643659/image-digest.txt",
+   "phase": "p1",
+   "step": "scan-28bb86643659",
+   "size": 85,
+   "sha256": "173e088d71dec0b5741e25dc0473767686b8e8d05318c43817830cd65c709e7d",
+   "written": "2026-12-24T08:40:44Z"
+  },
+  {
+   "path": "scan-28bb86643659/sbom.spdx.json",
+   "phase": "p1",
+   "step": "scan-28bb86643659",
+   "size": 2325772,
+   "sha256": "c481e43fd228ccb17637210d020055b1bd32b581d8c71960cdffb04bcc30eae7",
+   "written": "2026-12-24T08:40:44Z"
+  },
+  {
+   "path": "scan-788ccd21ca8a/grype.json",
+   "phase": "p3",
+   "step": "scan-788ccd21ca8a",
+   "size": 1622669,
+   "sha256": "7438834b15dcdcc9287ee64562a30e06a4930e42fc79d5caf4e9e44da248e246",
+   "written": "2026-12-25T17:22:57Z"
+  },
+  {
+   "path": "scan-788ccd21ca8a/image-digest.txt",
+   "phase": "p3",
+   "step": "scan-788ccd21ca8a",
+   "size": 85,
+   "sha256": "03fe81d577cce70d962528d698043d29a3544bb5f6260f540b2b66392e6bb24a",
+   "written": "2026-12-25T17:22:57Z"
+  },
+  {
+   "path": "scan-788ccd21ca8a/sbom.spdx.json",
+   "phase": "p3",
+   "step": "scan-788ccd21ca8a",
+   "size": 2325772,
+   "sha256": "a2cd7f6db5b142295191f288665e862f16635e2002c4034c81e4aa86de80b4a3",
+   "written": "2026-12-25T17:22:57Z"
+  }
+ ]
+}

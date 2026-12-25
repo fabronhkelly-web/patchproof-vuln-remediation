@@ -1,0 +1,58 @@
+
+[1;36m$ gh workflow run tickets.yml --repo fabronhkelly-web/patchproof-vuln-remediation --ref main -f mode=sync[0m
+https://github.com/fabronhkelly-web/patchproof-vuln-remediation/actions/runs/51844635552
+
+[1;36m$ gh run watch 51844635552 --repo fabronhkelly-web/patchproof-vuln-remediation --exit-status --interval 10 > /dev/null; R=$?; gh run view 51844635552 --repo fabronhkelly-web/patchproof-vuln-remediation --log | grep -E 'Sync GitHub Issues' | cut -f3- | sed -E 's/^[0-9TZ:.-]+ //' | grep -vE '^##\[|^\s*$' | tail -n 90; exit $R[0m
+﻿2026-12-25T20:37:31.1473098Z ##[group]Run args=(--mode "$MODE" --max-writes "$MAX_WRITES")
+^[[36;1margs=(--mode "$MODE" --max-writes "$MAX_WRITES")^[[0m
+^[[36;1m[ -f units.json ] && args+=(--units units.json)^[[0m
+^[[36;1m[ -n "$DROP" ] && args+=(--drop "$DROP")^[[0m
+^[[36;1mpython scripts/tickets.py "${args[@]}"^[[0m
+shell: /usr/bin/bash -e {0}
+env:
+  HAS_ROLE: true
+  MODE: sync
+  DROP: 
+  MAX_WRITES: 60
+  pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+  AWS_DEFAULT_REGION: us-east-1
+  AWS_REGION: us-east-1
+  AWS_ACCESS_KEY_ID: ***
+  AWS_SECRET_ACCESS_KEY: ***
+  AWS_SESSION_TOKEN: ***
+  GITHUB_TOKEN: ***
+62 existing PatchProof issues; 12 writes planned, 0 deferred
+update   #8  [P1] Patch kernel on canary (ubuntu_24_04)
+update   #14  [P1] Rebuild image: perl on image-rebuild (debian_13)
+update   #40  [P2] Rebuild image: util-linux on image-rebuild (debian_13)
+create   #63  [P2] Rebuild image: sqlite3 on image-rebuild (debian_13)
+update   #46  Remediation backlog: 32 P2/P3 units without their own issue (tracking)
+close    #3  Closed automatically: this unit has no open findings left in the latest scan.
+close    #47  Closed automatically: this unit has no open findings left in the latest scan.
+close    #48  Closed automatically: this unit has no open findings left in the latest scan.
+close    #49  Closed automatically: this unit has no open findings left in the latest scan.
+close    #53  Closed automatically: this unit has no open findings left in the latest scan.
+close    #57  Closed automatically: this unit has no open findings left in the latest scan.
+close    #61  Closed automatically: this unit has no open findings left in the latest scan.
+### PatchProof tickets (sync)
+Units file: generated 2026-12-25T20:34:02Z, rule 2026-12-24.1, 47 units.
+Own issues: 14 (every P1 + the top 20 P2, at most 60); tracking issue rows: 32. By tier: P1 2 units / 185 findings, P2 12 units / 85 findings, P3 32 units / 75 findings, P4 1 units / 1 findings
+Writes: close 7, create 1, update 4
+- update #8 [P1] Patch kernel on canary (ubuntu_24_04)
+- update #14 [P1] Rebuild image: perl on image-rebuild (debian_13)
+- update #40 [P2] Rebuild image: util-linux on image-rebuild (debian_13)
+- create #63 [P2] Rebuild image: sqlite3 on image-rebuild (debian_13)
+- update #46 Remediation backlog: 32 P2/P3 units without their own issue (tracking)
+- close #3 U-4fe4b6843f
+- close #47 U-c64cb7f3db
+- close #48 U-f99071e3dd
+- close #49 U-6ac48c4155
+- close #53 U-d2f133c9a3
+- close #57 U-c55e2415a4
+- close #61 U-69b69a1eee
+Run: https://github.com/fabronhkelly-web/patchproof-vuln-remediation/actions/runs/51844635552

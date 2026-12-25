@@ -1,0 +1,40 @@
+{
+ "run": "build-3",
+ "instance": "i-036af5f8fe8e6a8eb",
+ "name": "pp-canary-al2023",
+ "reason": "patch-install: TimedOut ",
+ "started_at": "2026-12-25T05:16:12Z",
+ "task_id": "replacevol-0cd4b926ea4dcb7ee",
+ "image_id": "ami-0043b68fe1b33e4ac",
+ "task_state": "succeeded",
+ "task_seconds": 271,
+ "ssm_online": true,
+ "ec2_status_ok": true,
+ "verify": "Success",
+ "verify_evidence": {},
+ "expected_pkg_sha256": "cd76f2930e28bf55e1c36c8add83e21857e925968fdd724c1d0ee22b4cfb1435",
+ "total_seconds": 281,
+ "finished_at": "2026-12-25T05:20:54Z",
+ "untouched_targets": {
+  "pp-canary-ubuntu24": {
+   "before": "a35c005d655a454976cca55fdc11ca7a5a9501604e46dfff9c96a51f4dab7c32",
+   "now": "a35c005d655a454976cca55fdc11ca7a5a9501604e46dfff9c96a51f4dab7c32",
+   "unchanged": true
+  },
+  "pp-prod-al2023": {
+   "before": "553520b09b1e37e36c9456e93d226a8b6a170cb2c4dfb884145f44c492ce328b",
+   "now": "553520b09b1e37e36c9456e93d226a8b6a170cb2c4dfb884145f44c492ce328b",
+   "unchanged": true
+  },
+  "pp-prod-rhel9": {
+   "before": "07c0a68bfb9a917de68f52441bafd6ebff759f2db12c09ae277a7f50e8be2259",
+   "now": "07c0a68bfb9a917de68f52441bafd6ebff759f2db12c09ae277a7f50e8be2259",
+   "unchanged": true
+  },
+  "pp-prod-ubuntu22": {
+   "before": "12ccf04f9f45db941d69cd68cc3a16f76d3a24e900bfea71c429bd45ab617ee0",
+   "now": "12ccf04f9f45db941d69cd68cc3a16f76d3a24e900bfea71c429bd45ab617ee0",
+   "unchanged": true
+  }
+ }
+}

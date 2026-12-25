@@ -1,0 +1,39 @@
+{
+  "kev_cves": 3,
+  "open_cves": 4806,
+  "rows": [
+    [
+      "CVE-2026-53362",
+      "2026-08-27",
+      "2026-08-30",
+      "",
+      "HIGH",
+      "linux-image-aws",
+      "pp-prod-ubuntu22"
+    ],
+    [
+      "CVE-2026-53266",
+      "2026-09-18",
+      "2026-09-21",
+      "",
+      "HIGH",
+      "linux-image-aws",
+      "pp-prod-ubuntu22"
+    ],
+    [
+      "CVE-2026-52910",
+      "2026-12-09",
+      "2026-12-12",
+      "",
+      "HIGH",
+      "linux-image-aws",
+      "pp-prod-ubuntu22"
+    ]
+  ],
+  "by_package": {
+    "linux-image-aws": 3
+  },
+  "by_resource": {
+    "pp-prod-ubuntu22": 3
+  }
+}

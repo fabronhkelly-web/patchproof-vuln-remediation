@@ -1,0 +1,172 @@
+{
+ "instance": "i-0eac836011af429bd",
+ "name": "pp-canary-ubuntu24",
+ "started_at": "2026-12-25T06:25:05Z",
+ "steps": [
+  {
+   "step": "tooling",
+   "at": "2026-12-25T06:26:15Z",
+   "document": "AWS-RunShellScript",
+   "command_id": "440c5615-31f6-4bda-9c9d-464dcdf91d19",
+   "status": "Success",
+   "seconds": 70,
+   "evidence": {
+    "ansible": "ansible-playbook_[core_2.16.3]"
+   }
+  },
+  {
+   "step": "pkg-digest-before",
+   "at": "2026-12-25T06:26:25Z",
+   "document": "AWS-RunShellScript",
+   "command_id": "6f05073f-4d29-43c9-ac66-acc0cedc3830",
+   "status": "Success",
+   "seconds": 10,
+   "evidence": {
+    "pkg_sha256": "4db092c03e636f01518996b351e24354b7af22a376d247c7c72af77c20b032d0",
+    "packages": "669",
+    "kernel": "7.0.0-1012-aws",
+    "release": "24.04"
+   }
+  },
+  {
+   "step": "prepatch-ami",
+   "at": "2026-12-25T06:36:07Z",
+   "status": "Success",
+   "image_id": "ami-02970aa77e3413e5a",
+   "seconds": 572
+  },
+  {
+   "step": "patch-scan",
+   "at": "2026-12-25T06:37:58Z",
+   "document": "AWS-RunPatchBaseline",
+   "command_id": "2450aa32-12a4-4402-83ce-7c7a0171a690",
+   "status": "Success",
+   "seconds": 110,
+   "evidence": {}
+  },
+  {
+   "step": "patch-install",
+   "at": "2026-12-25T06:50:30Z",
+   "document": "AWS-RunPatchBaseline",
+   "command_id": "05e0d052-0c79-4f32-8e49-b67fda59bb7f",
+   "status": "Success",
+   "seconds": 751,
+   "evidence": {}
+  },
+  {
+   "step": "pkg-digest-after-patch-manager",
+   "at": "2026-12-25T06:50:40Z",
+   "document": "AWS-RunShellScript",
+   "command_id": "88f18e25-4dde-4cc7-952a-3b80067d06db",
+   "status": "Success",
+   "seconds": 10,
+   "evidence": {
+    "pkg_sha256": "69fc2ecd4de3b6ae4aa0528f0f5cb4c930db5748767dc9cabd465db81a387a14",
+    "packages": "675",
+    "kernel": "7.0.0-1021-aws",
+    "release": "24.04"
+   }
+  },
+  {
+   "step": "fix-beyond-patch-1",
+   "at": "2026-12-25T06:51:50Z",
+   "document": "AWS-ApplyAnsiblePlaybooks",
+   "command_id": "d693bd78-03d7-4fd3-a33d-4f25387b369f",
+   "status": "Success",
+   "seconds": 70,
+   "evidence": {
+    "old_kernels": "4",
+    "running": "7.0.0-1021-aws",
+    "remove": "linux-headers-7.0.0-1012-aws,linux-image-7.0.0-1012-aws,linux-modules-7.0.0-1012-aws,linux-tools-7.0.0-1012-aws"
+   }
+  },
+  {
+   "step": "reboot-1",
+   "at": "2026-12-25T06:53:20Z",
+   "document": "AWS-RunShellScript",
+   "command_id": "7e18b7ad-e02a-49a9-b8f4-13bc384cafa2",
+   "status": "Success",
+   "seconds": 90,
+   "evidence": {
+    "reboot": "done",
+    "kernel": "7.0.0-1021-aws"
+   }
+  },
+  {
+   "step": "fix-beyond-patch-2",
+   "at": "2026-12-25T06:54:21Z",
+   "document": "AWS-ApplyAnsiblePlaybooks",
+   "command_id": "940cd4dc-4151-4351-80f2-12569c395101",
+   "status": "Success",
+   "seconds": 60,
+   "evidence": {
+    "old_kernels": "0",
+    "running": "7.0.0-1021-aws",
+    "remove": "none"
+   }
+  },
+  {
+   "step": "reboot-2",
+   "at": "2026-12-25T06:54:31Z",
+   "document": "AWS-RunShellScript",
+   "command_id": "5219048b-4c0e-44bb-bbfe-38166342f5be",
+   "status": "Success",
+   "seconds": 10,
+   "evidence": {
+    "reboot": "not-needed",
+    "kernel": "7.0.0-1021-aws"
+   }
+  },
+  {
+   "step": "restart-and-health",
+   "at": "2026-12-25T06:54:41Z",
+   "document": "AWS-ApplyAnsiblePlaybooks",
+   "command_id": "2f5ed219-47bc-4cdf-a7b2-0c1c42789d27",
+   "status": "Success",
+   "seconds": 10,
+   "evidence": {
+    "health": "ok",
+    "name": "pp-canary-ubuntu24",
+    "kernel": "7.0.0-1021-aws",
+    "uptime_s": "3"
+   }
+  },
+  {
+   "step": "restart-and-health-aws",
+   "at": "2026-12-25T06:54:41Z",
+   "status": "ok",
+   "ec2_status_ok": true,
+   "ssm_online": true
+  },
+  {
+   "step": "pkg-digest-after",
+   "at": "2026-12-25T06:54:51Z",
+   "document": "AWS-RunShellScript",
+   "command_id": "00a084ef-70c1-4355-9934-79d1cbe6c282",
+   "status": "Success",
+   "seconds": 10,
+   "evidence": {
+    "pkg_sha256": "117ff5750a5def49d0d8b6444400410a518b60f8bce7ccbce4b5b5752f3387c2",
+    "packages": "671",
+    "kernel": "7.0.0-1021-aws",
+    "release": "24.04"
+   }
+  }
+ ],
+ "pre_pkg": {
+  "pkg_sha256": "4db092c03e636f01518996b351e24354b7af22a376d247c7c72af77c20b032d0",
+  "packages": "669",
+  "kernel": "7.0.0-1012-aws",
+  "release": "24.04"
+ },
+ "prepatch_ami": "ami-02970aa77e3413e5a",
+ "patch_started_at": "2026-12-25T06:36:07Z",
+ "post_pkg": {
+  "pkg_sha256": "117ff5750a5def49d0d8b6444400410a518b60f8bce7ccbce4b5b5752f3387c2",
+  "packages": "671",
+  "kernel": "7.0.0-1021-aws",
+  "release": "24.04"
+ },
+ "patched_at": "2026-12-25T06:54:51Z",
+ "finished_at": "2026-12-25T06:54:51Z"
+}

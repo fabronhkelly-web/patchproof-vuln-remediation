@@ -1,0 +1,300 @@
+{
+ "run": "build-5",
+ "after": {
+  "at": "2026-12-25T15:07:22Z",
+  "inspector": {
+   "i-036af5f8fe8e6a8eb": {
+    "all": 0,
+    "critical": 0,
+    "high": 0,
+    "medium": 0
+   },
+   "i-0eac836011af429bd": {
+    "all": 195,
+    "medium": 19,
+    "high": 45,
+    "critical": 0,
+    "low": 4,
+    "informational": 0,
+    "untriaged": 127
+   },
+   "i-0491d1f013bb492bb": {
+    "all": 0,
+    "critical": 0,
+    "high": 0,
+    "medium": 0
+   },
+   "i-0e9680f6d42723223": {
+    "all": 0,
+    "critical": 0,
+    "high": 0,
+    "medium": 0
+   },
+   "i-038ebe028a5f436d7": {
+    "all": 408,
+    "medium": 22,
+    "high": 98,
+    "critical": 1,
+    "low": 3,
+    "informational": 0,
+    "untriaged": 284
+   }
+  },
+  "table": {
+   "i-036af5f8fe8e6a8eb": {
+    "tiers": {},
+    "kev_findings": 0,
+    "kev_cves": []
+   },
+   "i-0eac836011af429bd": {
+    "tiers": {
+     "P2": 169,
+     "P3": 22,
+     "P1": 4
+    },
+    "kev_findings": 0,
+    "kev_cves": []
+   },
+   "i-0491d1f013bb492bb": {
+    "tiers": {},
+    "kev_findings": 0,
+    "kev_cves": []
+   },
+   "i-0e9680f6d42723223": {
+    "tiers": {},
+    "kev_findings": 0,
+    "kev_cves": []
+   },
+   "i-038ebe028a5f436d7": {
+    "tiers": {
+     "P3": 2554,
+     "P4": 2425,
+     "P2": 43,
+     "P1": 6
+    },
+    "kev_findings": 3,
+    "kev_cves": [
+     "CVE-2026-52910",
+     "CVE-2026-53266",
+     "CVE-2026-53362"
+    ]
+   }
+  }
+ },
+ "instances": [
+  {
+   "name": "pp-canary-al2023",
+   "instance": "i-036af5f8fe8e6a8eb",
+   "patched_at": "2026-12-25T06:25:04Z",
+   "rescanned_at": "2026-12-25T12:25:08Z",
+   "inspector_before": {
+    "all": 1394,
+    "medium": 866,
+    "high": 220,
+    "critical": 2,
+    "low": 306,
+    "informational": 0,
+    "untriaged": 0
+   },
+   "inspector_after": {
+    "all": 0,
+    "critical": 0,
+    "high": 0,
+    "medium": 0
+   },
+   "table_before": {
+    "tiers": {
+     "P3": 1428,
+     "P4": 1551,
+     "P2": 29,
+     "P1": 4
+    },
+    "kev_findings": 0,
+    "kev_cves": []
+   },
+   "table_after": {
+    "tiers": {},
+    "kev_findings": 0,
+    "kev_cves": []
+   }
+  },
+  {
+   "name": "pp-canary-ubuntu24",
+   "instance": "i-0eac836011af429bd",
+   "patched_at": "2026-12-25T06:54:51Z",
+   "rescanned_at": "2026-12-25T12:53:42Z",
+   "inspector_before": {
+    "all": 5825,
+    "medium": 334,
+    "high": 1833,
+    "critical": 346,
+    "low": 40,
+    "informational": 1,
+    "untriaged": 3271
+   },
+   "inspector_after": {
+    "all": 195,
+    "medium": 19,
+    "high": 45,
+    "critical": 0,
+    "low": 4,
+    "informational": 0,
+    "untriaged": 127
+   },
+   "table_before": {
+    "tiers": {
+     "P2": 5328,
+     "P1": 287,
+     "P3": 711,
+     "P4": 45
+    },
+    "kev_findings": 2,
+    "kev_cves": [
+     "CVE-2026-111497"
+    ]
+   },
+   "table_after": {
+    "tiers": {
+     "P2": 169,
+     "P3": 22,
+     "P1": 4
+    },
+    "kev_findings": 0,
+    "kev_cves": []
+   }
+  },
+  {
+   "name": "pp-prod-al2023",
+   "instance": "i-0491d1f013bb492bb",
+   "patched_at": "2026-12-25T07:17:55Z",
+   "rescanned_at": "2026-12-25T13:18:15Z",
+   "inspector_before": {
+    "all": 1386,
+    "medium": 862,
+    "high": 216,
+    "critical": 2,
+    "low": 306,
+    "informational": 0,
+    "untriaged": 0
+   },
+   "inspector_after": {
+    "all": 0,
+    "critical": 0,
+    "high": 0,
+    "medium": 0
+   },
+   "table_before": {
+    "tiers": {
+     "P2": 1195,
+     "P3": 1558,
+     "P4": 112,
+     "P1": 139
+    },
+    "kev_findings": 0,
+    "kev_cves": []
+   },
+   "table_after": {
+    "tiers": {},
+    "kev_findings": 0,
+    "kev_cves": []
+   }
+  },
+  {
+   "name": "pp-prod-rhel9",
+   "instance": "i-0e9680f6d42723223",
+   "patched_at": "2026-12-25T08:08:21Z",
+   "rescanned_at": "2026-12-25T14:04:30Z",
+   "inspector_before": {
+    "all": 1619,
+    "medium": 577,
+    "high": 973,
+    "critical": 15,
+    "low": 54,
+    "informational": 0,
+    "untriaged": 0
+   },
+   "inspector_after": {
+    "all": 0,
+    "critical": 0,
+    "high": 0,
+    "medium": 0
+   },
+   "table_before": {
+    "tiers": {
+     "P3": 6960,
+     "P2": 1839,
+     "P1": 79,
+     "P4": 43
+    },
+    "kev_findings": 39,
+    "kev_cves": [
+     "CVE-2020-11023",
+     "CVE-2025-39964",
+     "CVE-2026-111497",
+     "CVE-2026-31431",
+     "CVE-2026-46300",
+     "CVE-2026-52910",
+     "CVE-2026-53266"
+    ]
+   },
+   "table_after": {
+    "tiers": {},
+    "kev_findings": 0,
+    "kev_cves": []
+   }
+  },
+  {
+   "name": "pp-prod-ubuntu22",
+   "instance": "i-038ebe028a5f436d7",
+   "patched_at": "2026-12-25T08:41:09Z",
+   "rescanned_at": "2026-12-25T14:40:09Z",
+   "inspector_before": {
+    "all": 4984,
+    "medium": 657,
+    "high": 1807,
+    "critical": 340,
+    "low": 39,
+    "informational": 0,
+    "untriaged": 2141
+   },
+   "inspector_after": {
+    "all": 408,
+    "medium": 22,
+    "high": 98,
+    "critical": 1,
+    "low": 3,
+    "informational": 0,
+    "untriaged": 284
+   },
+   "table_before": {
+    "tiers": {
+     "P3": 3118,
+     "P4": 2248,
+     "P2": 119,
+     "P1": 7
+    },
+    "kev_findings": 5,
+    "kev_cves": [
+     "CVE-2026-111497",
+     "CVE-2026-52910",
+     "CVE-2026-53266",
+     "CVE-2026-53362"
+    ]
+   },
+   "table_after": {
+    "tiers": {
+     "P3": 2554,
+     "P4": 2425,
+     "P2": 43,
+     "P1": 6
+    },
+    "kev_findings": 3,
+    "kev_cves": [
+     "CVE-2026-52910",
+     "CVE-2026-53266",
+     "CVE-2026-53362"
+    ]
+   }
+  }
+ ]
+}

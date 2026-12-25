@@ -1,0 +1,6 @@
+# NIST OSCAL v1.2.3 (published 2026-08-07): https://github.com/usnistgov/OSCAL/releases/tag/v1.2.3
+# SHA-256 = the digest GitHub lists for each release asset; checked by scripts/oscal.py before validating
+ea687b9d0ab1d84c9cb11ee0a5e22b17956fe892ee93f5acca937bef81d23ea2  oscal_assessment-plan_schema.json
+4034e2032332dbf597e59e0646ec16c2c31df992962490371e91f47b219ff42c  oscal_assessment-results_schema.json
+f4fd94487408a9589954b5b92d88965c984d4f79b85365cc574b860898759437  oscal_poam_schema.json
+99b1bee2df5604a7d4f1faeab43148e0bd4c4a1f513cd0d2d0c7896aa216a1e7  oscal_ssp_schema.json

@@ -1,0 +1,119 @@
+aws_lambda_permission.feeds_daily: Destroying... [id=AllowDailySchedule]
+aws_lambda_permission.events: Destroying... [id=AllowEventBridge]
+aws_s3_bucket_versioning.intel: Destroying... [id=patchproof-intel-<acct>]
+aws_ecr_lifecycle_policy.app: Destroying... [id=patchproof-app]
+aws_default_security_group.default: Destroying... [id=sg-00116685b4173c7f8]
+aws_vpc_security_group_egress_rule.http: Destroying... [id=sgr-07dfe6d572ea7aae1]
+aws_cloudwatch_event_target.ingest: Destroying... [id=patchproof-inspector-findings-terraform-HOn3riRRWkQfYuC2U0cM6Hv1Lc]
+aws_cloudwatch_event_target.feeds_daily: Destroying... [id=patchproof-threat-feeds-daily-terraform-vrB3Ux79IgW8fI4Lhq2lEQ3YwV]
+aws_instance.fleet["pp-prod-ubuntu22"]: Destroying... [id=i-05a29d007fdb6967a]
+aws_default_security_group.default: Destruction complete after 0s
+aws_instance.fleet["pp-prod-al2023"]: Destroying... [id=i-0e956081d752929c9]
+aws_iam_role_policy_attachment.ssm_core: Destroying... [id=patchproof-fleet-instance/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore]
+aws_cloudwatch_event_target.ingest: Destruction complete after 0s
+aws_cloudwatch_event_target.feeds_daily: Destruction complete after 0s
+aws_vpc_security_group_egress_rule.https: Destroying... [id=sgr-0664e5f5beaf6b3c3]
+aws_ecr_registry_scanning_configuration.enhanced: Destroying... [id=<acct>]
+aws_lambda_permission.events: Destruction complete after 0s
+aws_iam_role_policy_attachment.ssm_core: Destruction complete after 0s
+aws_s3_bucket_lifecycle_configuration.intel: Destroying... [id=patchproof-intel-<acct>]
+aws_lambda_permission.feeds_daily: Destruction complete after 0s
+aws_instance.fleet["pp-canary-al2023"]: Destroying... [id=i-0530ceb9affe39075]
+aws_instance.fleet["pp-canary-ubuntu24"]: Destroying... [id=i-08e50ed7921307f87]
+aws_ecr_lifecycle_policy.app: Destruction complete after 0s
+aws_s3_bucket_ownership_controls.intel: Destroying... [id=patchproof-intel-<acct>]
+aws_s3_bucket_versioning.intel: Destruction complete after 1s
+aws_s3_bucket_policy.intel: Destroying... [id=patchproof-intel-<acct>]
+aws_vpc_security_group_egress_rule.http: Destruction complete after 1s
+aws_s3_bucket_server_side_encryption_configuration.intel: Destroying... [id=patchproof-intel-<acct>]
+aws_s3_bucket_lifecycle_configuration.intel: Destruction complete after 1s
+aws_vpc_endpoint.s3: Destroying... [id=vpce-0e8cfafc90c96843f]
+aws_ecr_registry_scanning_configuration.enhanced: Destruction complete after 1s
+aws_instance.fleet["pp-prod-rhel9"]: Destroying... [id=i-0be0ec75cecd6e61f]
+aws_s3_bucket_server_side_encryption_configuration.intel: Destruction complete after 0s
+aws_cloudwatch_event_rule.inspector_findings: Destroying... [id=patchproof-inspector-findings]
+aws_vpc_security_group_egress_rule.https: Destruction complete after 1s
+aws_cloudwatch_event_rule.feeds_daily: Destroying... [id=patchproof-threat-feeds-daily]
+aws_cloudwatch_event_rule.inspector_findings: Destruction complete after 0s
+aws_lambda_function.feeds: Destroying... [id=patchproof-threat-feeds]
+aws_s3_bucket_policy.intel: Destruction complete after 0s
+aws_s3_bucket_public_access_block.intel: Destroying... [id=patchproof-intel-<acct>]
+aws_cloudwatch_event_rule.feeds_daily: Destruction complete after 0s
+aws_s3_bucket_public_access_block.intel: Destruction complete after 0s
+aws_s3_bucket_ownership_controls.intel: Destruction complete after 1s
+aws_lambda_function.feeds: Destruction complete after 5s
+aws_iam_role_policy.feeds: Destroying... [id=patchproof-threat-feeds:threat-feeds]
+aws_iam_role_policy.feeds: Destruction complete after 1s
+aws_cloudwatch_log_group.feeds: Destroying... [id=/aws/lambda/patchproof-threat-feeds]
+aws_iam_role.feeds: Destroying... [id=patchproof-threat-feeds]
+aws_lambda_function.ingest: Destroying... [id=patchproof-findings-ingest]
+aws_cloudwatch_log_group.feeds: Destruction complete after 0s
+aws_iam_role.feeds: Destruction complete after 0s
+aws_instance.fleet["pp-prod-ubuntu22"]: Still destroying... [id=i-05a29d007fdb6967a, 00m10s elapsed]
+aws_instance.fleet["pp-prod-al2023"]: Still destroying... [id=i-0e956081d752929c9, 00m10s elapsed]
+aws_instance.fleet["pp-canary-al2023"]: Still destroying... [id=i-0530ceb9affe39075, 00m10s elapsed]
+aws_instance.fleet["pp-canary-ubuntu24"]: Still destroying... [id=i-08e50ed7921307f87, 00m10s elapsed]
+aws_vpc_endpoint.s3: Still destroying... [id=vpce-0e8cfafc90c96843f, 00m10s elapsed]
+aws_instance.fleet["pp-prod-rhel9"]: Still destroying... [id=i-0be0ec75cecd6e61f, 00m10s elapsed]
+aws_vpc_endpoint.s3: Destruction complete after 10s
+aws_lambda_function.ingest: Destruction complete after 5s
+aws_iam_role_policy.ingest: Destroying... [id=patchproof-findings-ingest:findings-ingest]
+aws_iam_role_policy.ingest: Destruction complete after 0s
+aws_iam_role.ingest: Destroying... [id=patchproof-findings-ingest]
+aws_ecr_repository.app: Destroying... [id=patchproof-app]
+aws_dynamodb_table.kev: Destroying... [id=patchproof-kev]
+aws_s3_bucket.intel: Destroying... [id=patchproof-intel-<acct>]
+aws_dynamodb_table.findings: Destroying... [id=patchproof-findings]
+aws_ecr_repository.app: Destruction complete after 0s
+aws_cloudwatch_log_group.ingest: Destroying... [id=/aws/lambda/patchproof-findings-ingest]
+aws_cloudwatch_log_group.ingest: Destruction complete after 0s
+aws_iam_role.ingest: Destruction complete after 0s
+aws_s3_bucket.intel: Destruction complete after 1s
+aws_dynamodb_table.findings: Destruction complete after 7s
+aws_dynamodb_table.kev: Destruction complete after 7s
+aws_instance.fleet["pp-prod-ubuntu22"]: Still destroying... [id=i-05a29d007fdb6967a, 00m20s elapsed]
+aws_instance.fleet["pp-prod-al2023"]: Still destroying... [id=i-0e956081d752929c9, 00m20s elapsed]
+aws_instance.fleet["pp-canary-al2023"]: Still destroying... [id=i-0530ceb9affe39075, 00m20s elapsed]
+aws_instance.fleet["pp-canary-ubuntu24"]: Still destroying... [id=i-08e50ed7921307f87, 00m20s elapsed]
+aws_instance.fleet["pp-prod-rhel9"]: Still destroying... [id=i-0be0ec75cecd6e61f, 00m20s elapsed]
+aws_instance.fleet["pp-prod-ubuntu22"]: Still destroying... [id=i-05a29d007fdb6967a, 00m30s elapsed]
+aws_instance.fleet["pp-prod-al2023"]: Still destroying... [id=i-0e956081d752929c9, 00m30s elapsed]
+aws_instance.fleet["pp-prod-al2023"]: Destruction complete after 30s
+aws_instance.fleet["pp-canary-al2023"]: Still destroying... [id=i-0530ceb9affe39075, 00m30s elapsed]
+aws_instance.fleet["pp-canary-ubuntu24"]: Still destroying... [id=i-08e50ed7921307f87, 00m30s elapsed]
+aws_instance.fleet["pp-prod-ubuntu22"]: Destruction complete after 31s
+aws_instance.fleet["pp-canary-al2023"]: Destruction complete after 31s
+aws_instance.fleet["pp-canary-ubuntu24"]: Destruction complete after 31s
+aws_instance.fleet["pp-prod-rhel9"]: Still destroying... [id=i-0be0ec75cecd6e61f, 00m30s elapsed]
+aws_instance.fleet["pp-prod-rhel9"]: Destruction complete after 30s
+aws_route_table_association.fleet: Destroying... [id=rtbassoc-0183e29a478c772c3]
+aws_inspector2_enabler.this: Destroying... [id=<acct>-EC2:ECR]
+aws_iam_instance_profile.instance: Destroying... [id=patchproof-fleet-instance]
+aws_security_group.fleet: Destroying... [id=sg-0697268e46b90b782]
+aws_iam_instance_profile.instance: Destruction complete after 0s
+aws_iam_role.instance: Destroying... [id=patchproof-fleet-instance]
+aws_route_table_association.fleet: Destruction complete after 0s
+aws_route_table.fleet: Destroying... [id=rtb-028bb6139329e722c]
+aws_subnet.fleet: Destroying... [id=subnet-0aaab8ef4dd0cbe49]
+aws_iam_role.instance: Destruction complete after 1s
+aws_security_group.fleet: Destruction complete after 1s
+aws_route_table.fleet: Destruction complete after 1s
+aws_internet_gateway.igw: Destroying... [id=igw-073f75603e7467d72]
+aws_subnet.fleet: Destruction complete after 1s
+aws_internet_gateway.igw: Destruction complete after 1s
+aws_vpc.fleet: Destroying... [id=vpc-01714c93ab0631aa2]
+aws_vpc.fleet: Destruction complete after 1s
+aws_inspector2_enabler.this: Still destroying... [id=<acct>-EC2:ECR, 00m10s elapsed]
+aws_inspector2_enabler.this: Still destroying... [id=<acct>-EC2:ECR, 00m20s elapsed]
+aws_inspector2_enabler.this: Still destroying... [id=<acct>-EC2:ECR, 00m30s elapsed]
+aws_inspector2_enabler.this: Still destroying... [id=<acct>-EC2:ECR, 00m40s elapsed]
+aws_inspector2_enabler.this: Still destroying... [id=<acct>-EC2:ECR, 00m50s elapsed]
+aws_inspector2_enabler.this: Still destroying... [id=<acct>-EC2:ECR, 01m00s elapsed]
+aws_inspector2_enabler.this: Still destroying... [id=<acct>-EC2:ECR, 01m10s elapsed]
+aws_inspector2_enabler.this: Still destroying... [id=<acct>-EC2:ECR, 01m20s elapsed]
+aws_inspector2_enabler.this: Still destroying... [id=<acct>-EC2:ECR, 01m30s elapsed]
+aws_inspector2_enabler.this: Still destroying... [id=<acct>-EC2:ECR, 01m40s elapsed]
+aws_inspector2_enabler.this: Still destroying... [id=<acct>-EC2:ECR, 01m50s elapsed]
+aws_inspector2_enabler.this: Destruction complete after 1m55s
+
+Apply complete! Resources: 0 added, 0 changed, 45 destroyed.
