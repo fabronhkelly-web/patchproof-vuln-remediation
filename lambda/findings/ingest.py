@@ -34,6 +34,9 @@ log.setLevel(logging.INFO)
 
 TABLE_NAME = os.environ.get("TABLE_NAME", "patchproof-findings")
 WORKERS = int(os.environ.get("WRITE_WORKERS", "16"))
+# finding_arn -> every (finding, package) item of that finding (KEYS_ONLY plus status)
+FINDING_INDEX = "finding-arn-index"
+GONE_REASON = "package no longer listed in the finding"
 CONTEXT_TAGS = {"PatchGroup": "patch_group", "Criticality": "criticality", "Exposure": "exposure"}  # tag -> field
 STATUS_MAP = {"ACTIVE": "OPEN", "CLOSED": "CLOSED", "SUPPRESSED": "SUPPRESSED"}
 RESOURCE_KIND = {"AWS_EC2_INSTANCE": "EC2", "AWS_ECR_CONTAINER_IMAGE": "ECR_IMAGE"}
@@ -245,12 +248,55 @@ def update_attrs(table, finding_id, attrs):
     )
 
 
-def write(table, items, now=None):
+def sibling_ids(table, finding_arn):
+    """(finding_id, status) of every stored item of one finding, through the finding_arn index."""
+    from boto3.dynamodb.conditions import Key
+
+    kw = {
+        "IndexName": FINDING_INDEX,
+        "KeyConditionExpression": Key("finding_arn").eq(finding_arn),
+        "ProjectionExpression": "finding_id, #s",
+        "ExpressionAttributeNames": {"#s": "status"},
+    }
+    while True:
+        page = table.query(**kw)
+        for it in page.get("Items", []):
+            yield it["finding_id"], it.get("status")
+        if "LastEvaluatedKey" not in page:
+            return
+        kw["ExclusiveStartKey"] = page["LastEvaluatedKey"]
+
+
+def write(table, items, now=None, stats=None):
+    """Store one finding's items, and close its items for packages the finding no longer lists.
+
+    A finding is stored as one item per vulnerable package. Inspector can drop a package from a
+    finding: a CLOSED event for a kernel finding listed only linux-aws-6.8, so its linux-image-aws
+    item stayed OPEN (4,613 findings on pp-prod-ubuntu22 after build #5). Such an item is closed
+    with the event's time: that package is no longer vulnerable here, whatever the finding's status.
+    """
     now = now or to_iso(datetime.now(timezone.utc))
     for item in items:
         attrs = {k: v for k, v in item.items() if k != "finding_id"}
         attrs["ingested_at"] = now
         update_attrs(table, item["finding_id"], attrs)
+    if items and items[0].get("finding_arn"):
+        keep = {i["finding_id"] for i in items}
+        for fid, status in sibling_ids(table, items[0]["finding_arn"]):
+            if fid in keep or status == "CLOSED":
+                continue
+            update_attrs(
+                table,
+                fid,
+                {
+                    "status": "CLOSED",
+                    "closed_reason": GONE_REASON,
+                    "inspector_updated_at": items[0].get("inspector_updated_at"),
+                    "ingested_at": now,
+                },
+            )
+            if stats is not None:
+                stats["package_gone_closed"] = stats.get("package_gone_closed", 0) + 1
     return len(items)
 
 
@@ -354,17 +400,32 @@ def put_units(s3, bucket, units, intel, now=None):
 
 
 # --- entry points --------------------------------------------------------------------
-def backfill(inspector, table, lookup):
+def backfill(inspector, table, lookup, writer=None, workers=WORKERS):
+    """Every finding of every status, written on a thread pool (each write also queries the
+    finding's other items, so serially it would come near Lambda's 15-minute limit)."""
+    writer = writer or (lambda: table)
     pages = inspector.get_paginator("list_findings").paginate(
         filterCriteria={"findingStatus": [{"comparison": "EQUALS", "value": s} for s in STATUS_MAP]},
         PaginationConfig={"PageSize": 100},
     )
-    findings = items = 0
-    for page in pages:
-        for f in page.get("findings", []):
-            findings += 1
-            items += write(table, normalize(f, lookup.for_resource))
-    return {"mode": "backfill", "findings": findings, "items": items}
+    findings, stats, lock = 0, {}, threading.Lock()
+
+    def one(f):
+        local = {}
+        n = write(writer(), normalize(f, lookup.for_resource), stats=local)
+        with lock:
+            for k, v in local.items():
+                stats[k] = stats.get(k, 0) + v
+        return n
+
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        futures = []
+        for page in pages:
+            for f in page.get("findings", []):
+                findings += 1
+                futures.append(pool.submit(one, f))
+        items = sum(f.result() for f in futures)
+    return {"mode": "backfill", "findings": findings, "items": items, **stats}
 
 
 def _event_intel(s3, kev_table):
@@ -385,14 +446,16 @@ def handler(event, context, table=None, inspector=None, lookup=None, s3=None, ke
     table = table or boto3.resource("dynamodb").Table(TABLE_NAME)
     lookup = lookup or TagLookup()
     if event.get("backfill"):
-        result = backfill(inspector or boto3.client("inspector2"), table, lookup)
+        writer = None if injected else _thread_table_factory(TABLE_NAME)
+        result = backfill(inspector or boto3.client("inspector2"), table, lookup, writer)
     elif event.get("detail-type") == "Inspector2 Finding":
         items = normalize(event["detail"], lookup.for_resource)
         intel = intel or _event_intel(s3, kev_table)
         if intel:
             enrich_and_score(items, intel)
-        n = write(table, items)
-        result = {"mode": "event", "findings": 1, "items": n, "scored": intel is not None}
+        stats = {}
+        n = write(table, items, stats=stats)
+        result = {"mode": "event", "findings": 1, "items": n, "scored": intel is not None, **stats}
     elif event.get("enrich") or event.get("score") or event.get("refresh"):
         mode = (
             "refresh"

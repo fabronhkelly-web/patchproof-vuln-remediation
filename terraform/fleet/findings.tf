@@ -18,6 +18,10 @@ resource "aws_dynamodb_table" "findings" {
     name = "cve"
     type = "S"
   }
+  attribute {
+    name = "finding_arn"
+    type = "S"
+  }
 
   # Phase 2 groups findings by CVE (one GitHub Issue per group)
   global_secondary_index {
@@ -25,6 +29,18 @@ resource "aws_dynamodb_table" "findings" {
     projection_type = "ALL"
     key_schema {
       attribute_name = "cve"
+      key_type       = "HASH"
+    }
+  }
+
+  # Phase 3: every item of one finding, so the ingest can close the items for packages a
+  # finding no longer lists (README issue 42). Keys plus status are all it needs.
+  global_secondary_index {
+    name               = "finding-arn-index"
+    projection_type    = "INCLUDE"
+    non_key_attributes = ["status"]
+    key_schema {
+      attribute_name = "finding_arn"
       key_type       = "HASH"
     }
   }
@@ -78,6 +94,13 @@ resource "aws_iam_role_policy" "ingest" {
         Effect   = "Allow"
         Action   = ["dynamodb:UpdateItem", "dynamodb:DescribeTable", "dynamodb:Scan"]
         Resource = aws_dynamodb_table.findings.arn
+      },
+      {
+        # Query: a finding's other items (closing those for packages the finding dropped)
+        Sid      = "QueryFindingItems"
+        Effect   = "Allow"
+        Action   = ["dynamodb:Query"]
+        Resource = "${aws_dynamodb_table.findings.arn}/index/finding-arn-index"
       },
       {
         Sid      = "ReadKev"

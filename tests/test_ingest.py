@@ -1,6 +1,7 @@
 """Tests for the findings Lambda: normalization, tag lookup, writes, backfill."""
 
 import copy
+import json
 import sys
 from datetime import datetime, timezone
 from decimal import Decimal
@@ -117,11 +118,26 @@ ECR_FINDING = {
 
 
 class FakeTable:
-    def __init__(self):
-        self.calls = []
+    def __init__(self, stored=None):
+        self.calls, self.queries = [], []
+        self.stored = dict(stored or {})  # finding_id -> {"finding_arn", "status"}: answers query()
 
     def update_item(self, **kw):
         self.calls.append(kw)
+        attrs = {
+            a: kw["ExpressionAttributeValues"][k.replace("#a", ":v")] for k, a in kw["ExpressionAttributeNames"].items()
+        }
+        rec = self.stored.setdefault(kw["Key"]["finding_id"], {})
+        rec.update({k: attrs[k] for k in ("finding_arn", "status") if k in attrs})
+
+    def query(self, **kw):
+        assert kw["IndexName"] == ingest.FINDING_INDEX
+        arn = kw["KeyConditionExpression"].get_expression()["values"][1]
+        self.queries.append(arn)
+        items = [
+            {"finding_id": f, "status": r.get("status")} for f, r in self.stored.items() if r.get("finding_arn") == arn
+        ]
+        return {"Items": items}
 
     def item(self, n=0):
         """Rebuild the written item from the update expression."""
@@ -288,6 +304,43 @@ def test_write_sets_attributes_and_never_replaces_the_item():
     assert written["finding_id"] == items[0]["finding_id"]
     assert written["ingested_at"] == "2026-12-23T17:00:00Z"
     assert all(not isinstance(v, float) for v in written.values())
+
+
+def test_write_closes_items_for_packages_the_finding_no_longer_lists():
+    # build #5: open with linux-image-aws and linux-aws-6.8; the CLOSED event lists only linux-aws-6.8
+    detail = json.loads(json.dumps(EC2_EVENT["detail"]))
+    arn = detail["findingArn"]
+    fid = arn.rsplit("/", 1)[-1]
+    table = FakeTable(
+        {
+            f"{fid}#linux-image-aws": {"finding_arn": arn, "status": "OPEN"},
+            f"{fid}#gone-before": {"finding_arn": arn, "status": "CLOSED"},
+            "other#pkg": {"finding_arn": "arn:other", "status": "OPEN"},
+        }
+    )
+    detail["status"] = "CLOSED"
+    items = ingest.normalize(detail, lambda f, r: r["tags"])
+    stats = {}
+    ingest.write(table, items, now="2026-12-25T08:38:16Z", stats=stats)
+    assert table.queries == [arn]
+    assert stats == {"package_gone_closed": 1}  # the already-CLOSED item and other findings are left alone
+    closed = table.item(len(table.calls) - 1)
+    assert closed["finding_id"] == f"{fid}#linux-image-aws"
+    assert closed["status"] == "CLOSED" and closed["closed_reason"] == ingest.GONE_REASON
+    assert closed["inspector_updated_at"] == items[0]["inspector_updated_at"]
+    assert table.stored["other#pkg"]["status"] == "OPEN"
+
+
+def test_write_closes_a_dropped_package_even_while_the_finding_stays_active():
+    detail = json.loads(json.dumps(EC2_EVENT["detail"]))
+    arn = detail["findingArn"]
+    fid = arn.rsplit("/", 1)[-1]
+    table = FakeTable({f"{fid}#fixed-pkg": {"finding_arn": arn, "status": "OPEN"}})
+    items = ingest.normalize(detail, lambda f, r: r["tags"])
+    assert items[0]["status"] == "OPEN"
+    ingest.write(table, items)
+    assert table.stored[f"{fid}#fixed-pkg"]["status"] == "CLOSED"
+    assert table.stored[items[0]["finding_id"]]["status"] == "OPEN"
 
 
 def test_handler_event_path(monkeypatch):
