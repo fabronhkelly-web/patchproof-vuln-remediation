@@ -10,7 +10,7 @@ Everything is Terraform, every instance is managed only through AWS Systems Mana
 |---|---|---|
 | 1. Fleet and finding | A mixed EC2 fleet and a container image, scanned by Amazon Inspector (and Syft + Grype in CI), with every finding normalized into one table. Baseline numbers. | Done (2026-12-24) |
 | 2. Risk-based prioritization | Each finding enriched with CISA KEV, FIRST EPSS, exposure and asset criticality; a written, tested scoring rule; due dates by tier; a GitHub Issue per finding group. A KEV "Medium" outranks a non-exploited "Critical". | Done (2026-12-24). Rule: [docs/scoring.md](docs/scoring.md) |
-| 3. Remediation with guardrails | SSM Patch Manager with canary then prod, health checks, automatic halt and rollback (pre-patch AMI); Ansible playbooks run through SSM; Jenkins as the remediation pipeline with a change-control approval gate; container rebuilt on a patched base. Drills: a planted KEV package and a patch that breaks the app. | Run 2026-12-25 (builds #4–#6); teardown pending |
+| 3. Remediation with guardrails | SSM Patch Manager with canary then prod, health checks, automatic halt and rollback (pre-patch AMI); Ansible playbooks run through SSM; Jenkins as the remediation pipeline with a change-control approval gate; container rebuilt on a patched base. Drills: a planted KEV package and a patch that breaks the app. | Done (2026-12-25). Builds #4–#6; 15,369 → 344 open findings, KEV 12 → 0 |
 | 4. Evidence and reporting | Before/after scans, SLA dashboard (open, overdue, MTTR, % within SLA), POA&M, OSCAL validated against the NIST schema, cost report. | Planned |
 | 5. Kubernetes workloads (optional) | EKS with Trivy Operator feeding the same findings table, scoring and SLAs; fix by rebuilding, signing (cosign) and rolling out through Argo CD with Kyverno enforcing signatures. | Optional |
 
@@ -647,6 +647,22 @@ Build #4, `INJECT_BAD_CHANGE=true`. Builds #1–#3 failed for reasons fixed in i
 | pp-prod-ubuntu22 | 14 (medium 11, low 3) | Fixes `(pending)` (glib2.0, git, sqlite3, libtirpc, openssl, gnutls28, libyaml, appstream) or only in Ubuntu Pro ESM (`python3-xmltodict`) | Patch when published; ESM is out of scope |
 | App image 078a25e999de | 32 (2 critical) | perl and util-linux `NotAvailable` in Debian 13; sqlite3 CVEs published after the baseline | Rebuild when Debian ships fixes |
 
+
+### Teardown ([31-teardown](docs/screenshots/31-teardown.png))
+
+- **`bash scripts/p3.sh down`:**
+  - It first copied the artifacts bucket (approvals, plans, run state, rescans) to `../.pp-logs/p3-artifacts`: 199 evidence files.
+  - It deregistered the 8 pre-patch AMIs (builds #3–#6) and deleted their snapshots, then deleted the SSM parameter `/patchproof/jenkins/admin-password`.
+  - The fleet destroy ended `Resources: 0 added, 0 changed, 72 destroyed`. The Inspector enabler took 3 min 25 s, within its 15-minute timeout.
+- **`leftovers` found everything empty** (`p3-teardown.txt`):
+  - no instances, VPCs, network interfaces, Elastic IPs, volumes, ECR repositories, DynamoDB tables, Lambda functions, EventBridge rules, log groups, instance profiles, SSM nodes still Online, or intel bucket;
+  - from Phase 3: no pre-patch AMIs or snapshots, no running root-volume tasks, no custom patch baselines or patch groups, no `/patchproof/` parameters, no artifacts bucket and no `patchproof-jenkins` role;
+  - ECR scanning is back to `BASIC`, and Inspector is `DISABLED`.
+  - Its root-volume check needed a fix first (issue 44).
+- **Only the bootstrap stack is left:** the state bucket, its KMS key, `patchproof-github-ci` and `patchproof-github-tickets`, at about $1/month.
+- **GitHub Issues are kept as evidence:** 48 of 63 are closed as fixed. The 15 still open got the `lab-torn-down` label and **stay open**, because they are the Phase 4 POA&M items.
+  - Phase 2's `lab-torn-down` labels are gone from the closed issues. That is correct: the daily sync on 2026-12-25 reopened those issues, because the rebuilt fleet had the same vulnerabilities, and reopening removes the label. Phase 3 then closed them as fixed.
+- `tickets.yml` still runs daily. With the intel bucket gone, it skips and makes no changes.
 
 ## Issues hit and fixes
 
