@@ -97,7 +97,8 @@ pipeline {
     stage('Rescan') {
       when { expression { !halted } }
       steps {
-        sh "${PP} rescan --timeout 120 --settle 5"
+        // Inspector took up to about 3 h after the patch to rescan (build #5: rhel9 and ubuntu22)
+        sh "${PP} rescan --timeout 240 --settle 5"
         script { currentBuild.description = 'Patched canary then prod; rescanned' }
       }
     }

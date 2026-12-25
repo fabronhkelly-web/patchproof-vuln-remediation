@@ -41,7 +41,13 @@ p1() { PP_LOG_PREFIX=p3 PP_PHASE_LABEL="Phase 3" bash scripts/p1.sh "$@"; }
 p2() { PP_LOG_PREFIX=${P2_PREFIX:-p3} PP_PHASE_LABEL="Phase 3" bash scripts/p2.sh "$@"; }
 
 out() { tf fleet output -raw "$1" 2> /dev/null | strip; }
-jid() { out jenkins_instance_id; }
+# The id is read from Terraform state once per step and kept: Terraform needs a valid SSO token,
+# and when it expired mid-wait, every later check sent SSM an empty instance list (build #5)
+jid() {
+  [ -n "${JID:-}" ] || JID=$(out jenkins_instance_id)
+  [ -n "$JID" ] || { echo "no Jenkins instance id from terraform output (SSO token expired? aws sso login --sso-session portfolio)" >&2; return 1; }
+  echo "$JID"
+}
 JOB=patchproof-remediation
 
 # Run a shell command on an instance through SSM Run Command (owner credentials) and print its output.
@@ -66,7 +72,7 @@ on_host() {
 # filtering (grep, tail) also runs there: Run Command returns only the first 24,000 characters.
 #   jsh '<shell command using $JAPI>'
 JAPI=/opt/jenkins/bin/jenkins-api.sh
-jsh() { on_host "$(jid)" "PatchProof jenkins-api" "JAPI=$JAPI; $1"; }
+jsh() { local id; id=$(jid) || return 1; on_host "$id" "PatchProof jenkins-api" "JAPI=$JAPI; $1"; }
 done_build() { jsh "\$JAPI build $1" | grep -q '"inProgress":false'; }
 show_stages() {
   jsh "\$JAPI build $1"
@@ -111,9 +117,15 @@ start_run() {
 
 # Wait until a build ends; print its stages
 wait_build() {
-  local n=$1 max=${2:-480} i
+  local n=$1 max=${2:-480} i b fails=0
+  JID=$(jid) || die "cannot find the Jenkins instance"
   for i in $(seq 1 "$max"); do
-    done_build "$n" && break
+    b=$(jsh "\$JAPI build $n")
+    if [ -z "$b" ]; then
+      fails=$((fails + 1))
+      [ "$fails" -lt 10 ] || die "10 checks in a row got no answer from Jenkins (SSO token expired? aws sso login --sso-session portfolio, then rerun this step)"
+    else fails=0; fi
+    grep -q '"inProgress":false' <<< "$b" && break
     [ $((i % 6)) = 0 ] && echo "  $(date +%T) build #$n running: $(jsh "\$JAPI console $n | grep -v '^\s*$' | tail -1 | cut -c1-150")"
     sleep 30
   done
@@ -269,8 +281,19 @@ after)
   hdr "after: wait for the run, rescan, re-score, before/after"; login; venv
   [ -f "$LOGDIR/p3-run.build" ] || die "run run first"
   N=$(cat "$LOGDIR/p3-run.build")
-  wait_build "$N" 600
+  wait_build "$N" 800
   jsh "\$JAPI build $N" | grep -q '"result":"SUCCESS"' || echo "NOTE: build #$N did not end SUCCESS: the comparison still runs on what was patched"
+  # If the pipeline's Rescan stage timed out before Inspector rescanned every patched instance
+  # (build #5: 2 of 5 took about 3 h), finish that stage here with the owner's credentials
+  ART=$(out artifacts_bucket)
+  [ -n "$ART" ] || die "no artifacts bucket from terraform output"
+  if ! aws s3api head-object --bucket "$ART" --key "runs/build-$N/rescan.json" > /dev/null 2>&1; then
+    echo "runs/build-$N/rescan.json is missing: running the Rescan stage here (owner credentials)"
+    RD="$LOGDIR/p3-rescan-build-$N"; mkdir -p "$RD"
+    c "aws s3 cp s3://$ART/runs/build-$N/state.json $RD/state.json --only-show-errors" || die "no state.json for build-$N"
+    PP_EVIDENCE_DIR=$RD PP_ARTIFACTS_BUCKET=$ART PP_INTEL_BUCKET=$(out intel_bucket) PP_FINDINGS_TABLE=$(out findings_table) \
+      c "$PY -u scripts/remediate.py rescan --timeout 60 --settle 5" || die "rescan for build-$N failed"
+  fi
   c "$PY scripts/report3.py run --run build-$N --json-out $LOGDIR/p3-run.json" || die "no evidence for build-$N"
   # Rescan: Inspector has rescanned every instance after the run (the pipeline's Rescan stage waited too)
   c "aws inspector2 list-coverage --filter-criteria '{\"resourceType\":[{\"comparison\":\"EQUALS\",\"value\":\"AWS_EC2_INSTANCE\"}]}' --query 'coveredResources[].{instance:resourceId,status:scanStatus.statusCode,lastScanned:lastScannedAt}' --output table"
