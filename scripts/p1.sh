@@ -139,9 +139,11 @@ fleet-check)
   [ "$BAD" = 0 ] || die "$BAD unencrypted volumes"
   # The health endpoint, checked from inside each instance through SSM Run Command
   # shellcheck disable=SC2086
+  # Phase 3: the Jenkins host (patch group tools) runs Jenkins instead of the web app, so it answers /login
   CMD=$(aws ssm send-command --instance-ids $IDS --document-name AWS-RunShellScript --comment "PatchProof fleet-check health" \
-    --parameters 'commands=["curl -s -m 5 http://127.0.0.1:8080/health"]' --query Command.CommandId --output text | strip)
-  echo "Run Command $CMD: curl -s http://127.0.0.1:8080/health on every instance"
+    --parameters '{"commands":["curl -fsS -m 5 http://127.0.0.1:8080/health || curl -fsS -m 5 -o /dev/null -w \"jenkins /login %{http_code}\" http://127.0.0.1:8080/login"]}' \
+    --query Command.CommandId --output text | strip)
+  echo "Run Command $CMD: curl http://127.0.0.1:8080/health on every instance (Jenkins: /login)"
   sleep 8
   for i in $IDS; do
     for _ in $(seq 1 10); do

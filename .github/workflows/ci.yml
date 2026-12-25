@@ -1,6 +1,6 @@
 # Code checks on every push and pull request: Python tests and lint, Terraform
-# fmt/validate, Checkov, shellcheck, actionlint. No AWS access: plans and applies run
-# from the workstation (scripts/p1.sh, scripts/p2.sh) with SSO.
+# fmt/validate, Checkov, shellcheck, actionlint, and (Phase 3) yamllint + ansible-lint.
+# No AWS access: plans and applies run from the workstation (scripts/p*.sh) with SSO.
 name: ci
 
 on:
@@ -62,7 +62,29 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: shellcheck (preinstalled on the runner)
-        run: shellcheck --version | head -2 && shellcheck scripts/*.sh
+        run: |
+          shellcheck --version | head -2
+          shellcheck scripts/*.sh jenkins/smoke_test.sh
+          shellcheck --shell=sh ansible/playbooks/files/pkg_digest.sh
+
+  ansible:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ansible
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install pinned Ansible lint tools
+        run: pip install -r ../requirements-ansible.txt
+      - name: yamllint
+        run: yamllint -s .
+      - name: ansible-lint (production profile)
+        run: ansible-lint playbooks
+      - name: ansible-playbook --syntax-check
+        run: for p in playbooks/*.yml; do ansible-playbook -i localhost, --syntax-check "$p"; done
 
   actionlint:
     runs-on: ubuntu-latest

@@ -29,11 +29,13 @@ cd "$(dirname "$0")/.." || exit 1
 STEP=${1:-}
 LOGDIR=../.pp-logs
 mkdir -p "$LOGDIR"
-PHASE_LABEL="Phase 2"
-LOG="$LOGDIR/p2-${STEP:-none}.log"
+# p3.sh reuses these steps with PP_LOG_PREFIX=p3 (or p3-after), so its logs are named p3-*
+P=${PP_LOG_PREFIX:-p2}
+PHASE_LABEL=${PP_PHASE_LABEL:-Phase 2}
+LOG="$LOGDIR/$P-${STEP:-none}.log"
 [ "$STEP" = down ] || keep "$LOG"
-# Phase 1 steps, reused: their own logs are named p2-<step>.log and their headers say Phase 2
-p1() { PP_LOG_PREFIX=p2 PP_PHASE_LABEL="Phase 2" bash scripts/p1.sh "$@"; }
+# Phase 1 steps, reused: their own logs are named $P-<step>.log and their headers say this phase
+p1() { PP_LOG_PREFIX=$P PP_PHASE_LABEL="$PHASE_LABEL" bash scripts/p1.sh "$@"; }
 
 fn_out() { tf fleet output -raw "$1" 2> /dev/null | strip; }
 
@@ -63,9 +65,9 @@ rebuild)
   p1 bootstrap || die "bootstrap plan failed"
   p1 plan || die "fleet plan failed"
   echo; echo "Phase 2 resources in the fleet plan:"
-  c "grep -E '^  # .* will be created' $LOGDIR/p2-fleet-plan.txt | grep -E 'intel|kev|feeds' | sed -E 's/^  # //; s/ will be created//'"
+  c "grep -E '^  # .* will be created' $LOGDIR/$P-fleet-plan.txt | grep -E 'intel|kev|feeds' | sed -E 's/^  # //; s/ will be created//'"
   echo; echo "Plan lines to approve:"
-  c "grep -E '^Plan:|^No changes' $LOGDIR/p2-bootstrap-plan.txt $LOGDIR/p2-fleet-plan.txt"
+  c "grep -E '^Plan:|^No changes' $LOGDIR/$P-bootstrap-plan.txt $LOGDIR/$P-fleet-plan.txt"
   ok "Both plans saved, NOT applied. Review the two Plan lines, then: bash scripts/p2.sh rebuild-apply"
   ;;
 
@@ -81,10 +83,10 @@ rebuild-apply)
 feeds)
   hdr "feeds: CISA KEV + FIRST EPSS"; login; venv
   FN=$(fn_out feeds_function); [ -n "$FN" ] || die "no feeds function in the fleet state: run rebuild-apply"
-  invoke_wait "$FN" '{"kev": true, "epss": true}' feeds 300 "$LOGDIR/p2-feeds-result.json"
-  "$PY" -c 'import json,sys; r=json.load(open(sys.argv[1])); bad=[k for k in ("kev","epss") if r[k]["status"] not in ("updated","unchanged","fetched","cached")]; sys.exit(f"feed problem: {bad}" if bad else 0)' "$LOGDIR/p2-feeds-result.json" \
+  invoke_wait "$FN" '{"kev": true, "epss": true}' feeds 300 "$LOGDIR/$P-feeds-result.json"
+  "$PY" -c 'import json,sys; r=json.load(open(sys.argv[1])); bad=[k for k in ("kev","epss") if r[k]["status"] not in ("updated","unchanged","fetched","cached")]; sys.exit(f"feed problem: {bad}" if bad else 0)' "$LOGDIR/$P-feeds-result.json" \
     || die "a feed is stale or missing (see the result above): the last good copy is kept"
-  c "$PY scripts/report.py feeds --json-out $LOGDIR/p2-feeds.json" || die "feeds check failed"
+  c "$PY scripts/report.py feeds --json-out $LOGDIR/$P-feeds.json" || die "feeds check failed"
   B=$(fn_out intel_bucket)
   c "aws s3api list-object-versions --bucket $B --prefix kev/ --query 'Versions[].{key:Key,latest:IsLatest,modified:LastModified,bytes:Size}' --output table"
   c "aws events describe-rule --name patchproof-threat-feeds-daily --query '{schedule:ScheduleExpression,state:State}' --output table"
@@ -94,8 +96,8 @@ feeds)
 enrich)
   hdr "enrich: KEV + EPSS on every finding"; login; venv
   FN=$(fn_out ingest_function)
-  invoke_wait "$FN" '{"enrich": true}' enrich 900 "$LOGDIR/p2-enrich-result.json"
-  c "$PY scripts/report.py enrich-check --json-out $LOGDIR/p2-enrich.json" || die "enrichment does not match the stored KEV/EPSS copies"
+  invoke_wait "$FN" '{"enrich": true}' enrich 900 "$LOGDIR/$P-enrich-result.json"
+  c "$PY scripts/report.py enrich-check --json-out $LOGDIR/$P-enrich.json" || die "enrichment does not match the stored KEV/EPSS copies"
   ok "Every finding enriched. Next: bash scripts/p2.sh score"
   ;;
 
@@ -103,30 +105,30 @@ score)
   hdr "score: risk score, tier, due date and reason for every finding"; login; venv
   c "$PY -m pytest tests/test_scoring.py -v --no-header -p no:cacheprovider 2>&1 | tail -n 70" || die "scoring tests fail: nothing scored"
   FN=$(fn_out ingest_function)
-  invoke_wait "$FN" '{"score": true}' score 900 "$LOGDIR/p2-score-result.json"
-  c "$PY scripts/report.py score --json-out $LOGDIR/p2-score.json" || die "some open findings are unscored or on an old rule"
+  invoke_wait "$FN" '{"score": true}' score 900 "$LOGDIR/$P-score-result.json"
+  c "$PY scripts/report.py score --json-out $LOGDIR/$P-score.json" || die "some open findings are unscored or on an old rule"
   ok "Every open finding scored; units file written. Next: bash scripts/p2.sh units"
   ;;
 
 units)
   hdr "units: findings grouped into the action that fixes them"; login; venv
-  c "$PY scripts/report.py units --json-out $LOGDIR/p2-units.json" || die "no units file"
+  c "$PY scripts/report.py units --json-out $LOGDIR/$P-units.json" || die "no units file"
   c "aws s3api head-object --bucket $(fn_out intel_bucket) --key units/latest.json --query '{bytes:ContentLength,modified:LastModified,version:VersionId}' --output table"
   ;;
 
 rank)
   hdr "rank: severity only vs the risk rule"; login; venv
-  c "$PY scripts/report.py rank --json-out $LOGDIR/p2-rank.json"
+  c "$PY scripts/report.py rank --json-out $LOGDIR/$P-rank.json"
   ;;
 
 workload)
   hdr "workload: findings vs units, and the 14-day queue"; login; venv
-  c "$PY scripts/report.py workload --json-out $LOGDIR/p2-workload.json"
+  c "$PY scripts/report.py workload --json-out $LOGDIR/$P-workload.json"
   ;;
 
 kev)
   hdr "kev: KEV-listed CVEs in the fleet"; login; venv
-  c "$PY scripts/report.py kev --json-out $LOGDIR/p2-kev.json"
+  c "$PY scripts/report.py kev --json-out $LOGDIR/$P-kev.json"
   ;;
 
 tickets)
@@ -135,14 +137,14 @@ tickets)
   # The workflow writes at most 60 issues a run; run it again while the summary says it was capped
   for pass in 1 2 3 4 5; do
     echo "--- tickets pass $pass"
-    run_tickets -f mode=sync | tee "$LOGDIR/p2-tickets-pass$pass.txt"
+    run_tickets -f mode=sync | tee "$LOGDIR/$P-tickets-pass$pass.txt"
     [ "${PIPESTATUS[0]}" = 0 ] || die "tickets pass $pass failed: stopping (see the run link above)"  # die in a pipe only ends the subshell
-    grep -q 'Capped:' "$LOGDIR/p2-tickets-pass$pass.txt" || break
+    grep -q 'Capped:' "$LOGDIR/$P-tickets-pass$pass.txt" || break
   done
   echo "--- idempotence check: one more run should make no writes"
-  run_tickets -f mode=sync | tee "$LOGDIR/p2-tickets-rerun.txt"
+  run_tickets -f mode=sync | tee "$LOGDIR/$P-tickets-rerun.txt"
   [ "${PIPESTATUS[0]}" = 0 ] || die "the idempotence rerun failed"
-  grep -q 'Writes: none' "$LOGDIR/p2-tickets-rerun.txt" || die "the rerun made writes: not idempotent"
+  grep -q 'Writes: none' "$LOGDIR/$P-tickets-rerun.txt" || die "the rerun made writes: not idempotent"
   issues all
   N=$(gh issue list --repo "$REPO" --label patchproof --state open --limit 500 --json number -q 'length')
   ok "$N open PatchProof issues (unit issues + 1 tracking issue); the rerun made no writes"
@@ -177,17 +179,17 @@ ui)
   hdr "links for the screenshots (hide account IDs and IPs before sharing)"
   R=us-east-1
   cat <<EOF
-09-kev-epss-feeds      terminal: bash scripts/p2.sh feeds (log: $LOGDIR/p2-feeds.log)
+09-kev-epss-feeds      terminal: bash scripts/p2.sh feeds (log: $LOGDIR/$P-feeds.log)
                        https://$R.console.aws.amazon.com/dynamodbv2/home?region=$R#item-explorer?table=patchproof-kev
 10-scoring-rule        https://github.com/$REPO/blob/main/docs/scoring.md
-11-scoring-tests       terminal: bash scripts/p2.sh score (the pytest part; log: $LOGDIR/p2-score.log)
+11-scoring-tests       terminal: bash scripts/p2.sh score (the pytest part; log: $LOGDIR/$P-score.log)
 12-enriched-findings   https://$R.console.aws.amazon.com/dynamodbv2/home?region=$R#item-explorer?table=patchproof-findings
                        (open one KEV item: kev, epss_percentile, risk_score, risk_tier, due_date, risk_reason)
-13-severity-vs-risk    terminal: bash scripts/p2.sh rank (log: $LOGDIR/p2-rank.log)
-14-remediation-units   terminal: bash scripts/p2.sh units and workload (logs: $LOGDIR/p2-units.log, p2-workload.log)
+13-severity-vs-risk    terminal: bash scripts/p2.sh rank (log: $LOGDIR/$P-rank.log)
+14-remediation-units   terminal: bash scripts/p2.sh units and workload (logs: $LOGDIR/$P-units.log, p2-workload.log)
 15-github-issues       https://github.com/$REPO/issues?q=label%3Apatchproof
 16-issue-detail        the top P1 issue from the list above
-17-teardown            terminal: bash scripts/p2.sh leftovers (saved: $LOGDIR/p2-teardown.txt)
+17-teardown            terminal: bash scripts/p2.sh leftovers (saved: $LOGDIR/$P-teardown.txt)
 Also useful:           https://github.com/$REPO/actions/workflows/tickets.yml
                        https://$R.console.aws.amazon.com/lambda/home?region=$R#/functions/patchproof-threat-feeds?tab=monitoring
 EOF
