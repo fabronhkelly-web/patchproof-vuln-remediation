@@ -210,6 +210,16 @@ def count_table(items, ids):
 
 
 # --- AWS -------------------------------------------------------------------------------
+def ec2_aggregation_request(ids):
+    """ListFindingAggregations arguments: severity counts per EC2 instance (tested against botocore's model)."""
+    return {
+        "aggregationType": "AWS_EC2_INSTANCE",
+        "aggregationRequest": {
+            "ec2InstanceAggregation": {"instanceIds": [{"comparison": "EQUALS", "value": i} for i in ids]}
+        },
+    }
+
+
 class Aws:
     def __init__(self, session=None):
         import boto3  # imported here so the pure functions above test without boto3 credentials
@@ -349,12 +359,7 @@ class Aws:
 
     # Findings
     def inspector_counts(self, ids):
-        r = self.inspector.list_finding_aggregations(
-            aggregationType="AWS_EC2_INSTANCE",
-            aggregationRequest={
-                "awsEc2InstanceAggregation": {"instanceIds": [{"comparison": "EQUALS", "value": i} for i in ids]}
-            },
-        )
+        r = self.inspector.list_finding_aggregations(**ec2_aggregation_request(ids))
         out = {i: {"all": 0, "critical": 0, "high": 0, "medium": 0} for i in ids}
         for resp in r.get("responses", []):
             a = resp["ec2InstanceAggregation"]

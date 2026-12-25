@@ -352,3 +352,18 @@ def test_unit_closures_and_mttr():
     }
     # a unit still in the new units file is open even if the items say otherwise
     assert r3.unit_closures([u_open], {"U-1"}, items)[0]["state"] == "open"
+
+
+def test_inspector_aggregation_request_matches_the_api_model():
+    # Build 1 of the bad-change drill failed preflight: "awsEc2InstanceAggregation" is not a request key
+    import botocore.session
+    from botocore.validate import validate_parameters
+
+    model = botocore.session.get_session().get_service_model("inspector2")
+    shape = model.operation_model("ListFindingAggregations").input_shape
+    validate_parameters(rem.ec2_aggregation_request(["i-0123456789abcdef0"]), shape)
+    for line in Path("scripts/p3.sh").read_text(encoding="utf-8").splitlines():
+        m = re.search(r"--aggregation-request '(\{.*?\})'", line)
+        if m:
+            req = json.loads(m.group(1).replace('\\"', '"').replace("$J", "i-0123456789abcdef0"))
+            validate_parameters({"aggregationType": "AWS_EC2_INSTANCE", "aggregationRequest": req}, shape)

@@ -327,7 +327,7 @@ PYEOF"
 patch-jenkins)
   hdr "patch-jenkins: the tools group (Jenkins itself), patched outside its own pipeline"; login; venv
   J=$(jid)
-  c "aws inspector2 list-finding-aggregations --aggregation-type AWS_EC2_INSTANCE --aggregation-request '{\"awsEc2InstanceAggregation\":{\"instanceIds\":[{\"comparison\":\"EQUALS\",\"value\":\"$J\"}]}}' --query 'responses[0].ec2InstanceAggregation.severityCounts' --output table | tee $LOGDIR/p3-jenkins-before.txt"
+  c "aws inspector2 list-finding-aggregations --aggregation-type AWS_EC2_INSTANCE --aggregation-request '{\"ec2InstanceAggregation\":{\"instanceIds\":[{\"comparison\":\"EQUALS\",\"value\":\"$J\"}]}}' --query 'responses[0].ec2InstanceAggregation.severityCounts' --output table | tee $LOGDIR/p3-jenkins-before.txt"
   c "aws inspector2 list-finding-aggregations --aggregation-type AWS_ECR_CONTAINER --aggregation-request '{\"awsEcrContainerAggregation\":{\"repositories\":[{\"comparison\":\"EQUALS\",\"value\":\"patchproof-jenkins\"}]}}' --query 'responses[].ecrContainerAggregation.{tag:imageTags[0],all:severityCounts.all,critical:severityCounts.critical,high:severityCounts.high}' --output table"
   on_host "$J" "PatchProof pkg digest" "$(cat ansible/playbooks/files/pkg_digest.sh)"
   T0=$(date -u +%Y-%m-%dT%H:%M:%SZ); SECONDS=0
@@ -353,7 +353,7 @@ patch-jenkins)
   done
   echo "Last scanned: $L"
   sleep 120
-  c "aws inspector2 list-finding-aggregations --aggregation-type AWS_EC2_INSTANCE --aggregation-request '{\"awsEc2InstanceAggregation\":{\"instanceIds\":[{\"comparison\":\"EQUALS\",\"value\":\"$J\"}]}}' --query 'responses[0].ec2InstanceAggregation.severityCounts' --output table | tee $LOGDIR/p3-jenkins-after.txt"
+  c "aws inspector2 list-finding-aggregations --aggregation-type AWS_EC2_INSTANCE --aggregation-request '{\"ec2InstanceAggregation\":{\"instanceIds\":[{\"comparison\":\"EQUALS\",\"value\":\"$J\"}]}}' --query 'responses[0].ec2InstanceAggregation.severityCounts' --output table | tee $LOGDIR/p3-jenkins-after.txt"
   ok "Jenkins host patched by Patch Manager (tools group); before/after in $LOGDIR/p3-jenkins-{before,after}.txt"
   ;;
 
