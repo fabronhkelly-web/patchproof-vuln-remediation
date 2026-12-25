@@ -118,6 +118,7 @@ wait_build() {
     sleep 30
   done
   show_stages "$n"
+  done_build "$n" || die "build #$n is still running after $max checks: rerun this step to keep waiting"
 }
 
 run() {
