@@ -101,7 +101,7 @@ invoke_wait() {
 # Hide account IDs and /32 addresses on screen and in the log; `down` stays raw so its prompt shows.
 pp_main() {
   if [ "$STEP" = down ]; then run "$@"; exit $?; fi
-  run "$@" 2>&1 | sed -u -E 's/(^|[^0-9])[0-9]{12}([^0-9]|$)/\1<acct>\2/g; s/\b[0-9]{1,3}(\.[0-9]{1,3}){3}\/32/<your-ip>\/32/g' \
+  run "$@" 2>&1 | sed -u -E 's/(^|[^0-9a-f])[0-9]{12}([^0-9a-f]|$)/\1<acct>\2/g; s/\b[0-9]{1,3}(\.[0-9]{1,3}){3}\/32/<your-ip>\/32/g' \
     | tee >(sed -u -E 's/\x1b\[[0-9;]*m//g' > "$LOG")
   exit "${PIPESTATUS[0]}"
 }
