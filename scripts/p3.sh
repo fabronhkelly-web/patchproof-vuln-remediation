@@ -8,6 +8,7 @@
 #   rebuild           bootstrap plan (CI may push the Jenkins image) + fleet plan: Plan lines only, applies nothing
 #   rebuild-apply     apply both saved plans, CI pushes both images, fleet-check, scan-wait, then
 #                     Phase 2's feeds, enrich, score and units, so the units are fresh
+#   rebuild-continue  rebuild-apply's steps after the images (jenkins-up .. units), applies nothing
 #   baseline          the "before": open findings per instance and tier, KEV, units, open issues
 #   jenkins-up        wait for Jenkins healthy on pp-tools-jenkins; print the port-forward command
 #   jenkins-tunnel    SSM port forward localhost:8080 -> Jenkins (keep it open in its own terminal)
@@ -55,7 +56,10 @@ on_host() {
     st=$(aws ssm get-command-invocation --command-id "$cid" --instance-id "$iid" --query Status --output text 2> /dev/null | strip)
     [[ "$st" =~ ^(Success|Failed|TimedOut|Cancelled)$ ]] && break
   done
-  aws ssm get-command-invocation --command-id "$cid" --instance-id "$iid" --query StandardOutputContent --output text | strip
+  # --output text adds a newline after the output's own one: drop trailing blank lines, or
+  # every `| tail -1` caller reads "" (Jenkins was up but jenkins-up showed /login n/a)
+  aws ssm get-command-invocation --command-id "$cid" --instance-id "$iid" --query StandardOutputContent --output text \
+    | strip | awk 'NF { for (; n > 0; n--) print ""; print; next } { n++ }'
   [ "$st" = Success ]
 }
 # Jenkins REST, called on the Jenkins host itself (the admin password never leaves it). The
@@ -148,6 +152,10 @@ rebuild-apply)
   [ -n "$RID" ] || die "the jenkins-image workflow run did not start"
   c "gh run watch $RID --repo $REPO --exit-status --interval 20 > /dev/null; R=\$?; gh run view $RID --repo $REPO | head -16; exit \$R" || die "jenkins-image workflow failed"
   c "aws ecr describe-images --repository-name patchproof-jenkins --query 'sort_by(imageDetails,&imagePushedAt)[-1].{tag:imageTags[0],digest:imageDigest,pushed:imagePushedAt}' --output table"
+  bash scripts/p3.sh rebuild-continue || exit 1
+  ;;
+rebuild-continue)
+  hdr "rebuild-continue: jenkins-up, fleet-check, scan-wait, feeds, enrich, score, units (no Terraform)"; login; venv
   bash scripts/p3.sh jenkins-up || die "Jenkins did not come up"
   p1 fleet-check || die "fleet-check failed"
   p1 scan-wait || die "scan-wait failed"
@@ -418,7 +426,7 @@ leftovers)
   ok "Saved to $LOGDIR/p3-teardown.txt (the Phase 1-2 checks above, then these)"
   ;;
 
-*) sed -n '3,30p' "$0"; exit 1 ;;
+*) sed -n '3,31p' "$0"; exit 1 ;;
 esac
 }
 

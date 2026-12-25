@@ -5,6 +5,8 @@
 
 export MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL='*'
 export AWS_PROFILE=${AWS_PROFILE:-aws-lab} AWS_REGION=us-east-1 AWS_DEFAULT_REGION=us-east-1 AWS_PAGER=""
+# The Windows aws CLI prints with cp1252 and dies on systemd's "└─" or "→" in command output
+export PYTHONUTF8=1 PYTHONIOENCODING=utf-8
 
 REPO=fabronhkelly-web/patchproof-vuln-remediation
 PY=.venv/Scripts/python; [ -x "$PY" ] || PY=.venv/bin/python
