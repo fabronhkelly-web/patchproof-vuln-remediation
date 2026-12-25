@@ -245,20 +245,13 @@ resource "aws_iam_role_policy" "jenkins" {
         Resource  = aws_s3_bucket.intel.arn
         Condition = { StringLike = { "s3:prefix" = ["units/*"] } }
       },
-      # --- Evidence: read and write the artifacts bucket (no deletes)
+      # --- Evidence: read and write the artifacts bucket (no deletes). GetObjectVersion: approve
+      # re-reads the plan by the version ID saved at the change request (the plan that runs is the one approved)
       {
         Sid      = "Evidence"
         Effect   = "Allow"
-        Action   = ["s3:GetObject", "s3:PutObject"]
+        Action   = ["s3:GetObject", "s3:GetObjectVersion", "s3:PutObject"]
         Resource = "${aws_s3_bucket.artifacts.arn}/*"
-      },
-      # approve re-reads the plan by the version ID saved at the change request, so the plan
-      # that runs is exactly the one shown at the gate (a GET with versionId is GetObjectVersion)
-      {
-        Sid      = "PlanByVersion"
-        Effect   = "Allow"
-        Action   = ["s3:GetObjectVersion"]
-        Resource = "${aws_s3_bucket.artifacts.arn}/runs/*"
       },
       {
         Sid      = "ListEvidence"
