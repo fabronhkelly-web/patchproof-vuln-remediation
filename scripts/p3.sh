@@ -383,11 +383,18 @@ patch-jenkins)
   echo "Waiting for Inspector to rescan pp-tools-jenkins (after $T0)..."
   ID=$(aws ssm list-associations --association-filter-list key=AssociationName,value=InspectorInventoryCollection-do-not-delete --query 'Associations[0].AssociationId' --output text | strip)
   [ -n "$ID" ] && [ "$ID" != None ] && c "aws ssm start-associations-once --association-ids $ID"
-  for _ in $(seq 1 90); do
+  # Compare epoch seconds: the CLI prints lastScannedAt in local time (-07:00), T0 is UTC, so a
+  # string comparison was wrong. Up to 240 min: Inspector took about 3 h after builds #5 and #6.
+  T0E=$(date -d "$T0" +%s); LE=0
+  for i in $(seq 1 240); do
     L=$(aws inspector2 list-coverage --filter-criteria "{\"resourceId\":[{\"comparison\":\"EQUALS\",\"value\":\"$J\"}]}" --query 'coveredResources[0].lastScannedAt' --output text | strip)
-    [[ "$L" > "$T0" ]] && break; sleep 60
+    LE=$(date -d "$L" +%s 2> /dev/null || echo 0)
+    [ "$LE" -gt "$T0E" ] && break
+    [ $((i % 15)) = 0 ] && echo "  $(date +%T) not rescanned yet (last scan $L)"
+    sleep 60
   done
-  echo "Last scanned: $L"
+  [ "$LE" -gt "$T0E" ] || die "Inspector did not rescan pp-tools-jenkins within 240 min: rerun the rescan part later"
+  echo "Last scanned: $L ($(( (LE - T0E) / 60 )) min after the patch started)"
   sleep 120
   c "aws inspector2 list-finding-aggregations --aggregation-type AWS_EC2_INSTANCE --aggregation-request '{\"ec2InstanceAggregation\":{\"instanceIds\":[{\"comparison\":\"EQUALS\",\"value\":\"$J\"}]}}' --query 'responses[0].ec2InstanceAggregation.severityCounts' --output table | tee $LOGDIR/p3-jenkins-after.txt"
   ok "Jenkins host patched by Patch Manager (tools group); before/after in $LOGDIR/p3-jenkins-{before,after}.txt"
