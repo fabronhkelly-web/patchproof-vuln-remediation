@@ -17,7 +17,8 @@
 #   run-bad           start the pipeline with INJECT_BAD_CHANGE=true; stops at the approval gate
 #   rollback-proof    wait for that run; show the halt, the rollback, the canary healthy, prod unchanged
 #   run               start the real run; stops at the approval gate
-#   after             wait for the run, rescan; Phase 2 enrich/score/units/rank; before/after; MTTR
+#   run-followup '<scope>'  a follow-up run on a narrower scope, e.g. 'P1 prod'; stops at the gate
+#   after [run-followup]  wait for the run, rescan; Phase 2 enrich/score/units/rank; before/after; MTTR
 #   tickets           sync GitHub Issues: the fixed units' issues close by themselves
 #   image             the rebuilt app image: Grype and Inspector before/after; retire the old image
 #   patch-jenkins     patch the tools group (Jenkins itself) outside its own pipeline; before/after
@@ -85,11 +86,11 @@ for s in json.load(sys.stdin).get("stages", []):
 
 # Start the pipeline; wait until it is waiting at the approval gate (or has ended)
 start_run() {
-  local bad=$1 label=$2 q n="" i
+  local bad=$1 label=$2 scope=${3:-P1,P2 canary,prod} q n="" i
   c "aws ssm describe-instance-information --filters Key=InstanceIds,Values=$(jid) --query 'InstanceInformationList[0].[InstanceId,PingStatus]' --output text" \
     || die "the Jenkins host is not registered with SSM"
-  echo "Starting $JOB: SCOPE='P1,P2 canary,prod' BAKE_MINUTES=5 INJECT_BAD_CHANGE=$bad"
-  q=$(jsh "\$JAPI trigger 'SCOPE=P1,P2 canary,prod' BAKE_MINUTES=5 INJECT_BAD_CHANGE=$bad" | tail -1)
+  echo "Starting $JOB: SCOPE='$scope' BAKE_MINUTES=5 INJECT_BAD_CHANGE=$bad"
+  q=$(jsh "\$JAPI trigger 'SCOPE=$scope' BAKE_MINUTES=5 INJECT_BAD_CHANGE=$bad" | tail -1)
   [ -n "$q" ] || die "Jenkins did not queue the build (is it up? bash scripts/p3.sh jenkins-up)"
   echo "Queued: ${q#http://127.0.0.1:8080}"
   for _ in $(seq 1 40); do
@@ -277,10 +278,20 @@ run)
   start_run false run
   ;;
 
+run-followup)
+  SCOPE=${2:-}
+  [[ "$SCOPE" =~ ^P[1-4](,P[1-4])*\ [a-z]+(,[a-z]+)*$ ]] || die "usage: bash scripts/p3.sh run-followup 'P1 prod'"
+  hdr "run-followup: a follow-up run, scope $SCOPE"; login; venv
+  start_run false run-followup "$SCOPE"
+  ;;
+
 after)
   hdr "after: wait for the run, rescan, re-score, before/after"; login; venv
-  [ -f "$LOGDIR/p3-run.build" ] || die "run run first"
-  N=$(cat "$LOGDIR/p3-run.build")
+  # after = the run; after run-followup = the follow-up run (its files get a -run-followup suffix)
+  L=${2:-run}; SFX=""; [ "$L" = run ] || SFX="-$L"
+  [[ "$L" =~ ^run(-followup)?$ ]] || die "usage: bash scripts/p3.sh after [run-followup]"
+  [ -f "$LOGDIR/p3-$L.build" ] || die "run $L first"
+  N=$(cat "$LOGDIR/p3-$L.build")
   wait_build "$N" 800
   jsh "\$JAPI build $N" | grep -q '"result":"SUCCESS"' || echo "NOTE: build #$N did not end SUCCESS: the comparison still runs on what was patched"
   # If the pipeline's Rescan stage timed out before Inspector rescanned every patched instance
@@ -294,19 +305,19 @@ after)
     PP_EVIDENCE_DIR=$RD PP_ARTIFACTS_BUCKET=$ART PP_INTEL_BUCKET=$(out intel_bucket) PP_FINDINGS_TABLE=$(out findings_table) \
       c "$PY -u scripts/remediate.py rescan --timeout 60 --settle 5" || die "rescan for build-$N failed"
   fi
-  c "$PY scripts/report3.py run --run build-$N --json-out $LOGDIR/p3-run.json" || die "no evidence for build-$N"
+  c "$PY scripts/report3.py run --run build-$N --json-out $LOGDIR/p3-$L.json" || die "no evidence for build-$N"
   # Rescan: Inspector has rescanned every instance after the run (the pipeline's Rescan stage waited too)
   c "aws inspector2 list-coverage --filter-criteria '{\"resourceType\":[{\"comparison\":\"EQUALS\",\"value\":\"AWS_EC2_INSTANCE\"}]}' --query 'coveredResources[].{instance:resourceId,status:scanStatus.statusCode,lastScanned:lastScannedAt}' --output table"
-  P2_PREFIX=p3-after p2 enrich || die "enrich failed"
-  P2_PREFIX=p3-after p2 score || die "score failed"
-  P2_PREFIX=p3-after p2 units || die "units failed"
-  P2_PREFIX=p3-after p2 rank || die "rank failed"
-  APPROVED=$("$PY" -c 'import json,sys; print((json.load(open(sys.argv[1])).get("approval") or {}).get("approved_at",""))' "$LOGDIR/p3-run.json")
-  c "$PY scripts/report3.py status --json-out $LOGDIR/p3-after.json" || die "status failed"
-  c "$PY scripts/report3.py compare --before $LOGDIR/p3-baseline.json --after $LOGDIR/p3-after.json --units-before $LOGDIR/p3-units-before.json --approval-at '$APPROVED' --json-out $LOGDIR/p3-compare.json" \
+  P2_PREFIX=p3-after$SFX p2 enrich || die "enrich failed"
+  P2_PREFIX=p3-after$SFX p2 score || die "score failed"
+  P2_PREFIX=p3-after$SFX p2 units || die "units failed"
+  P2_PREFIX=p3-after$SFX p2 rank || die "rank failed"
+  APPROVED=$("$PY" -c 'import json,sys; print((json.load(open(sys.argv[1])).get("approval") or {}).get("approved_at",""))' "$LOGDIR/p3-$L.json")
+  c "$PY scripts/report3.py status --json-out $LOGDIR/p3-after$SFX.json" || die "status failed"
+  c "$PY scripts/report3.py compare --before $LOGDIR/p3-baseline.json --after $LOGDIR/p3-after$SFX.json --units-before $LOGDIR/p3-units-before.json --approval-at '$APPROVED' --json-out $LOGDIR/p3-compare$SFX.json" \
     || die "compare failed"
-  c "$PY scripts/report.py kev --json-out $LOGDIR/p3-kev-after.json | tail -25"
-  ok "Before/after: $LOGDIR/p3-compare.json"
+  c "$PY scripts/report.py kev --json-out $LOGDIR/p3-kev-after$SFX.json | tail -25"
+  ok "Before/after: $LOGDIR/p3-compare$SFX.json"
   ;;
 
 tickets)
@@ -451,7 +462,7 @@ leftovers)
   ok "Saved to $LOGDIR/p3-teardown.txt (the Phase 1-2 checks above, then these)"
   ;;
 
-*) sed -n '3,31p' "$0"; exit 1 ;;
+*) sed -n '3,32p' "$0"; exit 1 ;;
 esac
 }
 

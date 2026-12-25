@@ -24,6 +24,8 @@ locals {
         CLASSIFICATION = ["Security"]
         SEVERITY       = ["Critical", "Important", "Medium", "Low"]
       }
+      approved_patches                     = []
+      approved_patches_enable_non_security = false
     }
     # Ubuntu packages carry no release dates, so Patch Manager does not support an approval
     # delay here (approve_after_days must be left out). With enable_non_security off, only
@@ -35,6 +37,12 @@ locals {
       filters = {
         PRIORITY = ["Required", "Important", "Standard", "Optional", "Extra"]
       }
+      # Exception, kernel only: Ubuntu can publish a kernel that fixes KEV CVEs to -updates
+      # before -security (build #5: 6.8.0-1076 in jammy-updates, -security stopped at 1073, 3 KEV
+      # CVEs left on pp-prod-ubuntu22). These meta packages are approved from every pocket; the
+      # versioned kernel packages come in as their dependencies. Nothing else leaves -security.
+      approved_patches                     = ["linux-aws", "linux-image-aws", "linux-headers-aws"]
+      approved_patches_enable_non_security = true
     }
     rhel9 = {
       operating_system = "REDHAT_ENTERPRISE_LINUX"
@@ -44,6 +52,8 @@ locals {
         CLASSIFICATION = ["Security"]
         SEVERITY       = ["Critical", "Important", "Moderate", "Low"]
       }
+      approved_patches                     = []
+      approved_patches_enable_non_security = false
     }
   }
 
@@ -60,6 +70,9 @@ resource "aws_ssm_patch_baseline" "security" {
   name             = "${var.name}-${each.key}-security"
   description      = each.value.description
   operating_system = each.value.operating_system
+
+  approved_patches                     = each.value.approved_patches
+  approved_patches_enable_non_security = each.value.approved_patches_enable_non_security
 
   approval_rule {
     approve_after_days  = each.value.approve_days
