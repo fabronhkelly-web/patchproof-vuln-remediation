@@ -367,3 +367,13 @@ def test_inspector_aggregation_request_matches_the_api_model():
         if m:
             req = json.loads(m.group(1).replace('\\"', '"').replace("$J", "i-0123456789abcdef0"))
             validate_parameters({"aggregationType": "AWS_EC2_INSTANCE", "aggregationRequest": req}, shape)
+
+
+def test_versioned_plan_read_is_allowed_by_the_jenkins_role():
+    # Build #2 was approved, then approve failed: GetObject with VersionId needs s3:GetObjectVersion
+    src = Path("scripts/remediate.py").read_text(encoding="utf-8")
+    tf = Path("terraform/fleet/jenkins.tf").read_text(encoding="utf-8")
+    if "VersionId=" in src:
+        m = re.search(r'Sid\s*=\s*"PlanByVersion".*?Resource\s*=\s*"([^"]+)"', tf, re.S)
+        assert m and '"s3:GetObjectVersion"' in tf
+        assert m.group(1).endswith("/runs/*")

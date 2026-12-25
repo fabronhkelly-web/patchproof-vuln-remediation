@@ -247,7 +247,8 @@ rollback-proof)
   wait_build "$N" 240
   jsh "\$JAPI build $N" | grep -q '"result":"FAILURE"' || echo "NOTE: build #$N did not end FAILURE"
   c "$PY scripts/report3.py run --run build-$N --json-out $LOGDIR/p3-rollback-proof.json" || die "no evidence for build-$N"
-  CANARY=$("$PY" -c 'import json,sys; print(json.load(open(sys.argv[1]))["halt"]["instance"])' "$LOGDIR/p3-rollback-proof.json")
+  CANARY=$("$PY" -c 'import json,sys; print((json.load(open(sys.argv[1])).get("halt") or {}).get("instance", ""))' "$LOGDIR/p3-rollback-proof.json")
+  [ -n "$CANARY" ] || die "build #$N has no halt evidence: the drill did not reach the canary (see its console above)"
   c "aws ec2 describe-replace-root-volume-tasks --filters Name=instance-id,Values=$CANARY --query 'ReplaceRootVolumeTasks[].{task:ReplaceRootVolumeTaskId,state:TaskState,started:StartTime,completed:CompleteTime,deleteOld:DeleteReplacedRootVolume,image:ImageId}' --output table"
   c "aws ec2 describe-images --owners self --filters Name=tag:Purpose,Values=prepatch --query 'Images[].{ami:ImageId,instance:Tags[?Key==\`Instance\`]|[0].Value,run:Tags[?Key==\`Run\`]|[0].Value,created:CreationDate}' --output table"
   echo "Canary health now (through SSM):"
