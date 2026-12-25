@@ -9,6 +9,7 @@ NAME=pp-jenkins-smoke
 DIR=$(mktemp -d)
 PW=$(openssl rand -hex 16)
 printf '%s' "$PW" > "$DIR/adminPassword"
+chmod 0755 "$DIR" # the container runs as uid 1000, not the runner's user
 chmod 0444 "$DIR/adminPassword"
 cleanup() { docker rm -f "$NAME" > /dev/null 2>&1 || true; rm -rf "$DIR"; }
 trap cleanup EXIT
