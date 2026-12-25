@@ -548,7 +548,7 @@ Run on 2026-12-24 and 2026-12-25 in us-east-1. Every number below comes from the
 - **Plans:** bootstrap `0 to add, 1 to change, 0 to destroy`, and fleet `72 to add, 0 to change, 0 to destroy`. Both were applied.
 - **Checks:** fleet-check passed 6 of 6 Online in SSM, 0 inbound rules, IMDSv2 required, EBS encrypted, 6 of 6 healthy. Jenkins answered `/login` 200 (issues 31–32).
 - **Inspector coverage:** 7 of 7 resources in 5 min 32 s. Backfill: 15,727 findings as 28,463 items in 6 min 49 s. Reconcile: 0 differences.
-- **Baseline:** **15,369 open findings** (P1 367, P2 6,028, P3 5,944, P4 3,030), **437 units** (P1 25, P2 191, P3 205, P4 16), and **8 KEV CVEs in 12 findings**.
+- **Baseline:** **15,369 open findings** (P1 367, P2 6,028, P3 5,944, P4 3,030), **437 units** (P1 25, P2 191, P3 205, P4 16), and **8 KEV CVEs in 12 findings** (46 finding × package items). 0 open PatchProof issues.
 
 ### Drill: a patch that breaks the app ([22-approval-gate](docs/screenshots/22-approval-gate.png), [23-bad-change-halt](docs/screenshots/23-bad-change-halt.png), [24-rollback-proof](docs/screenshots/24-rollback-proof.png))
 
@@ -619,7 +619,7 @@ Build #4, `INJECT_BAD_CHANGE=true`. Builds #1–#3 failed for reasons fixed in i
 
 - **First sync** (after build #5): 41 issues closed, 39 of them because their unit had no open findings left. 15 were created and 1 reopened: image units that rose into the top 20 P2 while the image was still old.
 - **Second sync** (after build #6, the image rebuild and the table fix): 7 closed, including **#3, the KEV kernel on prod ubuntu22**, and 6 app-image units (glibc, zlib, apt, shadow, openssl, pcre2). 1 created: #63, sqlite3 CVEs published after the baseline.
-- **Both idempotence reruns:** `Writes: none`. **15 open:** 14 unit issues and the tracking issue.
+- **Both idempotence reruns:** `Writes: none`. **48 of 63 PatchProof issues are closed**, including every KEV issue (#1–#6). **15 open:** 14 unit issues and the tracking issue.
 
 ### Container image ([29-image-rebuild](docs/screenshots/29-image-rebuild.png))
 
