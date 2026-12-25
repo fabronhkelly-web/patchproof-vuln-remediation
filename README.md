@@ -474,7 +474,7 @@ units/latest.json ─► Jenkins (pp-tools-jenkins, Docker, 127.0.0.1:8080, SSM 
   - `health.yml` checks the `pp_web` service, `/health` 200, SSM online and the EC2 status checks. `restart_app.yml` restarts the app. `rollback_verify.yml` checks health and the package digest after a rollback. `bad_change.yml` is used only by the drill.
 - **Rollback:**
   - Before an instance is touched, the pipeline runs `sync`, then `CreateImage NoReboot=true`. The image is crash-consistent, and there is no outage before the change.
-  - The AMI is tagged `Project=patchproof, Purpose=prepatch, Instance, Run`.
+  - The AMI is tagged `Project=patchproof-vuln-remediation, Purpose=prepatch, Instance, Run`.
   - Rollback is `CreateReplaceRootVolumeTask` from that AMI, so the instance ID, tags and Terraform state stay the same. `ignore_changes = [ami]` keeps Terraform from replacing a rolled-back instance (issue 37).
   - `down` and `leftovers` delete the pre-patch AMIs and their snapshots by tag.
 - **Jenkins** (`jenkins/`, configured as code, [20-jenkins-casc](docs/screenshots/20-jenkins-casc.png)):
