@@ -185,7 +185,7 @@ baseline)
   c "$PY scripts/report3.py status --json-out $LOGDIR/p3-baseline.json --units-out $LOGDIR/p3-units-before.json" || die "status failed"
   c "$PY scripts/report.py kev --json-out $LOGDIR/p3-kev-before.json | tail -25"
   c "aws inspector2 list-finding-aggregations --aggregation-type AWS_EC2_INSTANCE --query 'responses[].ec2InstanceAggregation.{instance:instanceId,all:severityCounts.all,critical:severityCounts.critical,high:severityCounts.high}' --output table"
-  c "aws inspector2 list-finding-aggregations --aggregation-type AWS_ECR_CONTAINER --query 'responses[].ecrContainerAggregation.{repo:repository,tag:imageTags[0],all:severityCounts.all,critical:severityCounts.critical}' --output table"
+  c "aws inspector2 list-finding-aggregations --aggregation-type AWS_ECR_CONTAINER --query 'responses[].awsEcrContainerAggregation.{repo:repository,tag:imageTags[0],all:severityCounts.all,critical:severityCounts.critical}' --output table"
   c "gh issue list --repo $REPO --label patchproof --state open --limit 100 --json number -q length | sed 's/^/open PatchProof issues: /'"
   c "date -u +%Y-%m-%dT%H:%M:%SZ > $LOGDIR/p3-baseline.at && cat $LOGDIR/p3-baseline.at"
   ok "Before evidence: $LOGDIR/p3-baseline.json and p3-units-before.json"
@@ -353,7 +353,7 @@ new = sorted(n - o); print('New in the report:', len(new))
 for c, p in new[:10]: print('  +', c, p)
 PYEOF"
   for t in "$OLD" "$NEW"; do
-    c "aws inspector2 list-finding-aggregations --aggregation-type AWS_ECR_CONTAINER --aggregation-request '{\"awsEcrContainerAggregation\":{\"imageTags\":[{\"comparison\":\"EQUALS\",\"value\":\"$t\"}]}}' --query 'responses[].ecrContainerAggregation.{tag:imageTags[0],all:severityCounts.all,critical:severityCounts.critical,high:severityCounts.high,medium:severityCounts.medium}' --output table"
+    c "aws inspector2 list-finding-aggregations --aggregation-type AWS_ECR_CONTAINER --aggregation-request '{\"awsEcrContainerAggregation\":{\"imageTags\":[{\"comparison\":\"EQUALS\",\"value\":\"$t\"}]}}' --query 'responses[].awsEcrContainerAggregation.{tag:imageTags[0],all:severityCounts.all,critical:severityCounts.critical,high:severityCounts.high,medium:severityCounts.medium}' --output table"
   done
   echo "Retire the old image: its findings stay open in Inspector for as long as it exists in ECR."
   c "aws ecr batch-delete-image --repository-name patchproof-app --image-ids imageTag=$OLD --query '{deleted:imageIds[].imageTag,failures:failures}' --output json"
@@ -364,7 +364,7 @@ patch-jenkins)
   hdr "patch-jenkins: the tools group (Jenkins itself), patched outside its own pipeline"; login; venv
   J=$(jid)
   c "aws inspector2 list-finding-aggregations --aggregation-type AWS_EC2_INSTANCE --aggregation-request '{\"ec2InstanceAggregation\":{\"instanceIds\":[{\"comparison\":\"EQUALS\",\"value\":\"$J\"}]}}' --query 'responses[0].ec2InstanceAggregation.severityCounts' --output table | tee $LOGDIR/p3-jenkins-before.txt"
-  c "aws inspector2 list-finding-aggregations --aggregation-type AWS_ECR_CONTAINER --aggregation-request '{\"awsEcrContainerAggregation\":{\"repositories\":[{\"comparison\":\"EQUALS\",\"value\":\"patchproof-jenkins\"}]}}' --query 'responses[].ecrContainerAggregation.{tag:imageTags[0],all:severityCounts.all,critical:severityCounts.critical,high:severityCounts.high}' --output table"
+  c "aws inspector2 list-finding-aggregations --aggregation-type AWS_ECR_CONTAINER --aggregation-request '{\"awsEcrContainerAggregation\":{\"repositories\":[{\"comparison\":\"EQUALS\",\"value\":\"patchproof-jenkins\"}]}}' --query 'responses[].awsEcrContainerAggregation.{tag:imageTags[0],all:severityCounts.all,critical:severityCounts.critical,high:severityCounts.high}' --output table"
   on_host "$J" "PatchProof pkg digest" "$(cat ansible/playbooks/files/pkg_digest.sh)"
   T0=$(date -u +%Y-%m-%dT%H:%M:%SZ); SECONDS=0
   CID=$(aws ssm send-command --instance-ids "$J" --document-name AWS-RunPatchBaseline --comment "PatchProof patch-jenkins" \
