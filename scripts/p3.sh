@@ -363,7 +363,7 @@ PYEOF"
 patch-jenkins)
   hdr "patch-jenkins: the tools group (Jenkins itself), patched outside its own pipeline"; login; venv
   J=$(jid)
-  c "aws inspector2 list-finding-aggregations --aggregation-type AWS_EC2_INSTANCE --aggregation-request '{\"ec2InstanceAggregation\":{\"instanceIds\":[{\"comparison\":\"EQUALS\",\"value\":\"$J\"}]}}' --query 'responses[0].ec2InstanceAggregation.severityCounts' --output table | tee $LOGDIR/p3-jenkins-before.txt"
+  c "aws inspector2 list-finding-aggregations --aggregation-type AWS_EC2_INSTANCE --aggregation-request '{\"ec2InstanceAggregation\":{\"instanceIds\":[{\"comparison\":\"EQUALS\",\"value\":\"$J\"}]}}' --query 'responses[0].ec2InstanceAggregation.severityCounts' --output table | tee $LOGDIR/p3-jenkins-before.txt | grep . || echo '0 findings (Inspector aggregates only instances with findings)' | tee $LOGDIR/p3-jenkins-before.txt"
   c "aws inspector2 list-finding-aggregations --aggregation-type AWS_ECR_CONTAINER --aggregation-request '{\"awsEcrContainerAggregation\":{\"repositories\":[{\"comparison\":\"EQUALS\",\"value\":\"patchproof-jenkins\"}]}}' --query 'responses[].awsEcrContainerAggregation.{tag:imageTags[0],all:severityCounts.all,critical:severityCounts.critical,high:severityCounts.high}' --output table"
   on_host "$J" "PatchProof pkg digest" "$(cat ansible/playbooks/files/pkg_digest.sh)"
   T0=$(date -u +%Y-%m-%dT%H:%M:%SZ); SECONDS=0
@@ -396,7 +396,7 @@ patch-jenkins)
   [ "$LE" -gt "$T0E" ] || die "Inspector did not rescan pp-tools-jenkins within 240 min: rerun the rescan part later"
   echo "Last scanned: $L ($(( (LE - T0E) / 60 )) min after the patch started)"
   sleep 120
-  c "aws inspector2 list-finding-aggregations --aggregation-type AWS_EC2_INSTANCE --aggregation-request '{\"ec2InstanceAggregation\":{\"instanceIds\":[{\"comparison\":\"EQUALS\",\"value\":\"$J\"}]}}' --query 'responses[0].ec2InstanceAggregation.severityCounts' --output table | tee $LOGDIR/p3-jenkins-after.txt"
+  c "aws inspector2 list-finding-aggregations --aggregation-type AWS_EC2_INSTANCE --aggregation-request '{\"ec2InstanceAggregation\":{\"instanceIds\":[{\"comparison\":\"EQUALS\",\"value\":\"$J\"}]}}' --query 'responses[0].ec2InstanceAggregation.severityCounts' --output table | tee $LOGDIR/p3-jenkins-after.txt | grep . || echo '0 findings (Inspector aggregates only instances with findings)' | tee $LOGDIR/p3-jenkins-after.txt"
   ok "Jenkins host patched by Patch Manager (tools group); before/after in $LOGDIR/p3-jenkins-{before,after}.txt"
   ;;
 
@@ -417,11 +417,13 @@ ui)
 20-jenkins-casc        https://github.com/$REPO/blob/main/jenkins/jenkins.yaml
                        https://github.com/$REPO/blob/main/jenkins/Jenkinsfile
 21-jenkins-login-tunnel terminal with bash scripts/p3.sh jenkins-tunnel + http://localhost:8080 (signed in)
-22-approval-gate       http://localhost:8080/job/$JOB/<build>/input/ (the plan text and Approve)
+22-approval-gate       http://localhost:8080/job/$JOB/$(cat "$LOGDIR/p3-run-followup.build" 2> /dev/null || echo '<build>')/console
+                       (no build waits at the gate now: the plan text, "Approve this change?" and "Approved by admin")
 23-bad-change-halt     http://localhost:8080/job/$JOB/$(cat "$LOGDIR/p3-run-bad.build" 2> /dev/null || echo '<bad build>')/ (stage view: Canary failed, Halt and rollback)
 24-rollback-proof      terminal: bash scripts/p3.sh rollback-proof (log: $LOGDIR/p3-rollback-proof.log)
-25-pipeline-green      http://localhost:8080/job/$JOB/$(cat "$LOGDIR/p3-run.build" 2> /dev/null || echo '<run build>')/ (every stage green)
-26-before-after        terminal: bash scripts/p3.sh after (the compare tables; log: $LOGDIR/p3-after.log)
+25-pipeline-green      http://localhost:8080/job/$JOB/$(cat "$LOGDIR/p3-run-followup.build" 2> /dev/null || cat "$LOGDIR/p3-run.build" 2> /dev/null || echo '<run build>')/ (every stage green: build #6;
+                       build #5 patched all 5 targets but ended FAILURE in Rescan, README issue 38)
+26-before-after        terminal: bash scripts/p3.sh after run-followup (the compare tables; log: $LOGDIR/p3-after.log)
 27-kev-to-zero         the KEV table in the same log, or https://$R.console.aws.amazon.com/inspector/v2/home?region=$R#/findings/all
 28-issues-closed       https://github.com/$REPO/issues?q=label%3Apatchproof+is%3Aclosed
 29-image-rebuild       terminal: bash scripts/p3.sh image (log: $LOGDIR/p3-image.log)

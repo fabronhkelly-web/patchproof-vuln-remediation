@@ -10,7 +10,7 @@ Everything is Terraform, every instance is managed only through AWS Systems Mana
 |---|---|---|
 | 1. Fleet and finding | A mixed EC2 fleet and a container image, scanned by Amazon Inspector (and Syft + Grype in CI), with every finding normalized into one table. Baseline numbers. | Done (2026-12-24) |
 | 2. Risk-based prioritization | Each finding enriched with CISA KEV, FIRST EPSS, exposure and asset criticality; a written, tested scoring rule; due dates by tier; a GitHub Issue per finding group. A KEV "Medium" outranks a non-exploited "Critical". | Done (2026-12-24). Rule: [docs/scoring.md](docs/scoring.md) |
-| 3. Remediation with guardrails | SSM Patch Manager with canary then prod, health checks, automatic halt and rollback (pre-patch AMI); Ansible playbooks run through SSM; Jenkins as the remediation pipeline with a change-control approval gate; container rebuilt on a patched base. Drills: a planted KEV package and a patch that breaks the app. | Planned |
+| 3. Remediation with guardrails | SSM Patch Manager with canary then prod, health checks, automatic halt and rollback (pre-patch AMI); Ansible playbooks run through SSM; Jenkins as the remediation pipeline with a change-control approval gate; container rebuilt on a patched base. Drills: a planted KEV package and a patch that breaks the app. | Run 2026-12-25 (builds #4–#6); teardown pending |
 | 4. Evidence and reporting | Before/after scans, SLA dashboard (open, overdue, MTTR, % within SLA), POA&M, OSCAL validated against the NIST schema, cost report. | Planned |
 | 5. Kubernetes workloads (optional) | EKS with Trivy Operator feeding the same findings table, scoring and SLAs; fix by rebuilding, signing (cosign) and rolling out through Argo CD with Kyverno enforcing signatures. | Optional |
 
@@ -440,6 +440,213 @@ The unit totals count a finding once in each unit it falls into: a finding on tw
 - **Only the bootstrap stack is left:** the state bucket, its KMS key, `patchproof-github-ci`, and (new in Phase 2) the read-only `patchproof-github-tickets` role. That is 13 resources at about $1/month.
 - **GitHub Issues are kept as evidence, not deleted.** `tickets-teardown` reported `Writes: teardown 46`: every open issue got the `lab-torn-down` label, a comment, and a close as not planned. That leaves 0 open and 47 closed (#47 closed earlier in the close test).
 - `tickets.yml` still runs daily. With the intel bucket gone, it skips with a notice and makes no changes.
+
+## Phase 3 design: remediation with guardrails
+
+Phase 2 said what to fix first and by when. Phase 3 fixes it the way a regulated shop would: an approved change, canary first, health checks, an automatic halt and rollback when something breaks, then prod, then a rescan that shows the findings leaving.
+
+```
+units/latest.json ─► Jenkins (pp-tools-jenkins, Docker, 127.0.0.1:8080, SSM port forward only)
+                      Preflight ─► Change request ─► Approval gate (admin, plan SHA-256) ─► Canary ─► Prod ─► Rescan
+                                                                                            │  any failed health check
+                                                                                            ▼
+                                                                                   Halt and rollback (pre-patch AMI)
+   each instance: pre-patch AMI ─► AWS-RunPatchBaseline Scan, Install ─► fix_beyond_patch.yml (Ansible, via SSM) ─► reboot if needed
+                  ─► health.yml ─► (canary) bake, health again          evidence of every step ─► S3 patchproof-artifacts-<acct>
+```
+
+- **Fleet changes:**
+  - **pp-tools-jenkins** joins the fleet: AL2023 on the current AMI (it is a tool, not a planted target), patch group `tools`, criticality high, 20 GiB root.
+  - **Every instance is t3.small.** The plan was t3.small for Jenkins only, but a Patch Manager install on a t3.micro canary thrashed for an hour (issue 35).
+  - **Ubuntu's apt mirrors** are reached through the existing public subnet with no inbound rules, so no NAT gateway is needed.
+- **SSM Patch Manager** (`terraform/fleet/patching.tf`, [18-patch-baselines](docs/screenshots/18-patch-baselines.png)):
+  - One custom baseline per OS family, `patchproof-{al2023,ubuntu,rhel9}-security`, approving security updates of every severity with a 0-day delay. Production would use a delay, such as 7 days for non-KEV patches, with the KEV and Critical SLAs overriding it.
+  - Registered to patch groups `canary`, `prod` and `tools` through the `PatchGroup` tag. There are no maintenance windows: Jenkins decides when to patch.
+  - **One exception, kernel only:** the Ubuntu baseline also approves `linux-aws`, `linux-image-aws` and `linux-headers-aws` from every pocket (`approved_patches_enable_non_security`). Ubuntu publishes kernel fixes to `-updates` before `-security` (issue 40). Everything else comes only from `-security`.
+- **Ansible** (`ansible/`, collections pinned in `requirements.yml`, yamllint and ansible-lint at the production profile):
+  - The bundle is zipped to the artifacts bucket and run by `AWS-ApplyAnsiblePlaybooks` (SourceType S3), never over SSH.
+  - `fix_beyond_patch.yml` does what Patch Manager can't:
+    - checks the AL2023 release lock and moves the release only when needed;
+    - includes Ubuntu phased updates (a config change, not a package);
+    - raises a unit's package to its fixed version where the baseline won't;
+    - removes kernels that are not running.
+    Every task is idempotent and names the unit it closes.
+  - `health.yml` checks the `pp_web` service, `/health` 200, SSM online and the EC2 status checks. `restart_app.yml` restarts the app. `rollback_verify.yml` checks health and the package digest after a rollback. `bad_change.yml` is used only by the drill.
+- **Rollback:**
+  - Before an instance is touched, the pipeline runs `sync`, then `CreateImage NoReboot=true`. The image is crash-consistent, and there is no outage before the change.
+  - The AMI is tagged `Project=patchproof, Purpose=prepatch, Instance, Run`.
+  - Rollback is `CreateReplaceRootVolumeTask` from that AMI, so the instance ID, tags and Terraform state stay the same. `ignore_changes = [ami]` keeps Terraform from replacing a rolled-back instance (issue 37).
+  - `down` and `leftovers` delete the pre-patch AMIs and their snapshots by tag.
+- **Jenkins** (`jenkins/`, configured as code, [20-jenkins-casc](docs/screenshots/20-jenkins-casc.png)):
+  - The official `jenkins/jenkins:2.580.3-lts-jdk21`, pinned by digest. Every plugin is pinned in `plugins.txt`, and the build fails if the installed set differs.
+  - JCasC (`jenkins.yaml`): one admin user, matrix authorization, CSRF on, no inbound agent port, no setup wizard, 2 executors on the built-in node, and one pipeline job reading `jenkins/Jenkinsfile` from this public repository. A lab setting: production would run builds on agents.
+  - **The admin password** is generated into the SSM SecureString `/patchproof/jenkins/admin-password`. It is never in Git or a log.
+  - **No AWS keys and no GitHub token are stored in Jenkins.** The pipeline uses the instance role.
+  - CI builds the image, smoke-tests it, makes an SBOM (Syft) and a Grype report, then pushes it to ECR, where Inspector scans it. The host runs the newest image in that repository, so what runs is what was scanned.
+  - Reached only by `AWS-StartPortForwardingSession` (`bash scripts/p3.sh jenkins-tunnel`, [21-jenkins-login-tunnel](docs/screenshots/21-jenkins-login-tunnel.png)).
+- **The Jenkins instance role** (`terraform/fleet/jenkins.tf`):
+  - `ssm:SendCommand` only for `AWS-RunPatchBaseline`, `AWS-ApplyAnsiblePlaybooks` and `AWS-RunShellScript`, only on instances tagged `Project=patchproof` with PatchGroup `canary` or `prod` (never `tools`, so Jenkins cannot patch itself).
+  - `ec2:CreateImage`, `CreateTags` and `CreateReplaceRootVolumeTask` on PatchProof instances.
+  - Read-only on Inspector, the findings table and the intel bucket; read and write on the artifacts bucket.
+  - No IAM actions.
+- **The pipeline** (`jenkins/Jenkinsfile`, helper `scripts/remediate.py`). Parameters: `SCOPE` (default `P1,P2 canary,prod`), `BAKE_MINUTES` (5) and `INJECT_BAD_CHANGE` (false).
+  1. **Preflight:** caller identity, SSM online for every target, and the in-scope units, packages and KEV CVEs from `units/latest.json`.
+  2. **Change request:** the plan is written as JSON to the artifacts bucket.
+  3. **Approval gate:** an `input` step, admin only. It shows the plan, the AMIs it will create and the SLA dates. Approve re-reads the plan by its S3 VersionId and checks its SHA-256. The approver, the time and the SHA go to `runs/<build>/approval.json`: the change-control evidence for Phase 4.
+  4. **Canary:** one instance at a time, then a bake of `BAKE_MINUTES`, then health again.
+  5. **Prod:** the same steps, one instance at a time. Prod is never touched after a halt.
+  6. **Halt and rollback:** on the first failed check, the instance is rolled back and verified, and the build fails with the failing line quoted.
+  7. **Rescan:** the pipeline waits up to 240 min for Inspector's `lastScannedAt` after each patch (issue 38), then saves before/after counts per instance and tier.
+  - `INJECT_BAD_CHANGE=true` applies a bad release on the first canary: the app is moved to the wrong port.
+- **Container:** both stages of the app image moved to a patched base, `python:3.13.18-slim-trixie` (Debian 13.8), pinned by digest. CI rebuilt, scanned and pushed it, and the old image was retired from ECR.
+
+### Cost per hour (fleet up, us-east-1 on-demand)
+
+| Item | $/h |
+|---|---|
+| 5 × t3.small Linux (2 Amazon Linux, 2 Ubuntu, the Jenkins host) | 0.1040 |
+| 1 × t3.small RHEL 9 (includes the RHEL fee, about $0.029/h) | 0.0496 |
+| 6 public IPv4 addresses | 0.0300 |
+| 70 GiB gp3 (5 × 10 GiB, Jenkins 20 GiB) | 0.0077 |
+| Inspector EC2 scanning (6 instances) | 0.0104 |
+| Pre-patch AMI snapshots, DynamoDB, Lambda, EventBridge, ECR, S3 | ≈ 0 |
+| **Total** | **≈ $0.20/h** |
+
+- **Jenkins' own share:** about $0.030/h (the t3.small $0.0208, its IPv4 address $0.005, 20 GiB of gp3 and its Inspector scanning).
+- **Moving the 5 targets from t3.micro to t3.small** added $0.052/h.
+- **Phase 3's runs took about 20 h of fleet time,** about $4 at this rate.
+
+## How to run Phase 3
+
+```bash
+bash scripts/p3.sh rebuild            # bootstrap plan + fleet plan: Plan lines only, applies nothing
+bash scripts/p3.sh rebuild-apply      # apply both, CI pushes both images, fleet-check, scan-wait, feeds, enrich, score, units
+bash scripts/p3.sh baseline           # the "before": open findings per instance and tier, KEV, units, open issues
+bash scripts/p3.sh jenkins-up         # wait for Jenkins healthy; prints the port-forward command
+bash scripts/p3.sh jenkins-tunnel     # localhost:8080 -> Jenkins, in its own terminal
+bash scripts/p3.sh jenkins-password   # admin password to the clipboard (never printed)
+bash scripts/p3.sh ansible-bundle     # lint, zip and upload the playbooks
+bash scripts/p3.sh run-bad            # drill: INJECT_BAD_CHANGE=true, stops at the approval gate
+bash scripts/p3.sh rollback-proof     # the halt, the rollback, the canary healthy, prod unchanged
+bash scripts/p3.sh run                # the real run, stops at the approval gate
+bash scripts/p3.sh run-followup 'P1 prod'   # a follow-up run on a narrower scope
+bash scripts/p3.sh after [run-followup]     # rescan (finishes a timed-out Rescan stage), re-score, before/after, MTTR
+bash scripts/p3.sh tickets            # GitHub Issues sync, then an idempotence rerun
+bash scripts/p3.sh image              # the rebuilt app image: Grype and Inspector before/after, old image retired
+bash scripts/p3.sh patch-jenkins      # the tools group (Jenkins itself), outside its own pipeline
+bash scripts/p3.sh ui                 # links for the screenshots
+bash scripts/p3.sh down               # evidence copied, pre-patch AMIs and the password deleted, fleet destroyed
+bash scripts/p3.sh leftovers          # everything Phase 3 could leave behind
+```
+
+## Phase 3 results
+
+Run on 2026-12-24 and 2026-12-25 in us-east-1. Every number below comes from the run logs (`p3-*.log`, `p3-*.json`, `p3-*.txt`).
+
+### Rebuild and baseline ([19-before-baseline](docs/screenshots/19-before-baseline.png))
+
+- **Plans:** bootstrap `0 to add, 1 to change, 0 to destroy`, and fleet `72 to add, 0 to change, 0 to destroy`. Both were applied.
+- **Checks:** fleet-check passed 6 of 6 Online in SSM, 0 inbound rules, IMDSv2 required, EBS encrypted, 6 of 6 healthy. Jenkins answered `/login` 200 (issues 31–32).
+- **Inspector coverage:** 7 of 7 resources in 5 min 32 s. Backfill: 15,727 findings as 28,463 items in 6 min 49 s. Reconcile: 0 differences.
+- **Baseline:** **15,369 open findings** (P1 367, P2 6,028, P3 5,944, P4 3,030), **437 units** (P1 25, P2 191, P3 205, P4 16), and **8 KEV CVEs in 12 findings**.
+
+### Drill: a patch that breaks the app ([22-approval-gate](docs/screenshots/22-approval-gate.png), [23-bad-change-halt](docs/screenshots/23-bad-change-halt.png), [24-rollback-proof](docs/screenshots/24-rollback-proof.png))
+
+Build #4, `INJECT_BAD_CHANGE=true`. Builds #1–#3 failed for reasons fixed in issues 33–35.
+
+- **Canary pp-canary-al2023:**
+  - Pre-patch AMI ami-0c709115add588837, then the patch install (451 s). Package digest `cd76f2…` (500 packages, kernel 6.1.186) → `1dd82f…` (503, kernel 6.1.193).
+  - The fix pass removed the old kernel, then a reboot; health `ok`.
+  - The bad change moved the app to port 8089, and the next health check failed: `Connection refused` on 8080 after 6 attempts.
+- **HALT at 05:55:52Z. Prod: NOT_EXECUTED.**
+- **Rollback:** `replacevol-010ea88aa89ebf837`; the task took 30 s, 51 s in all from the halt. Verified: SSM Online, EC2 status ok, health ok.
+  - The package digest is back to `cd76f2…`, the pre-patch value.
+  - The other 4 targets' packages were unchanged since preflight.
+
+### The real run: canary then prod ([25-pipeline-green](docs/screenshots/25-pipeline-green.png))
+
+**Build #5** (`P1,P2 canary,prod`, 201 units):
+- **Change control:** plan SHA-256 `fca43c1d…`; approved by admin at 06:10:33Z, with the SHA checked.
+- **Canary 2,980 s, then Prod 6,055 s:** every instance through pre-patch AMI → scan → install → fix pass → reboot → health `ok`. Both canaries passed the 5-minute bake.
+
+| Instance | Install (s) | Kernel before → after | Patched at |
+|---|---|---|---|
+| pp-canary-al2023 | 451 | 6.1.186 → 6.1.193 | 06:25:04Z |
+| pp-canary-ubuntu24 | 751 | 7.0.0-1012 → 7.0.0-1021 | 06:54:51Z |
+| pp-prod-al2023 | 451 | 6.1.186 → 6.1.193 | 07:17:55Z |
+| pp-prod-rhel9 | 1,353 | 5.14.0-570.132 → 5.14.0-741.38 | 08:08:21Z |
+| pp-prod-ubuntu22 | 922 | 6.8.0-1063 → 6.8.0-1073 | 08:41:09Z |
+
+- **Build #5 ended FAILURE in Rescan:** Inspector rescanned pp-prod-rhel9 and pp-prod-ubuntu22 about 3 h after their patch, past the 120-minute wait (issue 38). The wait is now 240 min, and `after` finishes a timed-out Rescan stage itself.
+  - **Owner's choice:** keep the 240-minute timeout and the `after` fallback; no separate rescan job.
+- **AL2023 release lock:** `AWS-RunPatchBaseline` moved AL2023 from release 2023.12.20260917 to 2023.12.20261219 by itself (`moved=False` in the fix pass), so the `--releasever` fix was not needed.
+
+**Build #6** (`P1 prod`): one unit, U-4fe4b6843f, the ubuntu22 kernel.
+- Approved at 15:47:25Z; **every stage SUCCESS**. Prod took 1,222 s; Rescan 11,141 s, inside the new limit.
+- Kernel 6.8.0-1073 → **6.8.0-1076** through the kernel-only exception.
+- It closed **394 more findings** (1 critical, 98 high, 8 with a public exploit), all fixed only in 1076.
+
+### Before and after ([26-before-after](docs/screenshots/26-before-after.png))
+
+| Resource | Before | After | P1 | KEV findings |
+|---|---|---|---|---|
+| pp-canary-al2023 | 1,386 | **0** | 2 → 0 | 0 → 0 |
+| pp-canary-ubuntu24 | 5,824 | 195 | 272 → 4 | 1 → 0 |
+| pp-prod-al2023 | 1,386 | **0** | 69 → 0 | 0 → 0 |
+| pp-prod-rhel9 | 1,619 | **0** | 16 → 0 | 7 → 0 |
+| pp-prod-ubuntu22 | 4,983 | **14** | 6 → 0 | 4 → 0 |
+| pp-tools-jenkins | 0 | 0 | 0 | 0 |
+| app image | 68 (788ccd21ca8a) | 32 (078a25e999de) | 2 → 2 | 0 |
+| Jenkins image | 103 | 103 | 0 | 0 |
+| **Total** | **15,369** | **344 (−97.8 %)** | **367 → 6** | **12 → 0** |
+
+- **The table matches Inspector:** 344 ACTIVE fleet-wide, and reconcile shows 0 differences (after the issue 42 fix).
+- **Units:** 437 before, 47 after. **393 closed:** P1 23 of 25, P2 173 of 191, P3 182 of 205, P4 15 of 16.
+- **MTTR:**
+  - From detection to Inspector closing a unit's last finding: **6.26 h** across 393 units (P1 6.01, P2 6.67, P3 5.90, P4 6.32).
+  - From build #5's approval to the close: 1.26 h on average.
+  - **Within SLA:** 380 of 385 units closed by build #5. The 5 misses are KEV units whose CISA due dates had passed before this fleet existed.
+
+### KEV to zero ([27-kev-to-zero](docs/screenshots/27-kev-to-zero.png))
+
+- **All 6 KEV units closed. KEV report: `0 of 311 open CVEs in the fleet are KEV-listed`.**
+- **The last three were in the ubuntu22 kernel:** CVE-2026-53362, -53266 and -52910. Inspector's `list-findings` shows them **CLOSED** at 08:37:08–14Z, both before and after the findings-table fix (`p3-kev-inspector-{before,after}-fix.txt`).
+  - Package `linux-aws-6.8`, last observed on 1063, fixed in 1069 or 1066: build #5's 1073 kernel closed them.
+  - The table had kept their `linux-image-aws` items open (issue 42). After the fix, all 6 items are CLOSED.
+- **The planted-package drill was not run separately.** The fleet's older AMIs already carried 8 KEV CVEs, which served as the KEV drill. Detection to close for the KEV units: 5.14 h to 6.88 h, or 14.41 h for the kernel unit that ended in build #6.
+
+### GitHub Issues ([28-issues-closed](docs/screenshots/28-issues-closed.png))
+
+- **First sync** (after build #5): 41 issues closed, 39 of them because their unit had no open findings left. 15 were created and 1 reopened: image units that rose into the top 20 P2 while the image was still old.
+- **Second sync** (after build #6, the image rebuild and the table fix): 7 closed, including **#3, the KEV kernel on prod ubuntu22**, and 6 app-image units (glibc, zlib, apt, shadow, openssl, pcre2). 1 created: #63, sqlite3 CVEs published after the baseline.
+- **Both idempotence reruns:** `Writes: none`. **15 open:** 14 unit issues and the tracking issue.
+
+### Container image ([29-image-rebuild](docs/screenshots/29-image-rebuild.png))
+
+| | Grype matches | Critical | High | Inspector findings | Critical | High |
+|---|---|---|---|---|---|---|
+| Old: python:3.13.15-slim-trixie (788ccd21ca8a) | 352 | 4 | 119 | 68 | 2 | 26 |
+| New: python:3.13.18-slim-trixie (078a25e999de) | 212 | 2 | 64 | 32 | 2 | 6 |
+
+- **Grype:** 143 matches (66 CVEs) left, including glibc, openssl, pcre2, apt and python. 3 new ones appeared, all in `libsqlite3-0`.
+- **Inspector:** 55 CVEs left the report.
+- **Still open on the new image:** perl (2 critical), util-linux, dpkg and sqlite3. Debian has no fix for perl or util-linux yet (`NotAvailable`), so these go to the Phase 4 POA&M.
+
+### Jenkins patched outside its own pipeline ([30-jenkins-self-patch](docs/screenshots/30-jenkins-self-patch.png))
+
+- **pp-tools-jenkins had 0 findings** (ACTIVE 0, CLOSED 0). It was launched on 2026-12-25 from a current AL2023 AMI.
+- **`AWS-RunPatchBaseline` Install on the tools group:** Success in 173 s, 0 missing, 0 failed, no reboot.
+- **Nothing to patch:** the package digest was the same before and after (`c73dc569…`, 510 packages). Jenkins was healthy afterwards. The rescan wait was stopped, because no package had changed.
+
+### Carried to the Phase 4 POA&M
+
+| Item | Open | Why it is open | Plan |
+|---|---|---|---|
+| Jenkins image `patchproof-jenkins:2.580.3-788ccd21ca8a` | 103 findings (3 critical, 42 high) | Upstream `jenkins/jenkins:lts-jdk21` still points to the digest we pin (2.580.3, built 2026-11-25): there is no newer base | Rebuild in place, not in Phase 3: (1) `apt-get upgrade` in the root layer, which takes Debian's fixed glibc, openssl, shadow, zlib and libzstd (about 40 findings); (2) upgrade pip in `/opt/pp` with a hash-pinned version (6); (3) remove `/usr/local/bin/git-lfs`, which the pipeline does not use and which carries every Go finding: golang.org/x/net, x/crypto, x/text, go/stdlib and klauspost/compress (22). Then let CI push, restart `pp-jenkins` (it pulls the newest image; Jenkins home is a host volume) and retire the old image. Expected: about 103 → 35. The rest wait for a new Jenkins LTS (spring-security-web, commons-lang in `jenkins.war`, org.json in the plugin manager) or for Debian (expat, perl, git, util-linux, gnutls28, cyrus-sasl2, dpkg: `NotAvailable`) |
+| pp-canary-ubuntu24 | 195 (P1 4) | Kernel 7.0.0-1024 is `(pending)` in Ubuntu's data and in no repository yet; the other fixes are pending too | Patch when published |
+| pp-prod-ubuntu22 | 14 (medium 11, low 3) | Fixes `(pending)` (glib2.0, git, sqlite3, libtirpc, openssl, gnutls28, libyaml, appstream) or only in Ubuntu Pro ESM (`python3-xmltodict`) | Patch when published; ESM is out of scope |
+| App image 078a25e999de | 32 (2 critical) | perl and util-linux `NotAvailable` in Debian 13; sqlite3 CVEs published after the baseline | Rebuild when Debian ships fixes |
+
 
 ## Issues hit and fixes
 
