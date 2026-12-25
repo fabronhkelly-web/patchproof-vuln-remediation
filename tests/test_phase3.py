@@ -386,3 +386,41 @@ def test_truncated_run_command_output_is_detected():
     assert not rem.is_truncated("")
     tail = 'ok: [localhost]\n    "msg": "PP-EVIDENCE rollback_verify=ok pkg_sha256=cd76 packages=500"\n'
     assert rem.evidence_fields("x" * 30000 + tail) == {"rollback_verify": "ok", "pkg_sha256": "cd76", "packages": "500"}
+
+
+def test_run_reads_s3_when_the_api_returns_no_output(monkeypatch):
+    # Build #4: AWS-ApplyAnsiblePlaybooks has two steps, so get_command_invocation without a
+    # PluginName returns no StandardOutputContent at all: every playbook's evidence was empty
+    a = rem.Aws.__new__(rem.Aws)
+
+    class Ssm:
+        class exceptions:  # noqa: N801 (boto3 client attribute name)
+            InvocationDoesNotExist = KeyError
+
+        def send_command(self, **kw):
+            return {"Command": {"CommandId": "c-1"}}
+
+        def get_command_invocation(self, **kw):
+            return {"Status": "Failed"}
+
+    a.ssm = Ssm()
+    calls = []
+
+    def full_output(prefix, cid, iid, stream="stdout"):
+        calls.append(stream)
+        return "fatal: [localhost]: FAILED!\\n" if stream == "stderr" else 'x\\n"msg": "PP-EVIDENCE health=failed"\\n'
+
+    a.full_output = full_output
+    a.artifacts = "bucket"
+    monkeypatch.setattr(rem.time, "sleep", lambda s: None)
+    r = a.run("i-1", "AWS-ApplyAnsiblePlaybooks", {}, "health", "runs/x/ssm/h", timeout=60)
+    assert calls == ["stdout", "stderr"]
+    assert r["evidence"] == {"health": "failed"}
+    assert "FAILED" in r["stderr"]
+
+
+def test_halt_reason_quotes_the_ansible_fatal_line():
+    out = 'TASK [x]\nfatal: [localhost]: FAILED! => {"msg": "refused"}\nPLAY RECAP\nlocalhost : failed=1\n'
+    assert rem.failure_text({"stdout": out, "stderr": ""}).startswith("fatal: [localhost]: FAILED!")
+    assert rem.failure_text({"stdout": "", "stderr": "boom\n"}) == "boom"
+    assert rem.failure_text({"stdout": "", "stderr": ""}) == ""

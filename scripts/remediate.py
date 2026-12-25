@@ -85,6 +85,13 @@ def evidence_fields(text):
     return out
 
 
+def failure_text(r, limit=600):
+    """Why a step failed: Ansible's last fatal line if there is one, else the end of its output."""
+    text = (r.get("stdout") or "") + (r.get("stderr") or "")
+    fatal = [ln.strip() for ln in text.splitlines() if "fatal:" in ln or "FAILED!" in ln]
+    return (fatal[-1] if fatal else text.strip())[-limit:] if text else ""
+
+
 SSM_STDOUT_LIMIT = 24000
 
 
@@ -337,25 +344,31 @@ class Aws:
         status = inv.get("Status", "Unknown")
         if status not in TERMINAL:
             status = "TimedOut"
+        # Two API limits: a multi-step document (AWS-ApplyAnsiblePlaybooks: downloadContent,
+        # runShellScript) returns no output without a PluginName, and any output is cut at
+        # 24,000 characters. The command's S3 output has every step, whole.
         stdout = inv.get("StandardOutputContent", "")
-        if is_truncated(stdout):
-            stdout = self.full_stdout(prefix, cid, iid) or stdout
+        if not stdout or is_truncated(stdout):
+            stdout = self.full_output(prefix, cid, iid, "stdout") or stdout
+        stderr = inv.get("StandardErrorContent", "")
+        if status != "Success" and (not stderr or is_truncated(stderr)):
+            stderr = self.full_output(prefix, cid, iid, "stderr") or stderr
         return {
             "document": document,
             "command_id": cid,
             "status": status,
             "seconds": int(time.time() - t0),
             "stdout": stdout,
-            "stderr": inv.get("StandardErrorContent", ""),
+            "stderr": stderr,
             "evidence": evidence_fields(stdout),
         }
 
-    def full_stdout(self, prefix, cid, iid):
-        """The whole stdout from the command's S3 output (the API returns only the first 24,000 characters)."""
+    def full_output(self, prefix, cid, iid, stream="stdout"):
+        """One stream of every step of a command, whole, from its S3 output (steps in name order)."""
         base = f"{prefix.rstrip('/')}/{cid}/{iid}/"
         keys = []
         for page in self.s3.get_paginator("list_objects_v2").paginate(Bucket=self.artifacts, Prefix=base):
-            keys += [o["Key"] for o in page.get("Contents", []) if o["Key"].endswith("/stdout")]
+            keys += [o["Key"] for o in page.get("Contents", []) if o["Key"].endswith("/" + stream)]
         parts = [self.s3.get_object(Bucket=self.artifacts, Key=k)["Body"].read() for k in sorted(keys)]
         return b"".join(parts).decode("utf-8", "replace")
 
@@ -569,7 +582,7 @@ def health(aws, st, inst, rec, playbook="health.yml", label="health"):
     online = aws.wait_online(inst["id"], timeout=300)
     step(rec, f"{label}-aws", status="ok" if ec2_ok and online else "Failed", ec2_status_ok=ec2_ok, ssm_online=online)
     if r["status"] != "Success":
-        return f"{playbook} failed: {(r['stdout'] + r['stderr'])[-600:]}"
+        return f"{playbook} failed: {failure_text(r)}"
     if not (ec2_ok and online):
         return f"EC2 status checks ok={ec2_ok}, SSM Online={online}"
     return None
@@ -583,7 +596,7 @@ def change_instance(aws, st, inst):
 
     def must(name, r):
         step(rec, name, r)
-        return None if r["status"] == "Success" else f"{name}: {r['status']} {(r['stdout'] + r['stderr'])[-600:]}"
+        return None if r["status"] == "Success" else f"{name}: {r['status']} {failure_text(r)}"
 
     if err := must("tooling", aws.shell(inst["id"], ENSURE_TOOLS, "ansible-core + unzip", pfx)):
         return rec, err
