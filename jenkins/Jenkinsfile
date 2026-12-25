@@ -1,0 +1,110 @@
+// PatchProof remediation pipeline (declarative). GitHub Actions stays the CI; this is the
+// change pipeline: rank -> approval gate -> canary -> health -> prod -> rescan.
+// Every AWS call uses the Jenkins instance role (no stored keys); every change on an
+// instance goes through SSM Run Command (no SSH). The work is in scripts/remediate.py.
+def halted = false
+
+pipeline {
+  agent any
+  options {
+    disableConcurrentBuilds()
+    timestamps()
+    timeout(time: 8, unit: 'HOURS')
+    buildDiscarder(logRotator(numToKeepStr: '30'))
+  }
+  parameters {
+    string(name: 'SCOPE', defaultValue: 'P1,P2 canary,prod', description: 'Risk tiers, then patch groups (in rollout order)')
+    string(name: 'BAKE_MINUTES', defaultValue: '5', description: 'Minutes the canary runs patched before its second health check')
+    booleanParam(name: 'INJECT_BAD_CHANGE', defaultValue: false, description: 'DRILL: apply a bad release to the first canary to prove halt and rollback')
+  }
+  environment {
+    RUN_ID = "build-${env.BUILD_NUMBER}"
+    PP = '/opt/pp/bin/python -u scripts/remediate.py'
+    PP_EVIDENCE_DIR = 'evidence'
+  }
+  stages {
+    stage('Preflight') {
+      steps {
+        script {
+          if (!(params.SCOPE ==~ /P[1-4](,P[1-4])* [a-z]+(,[a-z]+)*/)) { error("SCOPE must look like 'P1,P2 canary,prod'") }
+        }
+        sh 'rm -rf evidence && mkdir -p evidence'
+        sh "${PP} preflight --run ${RUN_ID} --scope '${params.SCOPE}'"
+      }
+    }
+    stage('Change request') {
+      steps {
+        script {
+          if (!(params.BAKE_MINUTES ==~ /\d{1,3}/)) { error("BAKE_MINUTES must be a whole number of minutes") }
+        }
+        sh "${PP} change-request --bake ${params.BAKE_MINUTES} ${params.INJECT_BAD_CHANGE ? '--inject-bad-change' : ''}"
+      }
+    }
+    stage('Approval gate') {
+      steps {
+        script {
+          def summary = readFile('evidence/plan.txt')
+          def approver = input(
+            message: "Approve this change?\n\n${summary}",
+            ok: 'Approve',
+            submitter: 'admin',
+            submitterParameter: 'APPROVER'
+          )
+          sh "${PP} approve --approver '${approver}'"
+        }
+      }
+    }
+    stage('Canary') {
+      steps {
+        catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
+          script {
+            try {
+              sh "${PP} rollout --group canary --bake ${params.BAKE_MINUTES}"
+            } catch (e) {
+              halted = true
+              throw e
+            }
+          }
+        }
+      }
+    }
+    stage('Prod') {
+      when { expression { !halted } }
+      steps {
+        catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
+          script {
+            try {
+              sh "${PP} rollout --group prod --bake 0"
+            } catch (e) {
+              halted = true
+              throw e
+            }
+          }
+        }
+      }
+    }
+    stage('Halt and rollback') {
+      when { expression { halted } }
+      steps {
+        sh "${PP} rollback"
+        script {
+          def h = readJSON(file: 'evidence/state.json').halt
+          currentBuild.description = "HALTED at ${h.group} ${h.name}; rolled back"
+          error("Halted at ${h.group} ${h.name}: ${h.reason.take(300)}. Rolled back to the pre-patch AMI; later groups not touched.")
+        }
+      }
+    }
+    stage('Rescan') {
+      when { expression { !halted } }
+      steps {
+        sh "${PP} rescan --timeout 120 --settle 5"
+        script { currentBuild.description = 'Patched canary then prod; rescanned' }
+      }
+    }
+  }
+  post {
+    always {
+      archiveArtifacts artifacts: 'evidence/**', allowEmptyArchive: true
+    }
+  }
+}

@@ -1,0 +1,67 @@
+# PatchProof Jenkins, configured as code (JCasC). Baked into the image; nothing is set by hand.
+# The admin password comes from /run/secrets/adminPassword (a file the host writes from the
+# SSM SecureString), never from Git or a log.
+jenkins:
+  systemMessage: >-
+    PatchProof remediation pipeline. Reached only through SSM port forwarding.
+    Configured as code: jenkins/jenkins.yaml in fabronhkelly-web/patchproof-vuln-remediation.
+  # Lab: builds run on the built-in node. Production would use agents and 0 executors here.
+  numExecutors: 2
+  mode: NORMAL
+  slaveAgentPort: -1 # inbound agent (JNLP) port off
+  disableRememberMe: true
+  markupFormatter: plainText
+  crumbIssuer: standard # CSRF protection (this core's default crumb issuer has no options)
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: admin
+          name: PatchProof admin
+          password: "${adminPassword}"
+  authorizationStrategy:
+    globalMatrix:
+      entries:
+        - user:
+            name: admin
+            permissions:
+              - Overall/Administer
+
+security:
+  # The only Job DSL script is the one below, from this file in the image
+  globalJobDslSecurityConfiguration:
+    useScriptSecurity: false
+  apiToken:
+    creationOfLegacyTokenEnabled: false
+    tokenGenerationOnCreationEnabled: false
+
+unclassified:
+  location:
+    url: http://localhost:8080/
+  timestamper:
+    allPipelines: true
+
+jobs:
+  - script: |
+      pipelineJob('patchproof-remediation') {
+        description('Rank, approve, patch canary, health check, patch prod, rescan. Jenkinsfile: jenkins/Jenkinsfile')
+        logRotator { numToKeep(30) }
+        // The same parameters as the Jenkinsfile, so the first build can be started with them
+        parameters {
+          stringParam('SCOPE', 'P1,P2 canary,prod', 'Risk tiers, then patch groups (in rollout order)')
+          stringParam('BAKE_MINUTES', '5', 'Minutes the canary runs patched before its second health check')
+          booleanParam('INJECT_BAD_CHANGE', false, 'DRILL: apply a bad release to the canary to prove halt and rollback')
+        }
+        definition {
+          cpsScm {
+            scm {
+              git {
+                remote { url('https://github.com/fabronhkelly-web/patchproof-vuln-remediation.git') }
+                branch('*/main')
+              }
+            }
+            scriptPath('jenkins/Jenkinsfile')
+            lightweight(true)
+          }
+        }
+      }
