@@ -269,6 +269,16 @@ def test_no_fix_is_its_own_unit_and_image_action():
     assert actions == ["No", "Rebuild", "Update"]
 
 
+def test_jenkins_image_is_its_own_rebuild_unit():
+    """Phase 3: both images are Debian 13, but the Jenkins image never merges into the app image's unit."""
+    app = scored(finding_arn="1", patch_group="image-rebuild", platform="DEBIAN_13", package="libc6")
+    jen = scored(finding_arn="2", patch_group="image-rebuild-jenkins", platform="DEBIAN_13", package="libc6")
+    us = units.build_units([app, jen])
+    assert len(us) == 2 and {u["patch_group"] for u in us} == {"image-rebuild", "image-rebuild-jenkins"}
+    assert all(u["action"].startswith("Rebuild the image") for u in us)
+    assert units.unit_id(units.unit_key(app)) != units.unit_id(units.unit_key(jen))
+
+
 def test_version_key_is_natural():
     assert units.version_key("6.1.10") > units.version_key("6.1.9")
     assert units.version_key("1:3.0.8-1.amzn2023.0.16") > units.version_key("1:3.0.8-1.amzn2023.0.14")

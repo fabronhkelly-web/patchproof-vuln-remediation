@@ -87,7 +87,11 @@ def labels_for(u):
 
 def title_for(u):
     what = f"{u['family']} on {u['patch_group']} ({u['platform']})"
-    verb = "No fix yet:" if not u["fixable"] else ("Rebuild image:" if u["patch_group"] == "image-rebuild" else "Patch")
+    verb = (
+        "No fix yet:"
+        if not u["fixable"]
+        else ("Rebuild image:" if u["patch_group"].startswith("image-rebuild") else "Patch")
+    )
     return f"[{u['tier']}] {verb} {what}"
 
 

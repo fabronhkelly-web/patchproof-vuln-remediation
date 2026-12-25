@@ -17,7 +17,7 @@ variable "name" {
 }
 
 variable "instance_type" {
-  description = "One size for the whole fleet: the smallest that runs the SSM agent, Inspector and the web app comfortably."
+  description = "Default size for the fleet: the smallest that runs the SSM agent, Inspector and the web app comfortably. An instance can override it (the Jenkins server does)."
   type        = string
   default     = "t3.micro"
 }
@@ -33,17 +33,22 @@ variable "include_rhel" {
 # on 2026-12-23; ami_date is its CreationDate. Amazon deprecates AL2023 AMIs after 90 days,
 # which hides them from searches but still allows launching them by ID.
 #
-# Phase 3 adds one more entry here (the Jenkins server) and nothing else changes.
+# Phase 3 adds one entry, the Jenkins server (patch group "tools"). It is a tool, not a
+# planted target, so it runs the CURRENT AL2023 AMI (looked up 2026-12-24 from
+# /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-6.1-x86_64) on a t3.small:
+# Jenkins in Docker needs about 2 GiB. Nothing else in the fleet changes.
 variable "instances" {
   description = "Fleet members: OS, pinned AMI, patch group and risk tags."
   type = map(object({
-    os          = string # al2023 | ubuntu2404 | ubuntu2204 | rhel9
-    ami         = string
-    ami_name    = string
-    ami_date    = string
-    patch_group = string # canary | prod
-    criticality = string # high | medium | low
-    exposure    = string # internet | internal
+    os            = string # al2023 | ubuntu2404 | ubuntu2204 | rhel9
+    ami           = string
+    ami_name      = string
+    ami_date      = string
+    patch_group   = string           # canary | prod | tools
+    criticality   = string           # high | medium | low
+    exposure      = string           # internet | internal
+    instance_type = optional(string) # default: var.instance_type
+    root_gib      = optional(number, 10)
   }))
 
   default = {
@@ -92,12 +97,23 @@ variable "instances" {
       criticality = "high"
       exposure    = "internal"
     }
+    "pp-tools-jenkins" = {
+      os            = "al2023"
+      ami           = "ami-0ef46b6cf044a28ae"
+      ami_name      = "al2023-ami-2023.12.20261219.0-kernel-6.1-x86_64"
+      ami_date      = "2026-12-19"
+      patch_group   = "tools"
+      criticality   = "high"
+      exposure      = "internal"
+      instance_type = "t3.small" # +$0.0104/h over a t3.micro; Jenkins (JVM) + Docker need ~2 GiB
+      root_gib      = 20         # the Jenkins image (~1.5 GB unpacked) and its build history
+    }
   }
 
   validation {
     condition = alltrue([for k, v in var.instances :
       contains(["al2023", "ubuntu2404", "ubuntu2204", "rhel9"], v.os) &&
-      contains(["canary", "prod"], v.patch_group) &&
+      contains(["canary", "prod", "tools"], v.patch_group) &&
       contains(["high", "medium", "low"], v.criticality) &&
       contains(["internet", "internal"], v.exposure)
     ])
@@ -109,6 +125,12 @@ variable "ecr_repository" {
   description = "ECR repository for the sample container image (the CI role in bootstrap is limited to this name)."
   type        = string
   default     = "patchproof-app"
+}
+
+variable "jenkins_ecr_repository" {
+  description = "ECR repository for the Jenkins image (the official LTS image, pinned by digest, plus pinned plugins); CI pushes it, Inspector scans it."
+  type        = string
+  default     = "patchproof-jenkins"
 }
 
 variable "log_retention_days" {

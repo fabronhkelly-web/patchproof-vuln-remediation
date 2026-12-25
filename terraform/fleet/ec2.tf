@@ -45,6 +45,43 @@ resource "aws_iam_instance_profile" "instance" {
   role = aws_iam_role.instance.name
 }
 
+# Phase 3: what AWS-ApplyAnsiblePlaybooks and Run Command need from the artifacts bucket,
+# and a guard: AmazonSSMManagedInstanceCore allows ssm:GetParameter on every parameter, so
+# without this deny any fleet instance could read the Jenkins admin password.
+resource "aws_iam_role_policy" "instance_phase3" {
+  name = "phase3-artifacts"
+  role = aws_iam_role.instance.id
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Sid      = "DownloadAnsibleBundle"
+        Effect   = "Allow"
+        Action   = ["s3:GetObject"]
+        Resource = "${aws_s3_bucket.artifacts.arn}/ansible/*"
+      },
+      {
+        Sid      = "LocateBucket"
+        Effect   = "Allow"
+        Action   = ["s3:GetBucketLocation"]
+        Resource = aws_s3_bucket.artifacts.arn
+      },
+      {
+        Sid      = "WriteRunCommandOutput"
+        Effect   = "Allow"
+        Action   = ["s3:PutObject"]
+        Resource = "${aws_s3_bucket.artifacts.arn}/runs/*"
+      },
+      {
+        Sid      = "NoPatchProofSecrets"
+        Effect   = "Deny"
+        Action   = ["ssm:GetParameter", "ssm:GetParameters", "ssm:GetParametersByPath", "ssm:GetParameterHistory"]
+        Resource = "arn:${local.partition}:ssm:${var.region}:${local.account_id}:parameter/${var.name}/*"
+      },
+    ]
+  })
+}
+
 # --- Instances ----------------------------------------------------------------
 resource "aws_instance" "fleet" {
   #checkov:skip=CKV_AWS_88:Public IPv4 for outbound only (no NAT gateway, saves $0.045/h); the security group has no inbound rules
@@ -52,16 +89,17 @@ resource "aws_instance" "fleet" {
   for_each = local.instances
 
   ami                         = each.value.ami
-  instance_type               = var.instance_type
+  instance_type               = coalesce(each.value.instance_type, var.instance_type)
   subnet_id                   = aws_subnet.fleet.id
   vpc_security_group_ids      = [aws_security_group.fleet.id]
-  iam_instance_profile        = aws_iam_instance_profile.instance.name
+  iam_instance_profile        = each.value.patch_group == "tools" ? aws_iam_instance_profile.jenkins.name : aws_iam_instance_profile.instance.name
   associate_public_ip_address = true # outbound only, see network.tf
   ebs_optimized               = true
   # No key_name on purpose: there is no SSH key for these instances.
 
   user_data_replace_on_change = true
-  user_data = templatefile("${path.module}/templates/user_data.sh.tftpl", {
+  # The tools instance runs Jenkins instead of the sample web app (both would want port 8080)
+  user_data = each.value.patch_group == "tools" ? local.jenkins_user_data : templatefile("${path.module}/templates/user_data.sh.tftpl", {
     os       = each.value.os
     name     = each.key
     region   = var.region
@@ -77,7 +115,7 @@ resource "aws_instance" "fleet" {
 
   root_block_device {
     volume_type           = "gp3"
-    volume_size           = 10
+    volume_size           = each.value.root_gib
     encrypted             = true
     delete_on_termination = true
   }

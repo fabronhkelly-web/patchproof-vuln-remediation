@@ -168,7 +168,8 @@ resource "aws_iam_role" "github_ci" {
   })
 }
 
-# Phase 1: CI may only push and read images in the one PatchProof ECR repository.
+# Phase 1: CI may only push and read images in the PatchProof ECR repositories
+# (Phase 3 adds the Jenkins image's repository; the policy name is kept so it is updated in place).
 resource "aws_iam_role_policy" "github_ci_ecr" {
   name = "ecr-push-patchproof-app"
   role = aws_iam_role.github_ci.id
@@ -196,7 +197,7 @@ resource "aws_iam_role_policy" "github_ci_ecr" {
           "ecr:PutImage",
           "ecr:UploadLayerPart",
         ]
-        Resource = "arn:${data.aws_partition.current.partition}:ecr:${var.region}:${local.account_id}:repository/${var.ecr_repository}"
+        Resource = [for r in [var.ecr_repository, var.jenkins_ecr_repository] : "arn:${data.aws_partition.current.partition}:ecr:${var.region}:${local.account_id}:repository/${r}"]
       },
     ]
   })

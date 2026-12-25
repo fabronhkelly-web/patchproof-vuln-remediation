@@ -49,3 +49,25 @@ output "kev_table" {
 output "feeds_function" {
   value = aws_lambda_function.feeds.function_name
 }
+
+# --- Phase 3 -------------------------------------------------------------------------
+output "artifacts_bucket" {
+  value = aws_s3_bucket.artifacts.bucket
+}
+
+output "jenkins_instance_id" {
+  value = aws_instance.fleet["pp-tools-jenkins"].id
+}
+
+output "jenkins_ecr_repository" {
+  value = aws_ecr_repository.jenkins.name
+}
+
+output "jenkins_password_parameter" {
+  description = "SecureString made by the Jenkins host on first boot (not managed by Terraform)."
+  value       = local.jenkins_password_ssm
+}
+
+output "patch_baselines" {
+  value = { for k, b in aws_ssm_patch_baseline.security : k => { id = b.id, os = b.operating_system } }
+}

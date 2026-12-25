@@ -164,7 +164,7 @@ def finish(u):
         action = (
             f"No vendor fix yet for {fam_text} on {patch_group} ({platform}): mitigate, or accept with a POA&M entry"
         )
-    elif patch_group == "image-rebuild":
+    elif patch_group.startswith("image-rebuild"):  # the app image, and from Phase 3 the Jenkins image
         action = f"Rebuild the image on a base with {main_pkg} {target or '(latest)'}"
     else:
         action = f"Update {fam_text} to {target or 'the latest version'} on patch group {patch_group} ({platform})"

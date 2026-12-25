@@ -121,7 +121,7 @@ resource "aws_iam_role_policy" "ingest" {
         Sid      = "ReadImageRepoTags"
         Effect   = "Allow"
         Action   = ["ecr:ListTagsForResource"]
-        Resource = aws_ecr_repository.app.arn
+        Resource = [aws_ecr_repository.app.arn, aws_ecr_repository.jenkins.arn]
       },
     ]
   })

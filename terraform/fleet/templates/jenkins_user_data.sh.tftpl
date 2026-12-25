@@ -1,0 +1,149 @@
+#!/bin/bash
+# PatchProof first boot for ${name}: Docker, then Jenkins from ECR (the official LTS image,
+# pinned by digest, plus pinned plugins and JCasC; built and pushed by CI, scanned by Inspector).
+# Jenkins listens on 127.0.0.1:8080 only and is reached through SSM port forwarding.
+#
+# No `set -x` in this script: it handles the Jenkins admin password, which must never reach a
+# log. The password is never passed on a command line either (only through files and builtins).
+set -euo pipefail
+exec > >(tee -a /var/log/patchproof-bootstrap.log) 2>&1
+echo "PatchProof Jenkins bootstrap start $(date -u +%FT%TZ)"
+
+# Jenkins (JVM) plus Docker on a 2 GiB t3.small: 1 GiB of swap as a safety margin for dnf
+if [ ! -f /swapfile ]; then
+  dd if=/dev/zero of=/swapfile bs=1M count=1024 status=none
+  chmod 0600 /swapfile
+  mkswap /swapfile > /dev/null
+  swapon /swapfile
+  echo '/swapfile none swap defaults 0 0' >> /etc/fstab
+fi
+
+dnf install -y -q docker
+systemctl enable --now docker
+
+install -d -m 0755 /etc/patchproof /opt/jenkins/bin
+install -d -m 0700 -o 1000 -g 1000 /opt/jenkins/secrets   # mounted read-only at /run/secrets (JCasC reads it)
+install -d -m 0750 -o 1000 -g 1000 /var/lib/jenkins-home  # uid 1000 = jenkins in the image
+
+cat > /etc/patchproof/jenkins.env <<'ENV'
+AWS_REGION=${region}
+AWS_DEFAULT_REGION=${region}
+REGISTRY=${ecr_registry}
+REPO=${ecr_repository}
+PP_ARTIFACTS_BUCKET=${artifacts_bucket}
+PP_INTEL_BUCKET=${intel_bucket}
+PP_FINDINGS_TABLE=${findings_table}
+ENV
+
+# --- Admin password: generated here once, kept in an SSM SecureString -----------------
+PARAM='${password_param}'
+umask 077
+if PW=$(aws ssm get-parameter --region ${region} --name "$PARAM" --with-decryption --query Parameter.Value --output text 2> /dev/null); then
+  echo "Admin password: using the existing SecureString $PARAM"
+else
+  PW=$(openssl rand -hex 20)   # 160 bits
+  printf '%s' "$PW" > /root/.pp-admin.tmp
+  aws ssm put-parameter --region ${region} --name "$PARAM" --type SecureString \
+    --description "PatchProof Jenkins admin password (made by the host on first boot)" \
+    --value file:///root/.pp-admin.tmp > /dev/null
+  rm -f /root/.pp-admin.tmp
+  echo "Admin password: generated into the SecureString $PARAM"
+fi
+printf '%s' "$PW" > /opt/jenkins/secrets/adminPassword
+chown 1000:1000 /opt/jenkins/secrets/adminPassword
+chmod 0400 /opt/jenkins/secrets/adminPassword
+# For jenkins-api.sh (root only): curl reads the password from this file, never from its arguments
+printf 'machine 127.0.0.1\nlogin admin\npassword %s\n' "$PW" > /root/.pp-jenkins.netrc
+chmod 0600 /root/.pp-jenkins.netrc
+unset PW
+umask 022
+
+# --- Pull the newest Jenkins image from ECR (systemd retries until CI has pushed one) ----
+cat > /opt/jenkins/bin/jenkins-pull.sh <<'PULL'
+#!/bin/bash
+set -euo pipefail
+. /etc/patchproof/jenkins.env
+aws ecr get-login-password --region "$AWS_REGION" | docker login --username AWS --password-stdin "$REGISTRY" > /dev/null
+digest=$(aws ecr describe-images --region "$AWS_REGION" --repository-name "$REPO" \
+  --query 'sort_by(imageDetails,&imagePushedAt)[-1].imageDigest' --output text)
+if [ -z "$digest" ] || [ "$digest" = None ]; then
+  echo "No image in $REPO yet (the jenkins-image workflow pushes it): retrying in 30 s"
+  exit 1
+fi
+docker pull -q "$REGISTRY/$REPO@$digest"
+docker tag "$REGISTRY/$REPO@$digest" patchproof-jenkins:current
+echo "$digest" > /var/lib/patchproof-jenkins-digest
+echo "Jenkins image $REPO@$digest"
+PULL
+chmod 0755 /opt/jenkins/bin/jenkins-pull.sh
+
+# --- Jenkins REST calls made ON the host, so the password never leaves it -----------------
+# scripts/p3.sh runs these through SSM Run Command with the owner's own credentials.
+cat > /opt/jenkins/bin/jenkins-api.sh <<'API'
+#!/bin/bash
+# Usage: jenkins-api.sh ready | trigger KEY=VALUE... | queue URL | build N | console N | stages N | last
+set -euo pipefail
+J=http://127.0.0.1:8080
+JOB=patchproof-remediation
+NETRC=/root/.pp-jenkins.netrc
+JAR=$(mktemp)
+trap 'rm -f "$JAR"' EXIT
+crumb() {
+  curl -fsS --netrc-file "$NETRC" -c "$JAR" "$J/crumbIssuer/api/json" \
+    | python3 -c 'import json,sys; d=json.load(sys.stdin); print(d["crumbRequestField"] + ": " + d["crumb"])'
+}
+get() { curl -fsS --netrc-file "$NETRC" "$J/$1"; }
+case "$${1:-}" in
+  ready) curl -sS -o /dev/null -w '%%{http_code}\n' "$J/login" ;;
+  trigger)
+    shift
+    args=()
+    for kv in "$@"; do args+=(--data-urlencode "$kv"); done
+    H=$(crumb)
+    curl -fsS --netrc-file "$NETRC" -b "$JAR" -H "$H" -X POST "$${args[@]}" -D - -o /dev/null \
+      "$J/job/$JOB/buildWithParameters" | tr -d '\r' | sed -n 's/^[Ll]ocation: //p'
+    ;;
+  queue) curl -fsS --netrc-file "$NETRC" "$${2%/}/api/json?tree=executable%5Bnumber%5D,why,cancelled" ;;
+  build) get "job/$JOB/$2/api/json?tree=number,result,inProgress,building,duration,timestamp,url" ;;
+  console) get "job/$JOB/$2/consoleText" ;;
+  stages) get "job/$JOB/$2/wfapi/describe" ;;
+  last) get "job/$JOB/lastBuild/api/json?tree=number,result,inProgress,building,timestamp" ;;
+  *) sed -n '2p' "$0"; exit 2 ;;
+esac
+API
+chmod 0700 /opt/jenkins/bin/jenkins-api.sh
+
+cat > /etc/systemd/system/pp-jenkins.service <<'UNIT'
+[Unit]
+Description=PatchProof Jenkins (Docker, 127.0.0.1:8080 only)
+After=docker.service network-online.target
+Requires=docker.service
+Wants=network-online.target
+
+[Service]
+EnvironmentFile=/etc/patchproof/jenkins.env
+ExecStartPre=/opt/jenkins/bin/jenkins-pull.sh
+ExecStartPre=-/usr/bin/docker rm -f jenkins
+# Host networking: Jenkins binds 127.0.0.1 only, and the pipeline reaches the instance role
+# through IMDSv2 with the hop limit kept at 1 (a bridged container is one hop too far).
+ExecStart=/usr/bin/docker run --name jenkins --network host \
+  --cap-drop ALL --security-opt no-new-privileges:true --memory 1400m \
+  -v /var/lib/jenkins-home:/var/jenkins_home \
+  -v /opt/jenkins/secrets:/run/secrets:ro \
+  -e AWS_REGION -e AWS_DEFAULT_REGION -e PP_ARTIFACTS_BUCKET -e PP_INTEL_BUCKET -e PP_FINDINGS_TABLE \
+  -e "JAVA_OPTS=-Xmx768m -Djenkins.install.runSetupWizard=false" \
+  -e "JENKINS_OPTS=--httpListenAddress=127.0.0.1 --httpPort=8080" \
+  patchproof-jenkins:current
+ExecStop=/usr/bin/docker stop -t 30 jenkins
+Restart=always
+RestartSec=30
+TimeoutStartSec=900
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+
+systemctl daemon-reload
+systemctl enable pp-jenkins.service
+systemctl start --no-block pp-jenkins.service
+echo "PatchProof Jenkins bootstrap done $(date -u +%FT%TZ) (Jenkins starts once its image is in ECR)"

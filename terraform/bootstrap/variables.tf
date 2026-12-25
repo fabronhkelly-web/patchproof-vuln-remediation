@@ -21,6 +21,12 @@ variable "ecr_repository" {
   default     = "patchproof-app"
 }
 
+variable "jenkins_ecr_repository" {
+  description = "Phase 3: ECR repository CI pushes the Jenkins image to (created by the fleet stack)."
+  type        = string
+  default     = "patchproof-jenkins"
+}
+
 variable "intel_bucket_prefix" {
   description = "Prefix of the fleet stack's intel bucket (<prefix>-<account>); the tickets role may read its units/ files."
   type        = string
