@@ -1,5 +1,5 @@
 output "fleet" {
-  description = "Each instance with its OS, patch group, risk tags and the AMI it was launched from."
+  description = "Each instance with its OS, patch group, risk tags, the AMI it was launched from and its current root image."
   value = {
     for k, i in aws_instance.fleet : k => {
       instance_id = i.id
@@ -7,9 +7,11 @@ output "fleet" {
       patch_group = local.instances[k].patch_group
       criticality = local.instances[k].criticality
       exposure    = local.instances[k].exposure
-      ami         = i.ami
-      ami_name    = data.aws_ami.pinned[i.ami].name
-      ami_created = data.aws_ami.pinned[i.ami].creation_date
+      ami         = local.instances[k].ami
+      ami_name    = data.aws_ami.pinned[local.instances[k].ami].name
+      ami_created = data.aws_ami.pinned[local.instances[k].ami].creation_date
+      # The image the root volume now comes from: a pre-patch AMI after a rollback
+      root_image = i.ami
     }
   }
 }

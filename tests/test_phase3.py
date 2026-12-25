@@ -376,3 +376,13 @@ def test_versioned_plan_read_is_allowed_by_the_jenkins_role():
     if "VersionId=" in src:
         m = re.search(r'Sid\s*=\s*"Evidence".*?Action\s*=\s*\[([^\]]*)\]', tf, re.S)
         assert m and '"s3:GetObjectVersion"' in m.group(1)
+
+
+def test_truncated_run_command_output_is_detected():
+    # Build #3: rollback_verify.yml passed, but its PP-EVIDENCE lines came after the API's 24,000-character cut
+    assert rem.is_truncated("x" * 24000)
+    assert rem.is_truncated("...\n---Output truncated---")
+    assert not rem.is_truncated("PP-EVIDENCE health=ok")
+    assert not rem.is_truncated("")
+    tail = 'ok: [localhost]\n    "msg": "PP-EVIDENCE rollback_verify=ok pkg_sha256=cd76 packages=500"\n'
+    assert rem.evidence_fields("x" * 30000 + tail) == {"rollback_verify": "ok", "pkg_sha256": "cd76", "packages": "500"}

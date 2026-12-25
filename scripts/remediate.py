@@ -85,6 +85,14 @@ def evidence_fields(text):
     return out
 
 
+SSM_STDOUT_LIMIT = 24000
+
+
+def is_truncated(text):
+    """True when get_command_invocation cut the output short (it keeps the first 24,000 characters)."""
+    return "--Output truncated--" in (text or "") or len(text or "") >= SSM_STDOUT_LIMIT
+
+
 def extra_vars(**kw):
     """ExtraVariables for AWS-ApplyAnsiblePlaybooks: empty values left out, checked against its pattern."""
     pairs = [f"{k}={v}" for k, v in kw.items() if v not in (None, "", [])]
@@ -329,15 +337,27 @@ class Aws:
         status = inv.get("Status", "Unknown")
         if status not in TERMINAL:
             status = "TimedOut"
+        stdout = inv.get("StandardOutputContent", "")
+        if is_truncated(stdout):
+            stdout = self.full_stdout(prefix, cid, iid) or stdout
         return {
             "document": document,
             "command_id": cid,
             "status": status,
             "seconds": int(time.time() - t0),
-            "stdout": inv.get("StandardOutputContent", ""),
+            "stdout": stdout,
             "stderr": inv.get("StandardErrorContent", ""),
-            "evidence": evidence_fields(inv.get("StandardOutputContent", "")),
+            "evidence": evidence_fields(stdout),
         }
+
+    def full_stdout(self, prefix, cid, iid):
+        """The whole stdout from the command's S3 output (the API returns only the first 24,000 characters)."""
+        base = f"{prefix.rstrip('/')}/{cid}/{iid}/"
+        keys = []
+        for page in self.s3.get_paginator("list_objects_v2").paginate(Bucket=self.artifacts, Prefix=base):
+            keys += [o["Key"] for o in page.get("Contents", []) if o["Key"].endswith("/stdout")]
+        parts = [self.s3.get_object(Bucket=self.artifacts, Key=k)["Body"].read() for k in sorted(keys)]
+        return b"".join(parts).decode("utf-8", "replace")
 
     def shell(self, iid, script, comment, prefix, timeout=1800):
         lines = script.splitlines() if isinstance(script, str) else script

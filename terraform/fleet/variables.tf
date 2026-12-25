@@ -17,9 +17,9 @@ variable "name" {
 }
 
 variable "instance_type" {
-  description = "Default size for the fleet: the smallest that runs the SSM agent, Inspector and the web app comfortably. An instance can override it (the Jenkins server does)."
+  description = "Default size for the fleet. t3.small (2 GiB), not t3.micro: in Phase 3 a full AL2023 dnf upgrade through AWS-RunPatchBaseline swapped a 916 MB t3.micro into the ground (SSM ConnectionLost, CPU credits 0). +$0.0104/h per instance; the RHEL fee is per vCPU, the same on both. An instance can override it."
   type        = string
-  default     = "t3.micro"
+  default     = "t3.small"
 }
 
 variable "include_rhel" {

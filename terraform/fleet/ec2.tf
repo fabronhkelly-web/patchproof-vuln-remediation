@@ -134,6 +134,10 @@ resource "aws_instance" "fleet" {
   }
 
   lifecycle {
+    # A rollback (CreateReplaceRootVolumeTask from a pre-patch AMI) changes the AMI EC2 reports
+    # for the instance. Without this, the next plan replaces a rolled-back instance (Phase 3,
+    # build #3). The launch AMI is still pinned and checked by the precondition below.
+    ignore_changes = [ami]
     precondition {
       condition     = data.aws_ami.pinned[each.value.ami].name == each.value.ami_name
       error_message = "AMI ${each.value.ami} is not ${each.value.ami_name}: check variables.tf."
