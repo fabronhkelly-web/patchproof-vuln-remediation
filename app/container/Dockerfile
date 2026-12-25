@@ -3,17 +3,19 @@
 # PatchProof sample image. Multi-stage: dependencies are installed (hash-checked) in a
 # build stage, and only the virtualenv and the app are copied into the runtime stage.
 #
-# Base image: python:3.13.15-slim-trixie (Debian 13), published 2026-09-25, pinned by
-# digest. It is about three months old ON PURPOSE so the scanners find real OS-package
-# vulnerabilities. Phase 3 moves both stages to a patched base and rescans.
+# Base image: python:3.13.18-slim-trixie (Debian 13.8), built 2026-12-19, pinned by digest.
+# Phase 3 moved both stages here from python:3.13.15-slim-trixie (2026-09-25, kept old on
+# purpose so the scanners found real OS-package vulnerabilities): the patched base carries
+# glibc 2.41-12+deb13u6, openssl 3.5.10-1~deb13u1 and zlib +deb13u1, the fixed versions the
+# image's remediation units named.
 
-FROM python:3.13.15-slim-trixie@sha256:7c61056e61ac89e852de05f3dc6fa51a6dd2181797bceed46aa725dd7cb2cd3b AS build
+FROM python:3.13.18-slim-trixie@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f AS build
 ENV PIP_DISABLE_PIP_VERSION_CHECK=1 PIP_NO_CACHE_DIR=1
 COPY requirements.txt /tmp/requirements.txt
 RUN python -m venv /venv \
  && /venv/bin/pip install --require-hashes -r /tmp/requirements.txt
 
-FROM python:3.13.15-slim-trixie@sha256:7c61056e61ac89e852de05f3dc6fa51a6dd2181797bceed46aa725dd7cb2cd3b
+FROM python:3.13.18-slim-trixie@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f
 ARG APP_VERSION=dev
 ENV APP_VERSION=${APP_VERSION} PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 RUN useradd --system --uid 10001 --no-create-home --shell /usr/sbin/nologin app
