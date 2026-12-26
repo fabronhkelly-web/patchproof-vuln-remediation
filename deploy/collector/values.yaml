@@ -1,0 +1,9 @@
+cluster: patchproof-k8s
+region: us-east-1
+# Every 5 minutes: a new report reaches the findings table within ~5 minutes of Trivy writing it
+schedule: "*/5 * * * *"
+# The plain Python image (the same digest as app/container), pinned; the script is a ConfigMap
+image: python:3.13.18-slim-trixie@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f
+resources:
+  requests: { cpu: 50m, memory: 96Mi }
+  limits: { memory: 256Mi }

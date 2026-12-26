@@ -1,0 +1,34 @@
+# Only this account's ECR in us-east-1. The account ID is not in Git: scripts/p5.sh platform writes it
+# into the ConfigMap kyverno/pp-registry (key "registry", e.g. 1234...dkr.ecr.us-east-1.amazonaws.com)
+# from Terraform's output, and the policy reads it with Kyverno's CEL resource library. If the
+# ConfigMap is missing, nothing matches and every pod in pp-app is refused (fail closed).
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: restrict-registries
+spec:
+  validationActions: [Deny]
+  failurePolicy: Fail
+  autogen:
+    podControllers:
+      controllers: []
+  matchConstraints:
+    namespaceSelector:
+      matchLabels: { kubernetes.io/metadata.name: pp-app }
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["pods", "pods/ephemeralcontainers"]
+  variables:
+    - name: cm
+      expression: >-
+        resource.Get("v1", "configmaps", "kyverno", "pp-registry")
+    - name: registry
+      expression: "variables.cm.?data[?'registry'].orValue('')"
+  validations:
+    - expression: >-
+        variables.registry.matches('^[0-9]{12}[.]dkr[.]ecr[.]us-east-1[.]amazonaws[.]com$') &&
+        (object.spec.containers + object.spec.?initContainers.orValue([]) + object.spec.?ephemeralContainers.orValue([]))
+        .all(c, c.image.startsWith(variables.registry + '/'))
+      message: only images from this account's ECR registry in us-east-1 may run in pp-app

@@ -1,0 +1,24 @@
+# App of apps: applied once by scripts/p5.sh platform. It syncs deploy/platform, which holds the
+# Applications for Kyverno, its policies, Trivy Operator and the collector. The app itself
+# (deploy/apps/patchproof-k8s-app/application.yaml) is applied by scripts/p5.sh deploy-old, because
+# its image registry holds the account ID, which never goes into Git.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: patchproof-root
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/fabronhkelly-web/patchproof-vuln-remediation
+    path: deploy/platform
+    targetRevision: main
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

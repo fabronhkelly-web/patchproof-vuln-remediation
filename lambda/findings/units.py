@@ -32,10 +32,13 @@ def fixable(item):
 
 
 def unit_key(item):
+    # Phase 5: Trivy names Debian BINARY packages (libc6, libc-bin) and Inspector the SOURCE package
+    # (glibc); the collector adds Trivy's source name, so both sources land in one unit. Inspector items
+    # have no source_package, so every earlier unit keeps its ID.
     return (
         item.get("patch_group") or "unknown",
         (item.get("platform") or "unknown").lower(),
-        family(item.get("package")),
+        family(item.get("source_package") or item.get("package")),
         "fix" if fixable(item) else "nofix",
     )
 
@@ -166,6 +169,18 @@ def finish(u):
         )
     elif patch_group.startswith("image-rebuild"):  # the app image, and from Phase 3 the Jenkins image
         action = f"Rebuild the image on a base with {main_pkg} {target or '(latest)'}"
+    elif patch_group == "k8s-rebuild":  # Phase 5: our image on EKS
+        action = (
+            f"Rebuild the image on a patched base with {fam_text} {target or '(latest)'}, sign it, and roll it out "
+            "through Argo CD (the k8s-image workflow's digest pull request)"
+        )
+    elif patch_group == "k8s-platform":  # Phase 5: vendor images in the cluster (Argo CD, Kyverno, add-ons ...)
+        action = (
+            f"Move the pinned chart, add-on or image to a release with {fam_text} {target or '(latest)'} "
+            f"({', '.join(sorted(u['resources'])[:3])}{' ...' if len(u['resources']) > 3 else ''})"
+        )
+    elif patch_group == "k8s-nodes":  # Phase 5: the EKS managed node group
+        action = f"Roll the node group to an EKS AMI release with {fam_text} {target or '(latest)'}"
     else:
         action = f"Update {fam_text} to {target or 'the latest version'} on patch group {patch_group} ({platform})"
     return {

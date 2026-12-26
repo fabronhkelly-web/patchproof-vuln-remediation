@@ -24,8 +24,8 @@ locals {
     ecr_repository   = aws_ecr_repository.jenkins.name
     password_param   = local.jenkins_password_ssm
     artifacts_bucket = aws_s3_bucket.artifacts.bucket
-    intel_bucket     = aws_s3_bucket.intel.bucket
-    findings_table   = aws_dynamodb_table.findings.name
+    intel_bucket     = module.findings.intel_bucket
+    findings_table   = module.findings.findings_table
   })
 }
 
@@ -230,19 +230,19 @@ resource "aws_iam_role_policy" "jenkins" {
         Sid      = "ReadFindingsTable"
         Effect   = "Allow"
         Action   = ["dynamodb:Scan", "dynamodb:Query", "dynamodb:GetItem", "dynamodb:DescribeTable"]
-        Resource = [aws_dynamodb_table.findings.arn, "${aws_dynamodb_table.findings.arn}/index/*"]
+        Resource = [module.findings.findings_table_arn, "${module.findings.findings_table_arn}/index/*"]
       },
       {
         Sid      = "ReadUnits"
         Effect   = "Allow"
         Action   = ["s3:GetObject"]
-        Resource = "${aws_s3_bucket.intel.arn}/units/*"
+        Resource = "${module.findings.intel_bucket_arn}/units/*"
       },
       {
         Sid       = "ListUnits"
         Effect    = "Allow"
         Action    = ["s3:ListBucket"]
-        Resource  = aws_s3_bucket.intel.arn
+        Resource  = module.findings.intel_bucket_arn
         Condition = { StringLike = { "s3:prefix" = ["units/*"] } }
       },
       # --- Evidence: read and write the artifacts bucket (no deletes). GetObjectVersion: approve

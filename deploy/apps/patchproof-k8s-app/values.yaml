@@ -1,0 +1,6 @@
+# The image the cluster runs. Changed ONLY by the k8s-image workflow's pull request (the owner's
+# merge is the change approval); Argo CD syncs the merge. The registry (it holds the account ID) is
+# not here: the Application gets it from scripts/p5.sh at run time.
+image:
+  digest: "sha256:0000000000000000000000000000000000000000000000000000000000000000" # none built yet
+  tag: "none"

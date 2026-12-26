@@ -1,0 +1,29 @@
+# The collector CronJob (deploy/collector): Trivy reports -> s3://patchproof-intel-<account>/trivy/.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: trivy-collector
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/fabronhkelly-web/patchproof-vuln-remediation
+    path: deploy/collector
+    targetRevision: main
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: pp-collector
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+    managedNamespaceMetadata:
+      labels:
+        pod-security.kubernetes.io/enforce: restricted
+        pod-security.kubernetes.io/enforce-version: latest

@@ -11,6 +11,9 @@ Ways in:
                  {"score": true}    risk score, tier, due date, reason; then the
                                     remediation units to s3://<intel>/units/latest.json
                  {"refresh": true}  both, in one pass (the daily schedule runs this)
+  * Phase 5, S3:  the bucket notification for s3://<intel>/trivy/<cluster>/latest.json, a snapshot of
+                 every Trivy Operator VulnerabilityReport (trivy.py maps it). Items of that cluster that
+                 are no longer in the snapshot are closed; then the units file is rebuilt.
 
 One item per (finding, vulnerable package). Every write is UpdateItem SET of the
 attributes it owns, so attributes written by the other paths are kept.
@@ -20,6 +23,7 @@ import json
 import logging
 import os
 import threading
+import urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from decimal import Decimal
@@ -27,6 +31,7 @@ from decimal import Decimal
 import boto3
 import intel as intel_mod
 import scoring
+import trivy as trivy_mod
 import units as units_mod
 
 log = logging.getLogger()
@@ -34,6 +39,11 @@ log.setLevel(logging.INFO)
 
 TABLE_NAME = os.environ.get("TABLE_NAME", "patchproof-findings")
 WORKERS = int(os.environ.get("WRITE_WORKERS", "16"))
+# Phase 5: the patch groups this table covers, for tickets.py (empty: all; the eks stack sets "k8s-")
+UNITS_SCOPE = os.environ.get("UNITS_SCOPE", "")
+TRIVY_GONE_REASON = "no longer in the cluster's Trivy reports"
+# Bookkeeping attributes: a change in these alone is not a change of the finding
+VOLATILE = {"ingested_at", "enriched_at", "scored_at"}
 # finding_arn -> every (finding, package) item of that finding (KEYS_ONLY plus status)
 FINDING_INDEX = "finding-arn-index"
 GONE_REASON = "package no longer listed in the finding"
@@ -394,9 +404,110 @@ def put_units(s3, bucket, units, intel, now=None):
         "tier_summary": units_mod.tier_summary(units),
         "units": units,
     }
+    if UNITS_SCOPE:  # Phase 5: tickets.py opens and closes only issues of these patch groups
+        doc["scope"] = {"patch_group_prefix": UNITS_SCOPE}
     body = json.dumps(doc, default=lambda x: float(x) if isinstance(x, Decimal) else str(x)).encode()
     s3.put_object(Bucket=bucket, Key="units/latest.json", Body=body, ContentType="application/json")
     return len(body)
+
+
+# --- Phase 5: Trivy Operator snapshots ------------------------------------------------------
+def _dynamo(v):
+    if isinstance(v, float):
+        return Decimal(str(v))
+    return v
+
+
+def existing_trivy_items(table, cluster):
+    """Every stored Trivy item of one cluster (any status), by finding_id. A filtered scan: the k8s
+    table holds a few thousand items, and this runs once per snapshot."""
+    from boto3.dynamodb.conditions import Attr
+
+    out, kwargs = {}, {"FilterExpression": Attr("source").eq(trivy_mod.SOURCE) & Attr("cluster").eq(cluster)}
+    while True:
+        page = table.scan(**kwargs)
+        for it in page.get("Items", []):
+            out[it["finding_id"]] = it
+        if "LastEvaluatedKey" not in page:
+            return out
+        kwargs["ExclusiveStartKey"] = page["LastEvaluatedKey"]
+
+
+def trivy_plan(snapshot, existing, repo_tags=None, intel=None, now=None):
+    """Pure: (writes {finding_id: attrs}, counts). New or changed items are written; items of this
+    cluster that the snapshot no longer has are closed at the snapshot's time."""
+    now = now or to_iso(datetime.now(timezone.utc))
+    new = trivy_mod.items(snapshot, repo_tags)
+    for it in new:
+        it["first_seen"] = trivy_mod.first_seen(it, existing.get(it["finding_id"]))
+        it["closed_at"] = None
+        it["closed_reason"] = None
+    if intel:
+        enrich_and_score(new, intel)
+    writes, counts = {}, {"reports": len(snapshot.get("reports") or []), "items": len(new), "unchanged": 0}
+    counts.update(new_items=0, changed=0, reopened=0, closed=0)
+    for it in new:
+        attrs = {k: _dynamo(v) for k, v in it.items() if k != "finding_id"}
+        old = existing.get(it["finding_id"])
+        if old is None:
+            counts["new_items"] += 1
+        elif old.get("status") == "CLOSED":
+            counts["reopened"] += 1
+        elif all(_same(old.get(k), v) for k, v in attrs.items() if k not in VOLATILE):
+            counts["unchanged"] += 1
+            continue
+        else:
+            counts["changed"] += 1
+        attrs["ingested_at"] = now
+        writes[it["finding_id"]] = attrs
+    keep = {it["finding_id"] for it in new}
+    closed_at = snapshot.get("collected_at") or now
+    for fid, old in existing.items():
+        if fid in keep or old.get("status") == "CLOSED":
+            continue
+        writes[fid] = {
+            "status": "CLOSED",
+            "closed_at": closed_at,
+            "closed_reason": TRIVY_GONE_REASON,
+            "ingested_at": now,
+        }
+        counts["closed"] += 1
+    return writes, counts
+
+
+def trivy_ingest(table, s3, bucket, key, intel=None, repo_tags=None, writer=None, workers=WORKERS):
+    body = s3.get_object(Bucket=bucket, Key=key)["Body"].read()
+    snap = json.loads(body)
+    existing = existing_trivy_items(table, snap["cluster"])
+    writes, counts = trivy_plan(snap, existing, repo_tags, intel)
+    writer = writer or (lambda: table)
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for f in [pool.submit(lambda fid, a: update_attrs(writer(), fid, a), fid, a) for fid, a in writes.items()]:
+            f.result()
+    result = {
+        "mode": "trivy",
+        "cluster": snap["cluster"],
+        "collected_at": snap.get("collected_at"),
+        "snapshot_sha256": trivy_mod.snapshot_digest(body),
+        "written": len(writes),
+        "scored": intel is not None,
+        **counts,
+    }
+    if writes and intel is not None:  # the units file follows the cluster: tickets.yml reads it
+        _, tiers, units = table_pass(table, intel, False, True, writer, workers)
+        result.update(open_by_tier=tiers, units=len(units), rule=scoring.RULE_VERSION)
+        result["units_bytes"] = put_units(s3, bucket, units, intel)
+    return result
+
+
+def _app_repo_tags(lookup, context):
+    """Tags of the k8s app's ECR repository (its PatchGroup, Criticality, Exposure)."""
+    arn = getattr(context, "invoked_function_arn", "") or ""
+    parts = arn.split(":")
+    if len(parts) < 5:
+        return {}
+    repo_arn = f"arn:{parts[1]}:ecr:{parts[3]}:{parts[4]}:repository/{trivy_mod.OUR_REPOSITORY}"
+    return lookup._lookup(repo_arn, lookup._ecr_tags)
 
 
 # --- entry points --------------------------------------------------------------------
@@ -445,7 +556,15 @@ def handler(event, context, table=None, inspector=None, lookup=None, s3=None, ke
     injected = table is not None
     table = table or boto3.resource("dynamodb").Table(TABLE_NAME)
     lookup = lookup or TagLookup()
-    if event.get("backfill"):
+    records = event.get("Records") or []
+    if records and records[0].get("eventSource") == "aws:s3":
+        s3 = s3 or boto3.client("s3")
+        intel = intel or _event_intel(s3, kev_table)
+        writer = None if injected else _thread_table_factory(TABLE_NAME)
+        rec = records[-1]["s3"]  # one snapshot key; the newest record wins
+        key = urllib.parse.unquote_plus(rec["object"]["key"])
+        result = trivy_ingest(table, s3, rec["bucket"]["name"], key, intel, _app_repo_tags(lookup, context), writer)
+    elif event.get("backfill"):
         writer = None if injected else _thread_table_factory(TABLE_NAME)
         result = backfill(inspector or boto3.client("inspector2"), table, lookup, writer)
     elif event.get("detail-type") == "Inspector2 Finding":

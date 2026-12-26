@@ -1,0 +1,40 @@
+# Argo CD itself: installed once by scripts/p5.sh platform with a pinned
+#   helm upgrade --install argocd argo/argo-cd --version 10.20.14 (Argo CD v3.6.7, 2026-12-24)
+# Everything after that comes from this repository: deploy/root.yaml (app of apps).
+# From OrbitWatch (terraform/platform/addons.tf): 60 s Git polling, no Dex, no notifications,
+# no ApplicationSets, small requests. Changed: images pinned by digest, no load balancer
+# (ClusterIP; scripts/p5.sh ui port-forwards), one replica each (a lab, not HA).
+global:
+  image:
+    repository: quay.io/argoproj/argocd
+    tag: "v3.6.7@sha256:a7a33ec4006a976e962585ba7333777e5c065ba92e7860b4d5f8a91f6e826910"
+
+configs:
+  cm:
+    # Poll Git every minute (default: 2-3 min). A webhook would need a public endpoint.
+    timeout.reconciliation: 60s
+    timeout.reconciliation.jitter: 0s
+  params:
+    server.insecure: false
+
+dex:
+  enabled: false
+notifications:
+  enabled: false
+applicationSet:
+  replicas: 0
+
+redis:
+  image:
+    repository: ecr-public.aws.com/docker/library/redis
+    tag: "8.6.4-alpine@sha256:2cc044fc5a07c9b701f8f1255a309ae9ad7856e694ac03513bf3648c01e40763"
+  resources: { requests: { cpu: 25m, memory: 32Mi }, limits: { memory: 128Mi } }
+
+controller:
+  resources: { requests: { cpu: 100m, memory: 256Mi }, limits: { memory: 768Mi } }
+repoServer:
+  resources: { requests: { cpu: 50m, memory: 128Mi }, limits: { memory: 512Mi } }
+server:
+  service:
+    type: ClusterIP
+  resources: { requests: { cpu: 50m, memory: 96Mi }, limits: { memory: 256Mi } }

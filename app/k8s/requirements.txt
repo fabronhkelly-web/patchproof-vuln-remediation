@@ -1,0 +1,4 @@
+# Installed with --require-hashes in the Dockerfile's build stage. gunicorn has no
+# required dependencies, so this one line is the whole runtime dependency tree.
+gunicorn==27.0.1 \
+    --hash=sha256:378b26b9a38adcf4592f28828233c1716acc55e833ea06bf48719782efaa0d10

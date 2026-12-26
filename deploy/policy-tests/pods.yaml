@@ -1,0 +1,55 @@
+# Test pods for deploy/policies (kyverno test, CI job "kyverno"). The registry is a made-up account.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: good
+  namespace: pp-app
+spec:
+  securityContext: { runAsNonRoot: true, runAsUser: 10001 }
+  containers:
+    - name: app
+      image: 111122223333.dkr.ecr.us-east-1.amazonaws.com/patchproof-k8s-app@sha256:0000000000000000000000000000000000000000000000000000000000000000
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: latest-tag
+  namespace: pp-app
+spec:
+  securityContext: { runAsNonRoot: true }
+  containers:
+    - name: app
+      image: 111122223333.dkr.ecr.us-east-1.amazonaws.com/patchproof-k8s-app:latest
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: no-tag
+  namespace: pp-app
+spec:
+  securityContext: { runAsNonRoot: true }
+  containers:
+    - name: app
+      image: nginx
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: root-user
+  namespace: pp-app
+spec:
+  securityContext: { runAsNonRoot: true }
+  containers:
+    - name: app
+      image: 111122223333.dkr.ecr.us-east-1.amazonaws.com/patchproof-k8s-app:abc
+      securityContext: { runAsUser: 0 }
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: no-nonroot
+  namespace: pp-app
+spec:
+  containers:
+    - name: app
+      image: 111122223333.dkr.ecr.us-east-1.amazonaws.com/patchproof-k8s-app:abc

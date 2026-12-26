@@ -1,0 +1,31 @@
+# Pod Security Admission "restricted" already requires runAsNonRoot on pp-app; this states it as a
+# PatchProof policy too (with a clear message), and also refuses an explicit runAsUser of 0.
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: require-run-as-non-root
+spec:
+  validationActions: [Deny]
+  failurePolicy: Fail
+  autogen:
+    podControllers:
+      controllers: []
+  matchConstraints:
+    namespaceSelector:
+      matchLabels: { kubernetes.io/metadata.name: pp-app }
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["pods"]
+  variables:
+    - name: podNonRoot
+      expression: "object.spec.?securityContext.?runAsNonRoot.orValue(false)"
+    - name: podUser
+      expression: "object.spec.?securityContext.?runAsUser.orValue(-1)"
+  validations:
+    - expression: >-
+        (object.spec.containers + object.spec.?initContainers.orValue([])).all(c,
+          c.?securityContext.?runAsNonRoot.orValue(variables.podNonRoot) == true &&
+          c.?securityContext.?runAsUser.orValue(variables.podUser) != 0)
+      message: every container must run as non-root (runAsNonRoot true, runAsUser not 0)

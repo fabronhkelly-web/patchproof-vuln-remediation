@@ -1,0 +1,29 @@
+# kyverno test deploy/policy-tests  (Kyverno CLI v1.20.0, pinned by digest in .github/workflows/ci.yml)
+# The two image policies (signatures, SBOM attestation) and restrict-registries need ECR, Sigstore
+# and a ConfigMap, so they are tested on the cluster instead (scripts/p5.sh unsigned-test).
+apiVersion: cli.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: patchproof-pod-policies
+policies:
+  - ../policies/disallow-latest-tag.yaml
+  - ../policies/require-run-as-non-root.yaml
+resources:
+  - pods.yaml
+results:
+  - policy: disallow-latest-tag
+    resources: [good, root-user, no-nonroot]
+    kind: Pod
+    result: pass
+  - policy: disallow-latest-tag
+    resources: [latest-tag, no-tag]
+    kind: Pod
+    result: fail
+  - policy: require-run-as-non-root
+    resources: [good, latest-tag, no-tag]
+    kind: Pod
+    result: pass
+  - policy: require-run-as-non-root
+    resources: [root-user, no-nonroot]
+    kind: Pod
+    result: fail

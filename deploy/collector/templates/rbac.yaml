@@ -1,0 +1,35 @@
+# Read-only, and only what the collector reads. Its AWS role (EKS Pod Identity, terraform/eks/identity.tf)
+# may only PUT trivy/<cluster>/* in the intel bucket.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: trivy-collector
+  namespace: {{ .Release.Namespace }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: patchproof-trivy-collector
+rules:
+  - apiGroups: ["aquasecurity.github.io"]
+    resources: ["vulnerabilityreports", "sbomreports"]
+    verbs: ["get", "list"]
+  - apiGroups: ["apps"]
+    resources: ["replicasets"]
+    verbs: ["get", "list"]
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: patchproof-trivy-collector
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: patchproof-trivy-collector
+subjects:
+  - kind: ServiceAccount
+    name: trivy-collector
+    namespace: {{ .Release.Namespace }}

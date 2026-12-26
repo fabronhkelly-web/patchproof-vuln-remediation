@@ -33,23 +33,23 @@ output "ecr_repository_url" {
 }
 
 output "findings_table" {
-  value = aws_dynamodb_table.findings.name
+  value = module.findings.findings_table
 }
 
 output "ingest_function" {
-  value = aws_lambda_function.ingest.function_name
+  value = module.findings.ingest_function
 }
 
 output "intel_bucket" {
-  value = aws_s3_bucket.intel.bucket
+  value = module.findings.intel_bucket
 }
 
 output "kev_table" {
-  value = aws_dynamodb_table.kev.name
+  value = module.findings.kev_table
 }
 
 output "feeds_function" {
-  value = aws_lambda_function.feeds.function_name
+  value = module.findings.feeds_function
 }
 
 # --- Phase 3 -------------------------------------------------------------------------

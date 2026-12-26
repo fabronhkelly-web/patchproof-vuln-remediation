@@ -1,0 +1,31 @@
+# Defaults. Argo CD layers deploy/apps/patchproof-k8s-app/values.yaml on top (the image digest
+# lives there, bumped by the k8s-image workflow's pull request) and passes image.registry at run
+# time from Terraform's output (scripts/p5.sh), so the account ID never enters Git.
+image:
+  registry: "" # <account>.dkr.ecr.us-east-1.amazonaws.com, set by the Argo CD Application
+  repository: patchproof-k8s-app
+  digest: "" # sha256:..., required: the pod runs exactly the signed digest
+  tag: "" # informational only (the commit and base, e.g. 0123456789ab-old)
+
+replicas: 2
+
+# A rolling update never takes a pod away before its replacement is ready; the PDB keeps one
+# pod up through node drains too.
+strategy:
+  maxUnavailable: 0
+  maxSurge: 1
+pdb:
+  minAvailable: 1
+
+port: 8080
+
+resources:
+  requests:
+    cpu: 25m
+    memory: 64Mi
+  limits:
+    memory: 128Mi # no CPU limit on purpose: it only throttles (the OrbitWatch lesson)
+
+probes:
+  readiness: { initialDelaySeconds: 3, periodSeconds: 5, failureThreshold: 3 }
+  liveness: { initialDelaySeconds: 10, periodSeconds: 10, failureThreshold: 3 }

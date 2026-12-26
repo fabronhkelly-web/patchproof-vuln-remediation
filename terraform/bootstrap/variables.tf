@@ -27,6 +27,12 @@ variable "jenkins_ecr_repository" {
   default     = "patchproof-jenkins"
 }
 
+variable "k8s_ecr_repository" {
+  description = "Phase 5: ECR repository CI pushes the k8s app image to and signs in (created by the eks stack)."
+  type        = string
+  default     = "patchproof-k8s-app"
+}
+
 variable "intel_bucket_prefix" {
   description = "Prefix of the fleet stack's intel bucket (<prefix>-<account>); the tickets role may read its units/ files."
   type        = string

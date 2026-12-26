@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: trivy-collector
+  namespace: {{ .Release.Namespace }}
+data:
+  collector.py: |
+{{ .Files.Get "files/collector.py" | indent 4 }}

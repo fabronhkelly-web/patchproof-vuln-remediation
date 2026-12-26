@@ -1,0 +1,6 @@
+apiVersion: v2
+name: trivy-collector
+description: PatchProof Phase 5 - Trivy Operator reports to the PatchProof findings pipeline (one S3 snapshot per run)
+type: application
+version: 0.1.0
+appVersion: "phase5"

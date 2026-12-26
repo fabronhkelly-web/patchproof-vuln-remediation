@@ -169,7 +169,8 @@ resource "aws_iam_role" "github_ci" {
 }
 
 # Phase 1: CI may only push and read images in the PatchProof ECR repositories
-# (Phase 3 adds the Jenkins image's repository; the policy name is kept so it is updated in place).
+# (Phase 3 adds the Jenkins image's repository, Phase 5 the k8s app's; the policy name is kept so it
+# is updated in place). cosign signs keylessly (Sigstore, GitHub OIDC): no KMS key, no AWS permission.
 resource "aws_iam_role_policy" "github_ci_ecr" {
   name = "ecr-push-patchproof-app"
   role = aws_iam_role.github_ci.id
@@ -197,7 +198,15 @@ resource "aws_iam_role_policy" "github_ci_ecr" {
           "ecr:PutImage",
           "ecr:UploadLayerPart",
         ]
-        Resource = [for r in [var.ecr_repository, var.jenkins_ecr_repository] : "arn:${data.aws_partition.current.partition}:ecr:${var.region}:${local.account_id}:repository/${r}"]
+        Resource = [for r in [var.ecr_repository, var.jenkins_ecr_repository, var.k8s_ecr_repository] : "arn:${data.aws_partition.current.partition}:ecr:${var.region}:${local.account_id}:repository/${r}"]
+      },
+      {
+        # Phase 5: cosign 3 stores the signature and the SBOM attestation as OCI referrers of the
+        # image digest; `cosign verify` in CI lists them. The k8s app repository only.
+        Sid      = "EcrSignatureReferrers"
+        Effect   = "Allow"
+        Action   = ["ecr:ListImageReferrers"]
+        Resource = "arn:${data.aws_partition.current.partition}:ecr:${var.region}:${local.account_id}:repository/${var.k8s_ecr_repository}"
       },
     ]
   })

@@ -15,6 +15,11 @@ uses the workflow's own GITHUB_TOKEN (issues: write). No token is stored anywher
   * At most --max-writes writes (create, update, close, reopen) per run; the rest wait
     for the next run, and the summary says how many.
 
+Phase 5 scope: a units file with "scope": {"patch_group_prefix": "k8s-"} (the EKS stack's table) covers
+only those patch groups. Then only issues labeled patch-group:k8s-* are opened, updated or closed, and
+the backlog has its own tracking issue (<!-- patchproof-tracking: backlog:k8s- -->), made only when it
+has rows. Issues of the torn-down EC2 fleet are left exactly as they are.
+
 Modes: sync (default), teardown (label every open issue "lab-torn-down", comment, close
 as not planned; the issues stay as evidence).  --drop U-xxx simulates a unit vanishing.
 Python standard library only.
@@ -31,6 +36,7 @@ import urllib.request
 
 KEY_RE = re.compile(r"<!-- patchproof-unit: (U-[0-9a-f]{10}) -->")
 TRACKING_KEY = "<!-- patchproof-tracking: backlog -->"
+TRACKING_RE = re.compile(r"<!-- patchproof-tracking: backlog(?::([a-z0-9-]+))? -->")
 BASE_LABEL = "patchproof"
 MANAGED_PREFIXES = ("tier:", "patch-group:", "due:")
 MANAGED_LABELS = {BASE_LABEL, "kev", "ransomware", "no-fix", "lab-torn-down", "tracking"}
@@ -87,11 +93,16 @@ def labels_for(u):
 
 def title_for(u):
     what = f"{u['family']} on {u['patch_group']} ({u['platform']})"
-    verb = (
-        "No fix yet:"
-        if not u["fixable"]
-        else ("Rebuild image:" if u["patch_group"].startswith("image-rebuild") else "Patch")
-    )
+    if not u["fixable"]:
+        verb = "No fix yet:"
+    elif u["patch_group"].startswith("image-rebuild") or u["patch_group"] == "k8s-rebuild":
+        verb = "Rebuild image:"
+    elif u["patch_group"] == "k8s-platform":
+        verb = "Upgrade:"
+    elif u["patch_group"] == "k8s-nodes":
+        verb = "Roll nodes:"
+    else:
+        verb = "Patch"
     return f"[{u['tier']}] {verb} {what}"
 
 
@@ -152,13 +163,36 @@ def body_for(u, doc):
     return "\n".join(lines)
 
 
-def tracking_title(backlog):
-    return f"Remediation backlog: {len(backlog)} P2/P3 units without their own issue (tracking)"
+def scope_prefix(doc):
+    return ((doc or {}).get("scope") or {}).get("patch_group_prefix") or ""
+
+
+def tracking_key(doc):
+    p = scope_prefix(doc)
+    return f"tracking:{p}" if p else "tracking"
+
+
+def tracking_marker(doc):
+    p = scope_prefix(doc)
+    return f"<!-- patchproof-tracking: backlog:{p} -->" if p else TRACKING_KEY
+
+
+def in_scope(issue, prefix):
+    """Without a scope every issue is in scope; with one, only issues of its patch groups."""
+    if not prefix:
+        return True
+    return any(lb.startswith(f"patch-group:{prefix}") for lb in issue.get("labels") or [])
+
+
+def tracking_title(backlog, doc=None):
+    p = scope_prefix(doc)
+    where = f" ({p.rstrip('-')})" if p else ""
+    return f"Remediation backlog{where}: {len(backlog)} P2/P3 units without their own issue (tracking)"
 
 
 def tracking_body(backlog, own_count, doc):
     lines = [
-        TRACKING_KEY,
+        tracking_marker(doc),
         f"Every P1 unit and the {TOP_P2} highest-scoring P2 units have their own issue ({own_count} now, "
         f"at most {MAX_UNIT_ISSUES}). The other P2 and P3 units are listed here, most urgent first. "
         "A unit moves to its own issue when it becomes P1 or enters the top P2, and leaves this list when its "
@@ -187,8 +221,9 @@ def tracking_body(backlog, own_count, doc):
 # --- the plan: pure, tested --------------------------------------------------------------
 def issue_key(issue):
     body = issue.get("body") or ""
-    if TRACKING_KEY in body:
-        return "tracking"
+    t = TRACKING_RE.search(body)
+    if t:
+        return f"tracking:{t.group(1)}" if t.group(1) else "tracking"
     m = KEY_RE.search(body)
     return m.group(1) if m else None
 
@@ -232,12 +267,17 @@ def _sync(actions, key, issue, title, body, labels, reopen_comment):
 
 
 def plan(doc, issues, drop=(), top_p2=TOP_P2, max_writes=60):
-    units = [u for u in doc["units"] if u["unit_id"] not in set(drop)]
+    prefix = scope_prefix(doc)
+    tkey = tracking_key(doc)
+    units = [u for u in doc["units"] if u["unit_id"] not in set(drop) and u["patch_group"].startswith(prefix)]
     present = {u["unit_id"]: u for u in units}
     own, backlog = select(units, top_p2)
     wanted_ids = {u["unit_id"] for u in own}
     backlog_ids = {u["unit_id"] for u in backlog}
     by_key, dupes = index_issues(issues)
+    # A scoped units file never touches another scope's issues (the tracking issue is matched by its key)
+    by_key = {k: i for k, i in by_key.items() if k == tkey or (not k.startswith("tracking") and in_scope(i, prefix))}
+    dupes = [d for d in dupes if in_scope(d, prefix) or issue_key(d) == tkey]
     actions = []
     for u in own:  # most urgent first, so a capped run does the important ones
         _sync(
@@ -249,17 +289,18 @@ def plan(doc, issues, drop=(), top_p2=TOP_P2, max_writes=60):
             labels_for(u),
             f"Reopened automatically: this unit has open findings again ({u['findings']} findings, {u['tier']}).",
         )
-    _sync(
-        actions,
-        "tracking",
-        by_key.get("tracking"),
-        tracking_title(backlog),
-        tracking_body(backlog, len(own), doc),
-        [BASE_LABEL, "tracking"],
-        "Reopened automatically: the lab is back and has a remediation backlog again.",
-    )
+    if backlog or not prefix or tkey in by_key:  # a scoped backlog issue is made only when it has rows
+        _sync(
+            actions,
+            tkey,
+            by_key.get(tkey),
+            tracking_title(backlog, doc),
+            tracking_body(backlog, len(own), doc),
+            [BASE_LABEL, "tracking"],
+            "Reopened automatically: the lab is back and has a remediation backlog again.",
+        )
     for key, issue in sorted(by_key.items(), key=lambda kv: kv[1]["number"]):
-        if issue["state"] != "open" or key in wanted_ids or key == "tracking":
+        if issue["state"] != "open" or key in wanted_ids or key.startswith("tracking"):
             continue
         if key in backlog_ids:
             u = present[key]

@@ -1,0 +1,260 @@
+# Phase 5 k8s app image: lint, build with `docker build`, SBOM (Syft) and scan (Grype, report only).
+# On a manual run from main (scripts/p5.sh deploy-old and fix), also: push to ECR by digest, sign the
+# digest with cosign (keyless: GitHub OIDC -> Sigstore Fulcio, logged in Rekor), attach the SPDX SBOM
+# as a signed attestation, verify both, then open a pull request that bumps the digest in
+# deploy/apps/patchproof-k8s-app/values.yaml. Merging that pull request is the change approval;
+# Argo CD then syncs it. Kyverno (deploy/policies/verify-image-signatures.yaml) refuses any image
+# this workflow did not sign on main.
+#
+# GITHUB_TOKEN and the pull request: GITHUB_TOKEN can open it once the repository allows it
+# (Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests";
+# scripts/p5.sh fix checks it). Events made with GITHUB_TOKEN do not start pull_request workflows,
+# so the checks are started explicitly: workflow_dispatch is the documented exception, and ci.yml
+# then runs on the pull request's branch and its checks show on the pull request.
+name: k8s-image
+
+on:
+  workflow_dispatch: # checkov:skip=CKV_GHA_7:The one input only picks which of the two digest-pinned base stages of app/k8s/Dockerfile to build
+    inputs:
+      base:
+        description: "Base image stage in app/k8s/Dockerfile: old (planted KEV glibc) or patched"
+        type: choice
+        options: [old, patched]
+        default: patched
+  push:
+    branches: [main]
+    paths: ["app/k8s/**", ".github/workflows/k8s-image.yml"]
+  pull_request:
+    paths: ["app/k8s/**", ".github/workflows/k8s-image.yml"]
+
+permissions:
+  contents: read
+
+env:
+  IMAGE: patchproof-k8s-app
+  SYFT_VERSION: v1.58.0
+  GRYPE_VERSION: v0.124.0
+  COSIGN_VERSION: v3.1.7
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # OIDC: AWS (no stored keys) and Sigstore Fulcio (keyless signing)
+    env:
+      HAS_ROLE: ${{ secrets.AWS_ROLE_ARN != '' }}
+      BASE: ${{ inputs.base || 'patched' }}
+      RELEASE: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' }}
+    outputs:
+      digest: ${{ steps.push.outputs.digest }}
+      tag: ${{ steps.meta.outputs.tag }}
+      signed: ${{ steps.sign.outputs.signed }}
+      grype: ${{ steps.grype-summary.outputs.line }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: hadolint
+        uses: hadolint/hadolint-action@06be81baf89a55ffd0e24b8f04a4185738dd3387 # v3.5.0
+        with:
+          dockerfile: app/k8s/Dockerfile
+
+      - name: Image tag (commit and base)
+        id: meta
+        run: echo "tag=${GITHUB_SHA::12}-${BASE}" >> "$GITHUB_OUTPUT"
+
+      # --provenance=false --sbom=false: ONE image manifest, which Inspector can scan (README issue 10).
+      # The SBOM is made by Syft below and attached with cosign as a signed attestation.
+      - name: docker build
+        env:
+          TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          docker build --pull --provenance=false --sbom=false \
+            --build-arg BASE="${BASE}" --build-arg APP_VERSION="${TAG}" \
+            -t "${IMAGE}:${TAG}" app/k8s
+          docker image inspect "${IMAGE}:${TAG}" --format 'image id {{.Id}}  user {{.Config.User}}  size {{.Size}}'
+
+      - name: Smoke test (read-only root, no capabilities, non-root, /health)
+        env:
+          TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          docker run -d --name smoke --read-only --tmpfs /tmp --cap-drop ALL "${IMAGE}:${TAG}"
+          for _ in $(seq 1 20); do
+            [ "$(docker inspect -f '{{.State.Health.Status}}' smoke)" = healthy ] && break; sleep 3
+          done
+          docker exec smoke id
+          docker exec smoke python -c "import urllib.request; print(urllib.request.urlopen('http://127.0.0.1:8080/health').read().decode())"
+          docker run --rm --entrypoint dpkg-query "${IMAGE}:${TAG}" -W libc6
+          docker inspect -f 'health: {{.State.Health.Status}}' smoke | tee /dev/stderr | grep -q healthy
+
+      - name: SBOM (Syft, SPDX JSON)
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+        with:
+          image: ${{ env.IMAGE }}:${{ steps.meta.outputs.tag }}
+          format: spdx-json
+          output-file: sbom.spdx.json
+          syft-version: ${{ env.SYFT_VERSION }}
+          upload-artifact: false
+
+      - name: Vulnerability scan (Grype, report only)
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
+        with:
+          sbom: sbom.spdx.json
+          fail-build: false # the risk rule ranks and the cluster's Trivy reports drive the fix
+          output-format: json
+          output-file: grype.json
+          grype-version: ${{ env.GRYPE_VERSION }}
+
+      - name: Grype summary
+        id: grype-summary
+        env:
+          TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          kev=$(jq '[.matches[] | select(.vulnerability.id == "CVE-2023-4911")] | length' grype.json)
+          {
+            echo "### Grype: ${IMAGE}:${TAG} (report only)"
+            echo "| Severity | Matches | Unique CVEs |"
+            echo "|---|---|---|"
+            for s in Critical High Medium Low Negligible Unknown; do
+              m=$(jq --arg s "$s" '[.matches[] | select(.vulnerability.severity == $s)] | length' grype.json)
+              u=$(jq --arg s "$s" '[.matches[] | select(.vulnerability.severity == $s) | .vulnerability.id] | unique | length' grype.json)
+              echo "| $s | $m | $u |"
+            done
+            echo
+            echo "CVE-2023-4911 (the planted KEV glibc): ${kev} matches. SBOM packages: $(jq '.packages | length' sbom.spdx.json)"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "line=Grype: $(jq '.matches | length' grype.json) matches, CVE-2023-4911 ${kev}" >> "$GITHUB_OUTPUT"
+
+      - name: AWS credentials (OIDC)
+        if: env.RELEASE == 'true' && env.HAS_ROLE == 'true'
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: us-east-1
+          mask-aws-account-id: true
+
+      - name: Is the ECR repository there (cluster deployed)?
+        id: repo
+        if: env.RELEASE == 'true' && env.HAS_ROLE == 'true'
+        run: |
+          if aws ecr describe-repositories --repository-names "$IMAGE" > /dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::ECR repository $IMAGE not found (eks stack not deployed): built and scanned, not pushed"
+          fi
+
+      - name: ECR login
+        id: ecr
+        if: steps.repo.outputs.exists == 'true'
+        uses: aws-actions/amazon-ecr-login@4e2d8e39d7a39068ab482ed3757ebcfbe06f5e47 # v2.2.1
+
+      - name: Push (immutable tag), read back the digest
+        id: push
+        if: steps.repo.outputs.exists == 'true'
+        env:
+          REGISTRY: ${{ steps.ecr.outputs.registry }}
+          TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          docker tag "${IMAGE}:${TAG}" "${REGISTRY}/${IMAGE}:${TAG}"
+          docker push -q "${REGISTRY}/${IMAGE}:${TAG}"
+          digest=$(aws ecr describe-images --repository-name "$IMAGE" --image-ids imageTag="$TAG" --query 'imageDetails[0].imageDigest' --output text)
+          echo "digest=${digest}" >> "$GITHUB_OUTPUT"
+          echo "ref=${REGISTRY}/${IMAGE}@${digest}" >> "$GITHUB_OUTPUT"
+          echo "${TAG} ${digest}" > image-digest.txt
+          echo "### Pushed ${IMAGE}:${TAG} (${digest})" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Install cosign
+        if: steps.push.outputs.digest != ''
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+        with:
+          cosign-release: ${{ env.COSIGN_VERSION }}
+
+      # Keyless: Fulcio issues a 10-minute certificate for this workflow's OIDC identity and Rekor logs the
+      # signature. Rekor is public: it holds hashes, the signature and the certificate (this repository and
+      # workflow), not the image reference. The signature and the attestation are OCI referrers in ECR.
+      - name: Sign the digest, attest the SBOM, verify both
+        id: sign
+        if: steps.push.outputs.digest != ''
+        env:
+          REF: ${{ steps.push.outputs.ref }}
+        run: |
+          identity="^https://github\.com/${GITHUB_REPOSITORY}/\.github/workflows/k8s-image\.yml@refs/heads/main$"
+          cosign sign --yes "${REF}"
+          cosign attest --yes --type spdxjson --predicate sbom.spdx.json "${REF}"
+          cosign verify "${REF}" --certificate-identity-regexp "${identity}" \
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com > verify.json
+          cosign verify-attestation "${REF}" --type spdxjson --certificate-identity-regexp "${identity}" \
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com > verify-attestation.json
+          echo "signed=true" >> "$GITHUB_OUTPUT"
+          {
+            echo "### Signed and attested with cosign ${COSIGN_VERSION} (keyless), both verified"
+            echo "- signature: $(jq -r 'length' verify.json) verified, identity ${identity}"
+            echo "- SBOM attestation (https://spdx.dev/Document): verified"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload SBOM, Grype report and verification output
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: k8s-image-${{ steps.meta.outputs.tag }}
+          path: |
+            sbom.spdx.json
+            grype.json
+            image-digest.txt
+            verify.json
+            verify-attestation.json
+          if-no-files-found: warn
+          retention-days: 30
+
+  # The release: a pull request with a one-line digest change. Its merge is the change approval.
+  bump:
+    needs: image
+    if: needs.image.outputs.signed == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # push the bump branch
+      pull-requests: write # open the pull request
+      actions: write # start ci.yml on the branch (GITHUB_TOKEN events start no pull_request runs)
+    concurrency:
+      group: k8s-digest-bump
+      cancel-in-progress: false
+    env:
+      DIGEST: ${{ needs.image.outputs.digest }}
+      TAG: ${{ needs.image.outputs.tag }}
+      GRYPE: ${{ needs.image.outputs.grype }}
+      BASE: ${{ inputs.base }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+
+      - name: Bump the digest on a branch, open the pull request, start its checks
+        run: |
+          f=deploy/apps/patchproof-k8s-app/values.yaml
+          branch="k8s-image/${TAG}"
+          sed -i -E "s|^(  digest: )\"sha256:[0-9a-f]{64}\"(.*)$|\1\"${DIGEST}\"|; s|^(  tag: )\".*\"(.*)$|\1\"${TAG}\"|" "$f"
+          grep -q "^  digest: \"${DIGEST}\"$" "$f"
+          if git diff --quiet; then echo "::notice::values.yaml already has ${DIGEST}"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git commit -qam "k8s app: run ${TAG} (${DIGEST:0:19}...)"
+          git push -q origin "$branch"
+          body=$(printf '%s\n' \
+            "Digest bump from the \`k8s-image\` workflow (run ${GITHUB_RUN_ID}). **Merging this pull request is the change approval**; Argo CD syncs \`main\` within about a minute and rolls the Deployment (maxUnavailable 0, PDB minAvailable 1)." \
+            "" \
+            "| | |" "|---|---|" \
+            "| Image | \`patchproof-k8s-app:${TAG}\` |" \
+            "| Digest | \`${DIGEST}\` |" \
+            "| Base stage | \`base-${BASE}\` (app/k8s/Dockerfile) |" \
+            "| Signature | cosign keyless, verified: \`k8s-image.yml@refs/heads/main\` |" \
+            "| SBOM | SPDX JSON (Syft ${SYFT_VERSION}), attached as a signed attestation, verified |" \
+            "| Scan | ${GRYPE} (report only) |" \
+            "" \
+            "Run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}")
+          url=$(gh pr create --base main --head "$branch" --title "k8s app: deploy ${TAG}" --body "$body")
+          gh workflow run ci.yml --ref "$branch"
+          echo "### Pull request: ${url}" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "ci.yml started on ${branch}" | tee -a "$GITHUB_STEP_SUMMARY"

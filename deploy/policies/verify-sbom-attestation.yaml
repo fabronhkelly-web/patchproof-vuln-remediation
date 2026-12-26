@@ -1,0 +1,45 @@
+# Provenance (SR-11): the image carries an SPDX SBOM attestation signed by the same workflow
+# (cosign attest --type spdxjson). Audit, not Deny: the signature policy above is the gate; this one
+# records a PolicyReport result per pod, and CI already runs cosign verify-attestation before it opens
+# the digest pull request. Promote to Deny once the reports show it passing on the cluster.
+apiVersion: policies.kyverno.io/v1
+kind: ImageValidatingPolicy
+metadata:
+  name: verify-sbom-attestation
+spec:
+  validationActions: [Audit]
+  failurePolicy: Ignore
+  webhookConfiguration:
+    timeoutSeconds: 30
+  autogen:
+    podControllers:
+      controllers: []
+  matchConstraints:
+    namespaceSelector:
+      matchLabels: { kubernetes.io/metadata.name: pp-app }
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["pods"]
+  matchImageReferences:
+    - glob: "*.dkr.ecr.us-east-1.amazonaws.com/patchproof-k8s-app*"
+  credentials:
+    providers: [amazon]
+  attestors:
+    - name: k8sImage
+      cosign:
+        keyless:
+          identities:
+            - issuer: https://token.actions.githubusercontent.com
+              subjectRegExp: ^https://github\.com/fabronhkelly-web/patchproof-vuln-remediation/\.github/workflows/k8s-image\.yml@refs/heads/main$
+        ctlog:
+          url: https://rekor.sigstore.dev
+  attestations:
+    - name: spdx
+      intoto:
+        type: https://spdx.dev/Document
+  validations:
+    - expression: >-
+        images.containers.all(image, verifyAttestationSignatures(image, attestations.spdx, [attestors.k8sImage]) > 0)
+      message: image has no SPDX SBOM attestation signed by this repository's k8s-image workflow

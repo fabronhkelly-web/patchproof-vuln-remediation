@@ -1,0 +1,52 @@
+# Trivy Operator: a vulnerability report (and an SBOM report) for EVERY workload in the cluster.
+excludeNamespaces: ""
+targetNamespaces: ""
+
+operator:
+  # Two small nodes: at most 2 scan jobs at a time (each holds the ~1 GB Trivy DB in memory)
+  scanJobsConcurrentLimit: 2
+  scanJobTimeout: 10m
+  vulnerabilityScannerEnabled: true
+  sbomGenerationEnabled: true # SBOM reports: the collector reads each package's source name from them
+  # Reports stay until the workload changes; a TTL would delete them in the middle of the drill
+  scannerReportTTL: ""
+  # Only vulnerabilities are in scope for PatchProof; the other scanners only cost memory and API calls
+  configAuditScannerEnabled: false
+  rbacAssessmentScannerEnabled: false
+  infraAssessmentScannerEnabled: false
+  clusterComplianceEnabled: false
+  exposedSecretScannerEnabled: false
+
+image:
+  registry: mirror.gcr.io
+  repository: aquasec/trivy-operator
+  tag: "0.37.0@sha256:4dfe61ed257069e865b695f4bf9b7a03c858507aa14a281358902c7716048a46"
+
+trivy:
+  image:
+    registry: mirror.gcr.io
+    repository: aquasec/trivy
+    tag: "0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36"
+  # Filesystem mode: the scan job runs Trivy INSIDE a container of the workload's own image, which the
+  # kubelet pulls with the node's ECR read access. Trivy itself needs no registry credentials and no AWS
+  # role (image mode would need IRSA on the operator's service account). Scan jobs run in trivy-system,
+  # outside Kyverno's webhook scope, as root (Trivy must read every file of the image).
+  command: filesystem
+  ignoreUnfixed: false
+  severity: UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL
+  resources:
+    requests: { cpu: 100m, memory: 256M }
+    limits: { cpu: 500m, memory: 1500M }
+
+trivyOperator:
+  scanJobPodTemplateContainerSecurityContext:
+    runAsUser: 0
+    privileged: false
+    allowPrivilegeEscalation: false
+    readOnlyRootFilesystem: true
+    capabilities:
+      drop: ["ALL"]
+
+resources:
+  requests: { cpu: 50m, memory: 128Mi }
+  limits: { memory: 512Mi }

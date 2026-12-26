@@ -1,0 +1,66 @@
+# Kyverno, from OrbitWatch (terraform/platform/policy.tf), adapted:
+# its webhooks cover ONLY the app namespace (pp-app). There it fails closed: if Kyverno is down,
+# no unverified pod gets in. Every other namespace, kube-system included, never calls Kyverno, so
+# an outage can't block the cluster itself. Images pinned by digest. AWS access through EKS Pod
+# Identity (terraform/eks/identity.tf): the admission and reports controllers' service accounts.
+config:
+  webhooks:
+    namespaceSelector:
+      matchExpressions:
+        - key: kubernetes.io/metadata.name
+          operator: In
+          values: ["pp-app"]
+
+# A cluster-wide webhook that guards generated resources; there are no generate policies
+features:
+  protectGenerationLabels:
+    enabled: false
+
+admissionController:
+  replicas: 1 # lab; production: 3
+  initContainer:
+    image:
+      tag: "v1.20.0@sha256:339067e083430e0c97007541bef9cfdbac89bee13f7228772c77ae8aead14b8b"
+  container:
+    image:
+      tag: "v1.20.0@sha256:9de49c5416ea536f00a205527197ac048abdf32c5a75d633cd9afff8928f359d"
+    resources:
+      requests: { cpu: 100m, memory: 192Mi }
+      limits: { memory: 512Mi }
+
+reportsController:
+  image:
+    tag: "v1.20.0@sha256:f54e3cc106fadb1a615d0ec11c42f741f51d3580a5f70dfbe7bd7ec58864ef03"
+  resources:
+    requests: { cpu: 50m, memory: 96Mi }
+    limits: { memory: 256Mi }
+  # Read access to what the policies match; pods/ephemeralcontainers is not in the "view" role (OrbitWatch)
+  rbac:
+    clusterRole:
+      extraResources:
+        - apiGroups: [""]
+          resources: ["pods/ephemeralcontainers"]
+
+# Only needed for generate, mutate-existing and cleanup policies; there are none
+backgroundController:
+  enabled: false
+cleanupController:
+  enabled: false
+
+# No pre-delete jobs: scripts/p5.sh down removes the webhooks itself (OrbitWatch's teardown lesson)
+webhooksCleanup:
+  enabled: false
+
+# The two hook jobs Argo CD runs (Helm pre-install/pre-upgrade -> PreSync, post-upgrade -> PostSync)
+upgrade:
+  legacyPolicyCheck:
+    image:
+      tag: "v1.20.0@sha256:bd2b8b7c9d550ecf04e0bacaf351adce2f82ce67fd3f291075edcee7f8ab4ab4"
+crds:
+  migration:
+    image:
+      tag: "v1.20.0@sha256:bd2b8b7c9d550ecf04e0bacaf351adce2f82ce67fd3f291075edcee7f8ab4ab4"
+# Helm test pods: never run by Argo CD; pinned anyway
+test:
+  image:
+    tag: "v1.20.0@sha256:6079a30d75fe7ba868a5a7e5dfa71ee92a3a8bae97adcea1c8cfb1009280ee6c"

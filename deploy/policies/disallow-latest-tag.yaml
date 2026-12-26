@@ -1,0 +1,25 @@
+# From OrbitWatch (deploy/policies/disallow-latest-tag.yaml), for the pp-app namespace.
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: disallow-latest-tag
+spec:
+  validationActions: [Deny]
+  failurePolicy: Fail
+  autogen:
+    podControllers:
+      controllers: []
+  matchConstraints:
+    namespaceSelector:
+      matchLabels: { kubernetes.io/metadata.name: pp-app }
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["pods", "pods/ephemeralcontainers"]
+  validations:
+    # "name" alone means name:latest. The last path part must have a tag or a digest.
+    - expression: >-
+        (object.spec.containers + object.spec.?initContainers.orValue([]) + object.spec.?ephemeralContainers.orValue([]))
+        .all(c, c.image.matches('[:@][^/]+$') && !c.image.matches(':latest(@.+)?$'))
+      message: use a fixed image tag or a digest, not ":latest"

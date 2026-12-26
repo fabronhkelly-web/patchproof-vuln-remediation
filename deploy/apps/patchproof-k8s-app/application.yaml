@@ -1,0 +1,44 @@
+# Applied by scripts/p5.sh deploy-old (not by the root app): IMAGE_REGISTRY_PLACEHOLDER is replaced
+# with Terraform's ecr_repository_url host at apply time, so the account ID never enters Git.
+# The digest comes from Git (deploy/apps/patchproof-k8s-app/values.yaml).
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: patchproof-k8s-app
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io # deleting the Application deletes what it deployed
+spec:
+  project: default
+  sources:
+    - repoURL: https://github.com/fabronhkelly-web/patchproof-vuln-remediation
+      path: app/k8s/chart
+      targetRevision: main
+      helm:
+        releaseName: patchproof-k8s-app
+        valueFiles:
+          - $values/deploy/apps/patchproof-k8s-app/values.yaml
+        parameters:
+          - name: image.registry
+            value: IMAGE_REGISTRY_PLACEHOLDER
+    - repoURL: https://github.com/fabronhkelly-web/patchproof-vuln-remediation
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: pp-app
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+    # Pod Security Admission "restricted" on the app namespace
+    managedNamespaceMetadata:
+      labels:
+        pod-security.kubernetes.io/enforce: restricted
+        pod-security.kubernetes.io/enforce-version: latest
+        pod-security.kubernetes.io/warn: restricted
+    retry:
+      limit: 5
+      backoff: { duration: 10s, factor: 2, maxDuration: 2m }
