@@ -26,9 +26,20 @@ fi
 echo "oscal-cli $VER (sha256 ${SHA256:0:12}...) in $JRE"
 
 rc=0
+validate() {
+  docker run --rm -v "$(host "$CACHE"):/cli:ro" -v "$(host "$PWD"):/repo:ro" -w /repo/oscal "$JRE" \
+    /cli/bin/oscal-cli --no-color validate "$1.json" 2>&1
+}
 for f in ssp assessment-plan assessment-results poam; do
-  if out=$(docker run --rm -v "$(host "$CACHE"):/cli:ro" -v "$(host "$PWD"):/repo:ro" -w /repo/oscal "$JRE" \
-    /cli/bin/oscal-cli --no-color validate "$f.json" 2>&1); then s=valid; else s=INVALID; rc=1; fi
+  s=INVALID
+  for try in 1 2 3; do
+    if out=$(validate "$f"); then s=valid; break; fi
+    # FODC0002: the NIST profile the documents import could not be fetched (network), not a document error
+    printf '%s\n' "$out" | grep -q 'FODC0002: .*Unable to retrieve the resource' || break
+    echo "$f.json: the NIST profile could not be fetched (try $try of 3); retrying in 15 s" >&2
+    sleep 15
+  done
+  [ "$s" = valid ] || rc=1
   printf '%-26s %s\n' "$f.json" "$s"
   [ "$s" = valid ] || printf '%s\n' "$out" | tail -20
 done
