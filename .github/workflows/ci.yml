@@ -1,6 +1,7 @@
 # Code checks on every push and pull request: Python tests and lint, Terraform
 # fmt/validate, Checkov, shellcheck, actionlint, (Phase 3) yamllint + ansible-lint, and
-# (Phase 4) the OSCAL documents against the vendored NIST schemas and NIST's oscal-cli.
+# (Phase 4) the OSCAL documents against the vendored NIST schemas and NIST's oscal-cli, and
+# (Phase 5) the Kubernetes manifests: kubeconform, image digests, the Kyverno CLI policy tests.
 # No AWS access: plans and applies run from the workstation (scripts/p*.sh) with SSO.
 name: ci
 
@@ -47,7 +48,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        stack: [bootstrap, fleet, reporting]
+        stack: [bootstrap, fleet, reporting, eks]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
@@ -70,6 +71,16 @@ jobs:
           directory: .
           config_file: .checkov.yaml
           soft_fail: false
+
+  kubernetes:
+    # Renders the app and collector charts and the 3 pinned vendor charts with our values, then
+    # kubeconform (Kubernetes 1.37.0 + Argo CD/Kyverno CRD schemas), every image by digest, and
+    # kyverno test deploy/policy-tests. All tools are digest-pinned containers (scripts/k8s-lint.sh).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Manifests, image digests, Kyverno policy tests
+        run: bash scripts/k8s-lint.sh
 
   shellcheck:
     runs-on: ubuntu-latest

@@ -523,3 +523,171 @@ def test_real_snapshot_maps():
     assert app and {i["platform"] for i in app} == {"DEBIAN_12"}
     if any(i["cve"] == KEV_CVE for i in app):
         assert {i["source_package"] for i in app if i["cve"] == KEV_CVE} == {"glibc"}
+
+
+# --- scripts/k8s.py (the drill helpers) and the Phase 5 cost estimate ------------------------------------
+import cost  # noqa: E402
+import k8s  # noqa: E402
+
+
+def _pod(ns, name, owner_kind, owner_name, phase="Running", containers=("app",)):
+    return {
+        "metadata": {
+            "namespace": ns,
+            "name": name,
+            "uid": name,
+            "ownerReferences": [{"kind": owner_kind, "name": owner_name, "controller": True}],
+        },
+        "status": {"phase": phase, "containerStatuses": [{"name": c, "ready": True} for c in containers]},
+    }
+
+
+def _report(ns, kind, name, container, vulns=()):
+    return {
+        "metadata": {
+            "namespace": ns,
+            "name": f"{kind.lower()}-{name}-{container}",
+            "creationTimestamp": "2026-12-26T12:05:00Z",
+            "labels": {
+                "trivy-operator.resource.kind": kind,
+                "trivy-operator.resource.name": name,
+                "trivy-operator.container.name": container,
+            },
+        },
+        "report": {"summary": {"criticalCount": 1, "highCount": 2}, "vulnerabilities": list(vulns)},
+    }
+
+
+def test_coverage_skips_scan_jobs_and_finished_pods():
+    pods = [
+        _pod("pp-app", "a-1", "ReplicaSet", "app-rs"),
+        _pod("pp-app", "a-2", "ReplicaSet", "app-rs"),
+        _pod("trivy-system", "scan-x", "Job", "scan-x"),
+        _pod("pp-collector", "c-1", "Job", "collect-1", phase="Succeeded"),
+        _pod("kyverno", "k-1", "ReplicaSet", "kyverno-rs", containers=("kyverno", "init")),
+    ]
+    reports = [
+        _report("pp-app", "ReplicaSet", "app-rs", "app"),
+        _report("kyverno", "ReplicaSet", "kyverno-rs", "kyverno"),
+    ]
+    have, missing = k8s.coverage(pods, reports)
+    assert have == [("kyverno", "ReplicaSet", "kyverno-rs", "kyverno"), ("pp-app", "ReplicaSet", "app-rs", "app")]
+    assert missing == [("kyverno", "ReplicaSet", "kyverno-rs", "init")]
+
+
+def test_drill_hits_and_summary():
+    rep = _report(
+        "pp-app",
+        "ReplicaSet",
+        "app-rs",
+        "app",
+        vulns=[
+            {
+                "vulnerabilityID": KEV_CVE,
+                "resource": "libc6",
+                "installedVersion": "2.36-9+deb12u1",
+                "fixedVersion": "2.36-9+deb12u3",
+                "severity": "HIGH",
+            },
+            {"vulnerabilityID": "CVE-2026-0001", "resource": "zlib1g"},
+        ],
+    )
+    assert k8s.drill_hits(rep) == [
+        {"package": "libc6", "installed": "2.36-9+deb12u1", "fixed": "2.36-9+deb12u3", "severity": "HIGH"}
+    ]
+    assert k8s.summary(rep)["highCount"] == 2 and k8s.summary(rep)["lowCount"] == 0
+
+
+def test_crosscheck_counts_both_sources_without_merging():
+    t = [
+        {"cve": KEV_CVE, "package": "libc6", "source_package": "glibc", "severity": "HIGH", "kev": True},
+        {"cve": KEV_CVE, "package": "libc-bin", "source_package": "glibc", "severity": "HIGH", "kev": True},
+        {"cve": "CVE-1", "package": "zlib1g", "source_package": "zlib", "severity": "LOW"},
+    ]
+    i = [
+        {"cve": KEV_CVE, "package": "glibc", "severity": "HIGH", "kev": True},
+        {"cve": "CVE-2", "package": "perl", "severity": "MEDIUM"},
+        {"cve": "CVE-1", "package": "zlib", "severity": "MEDIUM"},
+    ]
+    r = k8s.crosscheck(t, i)
+    assert r["cves"] == {"both": 2, "trivy_only": 0, "inspector_only": 1}
+    assert r["cve_package"] == {"both": 2, "trivy_only": 0, "inspector_only": 1}
+    assert r["drill_cve"] == {"trivy": True, "inspector": True}
+    assert r["kev"] == {"trivy": [KEV_CVE], "inspector": [KEV_CVE]}
+    assert r["severity_differs"] == ["CVE-1"]
+
+
+def test_mask_snapshot_hides_account_node_names_and_ips():
+    raw = json.dumps(
+        {
+            "image": "123456789012.dkr.ecr.us-east-1.amazonaws.com/patchproof-k8s-app",
+            "node": "ip-10-40-3-17.ec2.internal",
+            "other": "ip-10-40-20-5.ec2.internal",
+            "again": "ip-10-40-3-17.ec2.internal",
+            "ip": "10.40.3.17",
+        }
+    )
+    out = json.loads(k8s.mask_snapshot(raw, "123456789012"))
+    assert out["image"].startswith("111122223333.dkr.ecr")
+    assert out["node"] == out["again"] == "ip-192-0-2-1.ec2.internal" and out["other"] == "ip-192-0-2-2.ec2.internal"
+    assert out["ip"] == "192.0.2.0"
+
+
+def test_timeline_minutes_and_gaps():
+    rows = k8s.timeline(
+        [("a", "2026-12-26T12:00:00Z"), ("b", None), ("c", "2026-12-26T12:30:00Z"), ("d", "2026-12-26T13:00:00Z")]
+    )
+    assert [r["minutes_from_previous"] for r in rows] == [None, None, 30.0, 30.0]
+    assert [r["minutes_from_start"] for r in rows] == [0.0, None, 30.0, 60.0]
+
+
+def _price_doc(**kv):
+    return {"fetched_at": "2026-12-26T00:00:00Z", "prices": {k: {"usd": v} for k, v in kv.items()}}
+
+
+def test_p5_estimate_adds_up():
+    p4 = _price_doc(
+        ebs_gp3_gb_month=0.08,
+        public_ipv4_hour=0.005,
+        kms_key_month=1.0,
+        inspector_ec2_hour=0.00174,
+        inspector_ecr_initial=0.09,
+        inspector_ecr_rescan=0.01,
+    )
+    p5 = _price_doc(
+        eks_cluster_hour=0.10,
+        eks_extended_hour=0.50,
+        vpc_endpoint_hour=0.01,
+        vended_log_gb=0.50,
+        log_storage_gb_month=0.03,
+        nat_hour=0.045,
+        nat_gb=0.045,
+        **{"ec2_t3.medium_Linux": 0.0416},
+    )
+    e = cost.p5_estimate(p4, p5)
+    assert e["usd_per_hour"] == pytest.approx(
+        0.10 + 2 * 0.0416 + 40 * 0.08 / 730 + 0.01 + 1 / 730 + 2 * 0.00174 + 0.05, abs=1e-4
+    )
+    assert e["one_time_usd"] == pytest.approx(0.27 + 0.03 + 168 / 730, abs=1e-4)
+    assert e["expected"]["usd"] == round(e["usd_per_hour"] * 7 + e["one_time_usd"], 2)
+    assert (
+        e["network"]["chosen"]["usd_per_hour"]
+        < e["network"]["nat_gateway"]["usd_per_hour"]
+        < e["network"]["endpoints"]["usd_per_hour"]
+    )
+    assert e["network"]["extended_support_instead"]["usd_per_hour"] == pytest.approx(0.60)
+
+
+def test_evidence_masks_phase5_values():
+    import evidence
+
+    raw = (
+        "endpoint https://0123456789ABCDEF0123456789ABCDEF.gr7.us-east-1.eks.amazonaws.com "
+        "issuer https://oidc.eks.us-east-1.amazonaws.com/id/0123456789ABCDEF0123456789ABCDEF "
+        "node ip-10-40-3-17.ec2.internal at 10.40.3.17, arn:aws:eks:us-east-1:123456789012:cluster/patchproof-k8s"
+    )
+    assert {k for k, _ in evidence.leaks(raw)} >= {"eks-endpoint", "oidc-id", "node-name", "ipv4", "account-id"}
+    out = evidence.mask_text(raw, {"123456789012"})
+    assert evidence.leaks(out) == []
+    assert "<eks-endpoint>.gr7.us-east-1.eks.amazonaws.com" in out and "/id/<oidc-id>" in out
+    assert "ip-<node>.ec2.internal at <ip>" in out and "cluster/patchproof-k8s" in out

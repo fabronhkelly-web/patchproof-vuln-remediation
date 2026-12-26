@@ -29,6 +29,7 @@ sbom*.json
 grype*.json
 
 # Secrets and local config
+.kube/
 .env
 *.pem
 *.key

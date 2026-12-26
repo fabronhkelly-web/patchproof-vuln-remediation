@@ -7,6 +7,8 @@ prices   us-east-1 on-demand prices, saved once to ../.pp-logs/p4-prices.json. S
          is 485 MB). Both are free.
 actual   Cost Explorer (each request costs $0.01; at most 5), saved once to ../.pp-logs/p4-cost-ce.json.
 report   (offline) docs/cost-report.md and docs/evidence/cost.json, from the masked copies in docs/evidence/.
+p5-prices, p5-estimate  Phase 5: the EKS, t3.medium, NAT and log prices (../.pp-logs/p5-prices.json), then the
+         hourly cost and the expected total, before anything is built (../.pp-logs/p5-cost-estimate.json).
 
 A month is 730 hours here (AWS's own hourly-to-monthly convention) for prices quoted per month.
 """
@@ -266,16 +268,12 @@ def aws_json(*args):
     return json.loads(res.stdout or "{}")
 
 
-def cmd_prices(args):
-    path = Path(args.logdir) / "p4-prices.json"
-    if path.exists() and not args.refresh:
-        print(f"{path.name} already saved ({json.loads(path.read_text())['fetched_at']}); --refresh to fetch again")
-        return 0
+def fetch_prices(offer_prices, ec2_prices):
+    """Each price must match exactly one product, or nothing is saved."""
     prices, offers = {}, {}
-    for key, svc, region, ut in OFFER_PRICES:
+    for key, svc, region, ut in offer_prices:
         if (svc, region) not in offers:
-            d = fetch_offer(svc, region)
-            offers[(svc, region)] = d
+            offers[(svc, region)] = fetch_offer(svc, region)
         d = offers[(svc, region)]
         hits = [(sku, p) for sku, p in d["products"].items() if p["attributes"].get("usagetype") == ut]
         if len(hits) != 1:
@@ -290,7 +288,7 @@ def cmd_prices(args):
             "sku": sku,
             "usagetype": ut,
         }
-    for key, f in EC2_PRICES:
+    for key, f in ec2_prices:
         flt = {**EC2_COMMON, **(EC2_BOX if f["usagetype"].startswith("BoxUsage") else {}), **f}
         filters = [f"Type=TERM_MATCH,Field={k},Value={v}" for k, v in flt.items()]
         res = aws_json(
@@ -311,6 +309,10 @@ def cmd_prices(args):
             "usagetype": f["usagetype"],
             "filters": flt,
         }
+    return prices
+
+
+def save_prices(path, prices):
     doc = {
         "fetched_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "region": "us-east-1",
@@ -320,6 +322,160 @@ def cmd_prices(args):
     for k, v in prices.items():
         print(f"{k:24} ${v['usd']:<12g} per {v['unit']:<20} {v['description'][:70]}")
     print(f"wrote {path}")
+
+
+def cmd_prices(args):
+    path = Path(args.logdir) / "p4-prices.json"
+    if path.exists() and not args.refresh:
+        print(f"{path.name} already saved ({json.loads(path.read_text())['fetched_at']}); --refresh to fetch again")
+        return 0
+    save_prices(path, fetch_prices(OFFER_PRICES, EC2_PRICES))
+    return 0
+
+
+# --- Phase 5: the EKS estimate, before anything is built --------------------------------------------------
+P5_OFFER_PRICES = [
+    ("eks_cluster_hour", "AmazonEKS", "us-east-1", "USE1-AmazonEKS-Hours:perCluster"),
+    ("eks_extended_hour", "AmazonEKS", "us-east-1", "USE1-AmazonEKS-Hours:extendedSupport"),
+    ("vpc_endpoint_hour", "AmazonVPC", "us-east-1", "USE1-VpcEndpoint-Hours"),
+    ("vended_log_gb", "AmazonCloudWatch", "us-east-1", "USE1-VendedLog-Bytes"),
+    ("log_storage_gb_month", "AmazonCloudWatch", "us-east-1", "USE1-TimedStorage-ByteHrs"),
+]
+P5_EC2_PRICES = [
+    ("ec2_t3.medium_Linux", {"usagetype": "BoxUsage:t3.medium", "operatingSystem": "Linux"}),
+    ("nat_hour", {"usagetype": "NatGateway-Hours"}),
+    ("nat_gb", {"usagetype": "NatGateway-Bytes"}),
+]
+# What the estimate assumes; every one is replaced by a measured value in the Phase 5 cost report
+P5_ASSUMPTIONS = {
+    "nodes": 2,
+    "node_type": "t3.medium",
+    "node_gib": 20,
+    "public_ipv4": 2,  # one per node; the EKS endpoint's addresses are AWS's
+    "audit_log_gb_per_hour": 0.1,  # api + audit + authenticator of a 2-node cluster: the least certain line
+    "images_scanned": 3,  # base-old, base-patched, the unsigned test image (Inspector ECR initial scans)
+    "image_rescans": 3,
+    "pulled_gb": 5,  # images + Trivy DB per scan job: only a NAT gateway would bill it
+    "interface_endpoints": 8,  # ecr.api, ecr.dkr, sts, eks-auth, logs, ssm, ssmmessages, ec2messages
+    "azs": 2,
+    "hours_expected": 7,
+    "hours_worst": 11,  # Inspector closing the retired image's findings can take hours (Phase 3: about 3 h)
+    "kms_pending_days": 7,
+}
+
+
+def p5_estimate(p4, p5, a=None):
+    """The Phase 5 hourly cost and the expected total (pure). p4, p5: saved price docs."""
+    a = {**P5_ASSUMPTIONS, **(a or {})}
+    price = {**{k: v["usd"] for k, v in p4["prices"].items()}, **{k: v["usd"] for k, v in p5["prices"].items()}}
+    m = HOURS_PER_MONTH
+    node = price[f"ec2_{a['node_type']}_Linux"]
+    hourly = [
+        ("EKS control plane (1.37, standard support)", 1, price["eks_cluster_hour"]),
+        (f"EC2 nodes: {a['nodes']} x {a['node_type']}", a["nodes"], node),
+        (f"EBS gp3: {a['nodes']} x {a['node_gib']} GiB", a["nodes"] * a["node_gib"], price["ebs_gp3_gb_month"] / m),
+        ("Public IPv4: one per node", a["public_ipv4"], price["public_ipv4_hour"]),
+        ("NAT gateway / VPC endpoints: none (public subnets, S3 gateway endpoint free)", 0, 0.0),
+        ("Load balancer: none (kubectl port-forward)", 0, 0.0),
+        ("KMS key for EKS secrets ($1/month, prorated)", 1, price["kms_key_month"] / m),
+        ("Inspector EC2 scanning of the nodes", a["nodes"], price["inspector_ec2_hour"]),
+        (
+            f"Control-plane logs: about {a['audit_log_gb_per_hour']} GB/h ingested (estimate)",
+            a["audit_log_gb_per_hour"],
+            price["vended_log_gb"],
+        ),
+    ]
+    rows = [{"item": i, "qty": q, "rate": r, "usd_per_hour": round(q * r, 5)} for i, q, r in hourly]
+    per_hour = round(sum(r["usd_per_hour"] for r in rows), 4)
+    once = [
+        (
+            f"Inspector ECR initial scans: {a['images_scanned']} images",
+            a["images_scanned"],
+            price["inspector_ecr_initial"],
+        ),
+        (
+            f"Inspector ECR rescans (new CVEs): up to {a['image_rescans']}",
+            a["image_rescans"],
+            price["inspector_ecr_rescan"],
+        ),
+        (
+            f"KMS key while pending deletion: up to {a['kms_pending_days']} days (upper bound)",
+            a["kms_pending_days"] * 24,
+            price["kms_key_month"] / m,
+        ),
+    ]
+    one_time = [{"item": i, "qty": q, "rate": r, "usd": round(q * r, 4)} for i, q, r in once]
+    once_usd = round(sum(r["usd"] for r in one_time), 4)
+    nat_h = price["nat_hour"]
+    endpoints_h = a["interface_endpoints"] * a["azs"] * price["vpc_endpoint_hour"]
+    network = {
+        "chosen": {
+            "option": "public subnets, no inbound rules, a public IPv4 per node",
+            "usd_per_hour": round(a["public_ipv4"] * price["public_ipv4_hour"], 4),
+        },
+        "nat_gateway": {
+            "option": "private subnets behind one NAT gateway",
+            "usd_per_hour": round(nat_h, 4),
+            "plus_per_gb": price["nat_gb"],
+            "phase_data_usd": round(a["pulled_gb"] * price["nat_gb"], 4),
+        },
+        "endpoints": {
+            "option": f"private subnets with {a['interface_endpoints']} interface endpoints in {a['azs']} AZs",
+            "usd_per_hour": round(endpoints_h, 4),
+            "note": "still no route to quay.io, ghcr.io, mirror.gcr.io or GitHub: a NAT gateway would be needed too",
+        },
+        "extended_support_instead": {
+            "option": "an EKS version in extended support",
+            "usd_per_hour": round(price["eks_cluster_hour"] + price["eks_extended_hour"], 4),
+        },
+    }
+    return {
+        "assumptions": a,
+        "hourly": rows,
+        "usd_per_hour": per_hour,
+        "one_time": one_time,
+        "one_time_usd": once_usd,
+        "expected": {"hours": a["hours_expected"], "usd": round(per_hour * a["hours_expected"] + once_usd, 2)},
+        "worst": {"hours": a["hours_worst"], "usd": round(per_hour * a["hours_worst"] + once_usd, 2)},
+        "network": network,
+        "bootstrap_month_usd": round(price["kms_key_month"], 2),
+    }
+
+
+def cmd_p5_prices(args):
+    path = Path(args.logdir) / "p5-prices.json"
+    if path.exists() and not args.refresh:
+        print(f"{path.name} already saved ({json.loads(path.read_text())['fetched_at']}); --refresh to fetch again")
+        return 0
+    save_prices(path, fetch_prices(P5_OFFER_PRICES, P5_EC2_PRICES))
+    return 0
+
+
+def cmd_p5_estimate(args):
+    logs = Path(args.logdir)
+    p4, p5 = (json.loads((logs / f).read_text(encoding="utf-8")) for f in ("p4-prices.json", "p5-prices.json"))
+    e = p5_estimate(p4, p5)
+    print(f"Phase 5 hourly cost (us-east-1 on-demand; prices fetched {p5['fetched_at']}):\n")
+    w = max(len(r["item"]) for r in e["hourly"] + e["one_time"])
+    for r in e["hourly"]:
+        print(f"  {r['item']:<{w}}  {r['qty']:>7g} x ${r['rate']:<10.6g} = ${r['usd_per_hour']:.4f}/h")
+    print(f"  {'Total while the cluster runs':<{w}}  {'':>21}   ${e['usd_per_hour']:.4f}/h\n")
+    for r in e["one_time"]:
+        print(f"  {r['item']:<{w}}  {r['qty']:>7g} x ${r['rate']:<10.6g} = ${r['usd']:.4f}")
+    print(
+        f"\nExpected for the phase: {e['expected']['hours']} h x ${e['usd_per_hour']:.4f} + ${e['one_time_usd']:.2f} = "
+        f"${e['expected']['usd']:.2f} (worst case {e['worst']['hours']} h: ${e['worst']['usd']:.2f})"
+    )
+    print("\nNetwork options per hour:")
+    for k, v in e["network"].items():
+        extra = (
+            f" + ${v['plus_per_gb']}/GB (about ${v['phase_data_usd']:.2f} for the phase)" if "plus_per_gb" in v else ""
+        )
+        print(
+            f"  {k:<26} ${v['usd_per_hour']:.4f}/h{extra}  {v['option']}" + (f" ({v['note']})" if v.get("note") else "")
+        )
+    (logs / "p5-cost-estimate.json").write_text(json.dumps(e, indent=1) + "\n", encoding="utf-8")
+    print(f"\nwrote {logs / 'p5-cost-estimate.json'}")
     return 0
 
 
@@ -831,15 +987,23 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     i = sub.add_parser("inputs")
     i.add_argument("--logdir", default=str(LOGDIR))
-    for name in ("prices", "actual"):
+    for name in ("prices", "actual", "p5-prices"):
         p = sub.add_parser(name)
         p.add_argument("--logdir", default=str(LOGDIR))
         p.add_argument("--refresh", action="store_true")
+    sub.add_parser("p5-estimate").add_argument("--logdir", default=str(LOGDIR))
     r = sub.add_parser("report")
     r.add_argument("--evid", default=str(EVID))
     r.add_argument("--docs", default=str(DOCS))
     a = ap.parse_args(argv)
-    return {"inputs": cmd_inputs, "prices": cmd_prices, "actual": cmd_actual, "report": cmd_report}[a.cmd](a)
+    return {
+        "inputs": cmd_inputs,
+        "prices": cmd_prices,
+        "actual": cmd_actual,
+        "report": cmd_report,
+        "p5-prices": cmd_p5_prices,
+        "p5-estimate": cmd_p5_estimate,
+    }[a.cmd](a)
 
 
 if __name__ == "__main__":

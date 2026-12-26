@@ -54,3 +54,8 @@ output "app_namespace" {
 output "collector_namespace" {
   value = var.collector_namespace
 }
+
+output "vpc_id" {
+  description = "scripts/p5.sh down uses it to find ENIs the VPC CNI may leave behind."
+  value       = aws_vpc.eks.id
+}

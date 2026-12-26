@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # shellcheck disable=SC2034 # REPO and PY are used by the scripts that source this file
-# Helpers shared by scripts/p1.sh and scripts/p2.sh (sourced, never run on its own).
+# Helpers shared by scripts/p1.sh-p5.sh (sourced, never run on its own).
 # The caller sets STEP, LOGDIR, LOG and PHASE_LABEL first.
 
 export MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL='*'
@@ -98,10 +98,13 @@ invoke_wait() {
   echo "$fn took $(( $(date +%s) - t0 )) s (to within 15 s)"
 }
 
+# A runner may set PP_EXTRA_MASK to more perl substitutions (p5.sh: node IPs, the EKS endpoint host)
+pp_mask_extra() { if [ -n "${PP_EXTRA_MASK:-}" ]; then perl -pe "BEGIN { \$| = 1 } $PP_EXTRA_MASK"; else cat; fi; }
+
 # Hide account IDs and /32 addresses on screen and in the log; `down` stays raw so its prompt shows.
 pp_main() {
   if [ "$STEP" = down ]; then run "$@"; exit $?; fi
   run "$@" 2>&1 | sed -u -E 's/(^|[^0-9a-f])[0-9]{12}([^0-9a-f]|$)/\1<acct>\2/g; s/\b[0-9]{1,3}(\.[0-9]{1,3}){3}\/32/<your-ip>\/32/g' \
-    | tee >(sed -u -E 's/\x1b\[[0-9;]*m//g' > "$LOG")
+    | pp_mask_extra | tee >(sed -u -E 's/\x1b\[[0-9;]*m//g' > "$LOG")
   exit "${PIPESTATUS[0]}"
 }

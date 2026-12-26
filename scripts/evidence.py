@@ -41,6 +41,10 @@ SSO_RE = re.compile(r"(?<![0-9A-Za-z])d-[0-9a-f]{10}(?![0-9a-f])")
 ZONE_RE = re.compile(r"(hostedzone/)Z[0-9A-Z]{8,32}")
 ARN_ACCOUNT_RE = re.compile(r"arn:aws[a-z-]*:[a-z0-9-]*:[a-z0-9-]*:(\d{12}):")
 BUCKET_ACCOUNT_RE = re.compile(r"patchproof-[a-z-]+-(\d{12})\b")
+# Phase 5: the EKS API endpoint host, its OIDC issuer id, and node names (they hold the node's private IP)
+EKS_HOST_RE = re.compile(r"\b[0-9A-F]{32}(\.[a-z0-9]+\.[a-z0-9-]+\.eks\.amazonaws\.com)")
+OIDC_ID_RE = re.compile(r"(oidc\.eks\.[a-z0-9-]+\.amazonaws\.com/id/)[0-9A-F]{32}")
+NODE_NAME_RE = re.compile(r"\bip-\d{1,3}-\d{1,3}-\d{1,3}-\d{1,3}(?=\.ec2\.internal|\.[a-z0-9-]+\.compute\.internal|\b)")
 
 
 def find_account_ids(text):
@@ -53,6 +57,9 @@ def mask_text(text, account_ids=()):
     text = ACCOUNT_RE.sub(ACCT, text)
     text = IPV4_RE.sub(lambda m: m.group(0) if m.group(0) in NOT_SENSITIVE_IPS else "<ip>", text)
     text = SSO_RE.sub("d-<sso>", text)
+    text = EKS_HOST_RE.sub(r"<eks-endpoint>\1", text)
+    text = OIDC_ID_RE.sub(r"\1<oidc-id>", text)
+    text = NODE_NAME_RE.sub("ip-<node>", text)
     return ZONE_RE.sub(r"\1<zone>", text)
 
 
@@ -75,6 +82,9 @@ def leaks(text):
     out += [("ipv4", m.group(0)) for m in IPV4_RE.finditer(text) if m.group(0) not in NOT_SENSITIVE_IPS]
     out += [("sso-id", m) for m in SSO_RE.findall(text)]
     out += [("hosted-zone", m.group(0)) for m in re.finditer(r"hostedzone/Z[0-9A-Z]{8,32}", text)]
+    out += [("eks-endpoint", m.group(0)) for m in EKS_HOST_RE.finditer(text)]
+    out += [("oidc-id", m.group(0)) for m in OIDC_ID_RE.finditer(text)]
+    out += [("node-name", m.group(0)) for m in NODE_NAME_RE.finditer(text)]
     return out
 
 

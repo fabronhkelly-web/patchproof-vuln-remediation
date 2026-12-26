@@ -81,7 +81,8 @@ def unit_closures(before_units, after_ids, items, approval_at=None):
     """For every unit in the earlier file: closed or still open; for closed ones, the time to remediate.
 
     detected = the earliest first_seen of its findings; closed = when Inspector closed the last one
-    (its updatedAt), or for a Trivy item (Phase 5) the snapshot that no longer listed it (closed_at). MTTR = closed - detected; also closed - approval, the pipeline's own share.
+    (its updatedAt), or for a Trivy item (Phase 5) the snapshot that no longer listed it (closed_at).
+    MTTR = closed - detected; also closed - approval, the pipeline's own share.
     """
     rows = []
     appr = ts(approval_at)
