@@ -4,9 +4,9 @@
  "masking": "account IDs, IPv4 addresses, SSO ids (d-xxxxxxxxxx), hosted zone ids; see scripts/evidence.py",
  "accounts_masked": 1,
  "totals": {
-  "files": 462,
-  "bytes": 34112710,
-  "copied": 74
+  "files": 465,
+  "bytes": 34147199,
+  "copied": 76
  },
  "by_phase": {
   "p1": {
@@ -25,9 +25,9 @@
    "copied": 54
   },
   "p4": {
-   "files": 14,
-   "bytes": 394953,
-   "copied": 11
+   "files": 17,
+   "bytes": 429442,
+   "copied": 13
   }
  },
  "files": [
@@ -3718,6 +3718,24 @@
    "masked_sha256": "6c74d63424440b4d9137e0c5b9f116fe58457e157ae43c117ae1a13c5e6df6a8"
   },
   {
+   "path": "p4-destroy-plan.txt",
+   "phase": "p4",
+   "step": "destroy-plan",
+   "size": 32644,
+   "sha256": "408f52ca68f17b7244d6f50c8e973c7107ccc1c5024f827617e7854d18b71372",
+   "written": "2026-12-26T01:05:29Z"
+  },
+  {
+   "path": "p4-destroy.txt",
+   "phase": "p4",
+   "step": "destroy",
+   "size": 185,
+   "sha256": "9c8f2716a7f40e532be541eabc73e3d6781bd0963e32c54fd31cd18a1a76ca43",
+   "written": "2026-12-26T01:05:38Z",
+   "masked_copy": "docs/evidence/p4-destroy.txt",
+   "masked_sha256": "9c8f2716a7f40e532be541eabc73e3d6781bd0963e32c54fd31cd18a1a76ca43"
+  },
+  {
    "path": "p4-github-issues.json",
    "phase": "p4",
    "step": "github-issues",
@@ -3792,6 +3810,16 @@
    "written": "2026-12-25T23:45:47Z",
    "masked_copy": "docs/evidence/p4-risk-acceptance.json",
    "masked_sha256": "f8b079b63ab2594b89451d9fc475b14c6f7518dc2cf63d0893d28c325e4d3bce"
+  },
+  {
+   "path": "p4-teardown.txt",
+   "phase": "p4",
+   "step": "teardown",
+   "size": 1660,
+   "sha256": "f1d1b4a60c15f8662a1aa756e6e67af883759a0514324d95ac9136072f7b7d0b",
+   "written": "2026-12-26T01:06:46Z",
+   "masked_copy": "docs/evidence/p4-teardown.txt",
+   "masked_sha256": "8679bbd5cd61682e8bbbc3a7765cb0df5466398b845746c77480a3a090fc5654"
   },
   {
    "path": "p4-units-after.json",

@@ -1,0 +1,4 @@
+aws_cloudwatch_dashboard.sla: Destroying... [id=patchproof-sla]
+aws_cloudwatch_dashboard.sla: Destruction complete after 1s
+
+Apply complete! Resources: 0 added, 0 changed, 1 destroyed.

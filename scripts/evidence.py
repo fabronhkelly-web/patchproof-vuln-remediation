@@ -249,6 +249,8 @@ LATER = [
         "Expected cost",
     ),
     ("p4-cost-ce.json", "Cost Explorer responses (actual cost) and the request count", "Actual cost"),
+    ("p4-destroy.txt", "Phase 4 destroy: the dashboard (1 destroyed)", "Phase 4 teardown"),
+    ("p4-teardown.txt", "Phase 4 leftovers: Phase 1-3 checks plus the dashboard, all empty", "Only bootstrap left"),
 ]
 SELECTED += LATER
 LATER_PATHS = {p for p, _, _ in LATER}

@@ -4,7 +4,7 @@ Find vulnerabilities across a small AWS fleet and its container image, rank them
 
 Everything is Terraform, every instance is managed only through AWS Systems Manager (no SSH, no inbound rules), and every number in this README comes from a run log.
 
-## Project summary
+## Project summary ([39-readme-summary](docs/screenshots/39-readme-summary.png))
 
 - **What it proves:** risk-based remediation with the evidence an assessor asks for. Findings are ranked by CISA KEV, EPSS and exposure, not by severity alone, and fixed through an approval-gated, canary-first pipeline with automatic rollback. Every claim traces to a hashed run log.
 - **Findings:** 15,369 → 344 open (−97.8%). KEV: 8 CVEs in 12 findings → 0. A KEV High ranked 5th by risk and 959th by severity.
@@ -21,7 +21,7 @@ Everything is Terraform, every instance is managed only through AWS Systems Mana
 | 1. Fleet and finding | A mixed EC2 fleet and a container image, scanned by Amazon Inspector (and Syft + Grype in CI), with every finding normalized into one table. Baseline numbers. | Done (2026-12-24) |
 | 2. Risk-based prioritization | Each finding enriched with CISA KEV, FIRST EPSS, exposure and asset criticality; a written, tested scoring rule; due dates by tier; a GitHub Issue per finding group. A KEV "Medium" outranks a non-exploited "Critical". | Done (2026-12-24). Rule: [docs/scoring.md](docs/scoring.md) |
 | 3. Remediation with guardrails | SSM Patch Manager with canary then prod, health checks, automatic halt and rollback (pre-patch AMI); Ansible playbooks run through SSM; Jenkins as the remediation pipeline with a change-control approval gate; container rebuilt on a patched base. Drills: a planted KEV package and a patch that breaks the app. | Done (2026-12-25). Builds #4–#6; 15,369 → 344 open findings, KEV 12 → 0 |
-| 4. Evidence and reporting | Before/after scans, SLA dashboard (open, overdue, MTTR, % within SLA), POA&M, OSCAL validated against the NIST schema, cost report. | Built and validated (2026-12-25); teardown of the dashboard next |
+| 4. Evidence and reporting | Before/after scans, SLA dashboard (open, overdue, MTTR, % within SLA), POA&M, OSCAL validated against the NIST schema, cost report. | Done (2026-12-25). [POA&M](docs/poam.md) (29 items), [OSCAL 1.2.3](oscal/) (4 documents valid), [SLA report](docs/sla-report.md), [cost report](docs/cost-report.md) |
 | 5. Kubernetes workloads (optional) | EKS with Trivy Operator feeding the same findings table, scoring and SLAs; fix by rebuilding, signing (cosign) and rolling out through Argo CD with Kyverno enforcing signatures. | Optional |
 
 ## Phase 1 design
@@ -681,17 +681,17 @@ The fleet is gone, so Phase 4 builds the assessor's package from the evidence Ph
 ### The evidence model ([32-evidence-manifest](docs/screenshots/32-evidence-manifest.png))
 
 ```
-../.pp-logs/  (462 run logs, never edited; outside the repo)
+../.pp-logs/  (465 run logs, never edited; outside the repo)
      │  scripts/evidence.py inventory
      ├─► docs/evidence/manifest.json   one row per file: path, phase, step, size, written, SHA-256
-     └─► docs/evidence/<file>          74 masked copies (account ID, IPs, SSO id, hosted zone hidden);
+     └─► docs/evidence/<file>          76 masked copies (account ID, IPs, SSO id, hosted zone hidden);
             │                          the manifest holds both the original's and the copy's SHA-256
             │  sla.py · poam.py · oscal.py · cost.py   read ONLY these copies, so CI reruns every report
             ├─► docs/sla-report.md, docs/poam.md + poam.csv, docs/cost-report.md, docs/controls.md
             └─► oscal/*.json   back-matter: one resource per evidence file, with its SHA-256
 ```
 
-- **Files:** p1 26 files (4 copied), p2 64 (5), p3 358 (54), p4 14 (11). The leak scan finds 0 account IDs, IPv4 addresses, SSO ids or hosted zone ids in `docs/evidence/`, and a test repeats it in CI.
+- **Files:** p1 26 files (4 copied), p2 64 (5), p3 358 (54), p4 17 (13), counted after the Phase 4 teardown. The leak scan finds 0 account IDs, IPv4 addresses, SSO ids or hosted zone ids in `docs/evidence/`, and a test repeats it in CI.
 - **Units still open after build #6:** Phase 3 saved only the top 15 locally, so the full list (47 units) was rebuilt from the GitHub issues plus one P4 unit from `p3-compare-run-followup.json`. The counts per tier match exactly (issue 45).
 - **Change control:** the `plan_sha256` in each approval (builds #3–#6) equals the SHA-256 of the committed plan copy. A test checks this.
 
@@ -800,6 +800,16 @@ The two clocks are never mixed ([docs/sla-report.md](docs/sla-report.md)):
   - **$3.49 falls in the usage types the model prices.** t3.micro is $1.48 against $1.51 expected. t3.small is $0.76 against $2.53, because Cost Explorer had not yet received all of 2026-12-25 (Phase 3).
   - **$1.36 is PatchProof's or shared usage the model does not price** (DynamoDB writes $0.72, data transfer, KMS requests; issue 55).
 - **Idle cost per hour, fleet up:** p1 $0.12, p2 $0.12, p3 $0.20. **The bootstrap stack between phases: about $1.00/month** (its KMS key).
+
+### Teardown ([40-teardown](docs/screenshots/40-teardown.png))
+
+- **`bash scripts/p4.sh down`:** the destroy plan was `Plan: 0 to add, 0 to change, 1 to destroy`, and the apply ended `Resources: 0 added, 0 changed, 1 destroyed` (the `patchproof-sla` dashboard, in 1 s).
+- **`bash scripts/p4.sh leftovers`** found everything empty ([`p4-teardown.txt`](docs/evidence/p4-teardown.txt)):
+  - the Phase 1–3 checks all came back empty again (no instances, VPCs, volumes, ECR repositories, tables, functions, rules, log groups, pre-patch AMIs, snapshots, patch baselines, parameters or buckets). ECR scanning is `BASIC`, and Inspector is `DISABLED`;
+  - Phase 4: no dashboard, and no resources in the reporting state.
+- **Still listed: the 42 `PatchProof/SLA` custom metrics.** CloudWatch metrics cannot be deleted. They bill only in hours when data is sent, so nothing more, and they leave the list 2 weeks after their last data point and expire after 15 months.
+- **Only the bootstrap stack is left:** the state bucket, its KMS key, `patchproof-github-ci` and `patchproof-github-tickets`, at about $1/month.
+- **GitHub Issues stay as evidence:** 48 closed, and 15 open with `lab-torn-down` (the POA&M items).
 
 ### How an assessor checks this
 
