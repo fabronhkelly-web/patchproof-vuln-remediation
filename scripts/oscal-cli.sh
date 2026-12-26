@@ -25,21 +25,42 @@ if [ ! -x "$CACHE/bin/oscal-cli" ]; then
 fi
 echo "oscal-cli $VER (sha256 ${SHA256:0:12}...) in $JRE"
 
-rc=0
-validate() {
-  docker run --rm -v "$(host "$CACHE"):/cli:ro" -v "$(host "$PWD"):/repo:ro" -w /repo/oscal "$JRE" \
-    /cli/bin/oscal-cli --no-color validate "$1.json" 2>&1
-}
+# The SSP imports NIST's Moderate baseline profile, which imports the SP 800-53 catalog. oscal-cli resolves
+# both over the network, and raw.githubusercontent.com refuses CI runners at times (README issue 72). So
+# both files come once from a pinned oscal-content commit (curl retries, SHA-256 checked) into the cache,
+# with oscal-content's folder layout (the profile names the catalog by a relative path), and oscal-cli
+# validates a temporary copy whose import-profile href points at that local profile. The committed
+# documents keep NIST's URL.
+# The container runs with --network none, so nothing is fetched during validation.
+CONTENT_REF=f0de6d8d8c059d374f15e0ae07508d82e370fc1d # usnistgov/oscal-content main, 2026-10-22
+CONTENT_URL=https://raw.githubusercontent.com/usnistgov/oscal-content
+REV5=nist.gov/SP800-53/rev5
+CONTENT_FILES=(
+  "json/NIST_SP-800-53_rev5_MODERATE-baseline_profile.json e3a0f11237cfaac24dfcf1586e07683f17423757fd84208deb33196b12e8f590"
+  "xml/NIST_SP-800-53_rev5_catalog.xml 4181b9b7d7266c147de311290be219e251fc8a82dc210d753f52255f7b288a6d"
+)
+CONTENT=$CACHE/content-${CONTENT_REF:0:12}
+for e in "${CONTENT_FILES[@]}"; do
+  rel=${e%% *} sum=${e##* }
+  dest=$CONTENT/$REV5/$rel
+  if [ ! -f "$dest" ] || ! echo "$sum  $dest" | sha256sum -c --status -; then
+    mkdir -p "$(dirname "$dest")"
+    curl -sSfL --retry 8 --retry-all-errors --retry-delay 15 "$CONTENT_URL/$CONTENT_REF/$REV5/$rel" -o "$(host "$dest")"
+    echo "$sum  $dest" | sha256sum -c --status - || { rm -f "$dest"; echo "oscal-content $rel: SHA-256 mismatch" >&2; exit 1; }
+  fi
+done
+echo "NIST profile and catalog: oscal-content@${CONTENT_REF:0:12} (SHA-256 checked), local"
+
+WORK=$(mktemp -d)
+trap 'rm -rf "$WORK"' EXIT
 for f in ssp assessment-plan assessment-results poam; do
-  s=INVALID
-  for try in 1 2 3; do
-    if out=$(validate "$f"); then s=valid; break; fi
-    # FODC0002: the NIST profile the documents import could not be fetched (network), not a document error
-    printf '%s\n' "$out" | grep -q 'FODC0002: .*Unable to retrieve the resource' || break
-    echo "$f.json: the NIST profile could not be fetched (try $try of 3); retrying in 15 s" >&2
-    sleep 15
-  done
-  [ "$s" = valid ] || rc=1
+  sed "s#$CONTENT_URL/main/#file:///content/#g" "oscal/$f.json" > "$WORK/$f.json"
+done
+
+rc=0
+for f in ssp assessment-plan assessment-results poam; do
+  if out=$(docker run --rm --network none -v "$(host "$CACHE"):/cli:ro" -v "$(host "$CONTENT"):/content:ro" -v "$(host "$WORK"):/work:ro" \
+    -w /work "$JRE" /cli/bin/oscal-cli --no-color validate "$f.json" 2>&1); then s=valid; else s=INVALID; rc=1; fi
   printf '%-26s %s\n' "$f.json" "$s"
   [ "$s" = valid ] || printf '%s\n' "$out" | tail -20
 done
