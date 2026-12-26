@@ -25,6 +25,10 @@ module "eks" {
   authentication_mode                      = "API"
   enable_cluster_creator_admin_permissions = true
 
+  # Workloads get AWS access through EKS Pod Identity (identity.tf), so no IRSA: no IAM OIDC
+  # provider for the cluster's issuer is created
+  enable_irsa = false
+
   # Control-plane audit logs to CloudWatch (AU-2, AU-12), 1 day for a lab
   cluster_enabled_log_types              = ["api", "audit", "authenticator"]
   cloudwatch_log_group_retention_in_days = var.log_retention_days

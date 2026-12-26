@@ -46,10 +46,10 @@ NS=pp-app
 DRILL_CVE=CVE-2023-4911
 VALUES=deploy/apps/patchproof-k8s-app/values.yaml
 export KUBECONFIG="$PWD/.kube/patchproof-k8s"
-# Node and pod IPs (10.40.0.0/16, not CIDRs), node names, public IPs, the endpoint host, the OIDC issuer id
+# Node and pod IPs (10.40.0.0/16, not CIDRs), node names, public IPs, the endpoint host, the OIDC issuer id, the SSO id
 PP_EXTRA_MASK='s/\b10\.40\.\d{1,3}\.\d{1,3}\b(?!\/)/<vpc-ip>/g; s/\bip-10-40-\d{1,3}-\d{1,3}\b/ip-<node>/g;
   s/\b(?!(?:10|127|169|172|192|0)\.)\d{1,3}(?:\.\d{1,3}){3}\b(?![\/\d])/<ip>/g;
-  s/\b[0-9A-F]{32}\.[a-z0-9]+\.us-east-1\.eks\.amazonaws\.com/<eks-endpoint>/g; s/\/id\/[0-9A-F]{32}/\/id\/<oidc-id>/g'
+  s/\b[0-9A-F]{32}\.[a-z0-9]+\.us-east-1\.eks\.amazonaws\.com/<eks-endpoint>/g; s/\/id\/[0-9A-F]{32}/\/id\/<oidc-id>/g; s/\bd-[0-9a-f]{10}\b/d-<sso>/g'
 export PP_EXTRA_MASK
 
 eo() { tf eks output -raw "$1" 2> /dev/null | strip; }
