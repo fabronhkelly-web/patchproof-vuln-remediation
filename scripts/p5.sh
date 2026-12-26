@@ -46,7 +46,8 @@ NS=pp-app
 DRILL_CVE=CVE-2023-4911
 VALUES=deploy/apps/patchproof-k8s-app/values.yaml
 # A C:/ path on Windows: with MSYS_NO_PATHCONV the Windows aws and kubectl read /c/... as C:\c\...
-export KUBECONFIG="$(pwd -W 2> /dev/null || pwd)/.kube/patchproof-k8s"
+KUBECONFIG="$(pwd -W 2> /dev/null || pwd)/.kube/patchproof-k8s"
+export KUBECONFIG
 # Node and pod IPs (10.40.0.0/16, not CIDRs), node names, public IPs, the endpoint host, the OIDC issuer id, the SSO id
 PP_EXTRA_MASK='s/\b10\.40\.\d{1,3}\.\d{1,3}\b(?!\/)/<vpc-ip>/g; s/\bip-10-40-\d{1,3}-\d{1,3}\b/ip-<node>/g;
   s/\b(?!(?:10|127|169|172|192|0)\.)\d{1,3}(?:\.\d{1,3}){3}\b(?![\/\d])/<ip>/g;
@@ -103,8 +104,26 @@ build_pr() {
   echo "$pr" > "$LOGDIR/p5-$name-pr.txt"
 }
 
-# Wait for the pull request's checks (CI runs through workflow_dispatch on the branch: README, Phase 5)
-pr_checks() { c "gh pr checks $1 --repo $REPO --watch --interval 20" || die "checks failed on PR #$1"; }
+# Wait for the pull request's checks (CI runs through workflow_dispatch on the branch: README, Phase 5).
+# They show up only once a runner picks the run up. GitHub also starts a pull_request run for the bot's
+# PR and holds it as "action_required" (approval needed): that one is not waited for.
+pr_checks() {
+  local br out; br=$(gh pr view "$1" --repo "$REPO" --json headRefName -q .headRefName)
+  for _ in $(seq 1 40); do
+    out=$(gh pr checks "$1" --repo "$REPO" 2>&1)
+    [ -n "$out" ] && ! grep -q 'no checks reported' <<< "$out" && break
+    printf '%s  no checks on PR #%s yet (the ci run on %s is queued)\n' "$(date +%T)" "$1" "$br"; sleep 15
+  done
+  c "gh pr checks $1 --repo $REPO --watch --interval 20" || die "checks failed on PR #$1"
+}
+
+# An open digest PR from an earlier run of this step is reused (no second build)
+open_pr() {
+  local f="$LOGDIR/p5-$1-pr.txt" n
+  [ -f "$f" ] || return 1
+  n=$(cat "$f"); [ "$(gh pr view "$n" --repo "$REPO" --json state -q .state 2> /dev/null)" = OPEN ] || return 1
+  echo "Reusing the open PR #$n from the earlier run (no new build)"
+}
 
 app_wait() {  # Argo CD Application $1 Synced and Healthy, up to $2 s
   local a=$1 max=${2:-900} t0 s; t0=$(date +%s)
@@ -292,7 +311,7 @@ scan-wait)
 deploy-old)
   hdr "deploy-old: base-old (CVE-2023-4911) built, signed and attested in CI, rolled out by Argo CD"; login; kube_ok; venv
   pr_setting
-  build_pr old deploy-old
+  open_pr deploy-old || build_pr old deploy-old
   PR=$(cat "$LOGDIR/p5-deploy-old-pr.txt")
   pr_checks "$PR"
   echo "Drill setup, not a remediation: this script merges the base-old PR itself (the fix PR is the owner's to merge)."
@@ -392,7 +411,7 @@ PYCHK
 fix)
   hdr "fix: CI rebuilds on base-patched, signs, attests, opens the digest PR"; login; kube_ok; venv
   pr_setting
-  build_pr patched fix
+  open_pr fix || build_pr patched fix
   PR=$(cat "$LOGDIR/p5-fix-pr.txt")
   BR=$(gh pr view "$PR" --repo "$REPO" --json headRefName -q .headRefName)
   NEW=$(values_digest "$BR"); [ -n "$NEW" ] || die "no digest on $BR"
