@@ -533,6 +533,7 @@ def cmd_fixture(a):
     json.loads(out)
     if a.account and a.account in out:
         raise SystemExit("the account ID is still in the fixture")
+    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(out if out.endswith("\n") else out + "\n", encoding="utf-8")
     print(f"wrote {a.out} ({len(out)} bytes, account ID and node names masked)")
     return 0

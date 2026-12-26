@@ -125,7 +125,8 @@ ecr_login() {
   trap "rm -rf '$d'" EXIT
   DOCKER_CONFIG=$(cygpath -m "$d" 2> /dev/null || echo "$d"); export DOCKER_CONFIG
   # With no auth entry at all, docker on Windows picks the credential store anyway: a placeholder stops it
-  echo '{"auths": {"placeholder.invalid": {}}}' > "$d/config.json"
+  # and the plugin directory keeps buildx (docker build --provenance) available
+  printf '{"auths": {"placeholder.invalid": {}}, "cliPluginsExtraDirs": ["%s"]}\n' "$(cygpath -m "$HOME/.docker/cli-plugins" 2> /dev/null || echo "$HOME/.docker/cli-plugins")" > "$d/config.json"
   c "aws ecr get-login-password | docker login --username AWS --password-stdin $1 > /dev/null && echo 'docker login: OK (temporary config, removed when the step ends)'" || die "ECR login failed"
 }
 
@@ -370,7 +371,8 @@ score)
   hdr "score: refresh KEV and EPSS, score every finding, Trivy against Inspector ECR"; login; venv
   c "$PY -m pytest tests/test_scoring.py -q --no-header -p no:cacheprovider" || die "scoring tests fail: nothing scored"
   invoke_wait "$(eo feeds_function)" '{"kev": true, "epss": true}' feeds 300 "$LOGDIR/p5-feeds-result.json"
-  invoke_wait "$(eo ingest_function)" '{"score": true}' score 900 "$LOGDIR/p5-score-result.json"
+  # refresh = enrich + score: items stored before this EPSS fetch get their EPSS now (score alone keeps theirs)
+  invoke_wait "$(eo ingest_function)" '{"refresh": true}' refresh 900 "$LOGDIR/p5-score-result.json"
   c "$PY scripts/report.py score --json-out $LOGDIR/p5-score.json" || die "some open findings are unscored"
   OLD=$(cat "$LOGDIR/p5-old-digest.txt")
   echo "Inspector ECR scan of the old digest:"
@@ -508,7 +510,7 @@ verify)
     sleep 60
   done
   collect_now verify
-  invoke_wait "$(eo ingest_function)" '{"score": true}' score 900 "$LOGDIR/p5-verify-score-result.json"
+  invoke_wait "$(eo ingest_function)" '{"refresh": true}' refresh 900 "$LOGDIR/p5-verify-score-result.json"
   c "$PY scripts/k8s.py crosscheck --digest $NEW --label new"
   c "$PY scripts/k8s.py verify --new $NEW --old $OLD --label after" || die "not clean yet (see above)"
   ok "Clean in both sources; the drill unit is closed. Next: bash scripts/p5.sh tickets"
