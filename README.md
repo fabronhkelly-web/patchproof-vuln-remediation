@@ -1,8 +1,8 @@
 # PatchProof: Risk-Based Vulnerability Remediation with Continuous ATO Evidence
 
-Find vulnerabilities across a small AWS fleet and its container image, rank them by real-world risk (CISA KEV, EPSS, exposure), fix them on a deadline with a canary group and rollback, and produce the evidence a federal assessor asks for: before/after scans, SLA metrics, a POA&M and OSCAL output.
+Find vulnerabilities across a small AWS fleet, its container images and a Kubernetes cluster, rank them by real-world risk (CISA KEV, EPSS, exposure), fix them on a deadline with a canary group and rollback, and produce the evidence a federal assessor asks for: before/after scans, SLA metrics, a POA&M and OSCAL output.
 
-Everything is Terraform, every instance is managed only through AWS Systems Manager (no SSH, no inbound rules), and every number in this README comes from a run log.
+Everything is Terraform, every EC2 instance is managed only through AWS Systems Manager (no SSH, no inbound rules), the EKS nodes accept traffic only from the cluster's own security groups, and every number in this README comes from a run log.
 
 ## Project summary ([39-readme-summary](docs/screenshots/39-readme-summary.png))
 
@@ -10,8 +10,9 @@ Everything is Terraform, every instance is managed only through AWS Systems Mana
 - **Findings:** 15,369 → 344 open (−97.8%). KEV: 8 CVEs in 12 findings → 0. A KEV High ranked 5th by risk and 959th by severity.
 - **Guardrail drill:** a bad change on the canary halted the rollout. Prod was not touched, and the canary was rolled back from its pre-patch AMI in 51 s.
 - **SLA:** 393 units closed, MTTR mean 6.26 h, median 5.56 h, p90 6.88 h. Within SLA: 100% on the detection clock, 98.5% on the policy clock (6 KEV units whose CISA due dates had passed before the fleet existed). 0 open units overdue.
-- **POA&M:** 29 items, each with a written reason. **OSCAL 1.2.3:** SSP extract, assessment plan, assessment results and POA&M, each valid against NIST's schemas and `oscal-cli` in CI.
-- **Cost:** about $6 for the three build phases (model $6.17; Cost Explorer $7.77 account-wide, $2.92 of it other projects'). $0.12–0.20 per hour with the fleet up; $1/month idle.
+- **Kubernetes (Phase 5):** a signed image with a KEV glibc ran on EKS. Trivy Operator saw it in 0.4 min, and the shared rule ranked it 3rd by risk against 71st by severity, above the top non-exploited Critical (35th). Kyverno refused an unsigned image. The fix was rebuilt, signed with an AWS KMS key, approved as a merged PR and rolled out by Argo CD with no pod unavailable, and the issue closed by itself: **43.1 min** from pod running to issue closed. k8s SLA: 25 units closed, MTTR 0.69 h.
+- **POA&M:** 29 items for the EC2 fleet and images, plus 16 k8s items, each with a written reason. **OSCAL 1.2.3:** SSP extract, assessment plan, assessment results and POA&M, each valid against NIST's schemas and `oscal-cli` in CI. Phase 5 adds SI-7, and CM-7(5) and SR-11 as partial.
+- **Cost:** about $6 for the three fleet phases (model $6.17; Cost Explorer $7.77 account-wide, $2.92 of it other projects'). $0.12–0.20 per hour with the fleet up. The EKS cluster cost $0.25 per hour while up (Phase 5 expected $2.54 for 7 h). $1/month idle.
 - **Read:** [POA&M](docs/poam.md) · [OSCAL](oscal/) · [SLA report](docs/sla-report.md) · [cost report](docs/cost-report.md) · [control mapping](docs/controls.md) · [evidence index](docs/evidence/README.md)
 
 ## Roadmap
@@ -22,7 +23,7 @@ Everything is Terraform, every instance is managed only through AWS Systems Mana
 | 2. Risk-based prioritization | Each finding enriched with CISA KEV, FIRST EPSS, exposure and asset criticality; a written, tested scoring rule; due dates by tier; a GitHub Issue per finding group. A KEV "Medium" outranks a non-exploited "Critical". | Done (2026-12-24). Rule: [docs/scoring.md](docs/scoring.md) |
 | 3. Remediation with guardrails | SSM Patch Manager with canary then prod, health checks, automatic halt and rollback (pre-patch AMI); Ansible playbooks run through SSM; Jenkins as the remediation pipeline with a change-control approval gate; container rebuilt on a patched base. Drills: a planted KEV package and a patch that breaks the app. | Done (2026-12-25). Builds #4–#6; 15,369 → 344 open findings, KEV 12 → 0 |
 | 4. Evidence and reporting | Before/after scans, SLA dashboard (open, overdue, MTTR, % within SLA), POA&M, OSCAL validated against the NIST schema, cost report. | Done (2026-12-25). [POA&M](docs/poam.md) (29 items), [OSCAL 1.2.3](oscal/) (4 documents valid), [SLA report](docs/sla-report.md), [cost report](docs/cost-report.md) |
-| 5. Kubernetes workloads (optional) | EKS with Trivy Operator feeding the same findings table, scoring and SLAs; fix by rebuilding, signing (cosign) and rolling out through Argo CD with Kyverno enforcing signatures. | Optional |
+| 5. Kubernetes workloads (optional) | EKS with Trivy Operator feeding the same findings table, scoring and SLAs; fix by rebuilding, signing (cosign) and rolling out through Argo CD with Kyverno enforcing signatures. | Done (2026-12-26 UTC). KEV drill 43.1 min end to end; Kyverno refused the unsigned image; 25 k8s units closed |
 
 ## Phase 1 design
 
@@ -819,6 +820,134 @@ The two clocks are never mixed ([docs/sla-report.md](docs/sla-report.md)):
 4. **Rerun the report offline:** `bash scripts/p4.sh reports` regenerates the SLA report, POA&M and OSCAL from those copies; `git diff` shows only `last-modified`. CI does the same on every push (pytest reproduces each report).
 5. **Follow it to the control:** [`docs/controls.md`](docs/controls.md) maps the claim to its control (here RA-5 and SI-2), its evidence file and its screenshot. For change control, compare `plan_sha256` in `p3-artifacts/runs/build-5/approval.json` with the SHA-256 of `build-5/plan.json`.
 
+## Phase 5: Kubernetes workloads (EKS)
+
+The same loop for containers on Kubernetes. Trivy Operator scans every running workload on a small EKS cluster. Its reports go into the same findings table and are scored by the same KEV and EPSS rule (2026-12-24.1) under the same SLAs. A fix is a rebuilt image on a patched base, signed with cosign and rolled out by Argo CD, and Kyverno refuses any app image that isn't signed.
+
+### Design
+
+```
+k8s-image workflow (main) ── docker build ── Syft SBOM ── Grype ── push to ECR ── cosign sign + attest (AWS KMS key)
+        │                                                                              └─ opens the digest-bump PR
+        ▼  owner merges the PR (the change approval)
+deploy/ (Git) ── Argo CD (app of apps) ── EKS patchproof-k8s ── Kyverno admission: signed by the KMS key, our ECR only
+                                              │
+                         Trivy Operator ── VulnerabilityReports ── collector CronJob (5 min) ── S3 trivy/<cluster>/latest.json
+                                                                                          └─ ingest Lambda ── patchproof-findings
+Inspector (ECR) scans the same image digest ─────────────────────────────────────────────────┘ (two sources, never merged)
+```
+
+- **Cluster (`terraform/eks/`):** EKS 1.37, the newest version in standard support (released 2026-09-30, standard support ends 2027-11-30, platform eks.11). terraform-aws-modules/eks 20.37.2 with aws 5.100.0 (the module's 20.x line needs aws < 6). 2 × t3.medium AL2023 nodes (memory requests 22–24% per node with everything running), IMDSv2 hop limit 1, encrypted EBS, secrets encryption with KMS, Pod Identity for AWS access (`enable_irsa = false`, no stored keys). The API endpoint is public but limited to the owner's /32.
+- **Network:** 2 public subnets, a public IPv4 per node and **no inbound CIDR rule**: $0.010/h. One NAT gateway would cost $0.045/h plus $0.045/GB. Eight interface endpoints in 2 AZs would cost $0.16/h and still couldn't reach quay.io, ghcr.io or GitHub. An S3 gateway endpoint is free. CLAUDE.md's "no inbound rules" can't hold literally on EKS: the 10 inbound security group rules come only from the cluster or node security group (kubelet 10250, the webhooks, node to node, CoreDNS). None comes from the internet.
+- **Copied from `../orbitwatch-eks-platform` (read only, never changed):** the EKS module pattern, the Argo CD values pattern, the Kyverno install values, `disallow-latest-tag` and the verify-images pattern. Also two lessons kept: no CPU limits, and `down` removes Kyverno's webhooks itself.
+- **Platform (`deploy/`, an app of apps):** Argo CD chart 10.20.14 (v3.6.7), installed by `p5.sh platform` with Helm. Kyverno chart 3.10.0 (v1.20.0). Trivy Operator chart 0.39.0 in filesystem mode. The collector CronJob and the Kyverno policies are installed from this repo. Every image in our manifests and in the three rendered vendor charts is pinned by digest (17 references, checked in CI by `scripts/k8s-lint.sh`).
+- **Policies in `pp-app`:**
+  - `verify-image-signatures` (Deny): the app image must carry a cosign signature made with the KMS key `alias/patchproof-k8s-cosign`. The pod is pinned to the verified digest.
+  - `restrict-registries` (Deny): only this account's ECR registry. It reads the host from a ConfigMap, so no account ID is in Git.
+  - `disallow-latest-tag` and `require-run-as-non-root` (Deny).
+  - `verify-sbom-attestation` (Audit only).
+- **Signing:** KMS, not keyless (the owner's choice), so no public Rekor entry names the account's registry. cosign v3.1.7 signs with `--key awskms:///alias/patchproof-k8s-cosign` and an empty signing config, so nothing goes to the transparency log. Kyverno verifies with the KMS public key (`ctlog.insecureIgnoreTlog`). The key policy lets only `patchproof-github-ci` sign; Kyverno's role may only read the public key.
+- **App (`app/k8s/`):** a multi-stage Dockerfile with two pinned bases, `base-old` (python:3.11.5-slim-bookworm: glibc 2.36-9+deb12u1, KEV CVE-2023-4911) and `base-patched` (python:3.11.18-slim-bookworm). The chart runs 2 replicas, a PDB (minAvailable 1), a rolling update with maxUnavailable 0 and maxSurge 1, probes, a NetworkPolicy and the restricted pod security profile.
+- **Findings:** the collector is a CronJob, not a Lambda. In the cluster it reads the reports with a read-only ClusterRole and writes one S3 object with `s3:PutObject` on one prefix. A Lambda would need EKS API access through an endpoint that only the owner's /32 can reach. Items are keyed by cluster, namespace, workload, container, image digest, package and CVE, `source=trivy-operator`, with patch groups `k8s-rebuild` (our image) and `k8s-platform` (vendor images). The mapping tests use a real snapshot from the cluster ([`tests/fixtures/trivy-snapshot.json`](tests/fixtures/trivy-snapshot.json), masked).
+- **Pinned tools:** cosign v3.1.7 (installer v4.1.4 by SHA), Syft v1.58.0, Grype v0.124.0, helm 4.3.1, kubeconform v0.8.0 and kyverno-cli v1.20.0 (10 policy tests). CI adds a `kubernetes` job and the eks stack to the Terraform matrix.
+
+### Cost ([41-eks-cost-and-versions](docs/screenshots/41-eks-cost-and-versions.png))
+
+Priced before the plan from the AWS Price List ([`p5-cost-estimate.json`](docs/evidence/p5-cost-estimate.json)):
+
+| While the cluster runs | Qty × rate | $/h |
+|---|---|---:|
+| EKS control plane (1.37, standard support) | 1 × $0.10 | 0.1000 |
+| Nodes: 2 × t3.medium | 2 × $0.0416 | 0.0832 |
+| EBS gp3: 2 × 20 GiB | 40 GiB × $0.08/GB-month | 0.0044 |
+| Public IPv4, one per node | 2 × $0.005 | 0.0100 |
+| NAT gateway, interface endpoints, load balancer | none | 0 |
+| KMS keys: EKS secrets and cosign signing | 2 × $1/month, prorated | 0.0027 |
+| Inspector EC2 scanning of the nodes | 2 × $0.00174 | 0.0035 |
+| Control-plane logs, about 0.1 GB/h (an estimate: the least certain line) | 0.1 × $0.50/GB | 0.0500 |
+| **Total** | | **$0.2538/h** |
+
+- **One-time:** Inspector ECR initial scans of 3 images, up to 3 rescans, and the 2 KMS keys during their 7-day deletion wait: $0.76 at most.
+- **Expected for the phase: $2.54** (7 h); worst case $3.55 (11 h). An EKS version in extended support would cost $0.60/h for the control plane alone.
+- **Measured hours and Cost Explorer:** filled in after teardown (`cost.py p5-inputs`, `p5-actual`); see [docs/cost-report.md](docs/cost-report.md).
+
+### How to run Phase 5
+
+```bash
+bash scripts/p5.sh cost                                  # the hourly cost table, before anything is built
+bash scripts/p5.sh plan                                  # Plan STOP: bootstrap 0/1/0, eks 86/0/0
+bash scripts/p5.sh apply; bash scripts/p5.sh kubeconfig  # ~15 min; kubeconfig in .kube/ (git-ignored)
+bash scripts/p5.sh platform; bash scripts/p5.sh scan-wait
+bash scripts/p5.sh deploy-old                            # CI builds base-old, signs it, p5.sh merges the setup PR
+for s in detect collect score rank unsigned-test; do bash scripts/p5.sh $s; done
+bash scripts/p5.sh fix                                   # CI builds base-patched; STOP: the owner merges the PR
+for s in sync-wait verify tickets timeline reports; do bash scripts/p5.sh $s; done
+bash scripts/p5.sh ui                                    # Argo CD on https://localhost:8080 (password to the clipboard)
+bash scripts/p5.sh down; bash scripts/p5.sh leftovers
+```
+
+Every step tees to `../.pp-logs/p5-<step>.log` and masks the account ID, IPs, node names, the EKS endpoint, the OIDC id and the SSO id on screen.
+
+### Results
+
+All times are 2026-12-26 UTC.
+
+- **Plan and apply:** bootstrap `Plan: 0 to add, 1 to change, 0 to destroy` (the CI role gets ECR push on `patchproof-k8s-app` and `ecr:ListImageReferrers`). eks `Plan: 86 to add, 0 to change, 0 to destroy`, applied in about 15 minutes.
+- **Cluster and platform ([42-cluster-and-platform](docs/screenshots/42-cluster-and-platform.png)):** 2 nodes Ready on v1.37.4, the 4 add-ons ACTIVE, 3 Pod Identity associations, and 5 Argo CD apps Synced and Healthy. `scan-wait`: Trivy reports for 12 of 12 running containers, including the operator itself ([`p5-scan-wait.json`](docs/evidence/p5-scan-wait.json)).
+- **Old image deployed, signed:** CI run 51890326395 built `base-old`, Grype counted 858 matches with 2 for CVE-2023-4911 ([`p5-grype-old.txt`](docs/evidence/p5-grype-old.txt)), signed and attested it with the KMS key, and opened PR #64. Argo CD synced it in 17 s, and Kyverno admitted digest `sha256:3562a44a…`. `cosign verify` and `verify-attestation` pass locally against the KMS key ([46-signed-image](docs/screenshots/46-signed-image.png), [`p5-cosign-verify-old.json`](docs/evidence/p5-cosign-verify-old.json)).
+- **Detection ([43-trivy-report](docs/screenshots/43-trivy-report.png)):** the pods were running at 03:31:49Z, and Trivy's report listed CVE-2023-4911 in `libc6` and `libc-bin` 2.36-9+deb12u1 (fixed in deb12u3) at 03:32:15Z: **0.4 min** ([`p5-detect.json`](docs/evidence/p5-detect.json)).
+- **Collect and score:** 18 reports, 1,546 vulnerability items and 92 units. After the EPSS refresh: 1,107 open findings (P1 9, P2 124, P3 865, P4 109) under rule 2026-12-24.1 ([`p5-score.json`](docs/evidence/p5-score.json)). The cross-check on the old digest found 311 CVEs in both Trivy and Inspector, 130 in Trivy only and 13 in Inspector only, and both had the KEV CVE ([`p5-crosscheck-old.json`](docs/evidence/p5-crosscheck-old.json)). They stay two sources.
+- **Ranking ([44-k8s-rank](docs/screenshots/44-k8s-rank.png)):** CVE-2023-4911 (High, CVSS 7.8, KEV) is **risk rank 3 against severity rank 71**, tier P1, score 84. The top non-exploited Critical, CVE-2023-45853 (zlib1g, CVSS 9.8), is risk rank 35 (severity rank 2), tier P2. Its unit U-90c11a8d51 is **#1 of 92** (12th by severity alone). Tickets opened 21 issues, #65–#85 (#85 is the k8s tracking issue); #65 has the `kev` label ([`p5-rank.json`](docs/evidence/p5-rank.json)).
+- **Unsigned image refused ([45-kyverno-refuses-unsigned](docs/screenshots/45-kyverno-refuses-unsigned.png)):** a locally built image was pushed under another tag and set on the Deployment. The new ReplicaSet's pods were refused: *"Policy verify-image-signatures failed: image is not signed with the PatchProof cosign KMS key"*. The 2 running pods were unchanged, Argo CD put the Deployment back to Git, and the unsigned image was deleted ([`p5-unsigned-test.json`](docs/evidence/p5-unsigned-test.json)).
+- **Fix ([47-digest-bump-pr](docs/screenshots/47-digest-bump-pr.png)):** the k8s-image run (03:51:43–03:54:13Z) built `base-patched`. Grype counted 421 matches (Critical 5, High 91, Medium 200, Low 28, Negligible 91, Unknown 6), **0 for CVE-2023-4911** ([`p5-grype-patched.txt`](docs/evidence/p5-grype-patched.txt)). The run signed and attested the image with the KMS key and opened PR #89, CI 11/11 green. The owner merged it at 04:08:44Z: that merge is the change approval.
+- **Rollout ([48-argocd-synced](docs/screenshots/48-argocd-synced.png)):** Argo CD synced at 04:09:12Z (28 s after the merge), and the new pods were healthy at 04:09:36Z. At least 2 pods were available in all 224 samples, so there was no downtime ([`p5-sync-wait.json`](docs/evidence/p5-sync-wait.json), [`p5-rollout.json`](docs/evidence/p5-rollout.json)).
+- **Verify ([49-trivy-clean-and-timeline](docs/screenshots/49-trivy-clean-and-timeline.png)):**
+  - Trivy's report on the new pods had no CVE-2023-4911 at 04:09:42Z.
+  - Inspector found 82 findings on the new digest, without the CVE.
+  - The old image was deleted from ECR, and Inspector closed its 100 findings within 3 minutes.
+  - The unit left the units file at 04:13:45Z, and issue #65 closed by itself at 04:14:54Z ([`p5-verify-after.json`](docs/evidence/p5-verify-after.json), [`p5-tickets-closed.json`](docs/evidence/p5-tickets-closed.json)).
+  - The cross-check on the new digest found 72 CVEs in both sources, 146 in Trivy only and 10 in Inspector only.
+
+#### Drill timeline ([`p5-timeline.json`](docs/evidence/p5-timeline.json))
+
+| Step | At (UTC) | Min from previous | Min from start |
+|---|---|---:|---:|
+| Old pods running | 03:31:49 | | 0.0 |
+| Detected: Trivy report shows CVE-2023-4911 | 03:32:15 | 0.4 | 0.4 |
+| Ranked: scored into the units file | 03:39:28 | 7.2 | 7.7 |
+| Fix PR opened (rebuilt, signed, attested) | 03:54:08 | 14.7 | 22.3 |
+| PR merged (the change approval) | 04:08:44 | 14.6 | 36.9 |
+| Argo CD synced the merge | 04:09:12 | 0.5 | 37.4 |
+| New pods healthy (2 of 2, PDB held) | 04:09:36 | 0.4 | 37.8 |
+| Trivy clean | 04:09:42 | 0.1 | 37.9 |
+| Unit closed (old image retired, Inspector closed) | 04:13:45 | 4.0 | 41.9 |
+| GitHub Issue closed | 04:14:54 | 1.1 | **43.1** |
+
+The 14.6 minutes between PR and merge are the human approval. Two times to read carefully:
+- **Detection:** the unit's detection time in the SLA report is 03:29:00Z, before the pods ran. Inspector scanned the image in ECR as soon as CI pushed it, and that is the unit's earliest `first_seen`.
+- **Closing:** the unit's last finding closed at 04:11:12Z (Inspector's `updatedAt`). The timeline uses 04:13:45Z, when the units file no longer had the unit.
+
+#### SLA, POA&M and OSCAL (the Phase 4 generators, extended)
+
+- **Before and after:** at the merge (rebuilt from the table, [`p5-before.json`](docs/evidence/p5-before.json)) there were 1,189 open findings, with 2 KEV findings in 1 KEV CVE. After the drill ([`p5-after.json`](docs/evidence/p5-after.json)) there were 642, with 0 KEV. The old image's 324 and 223 of the pod's 441 are gone. Units: 92 before, **25 closed** (P1 3, P2 10, P3 12), 68 open.
+- **SLA, both clocks ([docs/sla-report.md](docs/sla-report.md#phase-5-kubernetes-workloads-eks)):** k8s MTTR mean 0.69 h, median 0.70 h, p90 0.70 h. The detection clock is 25 of 25 within SLA. The policy clock is 24 of 25: the one miss is the KEV unit, whose CISA due date (2023-12-12) is years before the cluster existed, as for Phase 3's KEV units. 0 open units are overdue. The Phase 3/4 numbers are unchanged.
+- **POA&M ([docs/poam.md](docs/poam.md#phase-5-kubernetes-workloads-eks)):** 16 k8s items for the 68 open units: 10 unit items (P2) and 6 group items (P3, P4). 13 are vendor dependency and 3 are operational requirement. All 11 open k8s issues are linked from their items. The reasons:
+  - **No fix from Debian, Ubuntu or Alpine yet:** vendor dependency, linked to the distro's tracker.
+  - **Argo CD and Trivy vendor images:** vendor dependency. They are pinned by digest and PatchProof does not rebuild them, so a fix arrives with a chart release.
+  - **App image with a fix available:** operational requirement. The drill's patched base fixed only glibc, so the rest waits for the next rebuild, which needs the cluster that the teardown rule removes.
+  - The drill item **PP-K-DRILL is closed** with its evidence.
+- **OSCAL ([oscal/](oscal/), [docs/controls.md](docs/controls.md)):** the SSP has 5 new components (EKS, Trivy Operator, Argo CD, Kyverno, cosign) and k8s parts on RA-5, SI-2 and CM-3. Three new controls, claimed only as far as they are true:
+  - **SI-7, implemented:** only signed app images run, at their verified digest, and every other image is pinned by digest.
+  - **CM-7(5), partial:** the allow list covers `pp-app` only, not the platform namespaces.
+  - **SR-11, partial:** the SBOM attestation is signed and verified, but Kyverno only audits it, and vendor images are authenticated by digest only.
+
+  The assessment results add a fourth result, the k8s drill, with 5 observations and the k8s POA&M items as risks. All 4 documents are valid against the NIST 1.2.3 schemas and `oscal-cli` 3.2.0, locally and in CI.
+- **Evidence:** 87 Phase 5 run logs are in the manifest, and 29 masked copies are in `docs/evidence/`. The leak scan is clean.
+
+### Teardown ([50-teardown](docs/screenshots/50-teardown.png))
+
+Pending: `bash scripts/p5.sh down` and `leftovers`. `down` deletes the Argo CD apps first (so no load balancer or volume is orphaned), removes Kyverno's webhooks, uninstalls Argo CD, destroys the eks stack (ECR repository, findings table, intel bucket and both KMS keys, which wait 7 days) and turns the repository's "Actions may create and approve pull requests" setting back off.
+
 ## Issues hit and fixes
 
 | # | Phase | Issue | Fix |
@@ -878,3 +1007,19 @@ The two clocks are never mixed ([docs/sla-report.md](docs/sla-report.md)):
 | 53 | 4 | The SLA points are back-dated (2026-12-24 to 2026-12-25). PutMetricData takes time stamps up to 2 weeks old, but AWS documents that "data points with time stamps from 24 hours ago or longer can take at least 48 hours to become available for GetMetricData" | `publish` lists the run times that are 24 h old or more, and `dash-check` reports each point as matched, mismatched or pending; only a mismatch fails it |
 | 54 | 4 | Screenshot 37 shows `--` in the KEV-open widget and only part of the open-findings trend. It was taken while the back-dated points were still becoming readable: at the 00:58:04Z `dash-check`, 33 of 62 points were readable and none of the 6 KEV points | Not a data error: every readable point matched `sla.json` (0 mismatched), and 43 of 62 were readable at 00:59:39Z. Noted here, and `p4-dash-check.json` keeps the point-by-point read-back. Next time: publish, wait until `dash-check` shows every point matched, then take the screenshot |
 | 55 | 4 | Cost Explorer's actual ($7.77) is account-level: the `Project` tag is not an active cost-allocation tag, so the figure includes another project's NAT gateway, EKS cluster and nodes, and its 2026-12-23 costs | `cost.py report` compares expected and actual by usage type and puts each usage type in a class: modeled, PatchProof or shared but not modeled, or other projects. Other projects come to $2.92. Activating the `Project` tag would let Cost Explorer filter by project, but only for costs from the day it is activated |
+| 56 | 5 | The first eks plan was `Plan: 87 to add`: the EKS module also created an IAM OIDC provider for IRSA, which PatchProof doesn't use (Pod Identity only) | `enable_irsa = false`: `Plan: 86 to add, 0 to change, 0 to destroy` |
+| 57 | 5 | terraform-aws-modules/eks 20.x needs aws < 6, so the findings module in the eks stack is on aws 5.100.0, whose DynamoDB GSI has no `key_schema` block. Issue 2's deprecation fix can't apply there, and the module is shared with the fleet stack | The shared findings module went back to the GSI `hash_key` (deprecated in aws 6.x, still supported), so the fleet stack shows issue 2's deprecation warning again. It's a warning, not an error. ECR's IMMUTABLE tags have no exclusion filter in 5.100 either, but cosign stores signatures as OCI referrers of the digest, so no tag is needed (it worked in both CI runs) |
+| 58 | 5 | `aws sso login` printed the SSO start-URL id into the local `p5-cost.log` | Masked in that file; `PP_EXTRA_MASK` in `p5.sh` now masks `d-<id>` on screen, along with node IPs and names, public IPs, the EKS endpoint and the OIDC id. The evidence copies were already masked |
+| 59 | 5 | The kubeconfig was written to `C:\c\VMs\...`, outside the repo: with `MSYS_NO_PATHCONV=1`, the Windows `aws` and `kubectl` read `/c/...` as `C:\c\...`. It worked only because both made the same mistake | `KUBECONFIG` is set from `pwd -W` (a `C:/` path); the file moved into the git-ignored `.kube/` |
+| 60 | 5 | Trivy Operator's cluster SBOM (KBOM) scan job stays in `ErrImageNeverPull` until its 10-minute timeout: in filesystem mode it can't pull the pseudo-image `k8s.io/kubernetes:1.37.3-eks-…` | Left as is. It isn't a workload, and turning it off would also turn off the workload SBOMs the collector needs for Debian source-package names |
+| 61 | 5 | `scan-wait`'s coverage check skipped the whole `trivy-system` namespace, so the operator's own pod never needed a report | It skips only the Job-owned scan pods; the rerun showed 12 of 12 containers covered, the operator included (a tested helper) |
+| 62 | 5 | cosign 3 refuses `--tlog-upload=false` without a signing config | The workflow runs `cosign signing-config create` (empty: no transparency log) and signs with `--signing-config`; tested against a local registry first. Verification uses `--insecure-ignore-tlog=true`, and Kyverno uses `ctlog.insecureIgnoreTlog` |
+| 63 | 5 | The first unsigned-test design expected `kubectl set image` to be refused, but the policy checks pods, so the Deployment change was accepted | The refusal comes when the new ReplicaSet creates a pod: the step saves those `FailedCreate` events, checks that the running pods are unchanged and lets Argo CD restore the Deployment |
+| 64 | 5 | A commit pushed to main broke shellcheck (SC2155 on `export KUBECONFIG=$(...)`), so PR #64's checks failed at first. A later edit hit SC2337 (`grep -q` in a pipe) | Assign, then export; `gh pr update-branch 64` |
+| 65 | 5 | `docker login` to ECR on Windows failed: "The stub received bad data" (the credential store refuses ECR's long tokens). With a plain config, `docker build --provenance` then failed: buildx was missing | `ecr_login` writes a temporary `DOCKER_CONFIG` (a trap deletes it) with `cliPluginsExtraDirs` pointing at `~/.docker/cli-plugins` |
+| 66 | 5 | `score` only rescored, so the Trivy items had no EPSS: 785 findings with `no_epss` | `score` invokes the ingest Lambda with `{"refresh": true}` (enrich and score) after the feeds; 29 findings have no EPSS afterwards (EPSS has no score for them) |
+| 67 | 5 | The fixture write failed: `tests/fixtures/` didn't exist | `k8s.py fixture` creates the folder. The fixture keeps `602401143452`, AWS's public EKS add-on registry account, not the lab's |
+| 68 | 5 | A pull request opened with GITHUB_TOKEN gets its `pull_request` CI run held as `action_required`, and the `workflow_dispatch` CI run that the bump job starts is not listed in the PR's check rollup. `fix` waited forever for checks it couldn't see | `pr_checks` reads the head commit's check runs (`commits/<sha>/check-runs`) and needs every one `success` or `skipped`. The repository setting "Allow GitHub Actions to create and approve pull requests" is on for the phase and turned off by `down` |
+| 69 | 5 | The oscal-cli download from Maven Central got HTTP 429 in CI | `curl --retry 5 --retry-all-errors --retry-delay 10` in `oscal-cli.sh` |
+| 70 | 5 | The SLA report needs every k8s unit as it stood before the fix, but the units file in S3 is overwritten on every score | The intel bucket is versioned: `p5.sh reports` takes the last version before the merge (`p5-units-before.json`). `report3.py status --as-of` rebuilds the table at the merge from each item's `first_seen` and close time (`p5-before.json`; tested) |
+| 71 | 5 | The Grype counts were only in the GitHub run summaries, not in a local log | Saved from the run logs (`gh run view --log`) as `p5-grype-old.txt` and `p5-grype-patched.txt`, with masked copies |

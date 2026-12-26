@@ -4,9 +4,9 @@
  "masking": "account IDs, IPv4 addresses, SSO ids (d-xxxxxxxxxx), hosted zone ids; see scripts/evidence.py",
  "accounts_masked": 1,
  "totals": {
-  "files": 550,
-  "bytes": 36250443,
-  "copied": 103
+  "files": 552,
+  "bytes": 36251243,
+  "copied": 105
  },
  "by_phase": {
   "p1": {
@@ -30,9 +30,9 @@
    "copied": 13
   },
   "p5": {
-   "files": 85,
-   "bytes": 2103244,
-   "copied": 27
+   "files": 87,
+   "bytes": 2104044,
+   "copied": 29
   }
  },
  "files": [
@@ -4167,6 +4167,26 @@
    "written": "2026-12-26T04:28:16Z",
    "masked_copy": "docs/evidence/p5-github-issues.json",
    "masked_sha256": "168036e0d462b7931d61046df8a67ff8afffc07e3949aa76bac3856702868e51"
+  },
+  {
+   "path": "p5-grype-old.txt",
+   "phase": "p5",
+   "step": "grype-old",
+   "size": 402,
+   "sha256": "25a79ab6e68ca92a9b0f3bc4c802ed5318089e93f6a4bd894eefd813b995a6a8",
+   "written": "2026-12-26T04:39:38Z",
+   "masked_copy": "docs/evidence/p5-grype-old.txt",
+   "masked_sha256": "25a79ab6e68ca92a9b0f3bc4c802ed5318089e93f6a4bd894eefd813b995a6a8"
+  },
+  {
+   "path": "p5-grype-patched.txt",
+   "phase": "p5",
+   "step": "grype-patched",
+   "size": 398,
+   "sha256": "3eae9461953394749a4a9e4a10dd7759000e22641884cc007660b111859d3636",
+   "written": "2026-12-26T04:39:39Z",
+   "masked_copy": "docs/evidence/p5-grype-patched.txt",
+   "masked_sha256": "3eae9461953394749a4a9e4a10dd7759000e22641884cc007660b111859d3636"
   },
   {
    "path": "p5-kubeconfig.log",
