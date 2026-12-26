@@ -1,0 +1,11 @@
+{
+ "issue": {
+  "closedAt": "2026-12-26T04:14:54Z",
+  "createdAt": "2026-12-26T03:37:41Z",
+  "number": 65,
+  "state": "CLOSED",
+  "title": "[P1] Rebuild image: glibc on k8s-rebuild (debian_12)",
+  "url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/65"
+ },
+ "closed_at": "2026-12-26T04:14:54Z"
+}

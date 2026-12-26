@@ -1,0 +1,126 @@
+{
+ "assumptions": {
+  "nodes": 2,
+  "node_type": "t3.medium",
+  "node_gib": 20,
+  "public_ipv4": 2,
+  "audit_log_gb_per_hour": 0.1,
+  "images_scanned": 3,
+  "image_rescans": 3,
+  "pulled_gb": 5,
+  "interface_endpoints": 8,
+  "azs": 2,
+  "hours_expected": 7,
+  "hours_worst": 11,
+  "kms_pending_days": 7,
+  "kms_keys": 2
+ },
+ "hourly": [
+  {
+   "item": "EKS control plane (1.37, standard support)",
+   "qty": 1,
+   "rate": 0.1,
+   "usd_per_hour": 0.1
+  },
+  {
+   "item": "EC2 nodes: 2 x t3.medium",
+   "qty": 2,
+   "rate": 0.0416,
+   "usd_per_hour": 0.0832
+  },
+  {
+   "item": "EBS gp3: 2 x 20 GiB",
+   "qty": 40,
+   "rate": 0.00010958904109589041,
+   "usd_per_hour": 0.00438
+  },
+  {
+   "item": "Public IPv4: one per node",
+   "qty": 2,
+   "rate": 0.005,
+   "usd_per_hour": 0.01
+  },
+  {
+   "item": "NAT gateway / VPC endpoints: none (public subnets, S3 gateway endpoint free)",
+   "qty": 0,
+   "rate": 0.0,
+   "usd_per_hour": 0.0
+  },
+  {
+   "item": "Load balancer: none (kubectl port-forward)",
+   "qty": 0,
+   "rate": 0.0,
+   "usd_per_hour": 0.0
+  },
+  {
+   "item": "KMS keys: EKS secrets + cosign signing ($1/month each, prorated)",
+   "qty": 2,
+   "rate": 0.0013698630136986301,
+   "usd_per_hour": 0.00274
+  },
+  {
+   "item": "Inspector EC2 scanning of the nodes",
+   "qty": 2,
+   "rate": 0.00174,
+   "usd_per_hour": 0.00348
+  },
+  {
+   "item": "Control-plane logs: about 0.1 GB/h ingested (estimate)",
+   "qty": 0.1,
+   "rate": 0.5,
+   "usd_per_hour": 0.05
+  }
+ ],
+ "usd_per_hour": 0.2538,
+ "one_time": [
+  {
+   "item": "Inspector ECR initial scans: 3 images",
+   "qty": 3,
+   "rate": 0.09,
+   "usd": 0.27
+  },
+  {
+   "item": "Inspector ECR rescans (new CVEs): up to 3",
+   "qty": 3,
+   "rate": 0.01,
+   "usd": 0.03
+  },
+  {
+   "item": "KMS keys while pending deletion: 2 x up to 7 days (upper bound)",
+   "qty": 336,
+   "rate": 0.0013698630136986301,
+   "usd": 0.4603
+  }
+ ],
+ "one_time_usd": 0.7603,
+ "expected": {
+  "hours": 7,
+  "usd": 2.54
+ },
+ "worst": {
+  "hours": 11,
+  "usd": 3.55
+ },
+ "network": {
+  "chosen": {
+   "option": "public subnets, no inbound rules, a public IPv4 per node",
+   "usd_per_hour": 0.01
+  },
+  "nat_gateway": {
+   "option": "private subnets behind one NAT gateway",
+   "usd_per_hour": 0.045,
+   "plus_per_gb": 0.045,
+   "phase_data_usd": 0.225
+  },
+  "endpoints": {
+   "option": "private subnets with 8 interface endpoints in 2 AZs",
+   "usd_per_hour": 0.16,
+   "note": "still no route to quay.io, ghcr.io, mirror.gcr.io or GitHub: a NAT gateway would be needed too"
+  },
+  "extended_support_instead": {
+   "option": "an EKS version in extended support",
+   "usd_per_hour": 0.6
+  }
+ },
+ "bootstrap_month_usd": 1.0
+}

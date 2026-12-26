@@ -2430,6 +2430,1352 @@
     "p4-github-issues.json"
    ],
    "comments": ""
+  },
+  {
+   "poam_id": "PP-K-01",
+   "kind": "unit",
+   "status": "open",
+   "name": "Rebuild the image on a patched base with sqlite3 NotAvailable, sign it, and roll it out through Argo CD (the k8s-image workflow's digest pull request)",
+   "description": "44 open finding(s) in 1 remediation unit(s) on patchproof-k8s-app:507540587e55-patched (patch group k8s-rebuild, debian_12). Fix: sqlite3 \u2192 NotAvailable. Top CVEs: CVE-2026-119586, CVE-2026-119373, CVE-2026-119379, CVE-2026-154740, CVE-2026-119371.",
+   "controls": [
+    "RA-5",
+    "SI-2"
+   ],
+   "source": "Amazon Inspector (ECR enhanced scanning) on the image",
+   "source_ids": [
+    "CVE-2026-119586",
+    "CVE-2026-119373",
+    "CVE-2026-119379",
+    "CVE-2026-154740",
+    "CVE-2026-119371"
+   ],
+   "asset": "patchproof-k8s-app:507540587e55-patched",
+   "patch_group": "k8s-rebuild",
+   "units": [
+    "U-4332c1db63"
+   ],
+   "findings": 44,
+   "tier": "P2",
+   "kev": false,
+   "detected": "2026-12-26T03:29:00Z",
+   "detected_basis": "earliest first_seen of its findings (Trivy report or Inspector)",
+   "due": "2027-01-09",
+   "due_basis": "P2 tier (14 days)",
+   "reason": "vendor dependency",
+   "reason_text": "The vendor has no fixed version yet (Trivy: no fixed version; Inspector: NotAvailable).",
+   "vendor_dependency": true,
+   "vendor": "Debian Security",
+   "vendor_tracker": "https://security-tracker.debian.org/tracker/source-package/sqlite3",
+   "vendor_checked": "2026-12-26",
+   "vendor_checked_basis": "Trivy's and Inspector's fix status at the after-drill scan",
+   "risk_original": "High",
+   "risk_adjusted": "High",
+   "risk_adjustment": [
+    "No",
+    "Rated by scoring rule 2026-12-24.1 (tier P2); not adjusted."
+   ],
+   "false_positive": [
+    "No",
+    "Inspector reported the vulnerable package version in the image; there is no proof of a false positive."
+   ],
+   "operational_requirement": [
+    "No",
+    "No operational need keeps this open."
+   ],
+   "risk_accepted": false,
+   "acceptance": null,
+   "deviation_rationale": "None requested while within the due date (2027-01-09). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue.",
+   "milestones": [
+    [
+     "2027-01-02",
+     "Recheck the vendor tracker: https://security-tracker.debian.org/tracker/source-package/sqlite3"
+    ],
+    [
+     "2027-01-08",
+     "When the fix is published: rebuild the image in CI on a base with the fix, sign it, merge the digest pull request; Argo CD rolls it out"
+    ],
+    [
+     "2027-01-09",
+     "Trivy Operator's report on the running pods and Inspector (ECR) on the image show the findings closed; the GitHub issue (or tracking row) closes by itself (U-4332c1db63)"
+    ]
+   ],
+   "issues": [
+    66
+   ],
+   "evidence": [
+    "p5-units-after.json",
+    "p5-after.json",
+    "p5-compare.json",
+    "p5-github-issues.json",
+    "p5-crosscheck-new.json"
+   ],
+   "comments": "",
+   "phase": "p5"
+  },
+  {
+   "poam_id": "PP-K-02",
+   "kind": "unit",
+   "status": "open",
+   "name": "No vendor fix yet for zlib on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+   "description": "1 open finding(s) in 1 remediation unit(s) on pp-app/patchproof-k8s-app:app (patch group k8s-rebuild, debian_12). Fix: zlib \u2192 None. Top CVEs: CVE-2023-45853.",
+   "controls": [
+    "RA-5",
+    "SI-2"
+   ],
+   "source": "Trivy Operator (VulnerabilityReport on the running pod, EKS cluster patchproof-k8s)",
+   "source_ids": [
+    "CVE-2023-45853"
+   ],
+   "asset": "pp-app/patchproof-k8s-app:app",
+   "patch_group": "k8s-rebuild",
+   "units": [
+    "U-01cc3f3e2d"
+   ],
+   "findings": 1,
+   "tier": "P2",
+   "kev": false,
+   "detected": "2026-12-26T03:32:15Z",
+   "detected_basis": "earliest first_seen of its findings (Trivy report or Inspector)",
+   "due": "2027-01-09",
+   "due_basis": "P2 tier (14 days)",
+   "reason": "vendor dependency",
+   "reason_text": "The vendor has no fixed version yet (Trivy: no fixed version; Inspector: NotAvailable).",
+   "vendor_dependency": true,
+   "vendor": "Debian Security",
+   "vendor_tracker": "https://security-tracker.debian.org/tracker/source-package/zlib",
+   "vendor_checked": "2026-12-26",
+   "vendor_checked_basis": "Trivy's and Inspector's fix status at the after-drill scan",
+   "risk_original": "High",
+   "risk_adjusted": "High",
+   "risk_adjustment": [
+    "No",
+    "Rated by scoring rule 2026-12-24.1 (tier P2); not adjusted."
+   ],
+   "false_positive": [
+    "No",
+    "Trivy Operator reported the vulnerable package version in the image; there is no proof of a false positive."
+   ],
+   "operational_requirement": [
+    "No",
+    "No operational need keeps this open."
+   ],
+   "risk_accepted": false,
+   "acceptance": null,
+   "deviation_rationale": "None requested while within the due date (2027-01-09). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue.",
+   "milestones": [
+    [
+     "2027-01-02",
+     "Recheck the vendor tracker: https://security-tracker.debian.org/tracker/source-package/zlib"
+    ],
+    [
+     "2027-01-08",
+     "When the fix is published: rebuild the image in CI on a base with the fix, sign it, merge the digest pull request; Argo CD rolls it out"
+    ],
+    [
+     "2027-01-09",
+     "Trivy Operator's report on the running pods and Inspector (ECR) on the image show the findings closed; the GitHub issue (or tracking row) closes by itself (U-01cc3f3e2d)"
+    ]
+   ],
+   "issues": [
+    77
+   ],
+   "evidence": [
+    "p5-units-after.json",
+    "p5-after.json",
+    "p5-compare.json",
+    "p5-github-issues.json",
+    "p5-crosscheck-new.json"
+   ],
+   "comments": "",
+   "phase": "p5"
+  },
+  {
+   "poam_id": "PP-K-03",
+   "kind": "unit",
+   "status": "open",
+   "name": "Move the pinned chart, add-on or image to a release with openssl and 1 related package 3.5.10-r0 (argocd/argocd-redis:redis)",
+   "description": "22 open finding(s) in 1 remediation unit(s) on argocd/argocd-redis:redis (patch group k8s-platform, alpine_3_23). Fix: openssl \u2192 3.5.10-r0. Top CVEs: CVE-2026-63073, CVE-2026-14457, CVE-2026-18798, CVE-2026-63076, CVE-2026-95691.",
+   "controls": [
+    "RA-5",
+    "SI-2"
+   ],
+   "source": "Trivy Operator (VulnerabilityReport on the running pod, EKS cluster patchproof-k8s)",
+   "source_ids": [
+    "CVE-2026-63073",
+    "CVE-2026-14457",
+    "CVE-2026-18798",
+    "CVE-2026-63076",
+    "CVE-2026-95691"
+   ],
+   "asset": "argocd/argocd-redis:redis",
+   "patch_group": "k8s-platform",
+   "units": [
+    "U-32648968f8"
+   ],
+   "findings": 22,
+   "tier": "P2",
+   "kev": false,
+   "detected": "2026-12-26T03:06:08Z",
+   "detected_basis": "earliest first_seen of its findings (Trivy report or Inspector)",
+   "due": "2027-01-09",
+   "due_basis": "P2 tier (14 days)",
+   "reason": "vendor dependency",
+   "reason_text": "A fixed openssl (3.5.10-r0) exists in the distribution, but the image is built and published by the Argo CD project and PatchProof runs it pinned by digest (it does not rebuild vendor images: the signature and the chart's tested image would no longer match). The fix arrives with a chart release whose image carries it.",
+   "vendor_dependency": true,
+   "vendor": "Argo CD project (argoproj/argo-helm chart 10.20.14)",
+   "vendor_tracker": "https://github.com/argoproj/argo-cd/releases",
+   "vendor_checked": "2026-12-26",
+   "vendor_checked_basis": "Trivy's and Inspector's fix status at the after-drill scan",
+   "risk_original": "Moderate",
+   "risk_adjusted": "Moderate",
+   "risk_adjustment": [
+    "No",
+    "Rated by scoring rule 2026-12-24.1 (tier P2); not adjusted."
+   ],
+   "false_positive": [
+    "No",
+    "Trivy Operator reported the vulnerable package version in the image; there is no proof of a false positive."
+   ],
+   "operational_requirement": [
+    "No",
+    "No operational need keeps this open."
+   ],
+   "risk_accepted": false,
+   "acceptance": null,
+   "deviation_rationale": "None requested while within the due date (2027-01-09). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue.",
+   "milestones": [
+    [
+     "2027-01-02",
+     "Recheck the vendor tracker: https://github.com/argoproj/argo-cd/releases"
+    ],
+    [
+     "2027-01-08",
+     "When the fix is published: move the pinned chart (deploy/apps) to the release that ships it; Argo CD syncs it and Kyverno admits it"
+    ],
+    [
+     "2027-01-09",
+     "Trivy Operator's report on the running pods and Inspector (ECR) on the image show the findings closed; the GitHub issue (or tracking row) closes by itself (U-32648968f8)"
+    ]
+   ],
+   "issues": [
+    78
+   ],
+   "evidence": [
+    "p5-units-after.json",
+    "p5-after.json",
+    "p5-compare.json",
+    "p5-github-issues.json",
+    "p5-crosscheck-new.json"
+   ],
+   "comments": "",
+   "phase": "p5"
+  },
+  {
+   "poam_id": "PP-K-04",
+   "kind": "unit",
+   "status": "open",
+   "name": "No vendor fix yet for glibc and 1 related package on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+   "description": "31 open finding(s) in 1 remediation unit(s) on pp-app/patchproof-k8s-app:app (patch group k8s-rebuild, debian_12). Fix: glibc \u2192 None. Top CVEs: CVE-2019-1010022, CVE-2019-1010023, CVE-2026-146838, CVE-2018-20796, CVE-2019-1010024.",
+   "controls": [
+    "RA-5",
+    "SI-2"
+   ],
+   "source": "Trivy Operator (VulnerabilityReport on the running pod, EKS cluster patchproof-k8s)",
+   "source_ids": [
+    "CVE-2019-1010022",
+    "CVE-2019-1010023",
+    "CVE-2026-146838",
+    "CVE-2018-20796",
+    "CVE-2019-1010024"
+   ],
+   "asset": "pp-app/patchproof-k8s-app:app",
+   "patch_group": "k8s-rebuild",
+   "units": [
+    "U-b0640a4f67"
+   ],
+   "findings": 31,
+   "tier": "P2",
+   "kev": false,
+   "detected": "2026-12-26T03:32:15Z",
+   "detected_basis": "earliest first_seen of its findings (Trivy report or Inspector)",
+   "due": "2027-01-09",
+   "due_basis": "P2 tier (14 days)",
+   "reason": "vendor dependency",
+   "reason_text": "The vendor has no fixed version yet (Trivy: no fixed version; Inspector: NotAvailable).",
+   "vendor_dependency": true,
+   "vendor": "Debian Security",
+   "vendor_tracker": "https://security-tracker.debian.org/tracker/source-package/glibc",
+   "vendor_checked": "2026-12-26",
+   "vendor_checked_basis": "Trivy's and Inspector's fix status at the after-drill scan",
+   "risk_original": "Moderate",
+   "risk_adjusted": "Moderate",
+   "risk_adjustment": [
+    "No",
+    "Rated by scoring rule 2026-12-24.1 (tier P2); not adjusted."
+   ],
+   "false_positive": [
+    "No",
+    "Trivy Operator reported the vulnerable package version in the image; there is no proof of a false positive."
+   ],
+   "operational_requirement": [
+    "No",
+    "No operational need keeps this open."
+   ],
+   "risk_accepted": false,
+   "acceptance": null,
+   "deviation_rationale": "None requested while within the due date (2027-01-09). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue.",
+   "milestones": [
+    [
+     "2027-01-02",
+     "Recheck the vendor tracker: https://security-tracker.debian.org/tracker/source-package/glibc"
+    ],
+    [
+     "2027-01-08",
+     "When the fix is published: rebuild the image in CI on a base with the fix, sign it, merge the digest pull request; Argo CD rolls it out"
+    ],
+    [
+     "2027-01-09",
+     "Trivy Operator's report on the running pods and Inspector (ECR) on the image show the findings closed; the GitHub issue (or tracking row) closes by itself (U-b0640a4f67)"
+    ]
+   ],
+   "issues": [
+    79
+   ],
+   "evidence": [
+    "p5-units-after.json",
+    "p5-after.json",
+    "p5-compare.json",
+    "p5-github-issues.json",
+    "p5-crosscheck-new.json"
+   ],
+   "comments": "",
+   "phase": "p5"
+  },
+  {
+   "poam_id": "PP-K-05",
+   "kind": "unit",
+   "status": "open",
+   "name": "Rebuild the image on a patched base with jaraco.context 6.1.0, sign it, and roll it out through Argo CD (the k8s-image workflow's digest pull request)",
+   "description": "1 open finding(s) in 1 remediation unit(s) on patchproof-k8s-app:507540587e55-patched (patch group k8s-rebuild, debian_12). Fix: jaraco.context \u2192 6.1.0. Top CVEs: CVE-2026-23949.",
+   "controls": [
+    "RA-5",
+    "SI-2"
+   ],
+   "source": "Amazon Inspector (ECR enhanced scanning) on the image",
+   "source_ids": [
+    "CVE-2026-23949"
+   ],
+   "asset": "patchproof-k8s-app:507540587e55-patched",
+   "patch_group": "k8s-rebuild",
+   "units": [
+    "U-7894624ce2"
+   ],
+   "findings": 1,
+   "tier": "P2",
+   "kev": false,
+   "detected": "2026-12-26T04:13:45Z",
+   "detected_basis": "not saved: the unit first appeared after the pre-merge units file; first PatchProof record",
+   "due": "2027-01-09",
+   "due_basis": "P2 tier (14 days)",
+   "reason": "operational requirement",
+   "reason_text": "A fix is available (6.1.0). The drill's patched base (python:3.11.18-slim-bookworm, pinned by digest) was chosen to fix the KEV glibc CVE and keep the rest of the image as it was, so the drill measured one change. The remaining fixes come with the next rebuild on a current base, which needs the cluster; the cluster was torn down at the end of Phase 5 under the lab's teardown rule (cost control).",
+   "vendor_dependency": false,
+   "vendor": null,
+   "vendor_tracker": null,
+   "vendor_checked": null,
+   "vendor_checked_basis": null,
+   "risk_original": "High",
+   "risk_adjusted": "High",
+   "risk_adjustment": [
+    "No",
+    "Rated by scoring rule 2026-12-24.1 (tier P2); not adjusted."
+   ],
+   "false_positive": [
+    "No",
+    "Inspector reported the vulnerable package version in the image; there is no proof of a false positive."
+   ],
+   "operational_requirement": [
+    "Yes",
+    "A fix is available (6.1.0). The drill's patched base (python:3.11.18-slim-bookworm, pinned by digest) was chosen to fix the KEV glibc CVE and keep the rest of the image as it was, so the drill measured one change. The remaining fixes come with the next rebuild on a current base, which needs the cluster; the cluster was torn down at the end of Phase 5 under the lab's teardown rule (cost control)."
+   ],
+   "risk_accepted": false,
+   "acceptance": null,
+   "deviation_rationale": "None requested: remediation is scheduled before the due date (2027-01-09).",
+   "milestones": [
+    [
+     "2026-12-27",
+     "Rebuild app/k8s on a current patched base and refresh the hash-pinned requirements; the k8s-image workflow signs and attests it with the KMS key and opens the digest pull request"
+    ],
+    [
+     "2026-12-31",
+     "Merge the digest pull request (the change approval); Argo CD rolls it out with the PodDisruptionBudget held"
+    ],
+    [
+     "2027-01-04",
+     "Trivy Operator rescans the new pods and Inspector the new digest; retire the old image from ECR"
+    ],
+    [
+     "2027-01-09",
+     "Trivy Operator's report on the running pods and Inspector (ECR) on the image show the findings closed; the GitHub issue (or tracking row) closes by itself (U-7894624ce2)"
+    ]
+   ],
+   "issues": [
+    90
+   ],
+   "evidence": [
+    "p5-units-after.json",
+    "p5-after.json",
+    "p5-compare.json",
+    "p5-github-issues.json",
+    "p5-crosscheck-new.json"
+   ],
+   "comments": "Original detection date is the first PatchProof record of this unit (not saved: the unit first appeared after the pre-merge units file; first PatchProof record); the scanner's own first-observed time was not saved.",
+   "phase": "p5"
+  },
+  {
+   "poam_id": "PP-K-06",
+   "kind": "unit",
+   "status": "open",
+   "name": "No vendor fix yet for perl on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+   "description": "13 open finding(s) in 1 remediation unit(s) on pp-app/patchproof-k8s-app:app (patch group k8s-rebuild, debian_12). Fix: perl \u2192 None. Top CVEs: CVE-2023-31486, CVE-2026-9538, CVE-2026-148636, CVE-2026-15534, CVE-2026-139841.",
+   "controls": [
+    "RA-5",
+    "SI-2"
+   ],
+   "source": "Trivy Operator (VulnerabilityReport on the running pod, EKS cluster patchproof-k8s)",
+   "source_ids": [
+    "CVE-2023-31486",
+    "CVE-2026-9538",
+    "CVE-2026-148636",
+    "CVE-2026-15534",
+    "CVE-2026-139841"
+   ],
+   "asset": "pp-app/patchproof-k8s-app:app",
+   "patch_group": "k8s-rebuild",
+   "units": [
+    "U-9b99b0e6ec"
+   ],
+   "findings": 13,
+   "tier": "P2",
+   "kev": false,
+   "detected": "2026-12-26T03:32:15Z",
+   "detected_basis": "earliest first_seen of its findings (Trivy report or Inspector)",
+   "due": "2027-01-09",
+   "due_basis": "P2 tier (14 days)",
+   "reason": "vendor dependency",
+   "reason_text": "The vendor has no fixed version yet (Trivy: no fixed version; Inspector: NotAvailable).",
+   "vendor_dependency": true,
+   "vendor": "Debian Security",
+   "vendor_tracker": "https://security-tracker.debian.org/tracker/source-package/perl",
+   "vendor_checked": "2026-12-26",
+   "vendor_checked_basis": "Trivy's and Inspector's fix status at the after-drill scan",
+   "risk_original": "High",
+   "risk_adjusted": "High",
+   "risk_adjustment": [
+    "No",
+    "Rated by scoring rule 2026-12-24.1 (tier P2); not adjusted."
+   ],
+   "false_positive": [
+    "No",
+    "Trivy Operator reported the vulnerable package version in the image; there is no proof of a false positive."
+   ],
+   "operational_requirement": [
+    "No",
+    "No operational need keeps this open."
+   ],
+   "risk_accepted": false,
+   "acceptance": null,
+   "deviation_rationale": "None requested while within the due date (2027-01-09). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue.",
+   "milestones": [
+    [
+     "2027-01-02",
+     "Recheck the vendor tracker: https://security-tracker.debian.org/tracker/source-package/perl"
+    ],
+    [
+     "2027-01-08",
+     "When the fix is published: rebuild the image in CI on a base with the fix, sign it, merge the digest pull request; Argo CD rolls it out"
+    ],
+    [
+     "2027-01-09",
+     "Trivy Operator's report on the running pods and Inspector (ECR) on the image show the findings closed; the GitHub issue (or tracking row) closes by itself (U-9b99b0e6ec)"
+    ]
+   ],
+   "issues": [
+    86
+   ],
+   "evidence": [
+    "p5-units-after.json",
+    "p5-after.json",
+    "p5-compare.json",
+    "p5-github-issues.json",
+    "p5-crosscheck-new.json"
+   ],
+   "comments": "",
+   "phase": "p5"
+  },
+  {
+   "poam_id": "PP-K-07",
+   "kind": "unit",
+   "status": "open",
+   "name": "No vendor fix yet for sqlite3 on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+   "description": "53 open finding(s) in 1 remediation unit(s) on pp-app/patchproof-k8s-app:app (patch group k8s-rebuild, debian_12). Fix: sqlite3 \u2192 None. Top CVEs: CVE-2026-119586, CVE-2026-11824, CVE-2026-119379, CVE-2026-154739, CVE-2026-154740.",
+   "controls": [
+    "RA-5",
+    "SI-2"
+   ],
+   "source": "Trivy Operator (VulnerabilityReport on the running pod, EKS cluster patchproof-k8s)",
+   "source_ids": [
+    "CVE-2026-119586",
+    "CVE-2026-11824",
+    "CVE-2026-119379",
+    "CVE-2026-154739",
+    "CVE-2026-154740"
+   ],
+   "asset": "pp-app/patchproof-k8s-app:app",
+   "patch_group": "k8s-rebuild",
+   "units": [
+    "U-4858bbf8d4"
+   ],
+   "findings": 53,
+   "tier": "P2",
+   "kev": false,
+   "detected": "2026-12-26T03:32:15Z",
+   "detected_basis": "earliest first_seen of its findings (Trivy report or Inspector)",
+   "due": "2027-01-09",
+   "due_basis": "P2 tier (14 days)",
+   "reason": "vendor dependency",
+   "reason_text": "The vendor has no fixed version yet (Trivy: no fixed version; Inspector: NotAvailable).",
+   "vendor_dependency": true,
+   "vendor": "Debian Security",
+   "vendor_tracker": "https://security-tracker.debian.org/tracker/source-package/sqlite3",
+   "vendor_checked": "2026-12-26",
+   "vendor_checked_basis": "Trivy's and Inspector's fix status at the after-drill scan",
+   "risk_original": "High",
+   "risk_adjusted": "High",
+   "risk_adjustment": [
+    "No",
+    "Rated by scoring rule 2026-12-24.1 (tier P2); not adjusted."
+   ],
+   "false_positive": [
+    "No",
+    "Trivy Operator reported the vulnerable package version in the image; there is no proof of a false positive."
+   ],
+   "operational_requirement": [
+    "No",
+    "No operational need keeps this open."
+   ],
+   "risk_accepted": false,
+   "acceptance": null,
+   "deviation_rationale": "None requested while within the due date (2027-01-09). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue.",
+   "milestones": [
+    [
+     "2027-01-02",
+     "Recheck the vendor tracker: https://security-tracker.debian.org/tracker/source-package/sqlite3"
+    ],
+    [
+     "2027-01-08",
+     "When the fix is published: rebuild the image in CI on a base with the fix, sign it, merge the digest pull request; Argo CD rolls it out"
+    ],
+    [
+     "2027-01-09",
+     "Trivy Operator's report on the running pods and Inspector (ECR) on the image show the findings closed; the GitHub issue (or tracking row) closes by itself (U-4858bbf8d4)"
+    ]
+   ],
+   "issues": [
+    87
+   ],
+   "evidence": [
+    "p5-units-after.json",
+    "p5-after.json",
+    "p5-compare.json",
+    "p5-github-issues.json",
+    "p5-crosscheck-new.json"
+   ],
+   "comments": "",
+   "phase": "p5"
+  },
+  {
+   "poam_id": "PP-K-08",
+   "kind": "unit",
+   "status": "open",
+   "name": "Rebuild the image on a patched base with krb5 NotAvailable, sign it, and roll it out through Argo CD (the k8s-image workflow's digest pull request)",
+   "description": "25 open finding(s) in 1 remediation unit(s) on patchproof-k8s-app:507540587e55-patched (patch group k8s-rebuild, debian_12). Fix: krb5 \u2192 NotAvailable. Top CVEs: CVE-2026-112314, CVE-2026-112320, CVE-2026-112321, CVE-2026-112322, CVE-2026-112323.",
+   "controls": [
+    "RA-5",
+    "SI-2"
+   ],
+   "source": "Amazon Inspector (ECR enhanced scanning) on the image",
+   "source_ids": [
+    "CVE-2026-112314",
+    "CVE-2026-112320",
+    "CVE-2026-112321",
+    "CVE-2026-112322",
+    "CVE-2026-112323"
+   ],
+   "asset": "patchproof-k8s-app:507540587e55-patched",
+   "patch_group": "k8s-rebuild",
+   "units": [
+    "U-7a3441e01c"
+   ],
+   "findings": 25,
+   "tier": "P2",
+   "kev": false,
+   "detected": "2026-12-26T03:29:00Z",
+   "detected_basis": "earliest first_seen of its findings (Trivy report or Inspector)",
+   "due": "2027-01-09",
+   "due_basis": "P2 tier (14 days)",
+   "reason": "vendor dependency",
+   "reason_text": "The vendor has no fixed version yet (Trivy: no fixed version; Inspector: NotAvailable).",
+   "vendor_dependency": true,
+   "vendor": "Debian Security",
+   "vendor_tracker": "https://security-tracker.debian.org/tracker/source-package/krb5",
+   "vendor_checked": "2026-12-26",
+   "vendor_checked_basis": "Trivy's and Inspector's fix status at the after-drill scan",
+   "risk_original": "High",
+   "risk_adjusted": "High",
+   "risk_adjustment": [
+    "No",
+    "Rated by scoring rule 2026-12-24.1 (tier P2); not adjusted."
+   ],
+   "false_positive": [
+    "No",
+    "Inspector reported the vulnerable package version in the image; there is no proof of a false positive."
+   ],
+   "operational_requirement": [
+    "No",
+    "No operational need keeps this open."
+   ],
+   "risk_accepted": false,
+   "acceptance": null,
+   "deviation_rationale": "None requested while within the due date (2027-01-09). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue.",
+   "milestones": [
+    [
+     "2027-01-02",
+     "Recheck the vendor tracker: https://security-tracker.debian.org/tracker/source-package/krb5"
+    ],
+    [
+     "2027-01-08",
+     "When the fix is published: rebuild the image in CI on a base with the fix, sign it, merge the digest pull request; Argo CD rolls it out"
+    ],
+    [
+     "2027-01-09",
+     "Trivy Operator's report on the running pods and Inspector (ECR) on the image show the findings closed; the GitHub issue (or tracking row) closes by itself (U-7a3441e01c)"
+    ]
+   ],
+   "issues": [
+    71
+   ],
+   "evidence": [
+    "p5-units-after.json",
+    "p5-after.json",
+    "p5-compare.json",
+    "p5-github-issues.json",
+    "p5-crosscheck-new.json"
+   ],
+   "comments": "",
+   "phase": "p5"
+  },
+  {
+   "poam_id": "PP-K-09",
+   "kind": "unit",
+   "status": "open",
+   "name": "No vendor fix yet for krb5 and 3 related packages on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+   "description": "31 open finding(s) in 1 remediation unit(s) on pp-app/patchproof-k8s-app:app (patch group k8s-rebuild, debian_12). Fix: krb5 \u2192 None. Top CVEs: CVE-2026-112314, CVE-2026-112320, CVE-2026-112321, CVE-2026-112322, CVE-2026-112323.",
+   "controls": [
+    "RA-5",
+    "SI-2"
+   ],
+   "source": "Trivy Operator (VulnerabilityReport on the running pod, EKS cluster patchproof-k8s)",
+   "source_ids": [
+    "CVE-2026-112314",
+    "CVE-2026-112320",
+    "CVE-2026-112321",
+    "CVE-2026-112322",
+    "CVE-2026-112323"
+   ],
+   "asset": "pp-app/patchproof-k8s-app:app",
+   "patch_group": "k8s-rebuild",
+   "units": [
+    "U-d1e64ddedc"
+   ],
+   "findings": 31,
+   "tier": "P2",
+   "kev": false,
+   "detected": "2026-12-26T03:32:15Z",
+   "detected_basis": "earliest first_seen of its findings (Trivy report or Inspector)",
+   "due": "2027-01-09",
+   "due_basis": "P2 tier (14 days)",
+   "reason": "vendor dependency",
+   "reason_text": "The vendor has no fixed version yet (Trivy: no fixed version; Inspector: NotAvailable).",
+   "vendor_dependency": true,
+   "vendor": "Debian Security",
+   "vendor_tracker": "https://security-tracker.debian.org/tracker/source-package/krb5",
+   "vendor_checked": "2026-12-26",
+   "vendor_checked_basis": "Trivy's and Inspector's fix status at the after-drill scan",
+   "risk_original": "Moderate",
+   "risk_adjusted": "Moderate",
+   "risk_adjustment": [
+    "No",
+    "Rated by scoring rule 2026-12-24.1 (tier P2); not adjusted."
+   ],
+   "false_positive": [
+    "No",
+    "Trivy Operator reported the vulnerable package version in the image; there is no proof of a false positive."
+   ],
+   "operational_requirement": [
+    "No",
+    "No operational need keeps this open."
+   ],
+   "risk_accepted": false,
+   "acceptance": null,
+   "deviation_rationale": "None requested while within the due date (2027-01-09). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue.",
+   "milestones": [
+    [
+     "2027-01-02",
+     "Recheck the vendor tracker: https://security-tracker.debian.org/tracker/source-package/krb5"
+    ],
+    [
+     "2027-01-08",
+     "When the fix is published: rebuild the image in CI on a base with the fix, sign it, merge the digest pull request; Argo CD rolls it out"
+    ],
+    [
+     "2027-01-09",
+     "Trivy Operator's report on the running pods and Inspector (ECR) on the image show the findings closed; the GitHub issue (or tracking row) closes by itself (U-d1e64ddedc)"
+    ]
+   ],
+   "issues": [
+    88
+   ],
+   "evidence": [
+    "p5-units-after.json",
+    "p5-after.json",
+    "p5-compare.json",
+    "p5-github-issues.json",
+    "p5-crosscheck-new.json"
+   ],
+   "comments": "",
+   "phase": "p5"
+  },
+  {
+   "poam_id": "PP-K-10",
+   "kind": "unit",
+   "status": "open",
+   "name": "Rebuild the image on a patched base with wheel 0.46.2, sign it, and roll it out through Argo CD (the k8s-image workflow's digest pull request)",
+   "description": "1 open finding(s) in 1 remediation unit(s) on patchproof-k8s-app:507540587e55-patched (patch group k8s-rebuild, debian_12). Fix: wheel \u2192 0.46.2. Top CVEs: CVE-2026-24049.",
+   "controls": [
+    "RA-5",
+    "SI-2"
+   ],
+   "source": "Amazon Inspector (ECR enhanced scanning) on the image",
+   "source_ids": [
+    "CVE-2026-24049"
+   ],
+   "asset": "patchproof-k8s-app:507540587e55-patched",
+   "patch_group": "k8s-rebuild",
+   "units": [
+    "U-d4812d9eab"
+   ],
+   "findings": 1,
+   "tier": "P2",
+   "kev": false,
+   "detected": "2026-12-26T03:29:00Z",
+   "detected_basis": "earliest first_seen of its findings (Trivy report or Inspector)",
+   "due": "2027-01-09",
+   "due_basis": "P2 tier (14 days)",
+   "reason": "operational requirement",
+   "reason_text": "A fix is available (0.46.2). The drill's patched base (python:3.11.18-slim-bookworm, pinned by digest) was chosen to fix the KEV glibc CVE and keep the rest of the image as it was, so the drill measured one change. The remaining fixes come with the next rebuild on a current base, which needs the cluster; the cluster was torn down at the end of Phase 5 under the lab's teardown rule (cost control).",
+   "vendor_dependency": false,
+   "vendor": null,
+   "vendor_tracker": null,
+   "vendor_checked": null,
+   "vendor_checked_basis": null,
+   "risk_original": "Moderate",
+   "risk_adjusted": "Moderate",
+   "risk_adjustment": [
+    "No",
+    "Rated by scoring rule 2026-12-24.1 (tier P2); not adjusted."
+   ],
+   "false_positive": [
+    "No",
+    "Inspector reported the vulnerable package version in the image; there is no proof of a false positive."
+   ],
+   "operational_requirement": [
+    "Yes",
+    "A fix is available (0.46.2). The drill's patched base (python:3.11.18-slim-bookworm, pinned by digest) was chosen to fix the KEV glibc CVE and keep the rest of the image as it was, so the drill measured one change. The remaining fixes come with the next rebuild on a current base, which needs the cluster; the cluster was torn down at the end of Phase 5 under the lab's teardown rule (cost control)."
+   ],
+   "risk_accepted": false,
+   "acceptance": null,
+   "deviation_rationale": "None requested: remediation is scheduled before the due date (2027-01-09).",
+   "milestones": [
+    [
+     "2026-12-27",
+     "Rebuild app/k8s on a current patched base and refresh the hash-pinned requirements; the k8s-image workflow signs and attests it with the KMS key and opens the digest pull request"
+    ],
+    [
+     "2026-12-31",
+     "Merge the digest pull request (the change approval); Argo CD rolls it out with the PodDisruptionBudget held"
+    ],
+    [
+     "2027-01-04",
+     "Trivy Operator rescans the new pods and Inspector the new digest; retire the old image from ECR"
+    ],
+    [
+     "2027-01-09",
+     "Trivy Operator's report on the running pods and Inspector (ECR) on the image show the findings closed; the GitHub issue (or tracking row) closes by itself (U-d4812d9eab)"
+    ]
+   ],
+   "issues": [
+    83
+   ],
+   "evidence": [
+    "p5-units-after.json",
+    "p5-after.json",
+    "p5-compare.json",
+    "p5-github-issues.json",
+    "p5-crosscheck-new.json"
+   ],
+   "comments": "",
+   "phase": "p5"
+  },
+  {
+   "poam_id": "PP-KG-01",
+   "kind": "group",
+   "status": "open",
+   "name": "OS packages on argocd/argocd-application-controller:application-controller: curl, dash, dpkg, expat, gcc-16, git, glibc, gnupg2, gnutls28, krb5, liberror-perl, openssl, p11-kit, perl, rtmpdump, shadow, sqlite3, systemd",
+   "description": "300 open finding(s) in 23 remediation unit(s) on argocd/argocd-application-controller:application-controller (patch group k8s-platform, ubuntu_26_04). Fix: shadow \u2192 1:4.17.4-2ubuntu3.2; git \u2192 1:2.53.0-1ubuntu1.2; krb5 \u2192 1.22.1-2ubuntu4.4; sqlite3 \u2192 None; git \u2192 None; glibc \u2192 2.43-2ubuntu2.9; dpkg \u2192 1.23.7ubuntu1.1; perl \u2192 5.40.1-7ubuntu0.7; curl \u2192 8.18.0-1ubuntu2.9; openssl \u2192 None; gcc-16 \u2192 None; p11-kit \u2192 None; glibc \u2192 None; dash \u2192 None; expat \u2192 None; krb5 \u2192 None; gnutls28 \u2192 None; expat \u2192 2.7.4-1ubuntu0.6; rtmpdump \u2192 None; liberror-perl \u2192 0.17030-1ubuntu0.26.04.1; shadow \u2192 None; gnupg2 \u2192 None; systemd \u2192 None. Top CVEs: CVE-2024-52005, CVE-2026-111760, CVE-2026-150246, CVE-2026-144713, CVE-2026-114466.",
+   "controls": [
+    "RA-5",
+    "SI-2"
+   ],
+   "source": "Trivy Operator (VulnerabilityReport on the running pod, EKS cluster patchproof-k8s)",
+   "source_ids": [
+    "CVE-2024-52005",
+    "CVE-2026-111760",
+    "CVE-2026-150246",
+    "CVE-2026-144713",
+    "CVE-2026-114466"
+   ],
+   "asset": "argocd/argocd-application-controller:application-controller",
+   "patch_group": "k8s-platform",
+   "units": [
+    "U-d31bb5052a",
+    "U-42c2026cfb",
+    "U-71de4b0ccb",
+    "U-19c9dc8041",
+    "U-2f4fdc4467",
+    "U-f1865fbbb1",
+    "U-a4fb4f033c",
+    "U-b5366b3224",
+    "U-8d55d72375",
+    "U-af34f6f90f",
+    "U-be404bf415",
+    "U-0196efc9eb",
+    "U-22ed6f3bb1",
+    "U-537bc756d7",
+    "U-d345d7739e",
+    "U-00db48ebc6",
+    "U-31ea7bd769",
+    "U-4b5293c3f5",
+    "U-652621b357",
+    "U-9aa165f641",
+    "U-69332a2268",
+    "U-c71353c308",
+    "U-0e5d660cf5"
+   ],
+   "findings": 300,
+   "tier": "P3",
+   "kev": false,
+   "detected": "2026-12-26T03:09:04Z",
+   "detected_basis": "earliest first_seen of its findings (Trivy report or Inspector)",
+   "due": "2027-01-25",
+   "due_basis": "High SLA (30 days)",
+   "reason": "vendor dependency",
+   "reason_text": "A fixed shadow (1:4.17.4-2ubuntu3.2) exists in the distribution, but the image is built and published by the Argo CD project and PatchProof runs it pinned by digest (it does not rebuild vendor images: the signature and the chart's tested image would no longer match). The fix arrives with a chart release whose image carries it.",
+   "vendor_dependency": true,
+   "vendor": "Argo CD project (argoproj/argo-helm chart 10.20.14)",
+   "vendor_tracker": "https://github.com/argoproj/argo-cd/releases",
+   "vendor_checked": "2026-12-26",
+   "vendor_checked_basis": "Trivy's and Inspector's fix status at the after-drill scan",
+   "risk_original": "High",
+   "risk_adjusted": "High",
+   "risk_adjustment": [
+    "No",
+    "Rated by scoring rule 2026-12-24.1 (tier P3); not adjusted."
+   ],
+   "false_positive": [
+    "No",
+    "Trivy Operator reported the vulnerable package version in the image; there is no proof of a false positive."
+   ],
+   "operational_requirement": [
+    "No",
+    "No operational need keeps this open."
+   ],
+   "risk_accepted": false,
+   "acceptance": null,
+   "deviation_rationale": "None requested while within the due date (2027-01-25). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue.",
+   "milestones": [
+    [
+     "2027-01-02",
+     "Recheck the vendor tracker: https://github.com/argoproj/argo-cd/releases"
+    ],
+    [
+     "2027-01-24",
+     "When the fix is published: move the pinned chart (deploy/apps) to the release that ships it; Argo CD syncs it and Kyverno admits it"
+    ],
+    [
+     "2027-01-25",
+     "Trivy Operator's report on the running pods and Inspector (ECR) on the image show the findings closed; the GitHub issue (or tracking row) closes by itself (U-d31bb5052a, U-42c2026cfb, U-71de4b0ccb, U-19c9dc8041, U-2f4fdc4467, U-f1865fbbb1, U-a4fb4f033c, U-b5366b3224, U-8d55d72375, U-af34f6f90f, U-be404bf415, U-0196efc9eb, U-22ed6f3bb1, U-537bc756d7, U-d345d7739e, U-00db48ebc6, U-31ea7bd769, U-4b5293c3f5, U-652621b357, U-9aa165f641, U-69332a2268, U-c71353c308, U-0e5d660cf5)"
+    ]
+   ],
+   "issues": [
+    85
+   ],
+   "evidence": [
+    "p5-units-after.json",
+    "p5-after.json",
+    "p5-compare.json",
+    "p5-github-issues.json",
+    "p5-crosscheck-new.json"
+   ],
+   "comments": "",
+   "phase": "p5"
+  },
+  {
+   "poam_id": "PP-KG-02",
+   "kind": "group",
+   "status": "open",
+   "name": "OS packages on argocd/argocd-redis:redis: busybox, musl, util-linux, zlib",
+   "description": "15 open finding(s) in 4 remediation unit(s) on argocd/argocd-redis:redis (patch group k8s-platform, alpine_3_23). Fix: util-linux \u2192 2.41.6-r1; musl \u2192 1.2.5-r24; zlib \u2192 1.4-r0; busybox \u2192 1.37.0-r34. Top CVEs: CVE-2026-107891, CVE-2026-78408, CVE-2026-85091, CVE-2026-76642, CVE-2026-78410.",
+   "controls": [
+    "RA-5",
+    "SI-2"
+   ],
+   "source": "Trivy Operator (VulnerabilityReport on the running pod, EKS cluster patchproof-k8s)",
+   "source_ids": [
+    "CVE-2026-107891",
+    "CVE-2026-78408",
+    "CVE-2026-85091",
+    "CVE-2026-76642",
+    "CVE-2026-78410"
+   ],
+   "asset": "argocd/argocd-redis:redis",
+   "patch_group": "k8s-platform",
+   "units": [
+    "U-0ecf95a339",
+    "U-cee67f2ff4",
+    "U-d4d6074706",
+    "U-a42c244bcd"
+   ],
+   "findings": 15,
+   "tier": "P3",
+   "kev": false,
+   "detected": "2026-12-26T03:06:08Z",
+   "detected_basis": "earliest first_seen of its findings (Trivy report or Inspector)",
+   "due": "2027-01-25",
+   "due_basis": "High SLA (30 days)",
+   "reason": "vendor dependency",
+   "reason_text": "A fixed util-linux (2.41.6-r1) exists in the distribution, but the image is built and published by the Argo CD project and PatchProof runs it pinned by digest (it does not rebuild vendor images: the signature and the chart's tested image would no longer match). The fix arrives with a chart release whose image carries it.",
+   "vendor_dependency": true,
+   "vendor": "Argo CD project (argoproj/argo-helm chart 10.20.14)",
+   "vendor_tracker": "https://github.com/argoproj/argo-cd/releases",
+   "vendor_checked": "2026-12-26",
+   "vendor_checked_basis": "Trivy's and Inspector's fix status at the after-drill scan",
+   "risk_original": "Moderate",
+   "risk_adjusted": "Moderate",
+   "risk_adjustment": [
+    "No",
+    "Rated by scoring rule 2026-12-24.1 (tier P3); not adjusted."
+   ],
+   "false_positive": [
+    "No",
+    "Trivy Operator reported the vulnerable package version in the image; there is no proof of a false positive."
+   ],
+   "operational_requirement": [
+    "No",
+    "No operational need keeps this open."
+   ],
+   "risk_accepted": false,
+   "acceptance": null,
+   "deviation_rationale": "None requested while within the due date (2027-01-25). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue.",
+   "milestones": [
+    [
+     "2027-01-02",
+     "Recheck the vendor tracker: https://github.com/argoproj/argo-cd/releases"
+    ],
+    [
+     "2027-01-24",
+     "When the fix is published: move the pinned chart (deploy/apps) to the release that ships it; Argo CD syncs it and Kyverno admits it"
+    ],
+    [
+     "2027-01-25",
+     "Trivy Operator's report on the running pods and Inspector (ECR) on the image show the findings closed; the GitHub issue (or tracking row) closes by itself (U-0ecf95a339, U-cee67f2ff4, U-d4d6074706, U-a42c244bcd)"
+    ]
+   ],
+   "issues": [
+    85
+   ],
+   "evidence": [
+    "p5-units-after.json",
+    "p5-after.json",
+    "p5-compare.json",
+    "p5-github-issues.json",
+    "p5-crosscheck-new.json"
+   ],
+   "comments": "",
+   "phase": "p5"
+  },
+  {
+   "poam_id": "PP-KG-03",
+   "kind": "group",
+   "status": "open",
+   "name": "OS packages on pp-app/patchproof-k8s-app:app: acl, apt, attr, bash, bzip2, coreutils, dash, diffutils, dpkg, gcc-12, gnupg2, gnutls28, gzip, libgcrypt20, libseccomp, libtasn1-6, libtirpc, ncurses, openssl, p11-kit, pam, shadow, systemd, sysvinit, tar, util-linux, xz-utils",
+   "description": "89 open finding(s) in 27 remediation unit(s) on pp-app/patchproof-k8s-app:app (patch group k8s-rebuild, debian_12). Fix: systemd \u2192 None; ncurses \u2192 None; libtirpc \u2192 None; gcc-12 \u2192 None; acl \u2192 None; dpkg \u2192 None; gzip \u2192 None; tar \u2192 None; gnutls28 \u2192 None; libtasn1-6 \u2192 None; pam \u2192 None; p11-kit \u2192 None; attr \u2192 None; gnupg2 \u2192 None; util-linux \u2192 None; openssl \u2192 None; libseccomp \u2192 None; bzip2 \u2192 None; xz-utils \u2192 None; coreutils \u2192 None; libgcrypt20 \u2192 None; apt \u2192 None; dash \u2192 None; diffutils \u2192 None; shadow \u2192 None; bash \u2192 None; sysvinit \u2192 None. Top CVEs: CVE-2005-2541, CVE-2011-3389, CVE-2026-16742, CVE-2016-2781, CVE-2023-50495.",
+   "controls": [
+    "RA-5",
+    "SI-2"
+   ],
+   "source": "Trivy Operator (VulnerabilityReport on the running pod, EKS cluster patchproof-k8s)",
+   "source_ids": [
+    "CVE-2005-2541",
+    "CVE-2011-3389",
+    "CVE-2026-16742",
+    "CVE-2016-2781",
+    "CVE-2023-50495"
+   ],
+   "asset": "pp-app/patchproof-k8s-app:app",
+   "patch_group": "k8s-rebuild",
+   "units": [
+    "U-c43be84273",
+    "U-be3448d459",
+    "U-76d30dfe6b",
+    "U-63a6c055ec",
+    "U-4a7e9a3555",
+    "U-8af25c1073",
+    "U-1babb7c3b5",
+    "U-6fecdc02fc",
+    "U-4b480b5f17",
+    "U-1f1f3e9cf1",
+    "U-164b846db4",
+    "U-17a12a00a4",
+    "U-297f918125",
+    "U-682d815ffd",
+    "U-7315ef501e",
+    "U-f06732d75d",
+    "U-497a0a52ab",
+    "U-a4b5075aac",
+    "U-da151dd10f",
+    "U-af03666d4e",
+    "U-7bf0f8f471",
+    "U-0939c05454",
+    "U-91861eeb94",
+    "U-e051b32424",
+    "U-868b656fb6",
+    "U-7cabe5be20",
+    "U-b3db6b6c2d"
+   ],
+   "findings": 89,
+   "tier": "P3",
+   "kev": false,
+   "detected": "2026-12-26T03:32:15Z",
+   "detected_basis": "earliest first_seen of its findings (Trivy report or Inspector)",
+   "due": "2027-01-25",
+   "due_basis": "High SLA (30 days)",
+   "reason": "vendor dependency",
+   "reason_text": "The vendor has no fixed version yet (Trivy: no fixed version; Inspector: NotAvailable).",
+   "vendor_dependency": true,
+   "vendor": "Debian Security",
+   "vendor_tracker": "https://security-tracker.debian.org/tracker/source-package/systemd",
+   "vendor_checked": "2026-12-26",
+   "vendor_checked_basis": "Trivy's and Inspector's fix status at the after-drill scan",
+   "risk_original": "High",
+   "risk_adjusted": "High",
+   "risk_adjustment": [
+    "No",
+    "Rated by scoring rule 2026-12-24.1 (tier P3); not adjusted."
+   ],
+   "false_positive": [
+    "No",
+    "Trivy Operator reported the vulnerable package version in the image; there is no proof of a false positive."
+   ],
+   "operational_requirement": [
+    "No",
+    "No operational need keeps this open."
+   ],
+   "risk_accepted": false,
+   "acceptance": null,
+   "deviation_rationale": "None requested while within the due date (2027-01-25). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue.",
+   "milestones": [
+    [
+     "2027-01-02",
+     "Recheck the vendor tracker: https://security-tracker.debian.org/tracker/source-package/systemd"
+    ],
+    [
+     "2027-01-24",
+     "When the fix is published: rebuild the image in CI on a base with the fix, sign it, merge the digest pull request; Argo CD rolls it out"
+    ],
+    [
+     "2027-01-25",
+     "Trivy Operator's report on the running pods and Inspector (ECR) on the image show the findings closed; the GitHub issue (or tracking row) closes by itself (U-c43be84273, U-be3448d459, U-76d30dfe6b, U-63a6c055ec, U-4a7e9a3555, U-8af25c1073, U-1babb7c3b5, U-6fecdc02fc, U-4b480b5f17, U-1f1f3e9cf1, U-164b846db4, U-17a12a00a4, U-297f918125, U-682d815ffd, U-7315ef501e, U-f06732d75d, U-497a0a52ab, U-a4b5075aac, U-da151dd10f, U-af03666d4e, U-7bf0f8f471, U-0939c05454, U-91861eeb94, U-e051b32424, U-868b656fb6, U-7cabe5be20, U-b3db6b6c2d)"
+    ]
+   ],
+   "issues": [
+    85
+   ],
+   "evidence": [
+    "p5-units-after.json",
+    "p5-after.json",
+    "p5-compare.json",
+    "p5-github-issues.json",
+    "p5-crosscheck-new.json"
+   ],
+   "comments": "",
+   "phase": "p5"
+  },
+  {
+   "poam_id": "PP-KG-04",
+   "kind": "group",
+   "status": "open",
+   "name": "OS packages on trivy-system/trivy-operator:trivy-operator: busybox",
+   "description": "5 open finding(s) in 1 remediation unit(s) on trivy-system/trivy-operator:trivy-operator (patch group k8s-platform, alpine_3_24). Fix: busybox \u2192 1.37.0-r35. Top CVEs: CVE-2026-124747, CVE-2026-38753, CVE-2026-38754, CVE-2025-60876, CVE-2026-38755.",
+   "controls": [
+    "RA-5",
+    "SI-2"
+   ],
+   "source": "Trivy Operator (VulnerabilityReport on the running pod, EKS cluster patchproof-k8s)",
+   "source_ids": [
+    "CVE-2026-124747",
+    "CVE-2026-38753",
+    "CVE-2026-38754",
+    "CVE-2025-60876",
+    "CVE-2026-38755"
+   ],
+   "asset": "trivy-system/trivy-operator:trivy-operator",
+   "patch_group": "k8s-platform",
+   "units": [
+    "U-c2bbc25a4e"
+   ],
+   "findings": 5,
+   "tier": "P3",
+   "kev": false,
+   "detected": "2026-12-26T03:07:44Z",
+   "detected_basis": "earliest first_seen of its findings (Trivy report or Inspector)",
+   "due": "2027-01-25",
+   "due_basis": "High SLA (30 days)",
+   "reason": "vendor dependency",
+   "reason_text": "A fixed busybox (1.37.0-r35) exists in the distribution, but the image is built and published by the Aqua Security and PatchProof runs it pinned by digest (it does not rebuild vendor images: the signature and the chart's tested image would no longer match). The fix arrives with a chart release whose image carries it.",
+   "vendor_dependency": true,
+   "vendor": "Aqua Security (trivy-operator chart 0.39.0)",
+   "vendor_tracker": "https://github.com/aquasecurity/trivy-operator/releases",
+   "vendor_checked": "2026-12-26",
+   "vendor_checked_basis": "Trivy's and Inspector's fix status at the after-drill scan",
+   "risk_original": "Moderate",
+   "risk_adjusted": "Moderate",
+   "risk_adjustment": [
+    "No",
+    "Rated by scoring rule 2026-12-24.1 (tier P3); not adjusted."
+   ],
+   "false_positive": [
+    "No",
+    "Trivy Operator reported the vulnerable package version in the image; there is no proof of a false positive."
+   ],
+   "operational_requirement": [
+    "No",
+    "No operational need keeps this open."
+   ],
+   "risk_accepted": false,
+   "acceptance": null,
+   "deviation_rationale": "None requested while within the due date (2027-01-25). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue.",
+   "milestones": [
+    [
+     "2027-01-02",
+     "Recheck the vendor tracker: https://github.com/aquasecurity/trivy-operator/releases"
+    ],
+    [
+     "2027-01-24",
+     "When the fix is published: move the pinned chart (deploy/apps) to the release that ships it; Argo CD syncs it and Kyverno admits it"
+    ],
+    [
+     "2027-01-25",
+     "Trivy Operator's report on the running pods and Inspector (ECR) on the image show the findings closed; the GitHub issue (or tracking row) closes by itself (U-c2bbc25a4e)"
+    ]
+   ],
+   "issues": [
+    85
+   ],
+   "evidence": [
+    "p5-units-after.json",
+    "p5-after.json",
+    "p5-compare.json",
+    "p5-github-issues.json",
+    "p5-crosscheck-new.json"
+   ],
+   "comments": "",
+   "phase": "p5"
+  },
+  {
+   "poam_id": "PP-KG-05",
+   "kind": "group",
+   "status": "open",
+   "name": "OS packages on patchproof-k8s-app:507540587e55-patched: libtirpc",
+   "description": "3 open finding(s) in 1 remediation unit(s) on patchproof-k8s-app:507540587e55-patched (patch group k8s-rebuild, debian_12). Fix: libtirpc \u2192 NotAvailable. Top CVEs: CVE-2026-85231, CVE-2026-85977, CVE-2026-104357.",
+   "controls": [
+    "RA-5",
+    "SI-2"
+   ],
+   "source": "Amazon Inspector (ECR enhanced scanning) on the image",
+   "source_ids": [
+    "CVE-2026-85231",
+    "CVE-2026-85977",
+    "CVE-2026-104357"
+   ],
+   "asset": "patchproof-k8s-app:507540587e55-patched",
+   "patch_group": "k8s-rebuild",
+   "units": [
+    "U-d088de5a97"
+   ],
+   "findings": 3,
+   "tier": "P3",
+   "kev": false,
+   "detected": "2026-12-26T03:29:00Z",
+   "detected_basis": "earliest first_seen of its findings (Trivy report or Inspector)",
+   "due": "2027-03-26",
+   "due_basis": "Moderate SLA (90 days)",
+   "reason": "vendor dependency",
+   "reason_text": "The vendor has no fixed version yet (Trivy: no fixed version; Inspector: NotAvailable).",
+   "vendor_dependency": true,
+   "vendor": "Debian Security",
+   "vendor_tracker": "https://security-tracker.debian.org/tracker/source-package/libtirpc",
+   "vendor_checked": "2026-12-26",
+   "vendor_checked_basis": "Trivy's and Inspector's fix status at the after-drill scan",
+   "risk_original": "Moderate",
+   "risk_adjusted": "Moderate",
+   "risk_adjustment": [
+    "No",
+    "Rated by scoring rule 2026-12-24.1 (tier P3); not adjusted."
+   ],
+   "false_positive": [
+    "No",
+    "Inspector reported the vulnerable package version in the image; there is no proof of a false positive."
+   ],
+   "operational_requirement": [
+    "No",
+    "No operational need keeps this open."
+   ],
+   "risk_accepted": false,
+   "acceptance": null,
+   "deviation_rationale": "None requested while within the due date (2027-03-26). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue.",
+   "milestones": [
+    [
+     "2027-01-02",
+     "Recheck the vendor tracker: https://security-tracker.debian.org/tracker/source-package/libtirpc"
+    ],
+    [
+     "2027-03-25",
+     "When the fix is published: rebuild the image in CI on a base with the fix, sign it, merge the digest pull request; Argo CD rolls it out"
+    ],
+    [
+     "2027-03-26",
+     "Trivy Operator's report on the running pods and Inspector (ECR) on the image show the findings closed; the GitHub issue (or tracking row) closes by itself (U-d088de5a97)"
+    ]
+   ],
+   "issues": [
+    85
+   ],
+   "evidence": [
+    "p5-units-after.json",
+    "p5-after.json",
+    "p5-compare.json",
+    "p5-github-issues.json",
+    "p5-crosscheck-new.json"
+   ],
+   "comments": "",
+   "phase": "p5"
+  },
+  {
+   "poam_id": "PP-KG-06",
+   "kind": "group",
+   "status": "open",
+   "name": "Python packages on patchproof-k8s-app:507540587e55-patched: pip, setuptools",
+   "description": "8 open finding(s) in 2 remediation unit(s) on patchproof-k8s-app:507540587e55-patched (patch group k8s-rebuild, debian_12). Fix: setuptools \u2192 84.1.0; pip \u2192 26.2.0. Top CVEs: CVE-2026-59890, CVE-2026-8643, CVE-2025-8869, CVE-2026-13346, CVE-2026-6357.",
+   "controls": [
+    "RA-5",
+    "SI-2"
+   ],
+   "source": "Amazon Inspector (ECR enhanced scanning) on the image",
+   "source_ids": [
+    "CVE-2026-59890",
+    "CVE-2026-8643",
+    "CVE-2025-8869",
+    "CVE-2026-13346",
+    "CVE-2026-6357"
+   ],
+   "asset": "patchproof-k8s-app:507540587e55-patched",
+   "patch_group": "k8s-rebuild",
+   "units": [
+    "U-463312d90a",
+    "U-2330c9af9d"
+   ],
+   "findings": 8,
+   "tier": "P3",
+   "kev": false,
+   "detected": "2026-12-26T03:29:00Z",
+   "detected_basis": "earliest first_seen of its findings (Trivy report or Inspector)",
+   "due": "2027-03-26",
+   "due_basis": "Moderate SLA (90 days)",
+   "reason": "operational requirement",
+   "reason_text": "A fix is available (84.1.0). The drill's patched base (python:3.11.18-slim-bookworm, pinned by digest) was chosen to fix the KEV glibc CVE and keep the rest of the image as it was, so the drill measured one change. The remaining fixes come with the next rebuild on a current base, which needs the cluster; the cluster was torn down at the end of Phase 5 under the lab's teardown rule (cost control).",
+   "vendor_dependency": false,
+   "vendor": null,
+   "vendor_tracker": null,
+   "vendor_checked": null,
+   "vendor_checked_basis": null,
+   "risk_original": "Moderate",
+   "risk_adjusted": "Moderate",
+   "risk_adjustment": [
+    "No",
+    "Rated by scoring rule 2026-12-24.1 (tier P3); not adjusted."
+   ],
+   "false_positive": [
+    "No",
+    "Inspector reported the vulnerable package version in the image; there is no proof of a false positive."
+   ],
+   "operational_requirement": [
+    "Yes",
+    "A fix is available (84.1.0). The drill's patched base (python:3.11.18-slim-bookworm, pinned by digest) was chosen to fix the KEV glibc CVE and keep the rest of the image as it was, so the drill measured one change. The remaining fixes come with the next rebuild on a current base, which needs the cluster; the cluster was torn down at the end of Phase 5 under the lab's teardown rule (cost control)."
+   ],
+   "risk_accepted": false,
+   "acceptance": null,
+   "deviation_rationale": "None requested: remediation is scheduled before the due date (2027-03-26).",
+   "milestones": [
+    [
+     "2026-12-27",
+     "Rebuild app/k8s on a current patched base and refresh the hash-pinned requirements; the k8s-image workflow signs and attests it with the KMS key and opens the digest pull request"
+    ],
+    [
+     "2027-01-25",
+     "Merge the digest pull request (the change approval); Argo CD rolls it out with the PodDisruptionBudget held"
+    ],
+    [
+     "2027-02-24",
+     "Trivy Operator rescans the new pods and Inspector the new digest; retire the old image from ECR"
+    ],
+    [
+     "2027-03-26",
+     "Trivy Operator's report on the running pods and Inspector (ECR) on the image show the findings closed; the GitHub issue (or tracking row) closes by itself (U-463312d90a, U-2330c9af9d)"
+    ]
+   ],
+   "issues": [
+    85
+   ],
+   "evidence": [
+    "p5-units-after.json",
+    "p5-after.json",
+    "p5-compare.json",
+    "p5-github-issues.json",
+    "p5-crosscheck-new.json"
+   ],
+   "comments": "",
+   "phase": "p5"
   }
  ],
  "closed": {
@@ -2512,5 +3858,57 @@
    62,
    63
   ]
+ },
+ "k8s": {
+  "as_of": "2026-12-26T04:28:10Z",
+  "units": 68,
+  "open_issues": [
+   66,
+   71,
+   77,
+   78,
+   79,
+   83,
+   85,
+   86,
+   87,
+   88,
+   90
+  ],
+  "drill": {
+   "poam_id": "PP-K-DRILL",
+   "status": "closed",
+   "name": "Rebuild the image on a patched base with glibc and 2 related packages NotAvailable, sign it, and roll it out through Argo CD (the k8s-image workflow's digest pull request)",
+   "unit": "U-90c11a8d51",
+   "tier": "P1",
+   "kev_cves": [
+    "CVE-2023-4911"
+   ],
+   "asset": "patchproof-k8s-app:d3aef89029d5-old, pp-app/patchproof-k8s-app:app",
+   "detected": "2026-12-26T03:29:00Z",
+   "due": "2023-12-12",
+   "due_basis": "KEV (CISA due date)",
+   "closed": "2026-12-26T04:11:12Z",
+   "hours_to_close": 0.7,
+   "approved": "2026-12-26T04:08:44Z",
+   "trivy_clean": true,
+   "inspector_new_has_cve": false,
+   "issue": 65,
+   "issue_closed": "2026-12-26T04:14:54Z",
+   "evidence": [
+    "p5-detect.json",
+    "p5-rank.json",
+    "p5-unsigned-test.json",
+    "p5-fix-pr.json",
+    "p5-sync-wait.json",
+    "p5-rollout.json",
+    "p5-verify-after.json",
+    "p5-crosscheck-new.json",
+    "p5-retire-old.json",
+    "p5-tickets-closed.json",
+    "p5-timeline.json",
+    "p5-compare.json"
+   ]
+  }
  }
 }

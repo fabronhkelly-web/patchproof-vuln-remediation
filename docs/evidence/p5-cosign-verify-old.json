@@ -1,0 +1,2 @@
+
+[{"critical":{"identity":{"docker-reference":"<acct>.dkr.ecr.us-east-1.amazonaws.com/patchproof-k8s-app@sha256:3562a44af519f495fa273632c1606cf26c6f79e405e899b2c1e3012b340d6099"},"image":{"docker-manifest-digest":"sha256:3562a44af519f495fa273632c1606cf26c6f79e405e899b2c1e3012b340d6099"},"type":"https://sigstore.dev/cosign/sign/v1"},"optional":{}}]

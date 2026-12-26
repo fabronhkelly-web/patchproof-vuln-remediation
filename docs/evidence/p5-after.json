@@ -1,0 +1,152 @@
+{
+  "at": "2026-12-26T04:28:10Z",
+  "at_basis": "scan time",
+  "resources": {
+    "argocd/argocd-application-controller:application-controller": {
+      "type": "K8S_CONTAINER",
+      "patch_group": "k8s-platform",
+      "open": 75,
+      "tiers": {
+        "P3": 65,
+        "P4": 10
+      },
+      "severity": {
+        "MEDIUM": 71,
+        "LOW": 3,
+        "HIGH": 1
+      },
+      "kev_findings": 0,
+      "kev_cves": []
+    },
+    "argocd/argocd-redis:redis": {
+      "type": "K8S_CONTAINER",
+      "patch_group": "k8s-platform",
+      "open": 37,
+      "tiers": {
+        "P4": 6,
+        "P3": 27,
+        "P2": 4
+      },
+      "severity": {
+        "UNTRIAGED": 37
+      },
+      "kev_findings": 0,
+      "kev_cves": []
+    },
+    "argocd/argocd-repo-server:copyutil": {
+      "type": "K8S_CONTAINER",
+      "patch_group": "k8s-platform",
+      "open": 75,
+      "tiers": {
+        "P3": 66,
+        "P4": 9
+      },
+      "severity": {
+        "MEDIUM": 71,
+        "LOW": 3,
+        "HIGH": 1
+      },
+      "kev_findings": 0,
+      "kev_cves": []
+    },
+    "argocd/argocd-repo-server:repo-server": {
+      "type": "K8S_CONTAINER",
+      "patch_group": "k8s-platform",
+      "open": 75,
+      "tiers": {
+        "P3": 64,
+        "P4": 11
+      },
+      "severity": {
+        "MEDIUM": 71,
+        "LOW": 3,
+        "HIGH": 1
+      },
+      "kev_findings": 0,
+      "kev_cves": []
+    },
+    "argocd/argocd-server:server": {
+      "type": "K8S_CONTAINER",
+      "patch_group": "k8s-platform",
+      "open": 75,
+      "tiers": {
+        "P3": 67,
+        "P4": 8
+      },
+      "severity": {
+        "MEDIUM": 71,
+        "LOW": 3,
+        "HIGH": 1
+      },
+      "kev_findings": 0,
+      "kev_cves": []
+    },
+    "patchproof-k8s-app:507540587e55-patched": {
+      "type": "ECR_IMAGE",
+      "patch_group": "k8s-rebuild",
+      "open": 82,
+      "tiers": {
+        "P3": 63,
+        "P2": 12,
+        "P4": 7
+      },
+      "severity": {
+        "MEDIUM": 57,
+        "HIGH": 18,
+        "LOW": 7
+      },
+      "kev_findings": 0,
+      "kev_cves": []
+    },
+    "pp-app/patchproof-k8s-app:app": {
+      "type": "K8S_CONTAINER",
+      "patch_group": "k8s-rebuild",
+      "open": 218,
+      "tiers": {
+        "P3": 179,
+        "P4": 28,
+        "P2": 11
+      },
+      "severity": {
+        "LOW": 50,
+        "UNTRIAGED": 157,
+        "HIGH": 3,
+        "CRITICAL": 2,
+        "MEDIUM": 6
+      },
+      "kev_findings": 0,
+      "kev_cves": []
+    },
+    "trivy-system/trivy-operator:trivy-operator": {
+      "type": "K8S_CONTAINER",
+      "patch_group": "k8s-platform",
+      "open": 5,
+      "tiers": {
+        "P3": 5
+      },
+      "severity": {
+        "UNTRIAGED": 5
+      },
+      "kev_findings": 0,
+      "kev_cves": []
+    }
+  },
+  "totals": {
+    "open": 642,
+    "P1": 0,
+    "P2": 27,
+    "P3": 536,
+    "P4": 79,
+    "kev_findings": 0,
+    "kev_cves": 0
+  },
+  "units": {
+    "total": 68,
+    "by_tier": {
+      "P2": 10,
+      "P3": 52,
+      "P4": 6
+    },
+    "generated_at": "2026-12-26T04:13:45Z"
+  }
+}

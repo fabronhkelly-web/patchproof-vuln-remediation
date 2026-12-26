@@ -1,0 +1,17 @@
+{
+ "refused": true,
+ "message": "2026-12-26T03:42:20Z patchproof-k8s-app-78c78d6f94 Error creating: admission webhook \"ivpol.validate.kyverno.svc-fail-finegrained-verify-image-signatures\" denied the request: Policy verify-image-signatures failed: image is not signed with the PatchProof cosign KMS key (the k8s-image workflow on main); verification details: image \"<acct>.dkr.ecr.us-east-1.amazonaws.com/patchproof-k8s-app@sha256:b1794079280e1095a1300d7b76a37daa2668b6ecbe6650a09d3087a59ce259c9\", attestor \"k8sImage\": failed to verify cosign signatures: no signatures found",
+ "pods_unchanged": true,
+ "deployment_back_to_git": true,
+ "deployment_image": "<acct>.dkr.ecr.us-east-1.amazonaws.com/patchproof-k8s-app@sha256:3562a44af519f495fa273632c1606cf26c6f79e405e899b2c1e3012b340d6099",
+ "unsigned_digest": "sha256:b1794079280e1095a1300d7b76a37daa2668b6ecbe6650a09d3087a59ce259c9",
+ "tag": "unsigned-20261225-204158",
+ "pods_before": [
+  "03883a02-4a6f-4a95-9f0d-8f30f90368be <acct>.dkr.ecr.us-east-1.amazonaws.com/patchproof-k8s-app@sha256:3562a44af519f495fa273632c1606cf26c6f79e405e899b2c1e3012b340d6099",
+  "b01cbab0-5885-4273-9e98-c65630a78611 <acct>.dkr.ecr.us-east-1.amazonaws.com/patchproof-k8s-app@sha256:3562a44af519f495fa273632c1606cf26c6f79e405e899b2c1e3012b340d6099"
+ ],
+ "pods_after": [
+  "03883a02-4a6f-4a95-9f0d-8f30f90368be <acct>.dkr.ecr.us-east-1.amazonaws.com/patchproof-k8s-app@sha256:3562a44af519f495fa273632c1606cf26c6f79e405e899b2c1e3012b340d6099",
+  "b01cbab0-5885-4273-9e98-c65630a78611 <acct>.dkr.ecr.us-east-1.amazonaws.com/patchproof-k8s-app@sha256:3562a44af519f495fa273632c1606cf26c6f79e405e899b2c1e3012b340d6099"
+ ]
+}

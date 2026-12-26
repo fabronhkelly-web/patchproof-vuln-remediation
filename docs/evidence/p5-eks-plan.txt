@@ -1,0 +1,2233 @@
+module.findings.data.archive_file.ingest: Reading...
+module.findings.data.archive_file.feeds: Reading...
+module.findings.data.archive_file.feeds: Read complete after 0s [id=ead6911bd50cac714d343284e7f89dffabe253b8]
+module.findings.data.archive_file.ingest: Read complete after 0s [id=f89d12ea2a7b95b00b5055de647441ffca4b0a4c]
+data.aws_partition.current: Reading...
+data.aws_partition.current: Read complete after 0s [id=aws]
+data.aws_iam_role.github_ci: Reading...
+module.findings.data.aws_caller_identity.current: Reading...
+data.aws_caller_identity.current: Reading...
+module.findings.data.aws_caller_identity.current: Read complete after 0s [id=<acct>]
+data.aws_caller_identity.current: Read complete after 0s [id=<acct>]
+data.aws_iam_policy_document.pod_identity_trust: Reading...
+data.aws_iam_policy_document.pod_identity_trust: Read complete after 0s [id=399971668]
+data.aws_iam_role.github_ci: Read complete after 0s [id=patchproof-github-ci]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+ <= read (data resources)
+
+Terraform will perform the following actions:
+
+  # aws_default_security_group.default will be created
+  + resource "aws_default_security_group" "default" {
+      + arn                    = (known after apply)
+      + description            = (known after apply)
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = (known after apply)
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Name" = "patchproof-k8s-default-locked"
+        }
+      + tags_all               = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "patchproof-k8s-default-locked"
+          + "Project"   = "patchproof-vuln-remediation"
+          + "Stack"     = "eks"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # aws_ecr_lifecycle_policy.app will be created
+  + resource "aws_ecr_lifecycle_policy" "app" {
+      + id          = (known after apply)
+      + policy      = jsonencode(
+            {
+              + rules = [
+                  + {
+                      + action       = {
+                          + type = "expire"
+                        }
+                      + description  = "Keep the 10 newest images"
+                      + rulePriority = 1
+                      + selection    = {
+                          + countNumber = 10
+                          + countType   = "imageCountMoreThan"
+                          + tagStatus   = "any"
+                        }
+                    },
+                ]
+            }
+        )
+      + registry_id = (known after apply)
+      + repository  = "patchproof-k8s-app"
+    }
+
+  # aws_ecr_registry_scanning_configuration.enhanced will be created
+  + resource "aws_ecr_registry_scanning_configuration" "enhanced" {
+      + id          = (known after apply)
+      + registry_id = (known after apply)
+      + scan_type   = "ENHANCED"
+
+      + rule {
+          + scan_frequency = "CONTINUOUS_SCAN"
+
+          + repository_filter {
+              + filter      = "patchproof-*"
+              + filter_type = "WILDCARD"
+            }
+        }
+    }
+
+  # aws_ecr_repository.app will be created
+  + resource "aws_ecr_repository" "app" {
+      + arn                  = (known after apply)
+      + force_delete         = true
+      + id                   = (known after apply)
+      + image_tag_mutability = "IMMUTABLE"
+      + name                 = "patchproof-k8s-app"
+      + registry_id          = (known after apply)
+      + repository_url       = (known after apply)
+      + tags                 = {
+          + "Criticality" = "high"
+          + "Exposure"    = "internal"
+          + "PatchGroup"  = "k8s-rebuild"
+        }
+      + tags_all             = {
+          + "Criticality" = "high"
+          + "Exposure"    = "internal"
+          + "ManagedBy"   = "terraform"
+          + "PatchGroup"  = "k8s-rebuild"
+          + "Project"     = "patchproof-vuln-remediation"
+          + "Stack"       = "eks"
+        }
+
+      + image_scanning_configuration {
+          + scan_on_push = true
+        }
+    }
+
+  # aws_eks_pod_identity_association.collector will be created
+  + resource "aws_eks_pod_identity_association" "collector" {
+      + association_arn = (known after apply)
+      + association_id  = (known after apply)
+      + cluster_name    = "patchproof-k8s"
+      + id              = (known after apply)
+      + namespace       = "pp-collector"
+      + role_arn        = (known after apply)
+      + service_account = "trivy-collector"
+      + tags_all        = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "patchproof-vuln-remediation"
+          + "Stack"     = "eks"
+        }
+    }
+
+  # aws_eks_pod_identity_association.kyverno["kyverno-admission-controller"] will be created
+  + resource "aws_eks_pod_identity_association" "kyverno" {
+      + association_arn = (known after apply)
+      + association_id  = (known after apply)
+      + cluster_name    = "patchproof-k8s"
+      + id              = (known after apply)
+      + namespace       = "kyverno"
+      + role_arn        = (known after apply)
+      + service_account = "kyverno-admission-controller"
+      + tags_all        = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "patchproof-vuln-remediation"
+          + "Stack"     = "eks"
+        }
+    }
+
+  # aws_eks_pod_identity_association.kyverno["kyverno-reports-controller"] will be created
+  + resource "aws_eks_pod_identity_association" "kyverno" {
+      + association_arn = (known after apply)
+      + association_id  = (known after apply)
+      + cluster_name    = "patchproof-k8s"
+      + id              = (known after apply)
+      + namespace       = "kyverno"
+      + role_arn        = (known after apply)
+      + service_account = "kyverno-reports-controller"
+      + tags_all        = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "patchproof-vuln-remediation"
+          + "Stack"     = "eks"
+        }
+    }
+
+  # aws_iam_role.collector will be created
+  + resource "aws_iam_role" "collector" {
+      + arn                   = (known after apply)
+      + assume_role_policy    = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = [
+                          + "sts:TagSession",
+                          + "sts:AssumeRole",
+                        ]
+                      + Condition = {
+                          + StringEquals = {
+                              + "aws:SourceAccount" = "<acct>"
+                            }
+                        }
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "pods.eks.amazonaws.com"
+                        }
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + create_date           = (known after apply)
+      + description           = "Pod Identity: the Trivy report collector CronJob may only upload its snapshot"
+      + force_detach_policies = false
+      + id                    = (known after apply)
+      + managed_policy_arns   = (known after apply)
+      + max_session_duration  = 3600
+      + name                  = "patchproof-k8s-collector"
+      + name_prefix           = (known after apply)
+      + path                  = "/"
+      + tags_all              = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "patchproof-vuln-remediation"
+          + "Stack"     = "eks"
+        }
+      + unique_id             = (known after apply)
+
+      + inline_policy (known after apply)
+    }
+
+  # aws_iam_role.kyverno will be created
+  + resource "aws_iam_role" "kyverno" {
+      + arn                   = (known after apply)
+      + assume_role_policy    = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = [
+                          + "sts:TagSession",
+                          + "sts:AssumeRole",
+                        ]
+                      + Condition = {
+                          + StringEquals = {
+                              + "aws:SourceAccount" = "<acct>"
+                            }
+                        }
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "pods.eks.amazonaws.com"
+                        }
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + create_date           = (known after apply)
+      + description           = "Pod Identity: Kyverno reads the app image and its cosign signature and attestation"
+      + force_detach_policies = false
+      + id                    = (known after apply)
+      + managed_policy_arns   = (known after apply)
+      + max_session_duration  = 3600
+      + name                  = "patchproof-k8s-kyverno"
+      + name_prefix           = (known after apply)
+      + path                  = "/"
+      + tags_all              = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "patchproof-vuln-remediation"
+          + "Stack"     = "eks"
+        }
+      + unique_id             = (known after apply)
+
+      + inline_policy (known after apply)
+    }
+
+  # aws_iam_role_policy.collector will be created
+  + resource "aws_iam_role_policy" "collector" {
+      + id          = (known after apply)
+      + name        = "put-trivy-snapshot"
+      + name_prefix = (known after apply)
+      + policy      = (known after apply)
+      + role        = (known after apply)
+    }
+
+  # aws_iam_role_policy.kyverno will be created
+  + resource "aws_iam_role_policy" "kyverno" {
+      + id          = (known after apply)
+      + name        = "read-app-image-signatures"
+      + name_prefix = (known after apply)
+      + policy      = (known after apply)
+      + role        = (known after apply)
+    }
+
+  # aws_inspector2_enabler.this will be created
+  + resource "aws_inspector2_enabler" "this" {
+      + account_ids    = [
+          + "<acct>",
+        ]
+      + id             = (known after apply)
+      + resource_types = [
+          + "EC2",
+          + "ECR",
+        ]
+
+      + timeouts {
+          + delete = "15m"
+        }
+    }
+
+  # aws_internet_gateway.igw will be created
+  + resource "aws_internet_gateway" "igw" {
+      + arn      = (known after apply)
+      + id       = (known after apply)
+      + owner_id = (known after apply)
+      + tags     = {
+          + "Name" = "patchproof-k8s-igw"
+        }
+      + tags_all = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "patchproof-k8s-igw"
+          + "Project"   = "patchproof-vuln-remediation"
+          + "Stack"     = "eks"
+        }
+      + vpc_id   = (known after apply)
+    }
+
+  # aws_kms_alias.cosign will be created
+  + resource "aws_kms_alias" "cosign" {
+      + arn            = (known after apply)
+      + id             = (known after apply)
+      + name           = "alias/patchproof-k8s-cosign"
+      + name_prefix    = (known after apply)
+      + target_key_arn = (known after apply)
+      + target_key_id  = (known after apply)
+    }
+
+  # aws_kms_key.cosign will be created
+  + resource "aws_kms_key" "cosign" {
+      + arn                                = (known after apply)
+      + bypass_policy_lockout_safety_check = false
+      + customer_master_key_spec           = "ECC_NIST_P256"
+      + deletion_window_in_days            = 7
+      + description                        = "PatchProof Phase 5: cosign image signing (k8s-image workflow)"
+      + enable_key_rotation                = false
+      + id                                 = (known after apply)
+      + is_enabled                         = true
+      + key_id                             = (known after apply)
+      + key_usage                          = "SIGN_VERIFY"
+      + multi_region                       = (known after apply)
+      + policy                             = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "kms:*"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + AWS = "arn:aws:iam::<acct>:root"
+                        }
+                      + Resource  = "*"
+                      + Sid       = "AccountAdmin"
+                    },
+                  + {
+                      + Action    = [
+                          + "kms:Sign",
+                          + "kms:GetPublicKey",
+                          + "kms:DescribeKey",
+                        ]
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + AWS = "arn:aws:iam::<acct>:role/patchproof-github-ci"
+                        }
+                      + Resource  = "*"
+                      + Sid       = "CiSigns"
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + rotation_period_in_days            = (known after apply)
+      + tags_all                           = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "patchproof-vuln-remediation"
+          + "Stack"     = "eks"
+        }
+    }
+
+  # aws_route_table.public will be created
+  + resource "aws_route_table" "public" {
+      + arn              = (known after apply)
+      + id               = (known after apply)
+      + owner_id         = (known after apply)
+      + propagating_vgws = (known after apply)
+      + route            = [
+          + {
+              + cidr_block                 = "0.0.0.0/0"
+              + gateway_id                 = (known after apply)
+                # (11 unchanged attributes hidden)
+            },
+        ]
+      + tags             = {
+          + "Name" = "patchproof-k8s-public-rt"
+        }
+      + tags_all         = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "patchproof-k8s-public-rt"
+          + "Project"   = "patchproof-vuln-remediation"
+          + "Stack"     = "eks"
+        }
+      + vpc_id           = (known after apply)
+    }
+
+  # aws_route_table_association.public[0] will be created
+  + resource "aws_route_table_association" "public" {
+      + id             = (known after apply)
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # aws_route_table_association.public[1] will be created
+  + resource "aws_route_table_association" "public" {
+      + id             = (known after apply)
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # aws_subnet.public[0] will be created
+  + resource "aws_subnet" "public" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = (known after apply)
+      + availability_zone_id                           = "use1-az1"
+      + cidr_block                                     = "<ip>/20"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = true
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + tags                                           = {
+          + "Name"                                 = "patchproof-k8s-public-egress-only-0"
+          + "kubernetes.io/cluster/patchproof-k8s" = "shared"
+        }
+      + tags_all                                       = {
+          + "ManagedBy"                            = "terraform"
+          + "Name"                                 = "patchproof-k8s-public-egress-only-0"
+          + "Project"                              = "patchproof-vuln-remediation"
+          + "Stack"                                = "eks"
+          + "kubernetes.io/cluster/patchproof-k8s" = "shared"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # aws_subnet.public[1] will be created
+  + resource "aws_subnet" "public" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = (known after apply)
+      + availability_zone_id                           = "use1-az2"
+      + cidr_block                                     = "<ip>/20"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = true
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + tags                                           = {
+          + "Name"                                 = "patchproof-k8s-public-egress-only-1"
+          + "kubernetes.io/cluster/patchproof-k8s" = "shared"
+        }
+      + tags_all                                       = {
+          + "ManagedBy"                            = "terraform"
+          + "Name"                                 = "patchproof-k8s-public-egress-only-1"
+          + "Project"                              = "patchproof-vuln-remediation"
+          + "Stack"                                = "eks"
+          + "kubernetes.io/cluster/patchproof-k8s" = "shared"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # aws_vpc.eks will be created
+  + resource "aws_vpc" "eks" {
+      + arn                                  = (known after apply)
+      + cidr_block                           = "<ip>/16"
+      + default_network_acl_id               = (known after apply)
+      + default_route_table_id               = (known after apply)
+      + default_security_group_id            = (known after apply)
+      + dhcp_options_id                      = (known after apply)
+      + enable_dns_hostnames                 = true
+      + enable_dns_support                   = true
+      + enable_network_address_usage_metrics = (known after apply)
+      + id                                   = (known after apply)
+      + instance_tenancy                     = "default"
+      + ipv6_association_id                  = (known after apply)
+      + ipv6_cidr_block                      = (known after apply)
+      + ipv6_cidr_block_network_border_group = (known after apply)
+      + main_route_table_id                  = (known after apply)
+      + owner_id                             = (known after apply)
+      + tags                                 = {
+          + "Name" = "patchproof-k8s-vpc"
+        }
+      + tags_all                             = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "patchproof-k8s-vpc"
+          + "Project"   = "patchproof-vuln-remediation"
+          + "Stack"     = "eks"
+        }
+    }
+
+  # aws_vpc_endpoint.s3 will be created
+  + resource "aws_vpc_endpoint" "s3" {
+      + arn                   = (known after apply)
+      + cidr_blocks           = (known after apply)
+      + dns_entry             = (known after apply)
+      + id                    = (known after apply)
+      + ip_address_type       = (known after apply)
+      + network_interface_ids = (known after apply)
+      + owner_id              = (known after apply)
+      + policy                = (known after apply)
+      + prefix_list_id        = (known after apply)
+      + private_dns_enabled   = (known after apply)
+      + requester_managed     = (known after apply)
+      + route_table_ids       = (known after apply)
+      + security_group_ids    = (known after apply)
+      + service_name          = "com.amazonaws.us-east-1.s3"
+      + service_region        = (known after apply)
+      + state                 = (known after apply)
+      + subnet_ids            = (known after apply)
+      + tags                  = {
+          + "Name" = "patchproof-k8s-s3-gateway"
+        }
+      + tags_all              = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "patchproof-k8s-s3-gateway"
+          + "Project"   = "patchproof-vuln-remediation"
+          + "Stack"     = "eks"
+        }
+      + vpc_endpoint_type     = "Gateway"
+      + vpc_id                = (known after apply)
+
+      + dns_options (known after apply)
+
+      + subnet_configuration (known after apply)
+    }
+
+  # module.eks.data.aws_caller_identity.current[0] will be read during apply
+  # (depends on a resource or a module with changes pending)
+ <= data "aws_caller_identity" "current" {
+      + account_id = (known after apply)
+      + arn        = (known after apply)
+      + id         = (known after apply)
+      + user_id    = (known after apply)
+    }
+
+  # module.eks.data.aws_eks_addon_version.this["coredns"] will be read during apply
+  # (depends on a resource or a module with changes pending)
+ <= data "aws_eks_addon_version" "this" {
+      + addon_name         = "coredns"
+      + id                 = (known after apply)
+      + kubernetes_version = "1.37"
+      + version            = (known after apply)
+    }
+
+  # module.eks.data.aws_eks_addon_version.this["eks-pod-identity-agent"] will be read during apply
+  # (depends on a resource or a module with changes pending)
+ <= data "aws_eks_addon_version" "this" {
+      + addon_name         = "eks-pod-identity-agent"
+      + id                 = (known after apply)
+      + kubernetes_version = "1.37"
+      + version            = (known after apply)
+    }
+
+  # module.eks.data.aws_eks_addon_version.this["kube-proxy"] will be read during apply
+  # (depends on a resource or a module with changes pending)
+ <= data "aws_eks_addon_version" "this" {
+      + addon_name         = "kube-proxy"
+      + id                 = (known after apply)
+      + kubernetes_version = "1.37"
+      + version            = (known after apply)
+    }
+
+  # module.eks.data.aws_eks_addon_version.this["vpc-cni"] will be read during apply
+  # (depends on a resource or a module with changes pending)
+ <= data "aws_eks_addon_version" "this" {
+      + addon_name         = "vpc-cni"
+      + id                 = (known after apply)
+      + kubernetes_version = "1.37"
+      + version            = (known after apply)
+    }
+
+  # module.eks.data.aws_iam_policy_document.assume_role_policy[0] will be read during apply
+  # (depends on a resource or a module with changes pending)
+ <= data "aws_iam_policy_document" "assume_role_policy" {
+      + id            = (known after apply)
+      + json          = (known after apply)
+      + minified_json = (known after apply)
+
+      + statement {
+          + actions = [
+              + "sts:AssumeRole",
+              + "sts:TagSession",
+            ]
+          + sid     = "EKSClusterAssumeRole"
+
+          + principals {
+              + identifiers = [
+                  + "eks.amazonaws.com",
+                ]
+              + type        = "Service"
+            }
+        }
+    }
+
+  # module.eks.data.aws_iam_policy_document.custom[0] will be read during apply
+  # (config refers to values not yet known)
+ <= data "aws_iam_policy_document" "custom" {
+      + id            = (known after apply)
+      + json          = (known after apply)
+      + minified_json = (known after apply)
+
+      + statement {
+          + actions   = [
+              + "ec2:CreateFleet",
+              + "ec2:CreateLaunchTemplate",
+              + "ec2:RunInstances",
+            ]
+          + resources = [
+              + "*",
+            ]
+          + sid       = "Compute"
+
+          + condition {
+              + test     = "StringEquals"
+              + values   = [
+                  + "${aws:PrincipalTag/eks:eks-cluster-name}",
+                ]
+              + variable = "aws:RequestTag/eks:eks-cluster-name"
+            }
+          + condition {
+              + test     = "StringLike"
+              + values   = [
+                  + "*",
+                ]
+              + variable = "aws:RequestTag/eks:kubernetes-node-class-name"
+            }
+          + condition {
+              + test     = "StringLike"
+              + values   = [
+                  + "*",
+                ]
+              + variable = "aws:RequestTag/eks:kubernetes-node-pool-name"
+            }
+        }
+      + statement {
+          + actions   = [
+              + "ec2:CreateSnapshot",
+              + "ec2:CreateVolume",
+            ]
+          + resources = [
+              + (known after apply),
+              + (known after apply),
+            ]
+          + sid       = "Storage"
+
+          + condition {
+              + test     = "StringEquals"
+              + values   = [
+                  + "${aws:PrincipalTag/eks:eks-cluster-name}",
+                ]
+              + variable = "aws:RequestTag/eks:eks-cluster-name"
+            }
+        }
+      + statement {
+          + actions   = [
+              + "ec2:CreateNetworkInterface",
+            ]
+          + resources = [
+              + "*",
+            ]
+          + sid       = "Networking"
+
+          + condition {
+              + test     = "StringEquals"
+              + values   = [
+                  + "${aws:PrincipalTag/eks:eks-cluster-name}",
+                ]
+              + variable = "aws:RequestTag/eks:eks-cluster-name"
+            }
+          + condition {
+              + test     = "StringEquals"
+              + values   = [
+                  + "*",
+                ]
+              + variable = "aws:RequestTag/eks:kubernetes-cni-node-name"
+            }
+        }
+      + statement {
+          + actions   = [
+              + "ec2:CreateSecurityGroup",
+              + "elasticloadbalancing:CreateListener",
+              + "elasticloadbalancing:CreateLoadBalancer",
+              + "elasticloadbalancing:CreateRule",
+              + "elasticloadbalancing:CreateTargetGroup",
+            ]
+          + resources = [
+              + "*",
+            ]
+          + sid       = "LoadBalancer"
+
+          + condition {
+              + test     = "StringEquals"
+              + values   = [
+                  + "${aws:PrincipalTag/eks:eks-cluster-name}",
+                ]
+              + variable = "aws:RequestTag/eks:eks-cluster-name"
+            }
+        }
+      + statement {
+          + actions   = [
+              + "shield:CreateProtection",
+            ]
+          + resources = [
+              + "*",
+            ]
+          + sid       = "ShieldProtection"
+
+          + condition {
+              + test     = "StringEquals"
+              + values   = [
+                  + "${aws:PrincipalTag/eks:eks-cluster-name}",
+                ]
+              + variable = "aws:RequestTag/eks:eks-cluster-name"
+            }
+        }
+      + statement {
+          + actions   = [
+              + "shield:TagResource",
+            ]
+          + resources = [
+              + (known after apply),
+            ]
+          + sid       = "ShieldTagResource"
+
+          + condition {
+              + test     = "StringEquals"
+              + values   = [
+                  + "${aws:PrincipalTag/eks:eks-cluster-name}",
+                ]
+              + variable = "aws:RequestTag/eks:eks-cluster-name"
+            }
+        }
+    }
+
+  # module.eks.data.aws_iam_session_context.current[0] will be read during apply
+  # (config refers to values not yet known)
+ <= data "aws_iam_session_context" "current" {
+      + arn          = (known after apply)
+      + id           = (known after apply)
+      + issuer_arn   = (known after apply)
+      + issuer_id    = (known after apply)
+      + issuer_name  = (known after apply)
+      + session_name = (known after apply)
+    }
+
+  # module.eks.data.aws_partition.current[0] will be read during apply
+  # (depends on a resource or a module with changes pending)
+ <= data "aws_partition" "current" {
+      + dns_suffix         = (known after apply)
+      + id                 = (known after apply)
+      + partition          = (known after apply)
+      + reverse_dns_prefix = (known after apply)
+    }
+
+  # module.eks.aws_cloudwatch_log_group.this[0] will be created
+  + resource "aws_cloudwatch_log_group" "this" {
+      + arn               = (known after apply)
+      + id                = (known after apply)
+      + log_group_class   = (known after apply)
+      + name              = "/aws/eks/patchproof-k8s/cluster"
+      + name_prefix       = (known after apply)
+      + retention_in_days = 1
+      + skip_destroy      = false
+      + tags              = {
+          + "Name" = "/aws/eks/patchproof-k8s/cluster"
+        }
+      + tags_all          = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "/aws/eks/patchproof-k8s/cluster"
+          + "Project"   = "patchproof-vuln-remediation"
+          + "Stack"     = "eks"
+        }
+    }
+
+  # module.eks.aws_eks_access_entry.this["cluster_creator"] will be created
+  + resource "aws_eks_access_entry" "this" {
+      + access_entry_arn  = (known after apply)
+      + cluster_name      = (known after apply)
+      + created_at        = (known after apply)
+      + id                = (known after apply)
+      + kubernetes_groups = (known after apply)
+      + modified_at       = (known after apply)
+      + principal_arn     = (known after apply)
+      + tags_all          = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "patchproof-vuln-remediation"
+          + "Stack"     = "eks"
+        }
+      + type              = "STANDARD"
+      + user_name         = (known after apply)
+    }
+
+  # module.eks.aws_eks_access_policy_association.this["cluster_creator_admin"] will be created
+  + resource "aws_eks_access_policy_association" "this" {
+      + associated_at = (known after apply)
+      + cluster_name  = (known after apply)
+      + id            = (known after apply)
+      + modified_at   = (known after apply)
+      + policy_arn    = (known after apply)
+      + principal_arn = (known after apply)
+
+      + access_scope {
+          + type = "cluster"
+        }
+    }
+
+  # module.eks.aws_eks_addon.before_compute["eks-pod-identity-agent"] will be created
+  + resource "aws_eks_addon" "before_compute" {
+      + addon_name                  = "eks-pod-identity-agent"
+      + addon_version               = "v1.5.0-eksbuild.3"
+      + arn                         = (known after apply)
+      + cluster_name                = (known after apply)
+      + configuration_values        = (known after apply)
+      + created_at                  = (known after apply)
+      + id                          = (known after apply)
+      + modified_at                 = (known after apply)
+      + preserve                    = true
+      + resolve_conflicts_on_create = "OVERWRITE"
+      + resolve_conflicts_on_update = "OVERWRITE"
+      + tags_all                    = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "patchproof-vuln-remediation"
+          + "Stack"     = "eks"
+        }
+
+      + timeouts {}
+    }
+
+  # module.eks.aws_eks_addon.before_compute["vpc-cni"] will be created
+  + resource "aws_eks_addon" "before_compute" {
+      + addon_name                  = "vpc-cni"
+      + addon_version               = "v1.23.4-eksbuild.3"
+      + arn                         = (known after apply)
+      + cluster_name                = (known after apply)
+      + configuration_values        = jsonencode(
+            {
+              + enableNetworkPolicy = "true"
+            }
+        )
+      + created_at                  = (known after apply)
+      + id                          = (known after apply)
+      + modified_at                 = (known after apply)
+      + preserve                    = true
+      + resolve_conflicts_on_create = "OVERWRITE"
+      + resolve_conflicts_on_update = "OVERWRITE"
+      + tags_all                    = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "patchproof-vuln-remediation"
+          + "Stack"     = "eks"
+        }
+
+      + timeouts {}
+    }
+
+  # module.eks.aws_eks_addon.this["coredns"] will be created
+  + resource "aws_eks_addon" "this" {
+      + addon_name                  = "coredns"
+      + addon_version               = "v1.14.7-eksbuild.48"
+      + arn                         = (known after apply)
+      + cluster_name                = (known after apply)
+      + configuration_values        = (known after apply)
+      + created_at                  = (known after apply)
+      + id                          = (known after apply)
+      + modified_at                 = (known after apply)
+      + preserve                    = true
+      + resolve_conflicts_on_create = "OVERWRITE"
+      + resolve_conflicts_on_update = "OVERWRITE"
+      + tags_all                    = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "patchproof-vuln-remediation"
+          + "Stack"     = "eks"
+        }
+
+      + timeouts {}
+    }
+
+  # module.eks.aws_eks_addon.this["kube-proxy"] will be created
+  + resource "aws_eks_addon" "this" {
+      + addon_name                  = "kube-proxy"
+      + addon_version               = "v1.37.0-eksbuild.51"
+      + arn                         = (known after apply)
+      + cluster_name                = (known after apply)
+      + configuration_values        = (known after apply)
+      + created_at                  = (known after apply)
+      + id                          = (known after apply)
+      + modified_at                 = (known after apply)
+      + preserve                    = true
+      + resolve_conflicts_on_create = "OVERWRITE"
+      + resolve_conflicts_on_update = "OVERWRITE"
+      + tags_all                    = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "patchproof-vuln-remediation"
+          + "Stack"     = "eks"
+        }
+
+      + timeouts {}
+    }
+
+  # module.eks.aws_eks_cluster.this[0] will be created
+  + resource "aws_eks_cluster" "this" {
+      + arn                           = (known after apply)
+      + bootstrap_self_managed_addons = true
+      + certificate_authority         = (known after apply)
+      + cluster_id                    = (known after apply)
+      + created_at                    = (known after apply)
+      + enabled_cluster_log_types     = [
+          + "api",
+          + "audit",
+          + "authenticator",
+        ]
+      + endpoint                      = (known after apply)
+      + id                            = (known after apply)
+      + identity                      = (known after apply)
+      + name                          = "patchproof-k8s"
+      + platform_version              = (known after apply)
+      + role_arn                      = (known after apply)
+      + status                        = (known after apply)
+      + tags                          = {
+          + "terraform-aws-modules" = "eks"
+        }
+      + tags_all                      = {
+          + "ManagedBy"             = "terraform"
+          + "Project"               = "patchproof-vuln-remediation"
+          + "Stack"                 = "eks"
+          + "terraform-aws-modules" = "eks"
+        }
+      + version                       = "1.37"
+
+      + access_config {
+          + authentication_mode                         = "API"
+          + bootstrap_cluster_creator_admin_permissions = false
+        }
+
+      + encryption_config {
+          + resources = [
+              + "secrets",
+            ]
+
+          + provider {
+              + key_arn = (known after apply)
+            }
+        }
+
+      + kubernetes_network_config {
+          + ip_family         = "ipv4"
+          + service_ipv4_cidr = (known after apply)
+          + service_ipv6_cidr = (known after apply)
+
+          + elastic_load_balancing (known after apply)
+        }
+
+      + timeouts {}
+
+      + upgrade_policy (known after apply)
+
+      + vpc_config {
+          + cluster_security_group_id = (known after apply)
+          + endpoint_private_access   = true
+          + endpoint_public_access    = true
+          + public_access_cidrs       = [
+              + "<ip>/32",
+            ]
+          + security_group_ids        = (known after apply)
+          + subnet_ids                = (known after apply)
+          + vpc_id                    = (known after apply)
+        }
+    }
+
+  # module.eks.aws_iam_policy.cluster_encryption[0] will be created
+  + resource "aws_iam_policy" "cluster_encryption" {
+      + arn              = (known after apply)
+      + attachment_count = (known after apply)
+      + description      = "Cluster encryption policy to allow cluster role to utilize CMK provided"
+      + id               = (known after apply)
+      + name             = (known after apply)
+      + name_prefix      = "patchproof-k8s-cluster-ClusterEncryption"
+      + path             = "/"
+      + policy           = (known after apply)
+      + policy_id        = (known after apply)
+      + tags_all         = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "patchproof-vuln-remediation"
+          + "Stack"     = "eks"
+        }
+    }
+
+  # module.eks.aws_iam_policy.custom[0] will be created
+  + resource "aws_iam_policy" "custom" {
+      + arn              = (known after apply)
+      + attachment_count = (known after apply)
+      + id               = (known after apply)
+      + name             = (known after apply)
+      + name_prefix      = "patchproof-k8s-cluster-"
+      + path             = "/"
+      + policy           = (known after apply)
+      + policy_id        = (known after apply)
+      + tags_all         = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "patchproof-vuln-remediation"
+          + "Stack"     = "eks"
+        }
+    }
+
+  # module.eks.aws_iam_role.this[0] will be created
+  + resource "aws_iam_role" "this" {
+      + arn                   = (known after apply)
+      + assume_role_policy    = (known after apply)
+      + create_date           = (known after apply)
+      + force_detach_policies = true
+      + id                    = (known after apply)
+      + managed_policy_arns   = (known after apply)
+      + max_session_duration  = 3600
+      + name                  = (known after apply)
+      + name_prefix           = "patchproof-k8s-cluster-"
+      + path                  = "/"
+      + tags_all              = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "patchproof-vuln-remediation"
+          + "Stack"     = "eks"
+        }
+      + unique_id             = (known after apply)
+
+      + inline_policy (known after apply)
+    }
+
+  # module.eks.aws_iam_role_policy_attachment.cluster_encryption[0] will be created
+  + resource "aws_iam_role_policy_attachment" "cluster_encryption" {
+      + id         = (known after apply)
+      + policy_arn = (known after apply)
+      + role       = (known after apply)
+    }
+
+  # module.eks.aws_iam_role_policy_attachment.custom[0] will be created
+  + resource "aws_iam_role_policy_attachment" "custom" {
+      + id         = (known after apply)
+      + policy_arn = (known after apply)
+      + role       = (known after apply)
+    }
+
+  # module.eks.aws_iam_role_policy_attachment.this["AmazonEKSClusterPolicy"] will be created
+  + resource "aws_iam_role_policy_attachment" "this" {
+      + id         = (known after apply)
+      + policy_arn = (known after apply)
+      + role       = (known after apply)
+    }
+
+  # module.eks.aws_iam_role_policy_attachment.this["AmazonEKSVPCResourceController"] will be created
+  + resource "aws_iam_role_policy_attachment" "this" {
+      + id         = (known after apply)
+      + policy_arn = (known after apply)
+      + role       = (known after apply)
+    }
+
+  # module.eks.aws_security_group.cluster[0] will be created
+  + resource "aws_security_group" "cluster" {
+      + arn                    = (known after apply)
+      + description            = "EKS cluster security group"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = (known after apply)
+      + name_prefix            = "patchproof-k8s-cluster-"
+      + owner_id               = (known after apply)
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Name" = "patchproof-k8s-cluster"
+        }
+      + tags_all               = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "patchproof-k8s-cluster"
+          + "Project"   = "patchproof-vuln-remediation"
+          + "Stack"     = "eks"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # module.eks.aws_security_group.node[0] will be created
+  + resource "aws_security_group" "node" {
+      + arn                    = (known after apply)
+      + description            = "EKS node shared security group"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = (known after apply)
+      + name_prefix            = "patchproof-k8s-node-"
+      + owner_id               = (known after apply)
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Name"                                 = "patchproof-k8s-node"
+          + "kubernetes.io/cluster/patchproof-k8s" = "owned"
+        }
+      + tags_all               = {
+          + "ManagedBy"                            = "terraform"
+          + "Name"                                 = "patchproof-k8s-node"
+          + "Project"                              = "patchproof-vuln-remediation"
+          + "Stack"                                = "eks"
+          + "kubernetes.io/cluster/patchproof-k8s" = "owned"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # module.eks.aws_security_group_rule.cluster["ingress_nodes_443"] will be created
+  + resource "aws_security_group_rule" "cluster" {
+      + description              = "Node groups to cluster API"
+      + from_port                = 443
+      + id                       = (known after apply)
+      + protocol                 = "tcp"
+      + security_group_id        = (known after apply)
+      + security_group_rule_id   = (known after apply)
+      + self                     = false
+      + source_security_group_id = (known after apply)
+      + to_port                  = 443
+      + type                     = "ingress"
+    }
+
+  # module.eks.aws_security_group_rule.node["egress_all"] will be created
+  + resource "aws_security_group_rule" "node" {
+      + cidr_blocks              = [
+          + "0.0.0.0/0",
+        ]
+      + description              = "Allow all egress"
+      + from_port                = 0
+      + id                       = (known after apply)
+      + prefix_list_ids          = []
+      + protocol                 = "-1"
+      + security_group_id        = (known after apply)
+      + security_group_rule_id   = (known after apply)
+      + self                     = false
+      + source_security_group_id = (known after apply)
+      + to_port                  = 0
+      + type                     = "egress"
+    }
+
+  # module.eks.aws_security_group_rule.node["ingress_cluster_443"] will be created
+  + resource "aws_security_group_rule" "node" {
+      + description              = "Cluster API to node groups"
+      + from_port                = 443
+      + id                       = (known after apply)
+      + prefix_list_ids          = []
+      + protocol                 = "tcp"
+      + security_group_id        = (known after apply)
+      + security_group_rule_id   = (known after apply)
+      + self                     = false
+      + source_security_group_id = (known after apply)
+      + to_port                  = 443
+      + type                     = "ingress"
+    }
+
+  # module.eks.aws_security_group_rule.node["ingress_cluster_4443_webhook"] will be created
+  + resource "aws_security_group_rule" "node" {
+      + description              = "Cluster API to node 4443/tcp webhook"
+      + from_port                = 4443
+      + id                       = (known after apply)
+      + prefix_list_ids          = []
+      + protocol                 = "tcp"
+      + security_group_id        = (known after apply)
+      + security_group_rule_id   = (known after apply)
+      + self                     = false
+      + source_security_group_id = (known after apply)
+      + to_port                  = 4443
+      + type                     = "ingress"
+    }
+
+  # module.eks.aws_security_group_rule.node["ingress_cluster_6443_webhook"] will be created
+  + resource "aws_security_group_rule" "node" {
+      + description              = "Cluster API to node 6443/tcp webhook"
+      + from_port                = 6443
+      + id                       = (known after apply)
+      + prefix_list_ids          = []
+      + protocol                 = "tcp"
+      + security_group_id        = (known after apply)
+      + security_group_rule_id   = (known after apply)
+      + self                     = false
+      + source_security_group_id = (known after apply)
+      + to_port                  = 6443
+      + type                     = "ingress"
+    }
+
+  # module.eks.aws_security_group_rule.node["ingress_cluster_8443_webhook"] will be created
+  + resource "aws_security_group_rule" "node" {
+      + description              = "Cluster API to node 8443/tcp webhook"
+      + from_port                = 8443
+      + id                       = (known after apply)
+      + prefix_list_ids          = []
+      + protocol                 = "tcp"
+      + security_group_id        = (known after apply)
+      + security_group_rule_id   = (known after apply)
+      + self                     = false
+      + source_security_group_id = (known after apply)
+      + to_port                  = 8443
+      + type                     = "ingress"
+    }
+
+  # module.eks.aws_security_group_rule.node["ingress_cluster_9443_webhook"] will be created
+  + resource "aws_security_group_rule" "node" {
+      + description              = "Cluster API to node 9443/tcp webhook"
+      + from_port                = 9443
+      + id                       = (known after apply)
+      + prefix_list_ids          = []
+      + protocol                 = "tcp"
+      + security_group_id        = (known after apply)
+      + security_group_rule_id   = (known after apply)
+      + self                     = false
+      + source_security_group_id = (known after apply)
+      + to_port                  = 9443
+      + type                     = "ingress"
+    }
+
+  # module.eks.aws_security_group_rule.node["ingress_cluster_kubelet"] will be created
+  + resource "aws_security_group_rule" "node" {
+      + description              = "Cluster API to node kubelets"
+      + from_port                = 10250
+      + id                       = (known after apply)
+      + prefix_list_ids          = []
+      + protocol                 = "tcp"
+      + security_group_id        = (known after apply)
+      + security_group_rule_id   = (known after apply)
+      + self                     = false
+      + source_security_group_id = (known after apply)
+      + to_port                  = 10250
+      + type                     = "ingress"
+    }
+
+  # module.eks.aws_security_group_rule.node["ingress_nodes_ephemeral"] will be created
+  + resource "aws_security_group_rule" "node" {
+      + description              = "Node to node ingress on ephemeral ports"
+      + from_port                = 1025
+      + id                       = (known after apply)
+      + prefix_list_ids          = []
+      + protocol                 = "tcp"
+      + security_group_id        = (known after apply)
+      + security_group_rule_id   = (known after apply)
+      + self                     = true
+      + source_security_group_id = (known after apply)
+      + to_port                  = 65535
+      + type                     = "ingress"
+    }
+
+  # module.eks.aws_security_group_rule.node["ingress_self_coredns_tcp"] will be created
+  + resource "aws_security_group_rule" "node" {
+      + description              = "Node to node CoreDNS"
+      + from_port                = 53
+      + id                       = (known after apply)
+      + prefix_list_ids          = []
+      + protocol                 = "tcp"
+      + security_group_id        = (known after apply)
+      + security_group_rule_id   = (known after apply)
+      + self                     = true
+      + source_security_group_id = (known after apply)
+      + to_port                  = 53
+      + type                     = "ingress"
+    }
+
+  # module.eks.aws_security_group_rule.node["ingress_self_coredns_udp"] will be created
+  + resource "aws_security_group_rule" "node" {
+      + description              = "Node to node CoreDNS UDP"
+      + from_port                = 53
+      + id                       = (known after apply)
+      + prefix_list_ids          = []
+      + protocol                 = "udp"
+      + security_group_id        = (known after apply)
+      + security_group_rule_id   = (known after apply)
+      + self                     = true
+      + source_security_group_id = (known after apply)
+      + to_port                  = 53
+      + type                     = "ingress"
+    }
+
+  # module.eks.time_sleep.this[0] will be created
+  + resource "time_sleep" "this" {
+      + create_duration = "30s"
+      + id              = (known after apply)
+      + triggers        = {
+          + "cluster_certificate_authority_data" = (known after apply)
+          + "cluster_endpoint"                   = (known after apply)
+          + "cluster_name"                       = (known after apply)
+          + "cluster_service_cidr"               = (known after apply)
+          + "cluster_version"                    = "1.37"
+        }
+    }
+
+  # module.findings.aws_cloudwatch_event_rule.feeds_daily will be created
+  + resource "aws_cloudwatch_event_rule" "feeds_daily" {
+      + arn                 = (known after apply)
+      + description         = "Refresh KEV and EPSS, then re-enrich and re-score every finding"
+      + event_bus_name      = "default"
+      + force_destroy       = false
+      + id                  = (known after apply)
+      + name                = "patchproof-threat-feeds-daily"
+      + name_prefix         = (known after apply)
+      + schedule_expression = "cron(0 6 * * ? *)"
+      + tags_all            = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "patchproof-vuln-remediation"
+          + "Stack"     = "eks"
+        }
+    }
+
+  # module.findings.aws_cloudwatch_event_rule.inspector_findings will be created
+  + resource "aws_cloudwatch_event_rule" "inspector_findings" {
+      + arn            = (known after apply)
+      + description    = "Every Amazon Inspector finding (created or updated) to the findings Lambda"
+      + event_bus_name = "default"
+      + event_pattern  = jsonencode(
+            {
+              + detail-type = [
+                  + "Inspector2 Finding",
+                ]
+              + source      = [
+                  + "aws.inspector2",
+                ]
+            }
+        )
+      + force_destroy  = false
+      + id             = (known after apply)
+      + name           = "patchproof-inspector-findings"
+      + name_prefix    = (known after apply)
+      + tags_all       = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "patchproof-vuln-remediation"
+          + "Stack"     = "eks"
+        }
+    }
+
+  # module.findings.aws_cloudwatch_event_target.feeds_daily will be created
+  + resource "aws_cloudwatch_event_target" "feeds_daily" {
+      + arn            = (known after apply)
+      + event_bus_name = "default"
+      + force_destroy  = false
+      + id             = (known after apply)
+      + input          = jsonencode(
+            {
+              + epss         = true
+              + kev          = true
+              + then_refresh = true
+            }
+        )
+      + rule           = "patchproof-threat-feeds-daily"
+      + target_id      = (known after apply)
+    }
+
+  # module.findings.aws_cloudwatch_event_target.ingest will be created
+  + resource "aws_cloudwatch_event_target" "ingest" {
+      + arn            = (known after apply)
+      + event_bus_name = "default"
+      + force_destroy  = false
+      + id             = (known after apply)
+      + rule           = "patchproof-inspector-findings"
+      + target_id      = (known after apply)
+
+      + retry_policy {
+          + maximum_event_age_in_seconds = 3600
+          + maximum_retry_attempts       = 10
+        }
+    }
+
+  # module.findings.aws_cloudwatch_log_group.feeds will be created
+  + resource "aws_cloudwatch_log_group" "feeds" {
+      + arn               = (known after apply)
+      + id                = (known after apply)
+      + log_group_class   = (known after apply)
+      + name              = "/aws/lambda/patchproof-threat-feeds"
+      + name_prefix       = (known after apply)
+      + retention_in_days = 1
+      + skip_destroy      = false
+      + tags_all          = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "patchproof-vuln-remediation"
+          + "Stack"     = "eks"
+        }
+    }
+
+  # module.findings.aws_cloudwatch_log_group.ingest will be created
+  + resource "aws_cloudwatch_log_group" "ingest" {
+      + arn               = (known after apply)
+      + id                = (known after apply)
+      + log_group_class   = (known after apply)
+      + name              = "/aws/lambda/patchproof-findings-ingest"
+      + name_prefix       = (known after apply)
+      + retention_in_days = 1
+      + skip_destroy      = false
+      + tags_all          = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "patchproof-vuln-remediation"
+          + "Stack"     = "eks"
+        }
+    }
+
+  # module.findings.aws_dynamodb_table.findings will be created
+  + resource "aws_dynamodb_table" "findings" {
+      + arn              = (known after apply)
+      + billing_mode     = "PAY_PER_REQUEST"
+      + hash_key         = "finding_id"
+      + id               = (known after apply)
+      + name             = "patchproof-findings"
+      + read_capacity    = (known after apply)
+      + stream_arn       = (known after apply)
+      + stream_label     = (known after apply)
+      + stream_view_type = (known after apply)
+      + tags_all         = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "patchproof-vuln-remediation"
+          + "Stack"     = "eks"
+        }
+      + write_capacity   = (known after apply)
+
+      + attribute {
+          + name = "cve"
+          + type = "S"
+        }
+      + attribute {
+          + name = "finding_arn"
+          + type = "S"
+        }
+      + attribute {
+          + name = "finding_id"
+          + type = "S"
+        }
+
+      + global_secondary_index {
+          + hash_key           = "cve"
+          + name               = "cve-index"
+          + non_key_attributes = []
+          + projection_type    = "ALL"
+          + read_capacity      = (known after apply)
+          + write_capacity     = (known after apply)
+            # (1 unchanged attribute hidden)
+        }
+      + global_secondary_index {
+          + hash_key           = "finding_arn"
+          + name               = "finding-arn-index"
+          + non_key_attributes = [
+              + "status",
+            ]
+          + projection_type    = "INCLUDE"
+          + read_capacity      = (known after apply)
+          + write_capacity     = (known after apply)
+            # (1 unchanged attribute hidden)
+        }
+
+      + point_in_time_recovery {
+          + enabled                 = true
+          + recovery_period_in_days = (known after apply)
+        }
+
+      + server_side_encryption {
+          + enabled     = true
+          + kms_key_arn = (known after apply)
+        }
+
+      + ttl (known after apply)
+    }
+
+  # module.findings.aws_dynamodb_table.kev will be created
+  + resource "aws_dynamodb_table" "kev" {
+      + arn              = (known after apply)
+      + billing_mode     = "PAY_PER_REQUEST"
+      + hash_key         = "cve"
+      + id               = (known after apply)
+      + name             = "patchproof-kev"
+      + read_capacity    = (known after apply)
+      + stream_arn       = (known after apply)
+      + stream_label     = (known after apply)
+      + stream_view_type = (known after apply)
+      + tags_all         = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "patchproof-vuln-remediation"
+          + "Stack"     = "eks"
+        }
+      + write_capacity   = (known after apply)
+
+      + attribute {
+          + name = "cve"
+          + type = "S"
+        }
+
+      + point_in_time_recovery {
+          + enabled                 = true
+          + recovery_period_in_days = (known after apply)
+        }
+
+      + server_side_encryption {
+          + enabled     = true
+          + kms_key_arn = (known after apply)
+        }
+
+      + ttl (known after apply)
+    }
+
+  # module.findings.aws_iam_role.feeds will be created
+  + resource "aws_iam_role" "feeds" {
+      + arn                   = (known after apply)
+      + assume_role_policy    = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "sts:AssumeRole"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "lambda.amazonaws.com"
+                        }
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + create_date           = (known after apply)
+      + force_detach_policies = false
+      + id                    = (known after apply)
+      + managed_policy_arns   = (known after apply)
+      + max_session_duration  = 3600
+      + name                  = "patchproof-threat-feeds"
+      + name_prefix           = (known after apply)
+      + path                  = "/"
+      + tags_all              = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "patchproof-vuln-remediation"
+          + "Stack"     = "eks"
+        }
+      + unique_id             = (known after apply)
+
+      + inline_policy (known after apply)
+    }
+
+  # module.findings.aws_iam_role.ingest will be created
+  + resource "aws_iam_role" "ingest" {
+      + arn                   = (known after apply)
+      + assume_role_policy    = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "sts:AssumeRole"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "lambda.amazonaws.com"
+                        }
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + create_date           = (known after apply)
+      + force_detach_policies = false
+      + id                    = (known after apply)
+      + managed_policy_arns   = (known after apply)
+      + max_session_duration  = 3600
+      + name                  = "patchproof-findings-ingest"
+      + name_prefix           = (known after apply)
+      + path                  = "/"
+      + tags_all              = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "patchproof-vuln-remediation"
+          + "Stack"     = "eks"
+        }
+      + unique_id             = (known after apply)
+
+      + inline_policy (known after apply)
+    }
+
+  # module.findings.aws_iam_role_policy.feeds will be created
+  + resource "aws_iam_role_policy" "feeds" {
+      + id          = (known after apply)
+      + name        = "threat-feeds"
+      + name_prefix = (known after apply)
+      + policy      = (known after apply)
+      + role        = (known after apply)
+    }
+
+  # module.findings.aws_iam_role_policy.ingest will be created
+  + resource "aws_iam_role_policy" "ingest" {
+      + id          = (known after apply)
+      + name        = "findings-ingest"
+      + name_prefix = (known after apply)
+      + policy      = (known after apply)
+      + role        = (known after apply)
+    }
+
+  # module.findings.aws_lambda_function.feeds will be created
+  + resource "aws_lambda_function" "feeds" {
+      + architectures                  = (known after apply)
+      + arn                            = (known after apply)
+      + code_sha256                    = (known after apply)
+      + description                    = "Daily CISA KEV + FIRST EPSS refresh into patchproof-intel-<acct> and patchproof-kev"
+      + filename                       = "../modules/findings/build/feeds.zip"
+      + function_name                  = "patchproof-threat-feeds"
+      + handler                        = "feeds.handler"
+      + id                             = (known after apply)
+      + invoke_arn                     = (known after apply)
+      + last_modified                  = (known after apply)
+      + memory_size                    = 256
+      + package_type                   = "Zip"
+      + publish                        = false
+      + qualified_arn                  = (known after apply)
+      + qualified_invoke_arn           = (known after apply)
+      + reserved_concurrent_executions = -1
+      + role                           = (known after apply)
+      + runtime                        = "python3.13"
+      + signing_job_arn                = (known after apply)
+      + signing_profile_version_arn    = (known after apply)
+      + skip_destroy                   = false
+      + source_code_hash               = "1HO1neiXtFFvyi5scD1p0oIMcEuW+FxjCM9cZqxi1MU="
+      + source_code_size               = (known after apply)
+      + tags_all                       = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "patchproof-vuln-remediation"
+          + "Stack"     = "eks"
+        }
+      + timeout                        = 300
+      + version                        = (known after apply)
+
+      + environment {
+          + variables = {
+              + "FINDINGS_TABLE"  = "patchproof-findings"
+              + "INGEST_FUNCTION" = "patchproof-findings-ingest"
+              + "INTEL_BUCKET"    = "patchproof-intel-<acct>"
+              + "KEV_TABLE"       = "patchproof-kev"
+            }
+        }
+
+      + ephemeral_storage (known after apply)
+
+      + logging_config (known after apply)
+
+      + tracing_config (known after apply)
+    }
+
+  # module.findings.aws_lambda_function.ingest will be created
+  + resource "aws_lambda_function" "ingest" {
+      + architectures                  = (known after apply)
+      + arn                            = (known after apply)
+      + code_sha256                    = (known after apply)
+      + description                    = "Normalize, enrich and score Amazon Inspector findings in patchproof-findings"
+      + filename                       = "../modules/findings/build/findings-ingest.zip"
+      + function_name                  = "patchproof-findings-ingest"
+      + handler                        = "ingest.handler"
+      + id                             = (known after apply)
+      + invoke_arn                     = (known after apply)
+      + last_modified                  = (known after apply)
+      + memory_size                    = 512
+      + package_type                   = "Zip"
+      + publish                        = false
+      + qualified_arn                  = (known after apply)
+      + qualified_invoke_arn           = (known after apply)
+      + reserved_concurrent_executions = -1
+      + role                           = (known after apply)
+      + runtime                        = "python3.13"
+      + signing_job_arn                = (known after apply)
+      + signing_profile_version_arn    = (known after apply)
+      + skip_destroy                   = false
+      + source_code_hash               = "wJaAgkQ/zxkcKAZ7fzHxF30AbWmtHazpI7yavUtea4g="
+      + source_code_size               = (known after apply)
+      + tags_all                       = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "patchproof-vuln-remediation"
+          + "Stack"     = "eks"
+        }
+      + timeout                        = 900
+      + version                        = (known after apply)
+
+      + environment {
+          + variables = {
+              + "INTEL_BUCKET"  = "patchproof-intel-<acct>"
+              + "KEV_TABLE"     = "patchproof-kev"
+              + "TABLE_NAME"    = "patchproof-findings"
+              + "UNITS_SCOPE"   = "k8s-"
+              + "WRITE_WORKERS" = "16"
+            }
+        }
+
+      + ephemeral_storage (known after apply)
+
+      + logging_config (known after apply)
+
+      + tracing_config (known after apply)
+    }
+
+  # module.findings.aws_lambda_permission.events will be created
+  + resource "aws_lambda_permission" "events" {
+      + action              = "lambda:InvokeFunction"
+      + function_name       = "patchproof-findings-ingest"
+      + id                  = (known after apply)
+      + principal           = "events.amazonaws.com"
+      + source_arn          = (known after apply)
+      + statement_id        = "AllowEventBridge"
+      + statement_id_prefix = (known after apply)
+    }
+
+  # module.findings.aws_lambda_permission.feeds_daily will be created
+  + resource "aws_lambda_permission" "feeds_daily" {
+      + action              = "lambda:InvokeFunction"
+      + function_name       = "patchproof-threat-feeds"
+      + id                  = (known after apply)
+      + principal           = "events.amazonaws.com"
+      + source_arn          = (known after apply)
+      + statement_id        = "AllowDailySchedule"
+      + statement_id_prefix = (known after apply)
+    }
+
+  # module.findings.aws_lambda_permission.trivy_s3[0] will be created
+  + resource "aws_lambda_permission" "trivy_s3" {
+      + action              = "lambda:InvokeFunction"
+      + function_name       = "patchproof-findings-ingest"
+      + id                  = (known after apply)
+      + principal           = "s3.amazonaws.com"
+      + source_account      = "<acct>"
+      + source_arn          = (known after apply)
+      + statement_id        = "AllowTrivySnapshots"
+      + statement_id_prefix = (known after apply)
+    }
+
+  # module.findings.aws_s3_bucket.intel will be created
+  + resource "aws_s3_bucket" "intel" {
+      + acceleration_status         = (known after apply)
+      + acl                         = (known after apply)
+      + arn                         = (known after apply)
+      + bucket                      = "patchproof-intel-<acct>"
+      + bucket_domain_name          = (known after apply)
+      + bucket_prefix               = (known after apply)
+      + bucket_regional_domain_name = (known after apply)
+      + force_destroy               = true
+      + hosted_zone_id              = (known after apply)
+      + id                          = (known after apply)
+      + object_lock_enabled         = (known after apply)
+      + policy                      = (known after apply)
+      + region                      = (known after apply)
+      + request_payer               = (known after apply)
+      + tags_all                    = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "patchproof-vuln-remediation"
+          + "Stack"     = "eks"
+        }
+      + website_domain              = (known after apply)
+      + website_endpoint            = (known after apply)
+
+      + cors_rule (known after apply)
+
+      + grant (known after apply)
+
+      + lifecycle_rule (known after apply)
+
+      + logging (known after apply)
+
+      + object_lock_configuration (known after apply)
+
+      + replication_configuration (known after apply)
+
+      + server_side_encryption_configuration (known after apply)
+
+      + versioning (known after apply)
+
+      + website (known after apply)
+    }
+
+  # module.findings.aws_s3_bucket_lifecycle_configuration.intel will be created
+  + resource "aws_s3_bucket_lifecycle_configuration" "intel" {
+      + bucket                                 = (known after apply)
+      + expected_bucket_owner                  = (known after apply)
+      + id                                     = (known after apply)
+      + transition_default_minimum_object_size = "all_storage_classes_128K"
+
+      + rule {
+          + id     = "expire-old-versions"
+          + status = "Enabled"
+            # (1 unchanged attribute hidden)
+
+          + abort_incomplete_multipart_upload {
+              + days_after_initiation = 7
+            }
+
+          + filter {
+                # (1 unchanged attribute hidden)
+            }
+
+          + noncurrent_version_expiration {
+              + noncurrent_days = 90
+            }
+        }
+    }
+
+  # module.findings.aws_s3_bucket_notification.trivy[0] will be created
+  + resource "aws_s3_bucket_notification" "trivy" {
+      + bucket      = (known after apply)
+      + eventbridge = false
+      + id          = (known after apply)
+
+      + lambda_function {
+          + events              = [
+              + "s3:ObjectCreated:*",
+            ]
+          + filter_prefix       = "trivy/"
+          + filter_suffix       = ".json"
+          + id                  = (known after apply)
+          + lambda_function_arn = (known after apply)
+        }
+    }
+
+  # module.findings.aws_s3_bucket_ownership_controls.intel will be created
+  + resource "aws_s3_bucket_ownership_controls" "intel" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+
+      + rule {
+          + object_ownership = "BucketOwnerEnforced"
+        }
+    }
+
+  # module.findings.aws_s3_bucket_policy.intel will be created
+  + resource "aws_s3_bucket_policy" "intel" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + policy = (known after apply)
+    }
+
+  # module.findings.aws_s3_bucket_public_access_block.intel will be created
+  + resource "aws_s3_bucket_public_access_block" "intel" {
+      + block_public_acls       = true
+      + block_public_policy     = true
+      + bucket                  = (known after apply)
+      + id                      = (known after apply)
+      + ignore_public_acls      = true
+      + restrict_public_buckets = true
+    }
+
+  # module.findings.aws_s3_bucket_server_side_encryption_configuration.intel will be created
+  + resource "aws_s3_bucket_server_side_encryption_configuration" "intel" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+
+      + rule {
+          + apply_server_side_encryption_by_default {
+              + sse_algorithm     = "AES256"
+                # (1 unchanged attribute hidden)
+            }
+        }
+    }
+
+  # module.findings.aws_s3_bucket_versioning.intel will be created
+  + resource "aws_s3_bucket_versioning" "intel" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+
+      + versioning_configuration {
+          + mfa_delete = (known after apply)
+          + status     = "Enabled"
+        }
+    }
+
+  # module.eks.module.eks_managed_node_group["system"].data.aws_caller_identity.current will be read during apply
+  # (depends on a resource or a module with changes pending)
+ <= data "aws_caller_identity" "current" {
+      + account_id = (known after apply)
+      + arn        = (known after apply)
+      + id         = (known after apply)
+      + user_id    = (known after apply)
+    }
+
+  # module.eks.module.eks_managed_node_group["system"].data.aws_iam_policy_document.assume_role_policy[0] will be read during apply
+  # (depends on a resource or a module with changes pending)
+ <= data "aws_iam_policy_document" "assume_role_policy" {
+      + id            = (known after apply)
+      + json          = (known after apply)
+      + minified_json = (known after apply)
+
+      + statement {
+          + actions = [
+              + "sts:AssumeRole",
+            ]
+          + sid     = "EKSNodeAssumeRole"
+
+          + principals {
+              + identifiers = [
+                  + "ec2.amazonaws.com",
+                ]
+              + type        = "Service"
+            }
+        }
+    }
+
+  # module.eks.module.eks_managed_node_group["system"].data.aws_partition.current will be read during apply
+  # (depends on a resource or a module with changes pending)
+ <= data "aws_partition" "current" {
+      + dns_suffix         = (known after apply)
+      + id                 = (known after apply)
+      + partition          = (known after apply)
+      + reverse_dns_prefix = (known after apply)
+    }
+
+  # module.eks.module.eks_managed_node_group["system"].aws_eks_node_group.this[0] will be created
+  + resource "aws_eks_node_group" "this" {
+      + ami_type               = "AL2023_x86_64_STANDARD"
+      + arn                    = (known after apply)
+      + capacity_type          = "ON_DEMAND"
+      + cluster_name           = (known after apply)
+      + disk_size              = (known after apply)
+      + id                     = (known after apply)
+      + instance_types         = [
+          + "t3.medium",
+        ]
+      + node_group_name        = (known after apply)
+      + node_group_name_prefix = "system-"
+      + node_role_arn          = (known after apply)
+      + release_version        = "1.37.4-20261220"
+      + resources              = (known after apply)
+      + status                 = (known after apply)
+      + subnet_ids             = (known after apply)
+      + tags                   = {
+          + "Name" = "system"
+        }
+      + tags_all               = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "system"
+          + "Project"   = "patchproof-vuln-remediation"
+          + "Stack"     = "eks"
+        }
+      + version                = "1.37"
+
+      + launch_template {
+          + id      = (known after apply)
+          + name    = (known after apply)
+          + version = (known after apply)
+        }
+
+      + node_repair_config (known after apply)
+
+      + scaling_config {
+          + desired_size = 2
+          + max_size     = 2
+          + min_size     = 2
+        }
+
+      + timeouts {}
+
+      + update_config {
+          + max_unavailable_percentage = 33
+        }
+    }
+
+  # module.eks.module.eks_managed_node_group["system"].aws_iam_role.this[0] will be created
+  + resource "aws_iam_role" "this" {
+      + arn                   = (known after apply)
+      + assume_role_policy    = (known after apply)
+      + create_date           = (known after apply)
+      + description           = "EKS managed node group IAM role"
+      + force_detach_policies = true
+      + id                    = (known after apply)
+      + managed_policy_arns   = (known after apply)
+      + max_session_duration  = 3600
+      + name                  = (known after apply)
+      + name_prefix           = "system-eks-node-group-"
+      + path                  = "/"
+      + tags_all              = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "patchproof-vuln-remediation"
+          + "Stack"     = "eks"
+        }
+      + unique_id             = (known after apply)
+
+      + inline_policy (known after apply)
+    }
+
+  # module.eks.module.eks_managed_node_group["system"].aws_iam_role_policy_attachment.additional["ssm"] will be created
+  + resource "aws_iam_role_policy_attachment" "additional" {
+      + id         = (known after apply)
+      + policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+      + role       = (known after apply)
+    }
+
+  # module.eks.module.eks_managed_node_group["system"].aws_iam_role_policy_attachment.this["AmazonEC2ContainerRegistryReadOnly"] will be created
+  + resource "aws_iam_role_policy_attachment" "this" {
+      + id         = (known after apply)
+      + policy_arn = (known after apply)
+      + role       = (known after apply)
+    }
+
+  # module.eks.module.eks_managed_node_group["system"].aws_iam_role_policy_attachment.this["AmazonEKSWorkerNodePolicy"] will be created
+  + resource "aws_iam_role_policy_attachment" "this" {
+      + id         = (known after apply)
+      + policy_arn = (known after apply)
+      + role       = (known after apply)
+    }
+
+  # module.eks.module.eks_managed_node_group["system"].aws_iam_role_policy_attachment.this["AmazonEKS_CNI_Policy"] will be created
+  + resource "aws_iam_role_policy_attachment" "this" {
+      + id         = (known after apply)
+      + policy_arn = (known after apply)
+      + role       = (known after apply)
+    }
+
+  # module.eks.module.eks_managed_node_group["system"].aws_launch_template.this[0] will be created
+  + resource "aws_launch_template" "this" {
+      + arn                    = (known after apply)
+      + default_version        = (known after apply)
+      + description            = "Custom launch template for system EKS managed node group"
+      + id                     = (known after apply)
+      + latest_version         = (known after apply)
+      + name                   = (known after apply)
+      + name_prefix            = "system-"
+      + tags                   = {
+          + "Criticality" = "medium"
+          + "Exposure"    = "internal"
+          + "Name"        = "patchproof-k8s-node"
+          + "PatchGroup"  = "k8s-nodes"
+        }
+      + tags_all               = {
+          + "Criticality" = "medium"
+          + "Exposure"    = "internal"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "patchproof-k8s-node"
+          + "PatchGroup"  = "k8s-nodes"
+          + "Project"     = "patchproof-vuln-remediation"
+          + "Stack"       = "eks"
+        }
+      + update_default_version = true
+      + vpc_security_group_ids = (known after apply)
+        # (2 unchanged attributes hidden)
+
+      + block_device_mappings {
+          + device_name = "/dev/xvda"
+
+          + ebs {
+              + delete_on_termination      = "true"
+              + encrypted                  = "true"
+              + iops                       = (known after apply)
+              + throughput                 = (known after apply)
+              + volume_initialization_rate = (known after apply)
+              + volume_size                = 20
+              + volume_type                = "gp3"
+            }
+        }
+
+      + metadata_options {
+          + http_endpoint               = "enabled"
+          + http_protocol_ipv6          = (known after apply)
+          + http_put_response_hop_limit = 1
+          + http_tokens                 = "required"
+          + instance_metadata_tags      = (known after apply)
+        }
+
+      + monitoring {
+          + enabled = true
+        }
+
+      + tag_specifications {
+          + resource_type = "instance"
+          + tags          = {
+              + "Criticality" = "medium"
+              + "Exposure"    = "internal"
+              + "Name"        = "patchproof-k8s-node"
+              + "PatchGroup"  = "k8s-nodes"
+            }
+        }
+      + tag_specifications {
+          + resource_type = "network-interface"
+          + tags          = {
+              + "Criticality" = "medium"
+              + "Exposure"    = "internal"
+              + "Name"        = "patchproof-k8s-node"
+              + "PatchGroup"  = "k8s-nodes"
+            }
+        }
+      + tag_specifications {
+          + resource_type = "volume"
+          + tags          = {
+              + "Criticality" = "medium"
+              + "Exposure"    = "internal"
+              + "Name"        = "patchproof-k8s-node"
+              + "PatchGroup"  = "k8s-nodes"
+            }
+        }
+    }
+
+  # module.eks.module.kms.data.aws_caller_identity.current[0] will be read during apply
+  # (depends on a resource or a module with changes pending)
+ <= data "aws_caller_identity" "current" {
+      + account_id = (known after apply)
+      + arn        = (known after apply)
+      + id         = (known after apply)
+      + user_id    = (known after apply)
+    }
+
+  # module.eks.module.kms.data.aws_iam_policy_document.this[0] will be read during apply
+  # (config refers to values not yet known)
+ <= data "aws_iam_policy_document" "this" {
+      + id                        = (known after apply)
+      + json                      = (known after apply)
+      + minified_json             = (known after apply)
+      + override_policy_documents = []
+      + source_policy_documents   = []
+
+      + statement {
+          + actions   = [
+              + "kms:*",
+            ]
+          + resources = [
+              + "*",
+            ]
+          + sid       = "Default"
+
+          + principals {
+              + identifiers = [
+                  + (known after apply),
+                ]
+              + type        = "AWS"
+            }
+        }
+      + statement {
+          + actions   = [
+              + "kms:CancelKeyDeletion",
+              + "kms:Create*",
+              + "kms:Delete*",
+              + "kms:Describe*",
+              + "kms:Disable*",
+              + "kms:Enable*",
+              + "kms:Get*",
+              + "kms:ImportKeyMaterial",
+              + "kms:List*",
+              + "kms:Put*",
+              + "kms:ReplicateKey",
+              + "kms:Revoke*",
+              + "kms:ScheduleKeyDeletion",
+              + "kms:TagResource",
+              + "kms:UntagResource",
+              + "kms:Update*",
+            ]
+          + resources = [
+              + "*",
+            ]
+          + sid       = "KeyAdministration"
+
+          + principals {
+              + identifiers = [
+                  + (known after apply),
+                ]
+              + type        = "AWS"
+            }
+        }
+      + statement {
+          + actions   = [
+              + "kms:Decrypt",
+              + "kms:DescribeKey",
+              + "kms:Encrypt",
+              + "kms:GenerateDataKey*",
+              + "kms:ReEncrypt*",
+            ]
+          + resources = [
+              + "*",
+            ]
+          + sid       = "KeyUsage"
+
+          + principals {
+              + identifiers = [
+                  + (known after apply),
+                ]
+              + type        = "AWS"
+            }
+        }
+    }
+
+  # module.eks.module.kms.data.aws_partition.current[0] will be read during apply
+  # (depends on a resource or a module with changes pending)
+ <= data "aws_partition" "current" {
+      + dns_suffix         = (known after apply)
+      + id                 = (known after apply)
+      + partition          = (known after apply)
+      + reverse_dns_prefix = (known after apply)
+    }
+
+  # module.eks.module.kms.aws_kms_alias.this["cluster"] will be created
+  + resource "aws_kms_alias" "this" {
+      + arn            = (known after apply)
+      + id             = (known after apply)
+      + name           = "alias/eks/patchproof-k8s"
+      + name_prefix    = (known after apply)
+      + target_key_arn = (known after apply)
+      + target_key_id  = (known after apply)
+    }
+
+  # module.eks.module.kms.aws_kms_key.this[0] will be created
+  + resource "aws_kms_key" "this" {
+      + arn                                = (known after apply)
+      + bypass_policy_lockout_safety_check = false
+      + customer_master_key_spec           = "SYMMETRIC_DEFAULT"
+      + deletion_window_in_days            = 7
+      + description                        = "patchproof-k8s cluster encryption key"
+      + enable_key_rotation                = true
+      + id                                 = (known after apply)
+      + is_enabled                         = true
+      + key_id                             = (known after apply)
+      + key_usage                          = "ENCRYPT_DECRYPT"
+      + multi_region                       = false
+      + policy                             = (known after apply)
+      + rotation_period_in_days            = (known after apply)
+      + tags                               = {
+          + "terraform-aws-modules" = "eks"
+        }
+      + tags_all                           = {
+          + "ManagedBy"             = "terraform"
+          + "Project"               = "patchproof-vuln-remediation"
+          + "Stack"                 = "eks"
+          + "terraform-aws-modules" = "eks"
+        }
+    }
+
+  # module.eks.module.eks_managed_node_group["system"].module.user_data.null_resource.validate_cluster_service_cidr will be created
+  + resource "null_resource" "validate_cluster_service_cidr" {
+      + id = (known after apply)
+    }
+
+Plan: 86 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + app_namespace       = "pp-app"
+  + audit_log_group     = "/aws/eks/patchproof-k8s/cluster"
+  + cluster_name        = "patchproof-k8s"
+  + cluster_version     = "1.37"
+  + collector_namespace = "pp-collector"
+  + cosign_key_alias    = "alias/patchproof-k8s-cosign"
+  + ecr_repository      = "patchproof-k8s-app"
+  + ecr_repository_url  = (known after apply)
+  + feeds_function      = "patchproof-threat-feeds"
+  + findings_table      = "patchproof-findings"
+  + ingest_function     = "patchproof-findings-ingest"
+  + intel_bucket        = "patchproof-intel-<acct>"
+  + kev_table           = "patchproof-kev"
+  + kms_key_arn         = (known after apply)
+  + node_group          = (known after apply)
+  + vpc_id              = (known after apply)
+
+─────────────────────────────────────────────────────────────────────────────
+
+Saved the plan to: tfplan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "tfplan"

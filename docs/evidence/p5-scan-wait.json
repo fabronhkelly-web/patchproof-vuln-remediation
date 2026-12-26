@@ -1,0 +1,176 @@
+{
+ "at": "2026-12-26T04:10:00Z",
+ "waited_s": 2,
+ "covered": 13,
+ "reports": [
+  {
+   "key": [
+    "argocd",
+    "ReplicaSet",
+    "argocd-redis-6987dd66ff",
+    "redis"
+   ],
+   "criticalCount": 0,
+   "highCount": 0,
+   "mediumCount": 0,
+   "lowCount": 0,
+   "unknownCount": 72
+  },
+  {
+   "key": [
+    "argocd",
+    "ReplicaSet",
+    "argocd-repo-server-6d8dbb4977",
+    "repo-server"
+   ],
+   "criticalCount": 0,
+   "highCount": 2,
+   "mediumCount": 156,
+   "lowCount": 8,
+   "unknownCount": 0
+  },
+  {
+   "key": [
+    "argocd",
+    "ReplicaSet",
+    "argocd-server-768467f75b",
+    "server"
+   ],
+   "criticalCount": 0,
+   "highCount": 2,
+   "mediumCount": 156,
+   "lowCount": 8,
+   "unknownCount": 0
+  },
+  {
+   "key": [
+    "argocd",
+    "StatefulSet",
+    "argocd-application-controller",
+    "application-controller"
+   ],
+   "criticalCount": 0,
+   "highCount": 2,
+   "mediumCount": 156,
+   "lowCount": 8,
+   "unknownCount": 0
+  },
+  {
+   "key": [
+    "kube-system",
+    "DaemonSet",
+    "aws-node",
+    "aws-eks-nodeagent"
+   ],
+   "criticalCount": 0,
+   "highCount": 0,
+   "mediumCount": 0,
+   "lowCount": 0,
+   "unknownCount": 0
+  },
+  {
+   "key": [
+    "kube-system",
+    "DaemonSet",
+    "aws-node",
+    "aws-node"
+   ],
+   "criticalCount": 0,
+   "highCount": 0,
+   "mediumCount": 0,
+   "lowCount": 0,
+   "unknownCount": 0
+  },
+  {
+   "key": [
+    "kube-system",
+    "DaemonSet",
+    "eks-pod-identity-agent",
+    "eks-pod-identity-agent"
+   ],
+   "criticalCount": 0,
+   "highCount": 0,
+   "mediumCount": 0,
+   "lowCount": 0,
+   "unknownCount": 0
+  },
+  {
+   "key": [
+    "kube-system",
+    "DaemonSet",
+    "kube-proxy",
+    "kube-proxy"
+   ],
+   "criticalCount": 0,
+   "highCount": 0,
+   "mediumCount": 0,
+   "lowCount": 0,
+   "unknownCount": 0
+  },
+  {
+   "key": [
+    "kube-system",
+    "ReplicaSet",
+    "coredns-678ddbcd56",
+    "coredns"
+   ],
+   "criticalCount": 0,
+   "highCount": 0,
+   "mediumCount": 0,
+   "lowCount": 0,
+   "unknownCount": 0
+  },
+  {
+   "key": [
+    "kyverno",
+    "ReplicaSet",
+    "kyverno-admission-controller-6c985b4cc9",
+    "kyverno"
+   ],
+   "criticalCount": 0,
+   "highCount": 0,
+   "mediumCount": 0,
+   "lowCount": 0,
+   "unknownCount": 0
+  },
+  {
+   "key": [
+    "kyverno",
+    "ReplicaSet",
+    "kyverno-reports-controller-5668d499dd",
+    "controller"
+   ],
+   "criticalCount": 0,
+   "highCount": 0,
+   "mediumCount": 0,
+   "lowCount": 0,
+   "unknownCount": 0
+  },
+  {
+   "key": [
+    "pp-app",
+    "ReplicaSet",
+    "patchproof-k8s-app-544b8746dd",
+    "app"
+   ],
+   "criticalCount": 2,
+   "highCount": 6,
+   "mediumCount": 16,
+   "lowCount": 96,
+   "unknownCount": 297
+  },
+  {
+   "key": [
+    "trivy-system",
+    "ReplicaSet",
+    "trivy-operator-785c455c6d",
+    "trivy-operator"
+   ],
+   "criticalCount": 0,
+   "highCount": 0,
+   "mediumCount": 0,
+   "lowCount": 0,
+   "unknownCount": 15
+  }
+ ]
+}

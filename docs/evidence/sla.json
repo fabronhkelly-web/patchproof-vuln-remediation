@@ -471,5 +471,222 @@
    "note": "the POA&M as-of scan"
   }
  ],
- "kev_open_after": 0
+ "kev_open_after": 0,
+ "k8s": {
+  "as_of": "2026-12-26T04:28:10Z",
+  "sources": {
+   "compare": "../.pp-logs/p5-compare.json (masked copy docs/evidence/p5-compare.json)",
+   "after_units": "../.pp-logs/p5-units-after.json (masked copy docs/evidence/p5-units-after.json)",
+   "after": "../.pp-logs/p5-after.json (masked copy docs/evidence/p5-after.json)",
+   "before": "../.pp-logs/p5-before.json (masked copy docs/evidence/p5-before.json)",
+   "timeline": "../.pp-logs/p5-timeline.json (masked copy docs/evidence/p5-timeline.json)",
+   "rank": "../.pp-logs/p5-rank.json (masked copy docs/evidence/p5-rank.json)"
+  },
+  "units": {
+   "before": 92,
+   "closed": 25,
+   "open": 68
+  },
+  "metrics": {
+   "by_tier": {
+    "P1": {
+     "open_units": 0,
+     "closed_units": 3,
+     "overdue_policy": 0,
+     "overdue_detection": 0,
+     "mttr_mean_h": 0.7,
+     "mttr_median_h": 0.7,
+     "mttr_p90_h": 0.7,
+     "within_sla_policy": 2,
+     "within_sla_detection": 3,
+     "pct_within_sla_policy": 66.7,
+     "pct_within_sla_detection": 100.0
+    },
+    "P2": {
+     "open_units": 10,
+     "closed_units": 10,
+     "overdue_policy": 0,
+     "overdue_detection": 0,
+     "mttr_mean_h": 0.7,
+     "mttr_median_h": 0.7,
+     "mttr_p90_h": 0.7,
+     "within_sla_policy": 10,
+     "within_sla_detection": 10,
+     "pct_within_sla_policy": 100.0,
+     "pct_within_sla_detection": 100.0
+    },
+    "P3": {
+     "open_units": 52,
+     "closed_units": 12,
+     "overdue_policy": 0,
+     "overdue_detection": 0,
+     "mttr_mean_h": 0.68,
+     "mttr_median_h": 0.7,
+     "mttr_p90_h": 0.7,
+     "within_sla_policy": 12,
+     "within_sla_detection": 12,
+     "pct_within_sla_policy": 100.0,
+     "pct_within_sla_detection": 100.0
+    },
+    "P4": {
+     "open_units": 6,
+     "closed_units": 0,
+     "overdue_policy": 0,
+     "overdue_detection": 0,
+     "mttr_mean_h": null,
+     "mttr_median_h": null,
+     "mttr_p90_h": null,
+     "within_sla_policy": 0,
+     "within_sla_detection": 0,
+     "pct_within_sla_policy": null,
+     "pct_within_sla_detection": null
+    }
+   },
+   "by_patch_group": {
+    "k8s-platform": {
+     "open_units": 29,
+     "closed_units": 0,
+     "overdue_policy": 0,
+     "overdue_detection": 0,
+     "mttr_mean_h": null,
+     "mttr_median_h": null,
+     "mttr_p90_h": null,
+     "within_sla_policy": 0,
+     "within_sla_detection": 0,
+     "pct_within_sla_policy": null,
+     "pct_within_sla_detection": null
+    },
+    "k8s-rebuild": {
+     "open_units": 39,
+     "closed_units": 25,
+     "overdue_policy": 0,
+     "overdue_detection": 0,
+     "mttr_mean_h": 0.69,
+     "mttr_median_h": 0.7,
+     "mttr_p90_h": 0.7,
+     "within_sla_policy": 24,
+     "within_sla_detection": 25,
+     "pct_within_sla_policy": 96.0,
+     "pct_within_sla_detection": 100.0
+    }
+   },
+   "overall": {
+    "open_units": 68,
+    "closed_units": 25,
+    "overdue_policy": 0,
+    "overdue_detection": 0,
+    "mttr_mean_h": 0.69,
+    "mttr_median_h": 0.7,
+    "mttr_p90_h": 0.7,
+    "within_sla_policy": 24,
+    "within_sla_detection": 25,
+    "pct_within_sla_policy": 96.0,
+    "pct_within_sla_detection": 100.0
+   }
+  },
+  "drill_unit": {
+   "unit_id": "U-90c11a8d51",
+   "tier": "P1",
+   "patch_group": "k8s-rebuild",
+   "platform": "debian_12",
+   "family": "glibc",
+   "kev": true,
+   "due_date": "2023-12-12",
+   "state": "closed",
+   "detected_at": "2026-12-26T03:29:00Z",
+   "closed_at": "2026-12-26T04:11:12Z",
+   "hours_to_close": 0.7,
+   "hours_after_approval": 0.04,
+   "within_sla": false,
+   "policy_in_sla": false,
+   "detection_in_sla": true,
+   "detection_due": "2027-01-02T03:29:00Z"
+  },
+  "drill_timeline": {
+   "cve": "CVE-2023-4911",
+   "rows": [
+    {
+     "step": "old pods running",
+     "at": "2026-12-26T03:31:49Z",
+     "minutes_from_previous": null,
+     "minutes_from_start": 0.0
+    },
+    {
+     "step": "detected: Trivy report shows CVE-2023-4911",
+     "at": "2026-12-26T03:32:15Z",
+     "minutes_from_previous": 0.4,
+     "minutes_from_start": 0.4
+    },
+    {
+     "step": "ranked: scored into the units file",
+     "at": "2026-12-26T03:39:28Z",
+     "minutes_from_previous": 7.2,
+     "minutes_from_start": 7.7
+    },
+    {
+     "step": "fix PR opened (CI: rebuilt, signed, attested)",
+     "at": "2026-12-26T03:54:08Z",
+     "minutes_from_previous": 14.7,
+     "minutes_from_start": 22.3
+    },
+    {
+     "step": "PR merged (the change approval)",
+     "at": "2026-12-26T04:08:44Z",
+     "minutes_from_previous": 14.6,
+     "minutes_from_start": 36.9
+    },
+    {
+     "step": "Argo CD synced the merge",
+     "at": "2026-12-26T04:09:12Z",
+     "minutes_from_previous": 0.5,
+     "minutes_from_start": 37.4
+    },
+    {
+     "step": "new pods healthy (2 of 2, PDB held)",
+     "at": "2026-12-26T04:09:36Z",
+     "minutes_from_previous": 0.4,
+     "minutes_from_start": 37.8
+    },
+    {
+     "step": "Trivy clean: new report without CVE-2023-4911",
+     "at": "2026-12-26T04:09:42Z",
+     "minutes_from_previous": 0.1,
+     "minutes_from_start": 37.9
+    },
+    {
+     "step": "unit closed (old image retired, Inspector closed)",
+     "at": "2026-12-26T04:13:45Z",
+     "minutes_from_previous": 4.0,
+     "minutes_from_start": 41.9
+    },
+    {
+     "step": "GitHub Issue closed",
+     "at": "2026-12-26T04:14:54Z",
+     "minutes_from_previous": 1.1,
+     "minutes_from_start": 43.1
+    }
+   ]
+  },
+  "findings": {
+   "before": {
+    "open": 1189,
+    "P1": 9,
+    "P2": 136,
+    "P3": 928,
+    "P4": 116,
+    "kev_findings": 2,
+    "kev_cves": 1
+   },
+   "before_at": "2026-12-26T04:08:44Z",
+   "after": {
+    "open": 642,
+    "P1": 0,
+    "P2": 27,
+    "P3": 536,
+    "P4": 79,
+    "kev_findings": 0,
+    "kev_cves": 0
+   }
+  }
+ }
 }

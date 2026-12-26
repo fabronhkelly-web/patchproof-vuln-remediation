@@ -1,0 +1,9 @@
+{
+    "imageIds": [
+        {
+            "imageDigest": "sha256:3562a44af519f495fa273632c1606cf26c6f79e405e899b2c1e3012b340d6099",
+            "imageTag": "d3aef89029d5-old"
+        }
+    ],
+    "failures": []
+}

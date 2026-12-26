@@ -1,0 +1,222 @@
+{
+ "fetched_at": "2026-12-26T02:11:22Z",
+ "region": "us-east-1",
+ "prices": {
+  "eks_cluster_hour": {
+   "usd": 0.1,
+   "unit": "Hours",
+   "begin": "0",
+   "end": "Inf",
+   "description": "Amazon EKS cluster usage in US East (N. Virginia)",
+   "effective": "2026-12-01T00:00:00Z",
+   "tiers": [
+    {
+     "usd": 0.1,
+     "unit": "Hours",
+     "begin": "0",
+     "end": "Inf",
+     "description": "Amazon EKS cluster usage in US East (N. Virginia)",
+     "effective": "2026-12-01T00:00:00Z"
+    }
+   ],
+   "source": "offer file AmazonEKS/us-east-1",
+   "publication": "2026-12-15T23:10:41Z",
+   "sku": "ZYWMR684YSMFHWEU",
+   "usagetype": "USE1-AmazonEKS-Hours:perCluster"
+  },
+  "eks_extended_hour": {
+   "usd": 0.5,
+   "unit": "hours",
+   "begin": "0",
+   "end": "Inf",
+   "description": "Amazon EKS extended support usage in US East (N. Virginia)",
+   "effective": "2026-12-01T00:00:00Z",
+   "tiers": [
+    {
+     "usd": 0.5,
+     "unit": "hours",
+     "begin": "0",
+     "end": "Inf",
+     "description": "Amazon EKS extended support usage in US East (N. Virginia)",
+     "effective": "2026-12-01T00:00:00Z"
+    }
+   ],
+   "source": "offer file AmazonEKS/us-east-1",
+   "publication": "2026-12-15T23:10:41Z",
+   "sku": "M7977BSVFGDUJZ67",
+   "usagetype": "USE1-AmazonEKS-Hours:extendedSupport"
+  },
+  "vpc_endpoint_hour": {
+   "usd": 0.01,
+   "unit": "Hrs",
+   "begin": "0",
+   "end": "Inf",
+   "description": "$0.01 per VPC Endpoint Hour",
+   "effective": "2026-12-01T00:00:00Z",
+   "tiers": [
+    {
+     "usd": 0.01,
+     "unit": "Hrs",
+     "begin": "0",
+     "end": "Inf",
+     "description": "$0.01 per VPC Endpoint Hour",
+     "effective": "2026-12-01T00:00:00Z"
+    }
+   ],
+   "source": "offer file AmazonVPC/us-east-1",
+   "publication": "2026-12-14T17:14:13Z",
+   "sku": "EN2N5TATXE673A3B",
+   "usagetype": "USE1-VpcEndpoint-Hours"
+  },
+  "vended_log_gb": {
+   "usd": 0.5,
+   "unit": "GB",
+   "begin": "0",
+   "end": "10240",
+   "description": "$0.50 per GB of vended logs ingested in Standard log class for the first 10TB - US East (Northern Virginia)",
+   "effective": "2026-12-01T00:00:00Z",
+   "tiers": [
+    {
+     "usd": 0.5,
+     "unit": "GB",
+     "begin": "0",
+     "end": "10240",
+     "description": "$0.50 per GB of vended logs ingested in Standard log class for the first 10TB - US East (Northern Virginia)",
+     "effective": "2026-12-01T00:00:00Z"
+    },
+    {
+     "usd": 0.25,
+     "unit": "GB",
+     "begin": "10240",
+     "end": "30720",
+     "description": "$0.25 per GB of vended logs ingested in Standard log class for the next 20TB - US East (Northern Virginia)",
+     "effective": "2026-12-01T00:00:00Z"
+    },
+    {
+     "usd": 0.1,
+     "unit": "GB",
+     "begin": "30720",
+     "end": "51200",
+     "description": "$0.10 per GB of vended logs ingested in Standard log class for the next 20TB - US East (Northern Virginia)",
+     "effective": "2026-12-01T00:00:00Z"
+    },
+    {
+     "usd": 0.05,
+     "unit": "GB",
+     "begin": "51200",
+     "end": "Inf",
+     "description": "$0.05 per GB of vended logs ingested in Standard log class over 50TB - US East (Northern Virginia)",
+     "effective": "2026-12-01T00:00:00Z"
+    }
+   ],
+   "source": "offer file AmazonCloudWatch/us-east-1",
+   "publication": "2026-12-17T17:17:58Z",
+   "sku": "GHRXAWYBWDN7X39F",
+   "usagetype": "USE1-VendedLog-Bytes"
+  },
+  "log_storage_gb_month": {
+   "usd": 0.03,
+   "unit": "GB-Mo",
+   "begin": "0",
+   "end": "Inf",
+   "description": "$0.03 per GB-mo of log storage - US East (Northern Virginia)",
+   "effective": "2026-12-01T00:00:00Z",
+   "tiers": [
+    {
+     "usd": 0.03,
+     "unit": "GB-Mo",
+     "begin": "0",
+     "end": "Inf",
+     "description": "$0.03 per GB-mo of log storage - US East (Northern Virginia)",
+     "effective": "2026-12-01T00:00:00Z"
+    }
+   ],
+   "source": "offer file AmazonCloudWatch/us-east-1",
+   "publication": "2026-12-17T17:17:58Z",
+   "sku": "6K9ADYQAHV5KX9KZ",
+   "usagetype": "USE1-TimedStorage-ByteHrs"
+  },
+  "ec2_t3.medium_Linux": {
+   "usd": 0.0416,
+   "unit": "Hrs",
+   "begin": "0",
+   "end": "Inf",
+   "description": "$0.0416 per On Demand Linux t3.medium Instance Hour",
+   "effective": "2026-12-01T00:00:00Z",
+   "tiers": [
+    {
+     "usd": 0.0416,
+     "unit": "Hrs",
+     "begin": "0",
+     "end": "Inf",
+     "description": "$0.0416 per On Demand Linux t3.medium Instance Hour",
+     "effective": "2026-12-01T00:00:00Z"
+    }
+   ],
+   "source": "Price List Query API, AmazonEC2",
+   "publication": "2026-12-24T17:23:08Z",
+   "sku": "NN4EGUUQRWVYP98C",
+   "usagetype": "BoxUsage:t3.medium",
+   "filters": {
+    "regionCode": "us-east-1",
+    "tenancy": "Shared",
+    "preInstalledSw": "NA",
+    "capacitystatus": "Used",
+    "usagetype": "BoxUsage:t3.medium",
+    "operatingSystem": "Linux"
+   }
+  },
+  "nat_hour": {
+   "usd": 0.045,
+   "unit": "Hrs",
+   "begin": "0",
+   "end": "Inf",
+   "description": "$0.045 per NAT Gateway Hour",
+   "effective": "2026-12-01T00:00:00Z",
+   "tiers": [
+    {
+     "usd": 0.045,
+     "unit": "Hrs",
+     "begin": "0",
+     "end": "Inf",
+     "description": "$0.045 per NAT Gateway Hour",
+     "effective": "2026-12-01T00:00:00Z"
+    }
+   ],
+   "source": "Price List Query API, AmazonEC2",
+   "publication": "2026-12-24T17:23:08Z",
+   "sku": "M2YSHUBETB3JX4M4",
+   "usagetype": "NatGateway-Hours",
+   "filters": {
+    "regionCode": "us-east-1",
+    "usagetype": "NatGateway-Hours"
+   }
+  },
+  "nat_gb": {
+   "usd": 0.045,
+   "unit": "GB",
+   "begin": "0",
+   "end": "Inf",
+   "description": "$0.045 per GB Data Processed by NAT Gateways",
+   "effective": "2026-12-01T00:00:00Z",
+   "tiers": [
+    {
+     "usd": 0.045,
+     "unit": "GB",
+     "begin": "0",
+     "end": "Inf",
+     "description": "$0.045 per GB Data Processed by NAT Gateways",
+     "effective": "2026-12-01T00:00:00Z"
+    }
+   ],
+   "source": "Price List Query API, AmazonEC2",
+   "publication": "2026-12-24T17:23:08Z",
+   "sku": "59S5R83GFPUAGVR5",
+   "usagetype": "NatGateway-Bytes",
+   "filters": {
+    "regionCode": "us-east-1",
+    "usagetype": "NatGateway-Bytes"
+   }
+  }
+ }
+}

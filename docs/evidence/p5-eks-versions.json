@@ -1,0 +1,26 @@
+[
+    {
+        "version": "1.37",
+        "status": "STANDARD_SUPPORT",
+        "released": "2026-09-30T18:00:00-06:00",
+        "endStandard": "2027-11-30T17:00:00-07:00",
+        "endExtended": "2028-11-30T17:00:00-07:00",
+        "default": true
+    },
+    {
+        "version": "1.36",
+        "status": "STANDARD_SUPPORT",
+        "released": "2026-06-01T18:00:00-06:00",
+        "endStandard": "2027-08-01T18:00:00-06:00",
+        "endExtended": "2028-08-01T18:00:00-06:00",
+        "default": false
+    },
+    {
+        "version": "1.35",
+        "status": "STANDARD_SUPPORT",
+        "released": "2026-01-26T17:00:00-07:00",
+        "endStandard": "2027-03-26T18:00:00-06:00",
+        "endExtended": "2028-03-26T18:00:00-06:00",
+        "default": false
+    }
+]

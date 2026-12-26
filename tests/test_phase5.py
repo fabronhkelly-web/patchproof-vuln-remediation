@@ -703,3 +703,122 @@ def test_evidence_masks_phase5_values():
     assert evidence.leaks(out) == []
     assert "<eks-endpoint>.gr7.us-east-1.eks.amazonaws.com" in out and "/id/<oidc-id>" in out
     assert "ip-<node>.ec2.internal at <ip>" in out and "cluster/patchproof-k8s" in out
+
+
+# --- G: the Phase 4 generators, extended -------------------------------------------------------------------
+EVID = ROOT / "docs" / "evidence"
+needs_p5 = pytest.mark.skipif(not (EVID / "p5-compare.json").is_file(), reason="no Phase 5 evidence yet")
+
+
+def test_as_of_items_rebuilds_the_table_at_a_time():
+    import report3
+
+    items = [
+        {"id": 1, "status": "OPEN", "first_seen": "2026-12-26T03:00:00Z"},
+        {"id": 2, "status": "CLOSED", "first_seen": "2026-12-26T03:00:00Z", "closed_at": "2026-12-26T04:10:00Z"},
+        {
+            "id": 3,
+            "status": "CLOSED",
+            "first_seen": "2026-12-26T03:00:00Z",
+            "inspector_updated_at": "2026-12-26T03:30:00Z",
+        },
+        {"id": 4, "status": "OPEN", "first_seen": "2026-12-26T05:00:00Z"},  # not seen yet
+    ]
+    got = {i["id"]: i["status"] for i in report3.as_of_items(items, "2026-12-26T04:00:00Z")}
+    assert got == {1: "OPEN", 2: "OPEN", 3: "CLOSED"}
+
+
+def k8s_unit(**kw):
+    base = {
+        "unit_id": "U-0000000000",
+        "patch_group": "k8s-rebuild",
+        "platform": "debian_12",
+        "family": "sqlite3",
+        "fixable": False,
+        "target_version": "",
+        "resources": ["pp-app/patchproof-k8s-app:app"],
+    }
+    return {**base, **kw}
+
+
+def test_k8s_units_get_a_reason_that_fits_how_containers_are_fixed():
+    import poam
+
+    r = poam.classify(k8s_unit())
+    assert r[0] == "vendor dependency" and "debian" in r[2]
+    r = poam.classify(k8s_unit(fixable=True, target_version="6.1.0", family="jaraco.context"))
+    assert r[0] == "operational requirement" and "teardown" in r[3]
+    r = poam.classify(
+        k8s_unit(
+            patch_group="k8s-platform",
+            platform="alpine_3_23",
+            family="openssl",
+            fixable=True,
+            target_version="3.5.10-r0",
+            resources=["argocd/argocd-redis:redis"],
+        )
+    )
+    assert r[0] == "vendor dependency" and "argo-cd" in r[2] and "pinned by digest" in r[3]
+    r = poam.classify(k8s_unit(patch_group="k8s-platform", platform="alpine_3_23", resources=["trivy-system/x:y"]))
+    assert r[0] == "vendor dependency" and "alpinelinux" in r[2]
+    with pytest.raises(ValueError):
+        poam.classify(k8s_unit(patch_group="k8s-platform", resources=["unknown/x:y"]))
+
+
+def test_k8s_milestones_name_the_rebuild_not_jenkins():
+    import poam
+
+    ms = poam.milestones("operational requirement", "2026-12-26", "2027-01-09", "x", ["U-1"], group="k8s-rebuild")
+    text = " ".join(t for _, t in ms)
+    assert "Jenkins" not in text and "digest pull request" in text and "Trivy Operator" in text
+    ms = poam.milestones(
+        "vendor dependency", "2026-12-26", "2027-01-09", "argocd/x", ["U-1"], "u", group="k8s-platform"
+    )
+    assert "pinned chart" in ms[1][1]
+
+
+@needs_p5
+def test_poam_covers_every_open_k8s_unit_and_issue_and_closes_the_drill():
+    d = json.loads((EVID / "poam-items.json").read_text(encoding="utf-8"))
+    k = [it for it in d["items"] if it.get("phase") == "p5"]
+    after = {u["unit_id"] for u in json.loads((EVID / "p5-units-after.json").read_text())["units"]}
+    covered = [u for it in k for u in it["units"]]
+    assert set(covered) == after and len(covered) == len(after)
+    open_issues = {
+        i["number"] for i in json.loads((EVID / "p5-github-issues.json").read_text())["issues"] if i["state"] == "open"
+    }
+    assert {n for it in k for n in it["issues"]} >= open_issues
+    drill = d["k8s"]["drill"]
+    assert drill["status"] == "closed" and drill["kev_cves"] == ["CVE-2023-4911"] and drill["trivy_clean"] is True
+    assert drill["inspector_new_has_cve"] is False and drill["issue_closed"]
+
+
+@needs_p5
+def test_sla_k8s_section_keeps_the_phase4_numbers_and_has_the_timeline():
+    import sla
+
+    d = sla.build(EVID)
+    assert d["metrics"]["overall"]["closed_units"] == 393  # Phase 3/4 unchanged
+    k = d["k8s"]
+    assert k["units"]["closed"] + k["units"]["open"] >= k["units"]["closed"] > 0
+    assert k["drill_unit"]["state"] == "closed" and k["drill_unit"]["detection_in_sla"] is True
+    steps = [r["step"] for r in k["drill_timeline"]["rows"]]
+    assert steps[0] == "old pods running" and steps[-1] == "GitHub Issue closed"
+    assert all(r["at"] for r in k["drill_timeline"]["rows"])
+
+
+def test_p5_cost_model_uses_measured_hours():
+    import cost
+
+    est = {
+        "hourly": [
+            {"item": "a", "qty": 1, "rate": 0.1, "usd_per_hour": 0.1},
+            {"item": "b", "qty": 2, "rate": 0.05, "usd_per_hour": 0.1},
+        ],
+        "one_time": [{"item": "Inspector ECR initial scans: 3 images", "qty": 3, "rate": 0.09, "usd": 0.27}],
+        "usd_per_hour": 0.2,
+        "expected": {"hours": 7, "usd": 1.67},
+        "worst": {"hours": 11, "usd": 2.47},
+    }
+    m = cost.p5_model(est, {"hours": 4.0, "start": "s", "end": "e", "images_scanned": 2})
+    assert m["total_usd"] == round(0.8 + 0.18, 2) and m["one_time"][0]["qty"] == 2

@@ -21,7 +21,7 @@ import re
 import subprocess  # noqa: S404  (the AWS CLI, fixed arguments)
 import sys
 import urllib.request
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -478,6 +478,178 @@ def cmd_p5_estimate(args):
     (logs / "p5-cost-estimate.json").write_text(json.dumps(e, indent=1) + "\n", encoding="utf-8")
     print(f"\nwrote {logs / 'p5-cost-estimate.json'}")
     return 0
+
+
+HEADER_TIME = re.compile(r"\| (\d{4}-\d\d-\d\d \d\d:\d\d:\d\d) =====")
+
+
+def cmd_p5_inputs(args):
+    """Measured Phase 5 hours: from the apply step's start (its log header, local time) to when the destroy
+    output was written (after teardown). Saves p5-cost-inputs.json."""
+    logs = Path(args.logdir)
+    m = HEADER_TIME.search((logs / "p5-apply.log").read_text(encoding="utf-8", errors="replace"))
+    start = datetime.strptime(m.group(1), "%Y-%m-%d %H:%M:%S").astimezone(timezone.utc)
+    ends = [p for p in (logs / "p5-destroy2.txt", logs / "p5-destroy.txt") if p.is_file()]
+    if not ends:
+        raise SystemExit("no p5-destroy.txt yet: run after bash scripts/p5.sh down")
+    end_file = ends[0]
+    end = datetime.fromtimestamp(end_file.stat().st_mtime, timezone.utc)
+    images = {
+        "old": (logs / "p5-old-digest.txt").read_text().strip(),
+        "patched": (logs / "p5-new-digest.txt").read_text().strip(),
+        "unsigned": json.loads((logs / "p5-unsigned-test.json").read_text())["unsigned_digest"],
+    }
+    doc = {
+        "start": start.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "start_basis": "p5-apply.log header (the apply step started: bootstrap, then the eks stack)",
+        "end": end.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "end_basis": f"{end_file.name} written (destroy finished)",
+        "hours": hours(start, end),
+        "images_scanned": len(set(images.values())),
+        "images": images,
+    }
+    (logs / "p5-cost-inputs.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
+    print(json.dumps(doc, indent=1))
+    return 0
+
+
+def p5_model(est, inputs):
+    """Phase 5 expected cost from the measured hours and the estimate's rates (pure)."""
+    h = inputs["hours"]
+    once = [dict(r) for r in est["one_time"]]
+    rate = next(r["rate"] for r in once if r["item"].startswith("Inspector ECR initial"))
+    for r in once:
+        if r["item"].startswith("Inspector ECR initial"):
+            r.update(
+                item=f"Inspector ECR initial scans: {inputs['images_scanned']} images (measured)",
+                qty=inputs["images_scanned"],
+                usd=round(inputs["images_scanned"] * rate, 4),
+            )
+    hourly = [{**r, "usd": round(r["usd_per_hour"] * h, 4)} for r in est["hourly"]]
+    total = round(sum(r["usd"] for r in hourly) + sum(r["usd"] for r in once), 2)
+    return {
+        "hours": h,
+        "window": {"start": inputs["start"], "end": inputs["end"]},
+        "usd_per_hour": est["usd_per_hour"],
+        "hourly": hourly,
+        "one_time": once,
+        "total_usd": total,
+        "estimate_before": {"expected": est["expected"], "worst": est["worst"]},
+    }
+
+
+def p5_actual(ce):
+    """Cost Explorer for the Phase 5 days, by service and by usage type (pure)."""
+    by_service, by_usage, days = {}, {}, {}
+    for r in ce["by_service_daily"]["ResultsByTime"]:
+        for g in r.get("Groups", []):
+            usd = float(g["Metrics"]["UnblendedCost"]["Amount"])
+            by_service[g["Keys"][0]] = by_service.get(g["Keys"][0], 0.0) + usd
+            days[r["TimePeriod"]["Start"]] = days.get(r["TimePeriod"]["Start"], 0.0) + usd
+    for r in ce["by_usage_daily"]["ResultsByTime"]:
+        for g in r.get("Groups", []):
+            usd = float(g["Metrics"]["UnblendedCost"]["Amount"])
+            by_usage[g["Keys"][0]] = by_usage.get(g["Keys"][0], 0.0) + usd
+    est = [r["TimePeriod"]["Start"] for r in ce["by_service_daily"]["ResultsByTime"] if r.get("Estimated")]
+    return {
+        "by_service": {k: round(v, 4) for k, v in sorted(by_service.items(), key=lambda x: -x[1])},
+        "by_usage_type": {k: round(v, 4) for k, v in sorted(by_usage.items(), key=lambda x: -x[1]) if v >= 0.0005},
+        "by_day": {k: round(v, 4) for k, v in sorted(days.items())},
+        "eks_usd": round(sum(v for k, v in by_usage.items() if "AmazonEKS" in k), 4),
+        "t3_medium_usd": round(sum(v for k, v in by_usage.items() if k.endswith("BoxUsage:t3.medium")), 4),
+        "total_usd": round(sum(by_service.values()), 2),
+        "estimated_days": est,
+    }
+
+
+def cmd_p5_actual(args):
+    logs = Path(args.logdir)
+    path = logs / "p5-cost-ce.json"
+    if path.exists() and not args.refresh:
+        print(
+            f"{path.name} already saved ({json.loads(path.read_text())['fetched_at']}); --refresh to query again ($0.01 a request)"
+        )
+        return 0
+    inp = json.loads((logs / "p5-cost-inputs.json").read_text())
+    start = inp["start"][:10]
+    end = (date.fromisoformat(inp["end"][:10]) + timedelta(days=1)).isoformat()
+    base = [
+        "get-cost-and-usage",
+        "--time-period",
+        f"Start={start},End={end}",
+        "--metrics",
+        "UnblendedCost",
+        "--granularity",
+        "DAILY",
+    ]
+    by_service = aws_json("ce", *base, "--group-by", "Type=DIMENSION,Key=SERVICE")
+    by_usage = aws_json("ce", *base, "--group-by", "Type=DIMENSION,Key=USAGE_TYPE")
+    doc = {
+        "fetched_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "period": {"start": start, "end_exclusive": end},
+        "requests": 2,
+        "request_cost_usd": 0.02,
+        "scope": "account, the Phase 5 days (UTC); the Project tag is not an active cost allocation tag",
+        "by_service_daily": by_service,
+        "by_usage_daily": by_usage,
+    }
+    path.write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
+    a = p5_actual(doc)
+    print(
+        f"Cost Explorer {start} to {end} (end exclusive): {money(a['total_usd'])} account-level; EKS {money(a['eks_usd'])},"
+        f" t3.medium {money(a['t3_medium_usd'])}; estimated days {a['estimated_days']}"
+    )
+    print(f"wrote {path}")
+    return 0
+
+
+def p5_markdown(pm, pa, ce):
+    lines = [
+        "",
+        "## Phase 5 (EKS)",
+        "",
+        "From [`p5-cost-estimate.json`](evidence/p5-cost-estimate.json) (the rates, priced before the plan),"
+        " [`p5-cost-inputs.json`](evidence/p5-cost-inputs.json) (measured hours) and"
+        + (
+            f" [`p5-cost-ce.json`](evidence/p5-cost-ce.json) (Cost Explorer, fetched {ce['fetched_at']})."
+            if ce
+            else " no Cost Explorer data yet."
+        ),
+        "",
+        f"- **Cluster window:** {pm['window']['start']} to {pm['window']['end']}, **{pm['hours']} h** (estimate before the"
+        f" plan: {pm['estimate_before']['expected']['hours']} h expected, {pm['estimate_before']['worst']['hours']} h worst).",
+        f"- **Expected (model): {money(pm['total_usd'])}** = {pm['hours']} h x {money(pm['usd_per_hour'])}/h plus one-time"
+        f" items (estimate before the plan: {money(pm['estimate_before']['expected']['usd'])} expected,"
+        f" {money(pm['estimate_before']['worst']['usd'])} worst).",
+    ]
+    if pa:
+        lines += [
+            f"- **Actual (Cost Explorer), {ce['period']['start']} to {ce['period']['end_exclusive']} (end exclusive):"
+            f" {money(pa['total_usd'])}**, account-level, so it includes the bootstrap stacks and anything else that ran"
+            f" those days. EKS control plane {money(pa['eks_usd'])}, t3.medium nodes {money(pa['t3_medium_usd'])}."
+            + (
+                f" Cost Explorer marks {', '.join(pa['estimated_days'])} estimated: it can lag by up to 24 hours."
+                if pa["estimated_days"]
+                else ""
+            ),
+        ]
+    lines += [
+        "",
+        "| Item | Rate | Expected |",
+        "|---|---:|---:|",
+        *[f"| {r['item']} | {money(r['usd_per_hour'])}/h | {money(r['usd'])} |" for r in pm["hourly"]],
+        *[f"| {r['item']} | | {money(r['usd'])} |" for r in pm["one_time"]],
+        f"| **Total** | **{money(pm['usd_per_hour'])}/h** | **{money(pm['total_usd'])}** |",
+        "",
+    ]
+    if pa:
+        lines += [
+            "| Service (Cost Explorer) | Actual |",
+            "|---|---:|",
+            *[f"| {k} | {money(v)} |" for k, v in pa["by_service"].items() if v >= 0.005],
+            "",
+        ]
+    return lines
 
 
 # --- actual (Cost Explorer) ------------------------------------------------------------------------------
@@ -969,8 +1141,19 @@ def cmd_report(args):
         "requests": ce["requests"],
         "scope": ce["scope"],
     }
+    md = markdown(m, a, inputs, prices, ce)
+    if (evid / "p5-cost-estimate.json").is_file() and (evid / "p5-cost-inputs.json").is_file():
+        pm = p5_model(load("p5-cost-estimate.json", evid), load("p5-cost-inputs.json", evid))
+        ce5 = load("p5-cost-ce.json", evid) if (evid / "p5-cost-ce.json").is_file() else None
+        pa = p5_actual(ce5) if ce5 else None
+        doc["phase5"] = {"expected": pm, "actual": pa}
+        md += "\n".join(p5_markdown(pm, pa, ce5))
+        print(
+            f"phase 5: {pm['hours']} h, expected {money(pm['total_usd'])}"
+            + (f", actual {money(pa['total_usd'])} (account)" if pa else "")
+        )
     (evid / "cost.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
-    (docs / "cost-report.md").write_text(markdown(m, a, inputs, prices, ce), encoding="utf-8")
+    (docs / "cost-report.md").write_text(md, encoding="utf-8")
     print(
         f"expected {money(m['total_usd'])}, actual {money(a['total_usd'])} ({ce['scope']}); Cost Explorer requests: {ce['requests']}"
     )
@@ -988,11 +1171,12 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     i = sub.add_parser("inputs")
     i.add_argument("--logdir", default=str(LOGDIR))
-    for name in ("prices", "actual", "p5-prices"):
+    for name in ("prices", "actual", "p5-prices", "p5-actual"):
         p = sub.add_parser(name)
         p.add_argument("--logdir", default=str(LOGDIR))
         p.add_argument("--refresh", action="store_true")
     sub.add_parser("p5-estimate").add_argument("--logdir", default=str(LOGDIR))
+    sub.add_parser("p5-inputs").add_argument("--logdir", default=str(LOGDIR))
     r = sub.add_parser("report")
     r.add_argument("--evid", default=str(EVID))
     r.add_argument("--docs", default=str(DOCS))
@@ -1004,6 +1188,8 @@ def main(argv=None):
         "report": cmd_report,
         "p5-prices": cmd_p5_prices,
         "p5-estimate": cmd_p5_estimate,
+        "p5-inputs": cmd_p5_inputs,
+        "p5-actual": cmd_p5_actual,
     }[a.cmd](a)
 
 

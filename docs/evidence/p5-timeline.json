@@ -1,0 +1,65 @@
+{
+ "cve": "CVE-2023-4911",
+ "rows": [
+  {
+   "step": "old pods running",
+   "at": "2026-12-26T03:31:49Z",
+   "minutes_from_previous": null,
+   "minutes_from_start": 0.0
+  },
+  {
+   "step": "detected: Trivy report shows CVE-2023-4911",
+   "at": "2026-12-26T03:32:15Z",
+   "minutes_from_previous": 0.4,
+   "minutes_from_start": 0.4
+  },
+  {
+   "step": "ranked: scored into the units file",
+   "at": "2026-12-26T03:39:28Z",
+   "minutes_from_previous": 7.2,
+   "minutes_from_start": 7.7
+  },
+  {
+   "step": "fix PR opened (CI: rebuilt, signed, attested)",
+   "at": "2026-12-26T03:54:08Z",
+   "minutes_from_previous": 14.7,
+   "minutes_from_start": 22.3
+  },
+  {
+   "step": "PR merged (the change approval)",
+   "at": "2026-12-26T04:08:44Z",
+   "minutes_from_previous": 14.6,
+   "minutes_from_start": 36.9
+  },
+  {
+   "step": "Argo CD synced the merge",
+   "at": "2026-12-26T04:09:12Z",
+   "minutes_from_previous": 0.5,
+   "minutes_from_start": 37.4
+  },
+  {
+   "step": "new pods healthy (2 of 2, PDB held)",
+   "at": "2026-12-26T04:09:36Z",
+   "minutes_from_previous": 0.4,
+   "minutes_from_start": 37.8
+  },
+  {
+   "step": "Trivy clean: new report without CVE-2023-4911",
+   "at": "2026-12-26T04:09:42Z",
+   "minutes_from_previous": 0.1,
+   "minutes_from_start": 37.9
+  },
+  {
+   "step": "unit closed (old image retired, Inspector closed)",
+   "at": "2026-12-26T04:13:45Z",
+   "minutes_from_previous": 4.0,
+   "minutes_from_start": 41.9
+  },
+  {
+   "step": "GitHub Issue closed",
+   "at": "2026-12-26T04:14:54Z",
+   "minutes_from_previous": 1.1,
+   "minutes_from_start": 43.1
+  }
+ ]
+}

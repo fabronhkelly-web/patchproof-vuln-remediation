@@ -1,0 +1,21 @@
+{
+ "run_id": "51892921251",
+ "pr": {
+  "createdAt": "2026-12-26T03:54:08Z",
+  "files": [
+   {
+    "path": "deploy/apps/patchproof-k8s-app/values.yaml",
+    "additions": 2,
+    "deletions": 2,
+    "changeType": "MODIFIED"
+   }
+  ],
+  "headRefName": "k8s-image/507540587e55-patched",
+  "mergeCommit": null,
+  "mergedAt": null,
+  "number": 89,
+  "state": "OPEN",
+  "title": "k8s app: deploy 507540587e55-patched",
+  "url": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/pull/89"
+ }
+}

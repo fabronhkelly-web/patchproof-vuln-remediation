@@ -539,7 +539,46 @@ timeline)
   ;;
 
 reports)
-  hdr "reports: inventory, SLA, POA&M, OSCAL and validation, with Phase 5"
+  hdr "reports: before/after and units, then inventory, SLA, POA&M, OSCAL and validation, with Phase 5"; login; venv
+  B=$(eo intel_bucket)
+  MERGED=$("$PY" -c 'import json,sys; print(json.load(open(sys.argv[1]))["merged_at"])' "$LOGDIR/p5-sync-wait.json") || die "run sync-wait first"
+  echo "The units file as it stood before the merge (the intel bucket is versioned): the last version before $MERGED"
+  c "aws s3api list-object-versions --bucket $B --prefix units/latest.json --query 'Versions[].{v: VersionId, at: LastModified}' --output json > $LOGDIR/p5-units-versions.json"
+  VID=$("$PY" - "$LOGDIR/p5-units-versions.json" "$MERGED" << 'PYV'
+import json, sys
+from datetime import datetime
+t = datetime.fromisoformat(sys.argv[2].replace("Z", "+00:00"))
+vs = [v for v in json.load(open(sys.argv[1])) if datetime.fromisoformat(v["at"].replace("Z", "+00:00")) < t]
+print(max(vs, key=lambda v: v["at"])["v"] if vs else "")
+PYV
+)
+  [ -n "$VID" ] || die "no units file version before $MERGED"
+  c "aws s3api get-object --bucket $B --key units/latest.json --version-id $VID $LOGDIR/p5-units-before.json --query '{version: VersionId, modified: LastModified}' --output json"
+  c "$PY scripts/report3.py status --as-of $MERGED --json-out $LOGDIR/p5-before.json" || die "status (before) failed"
+  c "$PY scripts/report3.py status --json-out $LOGDIR/p5-after.json --units-out $LOGDIR/p5-units-after.json" || die "status (after) failed"
+  c "$PY scripts/report3.py compare --before $LOGDIR/p5-before.json --after $LOGDIR/p5-after.json --units-before $LOGDIR/p5-units-before.json --approval-at $MERGED --json-out $LOGDIR/p5-compare.json" \
+    || die "compare failed"
+  echo "The k8s GitHub Issues (unit or k8s tracking marker in the body): state, unit, times"
+  c "gh issue list --repo $REPO --state all --label patchproof --limit 300 --json number,state,stateReason,title,body,createdAt,closedAt > $LOGDIR/p5-github-issues-raw.json"
+  "$PY" - "$LOGDIR" << 'PYGH' || die "no k8s issues found"
+import json, re, sys
+d = sys.argv[1]
+units = {u["unit_id"] for n in ("p5-units-before.json", "p5-units-after.json") for u in json.load(open(f"{d}/{n}"))["units"]}
+out = []
+for i in json.load(open(f"{d}/p5-github-issues-raw.json")):
+    body = i.get("body") or ""
+    m = re.search(r"<!-- patchproof-unit: (U-[0-9a-f]{10}) -->", body)
+    tracking = "<!-- patchproof-tracking: backlog:k8s- -->" in body
+    if not tracking and not (m and m.group(1) in units):
+        continue
+    out.append({"number": i["number"], "state": i["state"].lower(), "state_reason": (i.get("stateReason") or "").lower() or None,
+                "title": i["title"], "unit_id": m.group(1) if m else None, "tracking": tracking,
+                "created_at": i["createdAt"], "closed_at": i.get("closedAt")})
+out.sort(key=lambda x: x["number"])
+json.dump({"issues": out}, open(f"{d}/p5-github-issues.json", "w"), indent=1)
+print(f"{len(out)} k8s issues: {sum(x['state'] == 'open' for x in out)} open, {sum(x['state'] == 'closed' for x in out)} closed")
+sys.exit(0 if out else 1)
+PYGH
   bash scripts/p4.sh reports || die "the Phase 4 generators failed"
   ;;
 

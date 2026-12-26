@@ -392,9 +392,10 @@ def test_poam_reproduces_and_covers_every_open_unit_and_issue(tmp_path):
     assert (tmp_path / "docs" / "poam.md").read_text(encoding="utf-8") == md
     d = js("poam-items.json")
     units = {u["unit_id"] for u in js("p4-units-after.json")["units"]}
-    covered = {u for it in d["items"] if it["kind"] != "asset" for u in it["units"]}
+    p4_items = [it for it in d["items"] if it.get("phase") != "p5"]  # Phase 5's are tested in test_phase5.py
+    covered = {u for it in p4_items if it["kind"] != "asset" for u in it["units"]}
     assert covered == units  # every open unit is in exactly one unit or group item
-    assert sum(len(it["units"]) for it in d["items"] if it["kind"] != "asset") == len(units)
+    assert sum(len(it["units"]) for it in p4_items if it["kind"] != "asset") == len(units)
     assert {n for it in d["items"] for n in it["issues"]} >= set(d["closed"]["open_issues"])
     assert len(d["closed"]["open_issues"]) == 15
     for it in d["items"]:
@@ -738,7 +739,7 @@ def test_controls_md_is_generated_from_the_ssp_and_its_links_exist():
     md = (ROOT / "docs" / "controls.md").read_text(encoding="utf-8")
     assert md == oscal.controls_md(ssp_doc)
     reqs = ssp_doc["system-security-plan"]["control-implementation"]["implemented-requirements"]
-    assert set(oscal.CONTROL_SHOTS) == {r["control-id"] for r in reqs}
+    assert set(oscal.CONTROL_SHOTS) | set(oscal.K8S_SHOTS) == {r["control-id"] for r in reqs}
     for target in re.findall(r"\]\(([^)#]+)\)", md):
         assert (ROOT / "docs" / target).resolve().exists(), target
     assert oscal.control_label("ra-5.2") == "RA-5(2)" and oscal.control_label("si-2") == "SI-2"

@@ -3,7 +3,7 @@
     "uuid": "34c65663-e1b3-56cd-a0bd-f50f55fcfc0c",
     "metadata": {
       "title": "PatchProof assessment plan: remediation controls",
-      "last-modified": "2026-12-26T01:08:14Z",
+      "last-modified": "2026-12-26T04:28:20Z",
       "version": "phase4-2026-12-25",
       "oscal-version": "1.2.3",
       "roles": [
@@ -43,7 +43,7 @@
           ]
         }
       ],
-      "remarks": "Lab system. The evidence is from Phases 1-3 (2026-12-23 to 2026-12-25); the fleet was torn down after the after-build-#6 scan of 2026-12-25T20:35:49Z. This document is as of that scan."
+      "remarks": "Lab system. The evidence is from Phases 1-3 (2026-12-23 to 2026-12-25); the fleet was torn down after the after-build-#6 scan of 2026-12-25T20:35:49Z. This document is as of that scan. Phase 5 (EKS) evidence is as of the after-drill scan of 2026-12-26T04:28:10Z; the cluster was torn down after it."
     },
     "import-ssp": {
       "href": "ssp.json"
@@ -197,6 +197,44 @@
               "text": "p3-teardown.txt"
             }
           ]
+        },
+        {
+          "uuid": "4379feee-bdfe-5ae1-aa1c-01acb4c295aa",
+          "title": "Kubernetes KEV drill (Phase 5)",
+          "description": "A signed image with a KEV-listed glibc runs on EKS; expected: Trivy reports it, the shared rule ranks it P1 above non-exploited Criticals, an unsigned image is refused, the patched image is rebuilt, signed, approved as a merged pull request and rolled out with no downtime, both scanners show the CVE gone and the issue closes by itself.",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            }
+          ],
+          "links": [
+            {
+              "href": "#2c12d956-4246-5d4a-89c7-ee1c1b4a0798",
+              "rel": "reference",
+              "text": "p5-detect.json"
+            },
+            {
+              "href": "#d5fe84ed-1050-557a-a662-88eaf7d91b27",
+              "rel": "reference",
+              "text": "p5-rank.json"
+            },
+            {
+              "href": "#7935716a-3546-575d-9327-4dc5182590b0",
+              "rel": "reference",
+              "text": "p5-unsigned-test.json"
+            },
+            {
+              "href": "#3c29e57d-c09f-5c89-b0cf-b17675fdccc9",
+              "rel": "reference",
+              "text": "p5-sync-wait.json"
+            },
+            {
+              "href": "#83ffe329-247d-5c18-abeb-4fe148aa941c",
+              "rel": "reference",
+              "text": "p5-verify-after.json"
+            }
+          ]
         }
       ]
     },
@@ -233,6 +271,15 @@
             },
             {
               "control-id": "sa-11"
+            },
+            {
+              "control-id": "cm-7.5"
+            },
+            {
+              "control-id": "si-7"
+            },
+            {
+              "control-id": "sr-11"
             }
           ]
         }
@@ -247,7 +294,7 @@
       {
         "type": "inventory-item",
         "include-all": {},
-        "description": "The 6 hosts and 2 images."
+        "description": "The 6 hosts and 2 images; in Phase 5 the EKS workloads and the app image."
       }
     ],
     "tasks": [
@@ -338,6 +385,22 @@
         "associated-activities": [
           {
             "activity-uuid": "9e0f6a41-16e1-5e5c-9138-d09db1f81a94",
+            "subjects": [
+              {
+                "type": "component",
+                "include-all": {}
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "78a6fc7e-b225-5ede-9137-fe3d683fcb53",
+        "type": "action",
+        "title": "Kubernetes KEV drill (Phase 5)",
+        "associated-activities": [
+          {
+            "activity-uuid": "4379feee-bdfe-5ae1-aa1c-01acb4c295aa",
             "subjects": [
               {
                 "type": "component",
@@ -793,6 +856,176 @@
           ]
         },
         {
+          "uuid": "2c12d956-4246-5d4a-89c7-ee1c1b4a0798",
+          "title": "p5-detect.json",
+          "description": "Masked copy of ../.pp-logs/p5-detect.json",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/p5-detect.json",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "original-sha256",
+              "value": "fe6b81d1e39bfed4cc6325fefc58ef2bcead253a98405dd2d9d93c9c373456e2",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "written",
+              "value": "2026-12-26T03:34:20Z",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/p5-detect.json",
+              "media-type": "application/json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "fe6b81d1e39bfed4cc6325fefc58ef2bcead253a98405dd2d9d93c9c373456e2"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "d5fe84ed-1050-557a-a662-88eaf7d91b27",
+          "title": "p5-rank.json",
+          "description": "Masked copy of ../.pp-logs/p5-rank.json",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/p5-rank.json",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "original-sha256",
+              "value": "0205be5c21b230f13e0eb96c16200cdba88e4a000da33a13d5fa13003c24e5dc",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "written",
+              "value": "2026-12-26T03:39:57Z",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/p5-rank.json",
+              "media-type": "application/json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "0205be5c21b230f13e0eb96c16200cdba88e4a000da33a13d5fa13003c24e5dc"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "3c29e57d-c09f-5c89-b0cf-b17675fdccc9",
+          "title": "p5-sync-wait.json",
+          "description": "Masked copy of ../.pp-logs/p5-sync-wait.json",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/p5-sync-wait.json",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "original-sha256",
+              "value": "fb92c8301a5bae212c2ca090bf0124241f8d70feb2ea6a776c5c7db4ec43e869",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "written",
+              "value": "2026-12-26T04:09:49Z",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/p5-sync-wait.json",
+              "media-type": "application/json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "fb92c8301a5bae212c2ca090bf0124241f8d70feb2ea6a776c5c7db4ec43e869"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "7935716a-3546-575d-9327-4dc5182590b0",
+          "title": "p5-unsigned-test.json",
+          "description": "Masked copy of ../.pp-logs/p5-unsigned-test.json",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/p5-unsigned-test.json",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "original-sha256",
+              "value": "2b77e6ab52199084d1d1e156fde278db7869cbd51357e3f39614a9dab5a418c9",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "written",
+              "value": "2026-12-26T03:43:10Z",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/p5-unsigned-test.json",
+              "media-type": "application/json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "430c9ac4adb53ab7c665602398b53ade9de8be8f29c0d1ef27fc8849673798cc"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "83ffe329-247d-5c18-abeb-4fe148aa941c",
+          "title": "p5-verify-after.json",
+          "description": "Masked copy of ../.pp-logs/p5-verify-after.json",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/p5-verify-after.json",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "original-sha256",
+              "value": "5f7a2b7e5e21f58065f793f5eb204d15550313174705c34646d52e99c41f7cb2",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "written",
+              "value": "2026-12-26T04:14:12Z",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/p5-verify-after.json",
+              "media-type": "application/json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "5f7a2b7e5e21f58065f793f5eb204d15550313174705c34646d52e99c41f7cb2"
+                }
+              ]
+            }
+          ]
+        },
+        {
           "uuid": "a0330248-1fb1-531e-a6a4-c27491d53f72",
           "title": "sla.json",
           "description": "Generated by the Phase 4 reports from the masked evidence",
@@ -810,7 +1043,7 @@
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "672be98d720a1a2d739054277ecd4c96e5ea4551cbbdff4a1dd4aa7e896ca4f5"
+                  "value": "adbfe673094fccaf5ad80db874771f981db2c2a3ff7ea4bcf0af420d3962e88e"
                 }
               ]
             }

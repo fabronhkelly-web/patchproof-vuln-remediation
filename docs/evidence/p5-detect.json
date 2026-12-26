@@ -1,0 +1,49 @@
+{
+ "cve": "CVE-2023-4911",
+ "digest": "sha256:3562a44af519f495fa273632c1606cf26c6f79e405e899b2c1e3012b340d6099",
+ "pod_running_at": "2026-12-26T03:31:49Z",
+ "report_created_at": "2026-12-26T03:32:15Z",
+ "report_scanned_at": "2026-12-26T03:32:15Z",
+ "seen_by_script_at": "2026-12-26T03:34:20Z",
+ "minutes_running_to_report": 0.4,
+ "report": "replicaset-patchproof-k8s-app-5f88f9fc6b-app",
+ "packages": [
+  {
+   "package": "libc-bin",
+   "installed": "2.36-9+deb12u1",
+   "fixed": "2.36-9+deb12u3",
+   "severity": "HIGH"
+  },
+  {
+   "package": "libc6",
+   "installed": "2.36-9+deb12u1",
+   "fixed": "2.36-9+deb12u3",
+   "severity": "HIGH"
+  }
+ ],
+ "summary": {
+  "criticalCount": 15,
+  "highCount": 66,
+  "mediumCount": 74,
+  "lowCount": 104,
+  "unknownCount": 536
+ },
+ "pods": [
+  {
+   "pod": "patchproof-k8s-app-5f88f9fc6b-6vvnc",
+   "uid": "b01cbab0-5885-4273-9e98-c65630a78611",
+   "rs": "patchproof-k8s-app-5f88f9fc6b",
+   "image_id": "sha256:3562a44af519f495fa273632c1606cf26c6f79e405e899b2c1e3012b340d6099",
+   "ready": true,
+   "started_at": "2026-12-26T03:31:49Z"
+  },
+  {
+   "pod": "patchproof-k8s-app-5f88f9fc6b-xthlz",
+   "uid": "03883a02-4a6f-4a95-9f0d-8f30f90368be",
+   "rs": "patchproof-k8s-app-5f88f9fc6b",
+   "image_id": "sha256:3562a44af519f495fa273632c1606cf26c6f79e405e899b2c1e3012b340d6099",
+   "ready": true,
+   "started_at": "2026-12-26T03:31:49Z"
+  }
+ ]
+}

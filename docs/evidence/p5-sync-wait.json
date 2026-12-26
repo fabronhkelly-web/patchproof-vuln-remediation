@@ -1,0 +1,9 @@
+{
+ "merged_at": "2026-12-26T04:08:44Z",
+ "merge_sha": "6dfa8ef5a804a4d1cfb9b60fc9ec13e70d88d8e0",
+ "synced_at": "2026-12-26T04:09:12Z",
+ "healthy_at": "2026-12-26T04:09:36Z",
+ "min_available": 2,
+ "min_ready_pods": 2,
+ "samples": 224
+}

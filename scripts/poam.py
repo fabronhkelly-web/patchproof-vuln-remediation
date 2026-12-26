@@ -130,11 +130,84 @@ def tracker(unit):
         return "Canonical (Ubuntu Security)", f"https://ubuntu.com/security/cves?package={src}"
     if plat.startswith("debian"):
         return "Debian Security", f"https://security-tracker.debian.org/tracker/source-package/{src}"
+    if plat.startswith("alpine"):
+        return "Alpine Linux (secdb)", f"https://security.alpinelinux.org/srcpkg/{src}"
     return None, None
+
+
+# Phase 5 (EKS): the projects that build the vendor images the cluster runs, pinned by digest
+K8S_VENDORS = {
+    "argocd/": ("Argo CD project (argoproj/argo-helm chart 10.20.14)", "https://github.com/argoproj/argo-cd/releases"),
+    "kyverno/": ("Kyverno project (kyverno chart 3.10.0)", "https://github.com/kyverno/kyverno/releases"),
+    "trivy-system/": (
+        "Aqua Security (trivy-operator chart 0.39.0)",
+        "https://github.com/aquasecurity/trivy-operator/releases",
+    ),
+}
+K8S_PLAN = (
+    "Rebuild app/k8s on a current patched base and refresh the hash-pinned requirements; the k8s-image workflow"
+    " signs and attests it with the KMS key and opens the digest pull request",
+    "Merge the digest pull request (the change approval); Argo CD rolls it out with the PodDisruptionBudget held",
+    "Trivy Operator rescans the new pods and Inspector the new digest; retire the old image from ECR",
+)
+
+
+def k8s_vendor(unit):
+    res = (unit.get("resources") or [""])[0]
+    return next((v for p, v in K8S_VENDORS.items() if res.startswith(p)), (None, None))
+
+
+def classify_k8s(unit):
+    """Phase 5 units (patch groups k8s-rebuild and k8s-platform)."""
+    target = unit.get("target_version") or ""
+    no_fix = not unit["fixable"] or target == "NotAvailable" or "(pending)" in target
+    if unit["patch_group"] == "k8s-platform":
+        vendor, url = k8s_vendor(unit)
+        if not vendor:
+            raise ValueError(f"{unit['unit_id']}: k8s platform unit on an image with no known vendor")
+        if no_fix:
+            dv, durl = tracker(unit)
+            return (
+                "vendor dependency",
+                dv or vendor,
+                durl or url,
+                f"The distribution has no fixed version yet for {unit['family']} in the vendor's image"
+                f" ({unit['platform']}); the image is built by the {vendor.split(' (')[0]}, not by PatchProof.",
+            )
+        return (
+            "vendor dependency",
+            vendor,
+            url,
+            f"A fixed {unit['family']} ({target}) exists in the distribution, but the image is built and published by"
+            f" the {vendor.split(' (')[0]} and PatchProof runs it pinned by digest (it does not rebuild vendor images:"
+            " the signature and the chart's tested image would no longer match). The fix arrives with a chart release"
+            " whose image carries it.",
+        )
+    if no_fix:
+        vendor, url = tracker(unit)
+        if not vendor:
+            raise ValueError(f"{unit['unit_id']}: vendor dependency with no known vendor tracker")
+        return (
+            "vendor dependency",
+            vendor,
+            url,
+            "The vendor has no fixed version yet (Trivy: no fixed version; Inspector: NotAvailable).",
+        )
+    return (
+        "operational requirement",
+        None,
+        None,
+        f"A fix is available ({target}). The drill's patched base (python:3.11.18-slim-bookworm, pinned by digest)"
+        " was chosen to fix the KEV glibc CVE and keep the rest of the image as it was, so the drill measured one"
+        " change. The remaining fixes come with the next rebuild on a current base, which needs the cluster; the"
+        " cluster was torn down at the end of Phase 5 under the lab's teardown rule (cost control).",
+    )
 
 
 def classify(unit):
     """The written reason for an open unit: (reason, vendor, tracker URL, why). Raises if there is none."""
+    if unit["patch_group"].startswith("k8s-"):
+        return classify_k8s(unit)
     target = unit.get("target_version") or ""
     fam = unit["family"]
     if "esm" in target.lower():
@@ -183,14 +256,23 @@ def clamp(d, lo, hi):
     return max(lo, min(d, hi))
 
 
-def milestones(reason, as_of, due, asset, unit_ids, url=None, expiry=None, decided=None):
+def milestones(reason, as_of, due, asset, unit_ids, url=None, expiry=None, decided=None, group=None):
     """Planned milestones with dates, from the as-of date and the due date (deterministic)."""
     a, d = date.fromisoformat(as_of), date.fromisoformat(due)
     check = clamp(a + timedelta(days=7), a + timedelta(days=1), d - timedelta(days=1))
-    close = f"Inspector rescan shows the findings CLOSED; the GitHub issue (or tracking row) closes by itself ({', '.join(unit_ids)})"
+    k8s = (group or "").startswith("k8s-")
+    close = (
+        "Trivy Operator's report on the running pods and Inspector (ECR) on the image show the findings closed;"
+        if k8s
+        else "Inspector rescan shows the findings CLOSED;"
+    ) + f" the GitHub issue (or tracking row) closes by itself ({', '.join(unit_ids)})"
     if reason == "vendor dependency":
         how = (
-            "rebuild the image in CI on a base with the fix"
+            "move the pinned chart (deploy/apps) to the release that ships it; Argo CD syncs it and Kyverno admits it"
+            if group == "k8s-platform"
+            else "rebuild the image in CI on a base with the fix, sign it, merge the digest pull request; Argo CD rolls it out"
+            if k8s
+            else "rebuild the image in CI on a base with the fix"
             if asset.startswith("patchproof-")
             else ("patch through the Jenkins pipeline (approval gate, canary, then prod)")
         )
@@ -203,10 +285,9 @@ def milestones(reason, as_of, due, asset, unit_ids, url=None, expiry=None, decid
             (d.isoformat(), close),
         ]
     if reason == "operational requirement":
-        span = max((d - a).days - 1, len(JENKINS_PLAN))
-        steps = [
-            ((a + timedelta(days=1 + i * span // len(JENKINS_PLAN))).isoformat(), s) for i, s in enumerate(JENKINS_PLAN)
-        ]
+        plan = K8S_PLAN if k8s else JENKINS_PLAN
+        span = max((d - a).days - 1, len(plan))
+        steps = [((a + timedelta(days=1 + i * span // len(plan))).isoformat(), s) for i, s in enumerate(plan)]
         return [*steps, (d.isoformat(), close)]
     if reason == "risk accepted":
         return [
@@ -317,7 +398,9 @@ def unit_item(units, poam_id, as_of, kind):
         if expiry
         else None,
         "deviation_rationale": deviation(reason, due, decided),
-        "milestones": milestones(reason, as_of, due, asset, [u["unit_id"] for u in units], url, expiry, decided),
+        "milestones": milestones(
+            reason, as_of, due, asset, [u["unit_id"] for u in units], url, expiry, decided, first["patch_group"]
+        ),
         "issues": issues,
         "evidence": ["p4-units-after.json", "p3-after-run-followup.json", "p4-github-issues.json"]
         + (["p3-image.log"] if first["patch_group"] == "image-rebuild" else [])
@@ -374,6 +457,138 @@ def build_items(after, as_of_scan):
         if it["reason"] not in REASONS or not it.get("reason_text"):
             raise ValueError(f"{it['poam_id']}: no written reason")
     return items
+
+
+K8S_EVIDENCE = ["p5-units-after.json", "p5-after.json", "p5-compare.json", "p5-github-issues.json"]
+
+
+def k8s_units(after_units, compare, issues, generated_at):
+    """The open k8s units with what unit_item needs: kev, detection time (the compare file's, from the table's
+    first_seen) and the GitHub issue (its own, else the k8s tracking issue for P2/P3)."""
+    det = {c["unit_id"]: c["detected_at"] for c in compare["units"] if c.get("detected_at")}
+    own = {i["unit_id"]: i["number"] for i in issues if i.get("unit_id") and i["state"] == "open"}
+    tracking = next((i["number"] for i in issues if i.get("tracking") and i["state"] == "open"), None)
+    out = []
+    for u in after_units:
+        if not u["patch_group"].startswith("k8s-"):
+            continue
+        d = det.get(u["unit_id"])
+        out.append(
+            {
+                **u,
+                "kev": bool(u.get("kev_cves")),
+                "detected_at": d,
+                "first_recorded_at": d or generated_at,
+                "detected_basis": "earliest first_seen of its findings (Trivy report or Inspector)"
+                if d
+                else "not saved: the unit first appeared after the pre-merge units file; first PatchProof record",
+                "issue": own.get(u["unit_id"]) or (tracking if u["tier"] in ("P2", "P3") else None),
+            }
+        )
+    return out
+
+
+def k8s_items(evid=EVID):
+    """Phase 5's POA&M items (open k8s units) and the closed drill item; None without Phase 5 evidence."""
+    if not all((Path(evid) / f).is_file() for f in K8S_EVIDENCE):
+        return None
+    after = load("p5-units-after.json", evid)
+    scan = load("p5-after.json", evid)
+    issues = load("p5-github-issues.json", evid)["issues"]
+    units = k8s_units(after["units"], load("p5-compare.json", evid), issues, after.get("generated_at"))
+    as_of = scan["at"][:10]
+    for u in units:
+        classify(u)
+    singles = [u for u in units if u["tier"] in ("P1", "P2")]
+    groups = {}
+    for u in units:
+        if u["tier"] in ("P3", "P4"):
+            groups.setdefault(group_key(u), []).append(u)
+    order = sorted(groups, key=lambda k: (min(u["due_date"] for u in groups[k]), k))
+    items = [unit_item([u], f"PP-K-{i:02d}", as_of, "unit") for i, u in enumerate(singles, 1)]
+    items += [unit_item(groups[k], f"PP-KG-{i:02d}", as_of, "group") for i, k in enumerate(order, 1)]
+    for it in items:
+        image = it["asset"].startswith("patchproof-")
+        it["source"] = (
+            "Amazon Inspector (ECR enhanced scanning) on the image"
+            if image
+            else "Trivy Operator (VulnerabilityReport on the running pod, EKS cluster patchproof-k8s)"
+        )
+        it["evidence"] = [*K8S_EVIDENCE, "p5-crosscheck-new.json"]
+        it["vendor_checked_basis"] = (
+            "Trivy's and Inspector's fix status at the after-drill scan" if it["vendor_dependency"] else None
+        )
+        it["false_positive"] = (
+            "No",
+            ("Inspector" if image else "Trivy Operator")
+            + " reported the vulnerable package version in the image; there is no proof of a false positive.",
+        )
+        it["phase"] = "p5"
+    linked = {n for it in items for n in it["issues"]}
+    open_k8s = sorted(i["number"] for i in issues if i["state"] == "open")
+    missing = [n for n in open_k8s if n not in linked]
+    if missing:
+        raise SystemExit(f"open k8s GitHub issues with no POA&M item: {missing}")
+    return {
+        "as_of": scan["at"],
+        "items": items,
+        "units": len(units),
+        "open_issues": open_k8s,
+        "drill": k8s_drill(evid, issues),
+    }
+
+
+def k8s_drill(evid, issues):
+    """The drill's closed item: the KEV unit, what closed it and the evidence."""
+    f = {
+        n: load(n, evid) if (Path(evid) / n).is_file() else None
+        for n in (
+            "p5-rank.json",
+            "p5-compare.json",
+            "p5-verify-after.json",
+            "p5-tickets-closed.json",
+            "p5-sync-wait.json",
+            "p5-timeline.json",
+        )
+    }
+    rank = f["p5-rank.json"] or {}
+    du = rank.get("drill_unit") or {}
+    c = next((x for x in f["p5-compare.json"]["units"] if x["unit_id"] == du.get("unit_id")), {})
+    tick = (f["p5-tickets-closed.json"] or {}).get("issue") or {}
+    ver = f["p5-verify-after.json"] or {}
+    return {
+        "poam_id": "PP-K-DRILL",
+        "status": "closed",
+        "name": du.get("action"),
+        "unit": du.get("unit_id"),
+        "tier": du.get("tier"),
+        "kev_cves": [k["cve"] for k in du.get("kev_cves") or []],
+        "asset": ", ".join(du.get("resources") or []),
+        "detected": c.get("detected_at"),
+        "due": du.get("due_date"),
+        "due_basis": du.get("due_basis"),
+        "closed": c.get("closed_at"),
+        "hours_to_close": c.get("hours_to_close"),
+        "approved": (f["p5-sync-wait.json"] or {}).get("merged_at"),
+        "trivy_clean": ver.get("trivy_clean"),
+        "inspector_new_has_cve": ver.get("inspector_new_has_drill"),
+        "issue": tick.get("number"),
+        "issue_closed": tick.get("closedAt"),
+        "evidence": [
+            "p5-detect.json",
+            "p5-rank.json",
+            "p5-unsigned-test.json",
+            "p5-fix-pr.json",
+            "p5-sync-wait.json",
+            "p5-rollout.json",
+            "p5-verify-after.json",
+            "p5-crosscheck-new.json",
+            "p5-retire-old.json",
+            "p5-tickets-closed.json",
+            "p5-timeline.json",
+            "p5-compare.json",
+        ],
+    }
 
 
 ASSETS = (
@@ -549,7 +764,115 @@ def to_csv(items):
     return buf.getvalue()
 
 
-def to_markdown(items, closed, as_of_at, after):
+def item_lines(it):
+    lines = [
+        f"### {it['poam_id']}",
+        "",
+        f"**{it['name']}**",
+        "",
+        f"- **Weakness:** {it['description']}",
+        f"- **Source:** {it['source']}. **Controls:** {', '.join(it['controls'])}.",
+        (
+            f"- **Detected:** detection time not saved; first PatchProof record {it['detected']}"
+            f" ({it['detected_basis'].removeprefix('not saved: ')})."
+            if (it.get("detected_basis") or "").startswith("not saved")
+            else f"- **Detected:** {it['detected']}"
+            + (f" ({it['detected_basis']})" if it.get("detected_basis") else "")
+            + "."
+        ),
+        f"- **Scheduled completion (SLA due date):** {it['due']}"
+        + (f" ({it['due_basis']})" if it.get("due_basis") else "")
+        + ".",
+        f"- **Reason: {it['reason']}.** {it['reason_text']}",
+    ]
+    if it["vendor_dependency"] and it["vendor_tracker"]:
+        lines.append(
+            f"- **Vendor:** {it['vendor']}, tracker <{it['vendor_tracker']}>; checked {it['vendor_checked']} ({it['vendor_checked_basis']})."
+        )
+    if it["acceptance"]:
+        a = it["acceptance"]
+        lines.append(
+            f"- **Risk acceptance:** {'accepted on ' + a['decided'] + ' by' if a['decided'] else 'requested from'} {a['owner']}"
+            + (
+                f' ("{a["statement"]}", [`p4-risk-acceptance.json`](evidence/p4-risk-acceptance.json))'
+                if a["decided"]
+                else ""
+            )
+            + f"; expires {a['expires']}; compensating controls: {a['compensating_controls']}."
+        )
+    lines += [
+        f"- **Risk:** original {it['risk_original']}, adjusted {it['risk_adjusted']}. Risk adjustment {yn(it['risk_adjustment'])}"
+        f" False positive {yn(it['false_positive'])} Operational requirement {yn(it['operational_requirement'])}",
+        f"- **Deviation rationale:** {it['deviation_rationale']}",
+        "- **Milestones:**",
+        *[f"  - {d}: {t}" for d, t in it["milestones"]],
+        f"- **Units:** {', '.join(f'`{u}`' for u in it['units'])}."
+        + (
+            f" **Issues:** {', '.join(f'[#{n}]({REPO_URL}/issues/{n})' for n in it['issues'])}." if it["issues"] else ""
+        ),
+        f"- **Supporting documents:** {', '.join(f'[`{e}`](evidence/{e})' for e in it['evidence'])}.",
+        "",
+    ]
+    return lines
+
+
+def item_rows(items):
+    out = [
+        "| POA&M ID | Item | Asset | Tier | Units | Findings | Detected | Due | Reason | Issue |",
+        "|---|---|---|---|---|---|---|---|---|---|",
+    ]
+    for it in items:
+        iss = ", ".join(f"[#{n}]({REPO_URL}/issues/{n})" for n in it["issues"]) or "– (P4: not ticketed)"
+        out.append(
+            f"| [{it['poam_id']}](#{it['poam_id'].lower()}) | {it['name']} | {it['asset']} | {it['tier']} |"
+            f" {len(it['units'])} | {it['findings']} | {it['detected'][:10]} | {it['due']} | {it['reason']} | {iss} |"
+        )
+    return out
+
+
+def k8s_markdown(k):
+    items, d = k["items"], k["drill"]
+    by = {}
+    for it in items:
+        by[it["reason"]] = by.get(it["reason"], 0) + 1
+    lines = [
+        "## Phase 5: Kubernetes workloads (EKS)",
+        "",
+        f"> **As of the after-drill scan, {k['as_of']}** ([`p5-after.json`](evidence/p5-after.json)). The cluster was"
+        " torn down at the end of Phase 5; as above, the items record what was open, why, and the plan.",
+        "",
+        f"- **{len(items)} items** for the {k['units']} open k8s units"
+        f" ([`p5-units-after.json`](evidence/p5-units-after.json)): {sum(1 for i in items if i['kind'] == 'unit')}"
+        f" unit items (P1 and P2) and {sum(1 for i in items if i['kind'] == 'group')} group items (P3 and P4). Reasons: "
+        + ", ".join(f"{r} {n}" for r, n in by.items())
+        + ".",
+        f"- **Every one of the {len(k['open_issues'])} open k8s GitHub issues** ("
+        + ", ".join(f"#{n}" for n in k["open_issues"])
+        + ") is linked from its item ([`p5-github-issues.json`](evidence/p5-github-issues.json)).",
+        "",
+        *item_rows(items),
+        "",
+        f"### {d['poam_id']} (closed)",
+        "",
+        f"**{d['name']}**",
+        "",
+        f"- **Weakness:** {', '.join(d['kev_cves'])} (KEV) in unit `{d['unit']}` ({d['tier']}) on {d['asset']}.",
+        f"- **Detected** {d['detected']}; **due** {d['due']} ({d['due_basis']}); **approved** (digest pull request"
+        f" merged) {d['approved']}; **closed** {d['closed']} ({d['hours_to_close']} h after detection).",
+        f"- **Verified:** Trivy on the new pods clean: {d['trivy_clean']}; the CVE on the new digest in Inspector:"
+        f" {d['inspector_new_has_cve']}. The old image was deleted from ECR and Inspector closed its findings.",
+        f"- **Issue** [#{d['issue']}]({REPO_URL}/issues/{d['issue']}) closed by itself {d['issue_closed']}.",
+        f"- **Evidence:** {', '.join(f'[`{e}`](evidence/{e})' for e in d['evidence'])}.",
+        "",
+        "### Phase 5 item details",
+        "",
+    ]
+    for it in items:
+        lines += item_lines(it)
+    return lines
+
+
+def to_markdown(items, closed, as_of_at, after, k8s=None):
     counts = {}
     for it in items:
         counts.setdefault(it["kind"], {}).setdefault(it["reason"], 0)
@@ -587,71 +910,10 @@ def to_markdown(items, closed, as_of_at, after):
         lines.append(
             f"| {r} | {counts.get('asset', {}).get(r, 0)} | {counts.get('unit', {}).get(r, 0)} | {counts.get('group', {}).get(r, 0)} |"
         )
-    lines += [
-        "",
-        "## Open items",
-        "",
-        "| POA&M ID | Item | Asset | Tier | Units | Findings | Detected | Due | Reason | Issue |",
-        "|---|---|---|---|---|---|---|---|---|---|",
-    ]
+    lines += ["", "## Open items", "", *item_rows(items), "", "## Item details", ""]
     for it in items:
-        iss = ", ".join(f"[#{n}]({REPO_URL}/issues/{n})" for n in it["issues"]) or "– (P4: not ticketed)"
-        lines.append(
-            f"| [{it['poam_id']}](#{it['poam_id'].lower()}) | {it['name']} | {it['asset']} | {it['tier']} |"
-            f" {len(it['units'])} | {it['findings']} | {it['detected'][:10]} | {it['due']} | {it['reason']} | {iss} |"
-        )
-    lines += ["", "## Item details", ""]
-    for it in items:
-        lines += [
-            f"### {it['poam_id']}",
-            "",
-            f"**{it['name']}**",
-            "",
-            f"- **Weakness:** {it['description']}",
-            f"- **Source:** {it['source']}. **Controls:** {', '.join(it['controls'])}.",
-            (
-                f"- **Detected:** detection time not saved; first PatchProof record {it['detected']}"
-                f" ({it['detected_basis'].removeprefix('not saved: ')})."
-                if (it.get("detected_basis") or "").startswith("not saved")
-                else f"- **Detected:** {it['detected']}"
-                + (f" ({it['detected_basis']})" if it.get("detected_basis") else "")
-                + "."
-            ),
-            f"- **Scheduled completion (SLA due date):** {it['due']}"
-            + (f" ({it['due_basis']})" if it.get("due_basis") else "")
-            + ".",
-            f"- **Reason: {it['reason']}.** {it['reason_text']}",
-        ]
-        if it["vendor_dependency"] and it["vendor_tracker"]:
-            lines.append(
-                f"- **Vendor:** {it['vendor']}, tracker <{it['vendor_tracker']}>; checked {it['vendor_checked']} ({it['vendor_checked_basis']})."
-            )
-        if it["acceptance"]:
-            a = it["acceptance"]
-            lines.append(
-                f"- **Risk acceptance:** {'accepted on ' + a['decided'] + ' by' if a['decided'] else 'requested from'} {a['owner']}"
-                + (
-                    f' ("{a["statement"]}", [`p4-risk-acceptance.json`](evidence/p4-risk-acceptance.json))'
-                    if a["decided"]
-                    else ""
-                )
-                + f"; expires {a['expires']}; compensating controls: {a['compensating_controls']}."
-            )
-        lines += [
-            f"- **Risk:** original {it['risk_original']}, adjusted {it['risk_adjusted']}. Risk adjustment {yn(it['risk_adjustment'])}"
-            f" False positive {yn(it['false_positive'])} Operational requirement {yn(it['operational_requirement'])}",
-            f"- **Deviation rationale:** {it['deviation_rationale']}",
-            "- **Milestones:**",
-            *[f"  - {d}: {t}" for d, t in it["milestones"]],
-            f"- **Units:** {', '.join(f'`{u}`' for u in it['units'])}."
-            + (
-                f" **Issues:** {', '.join(f'[#{n}]({REPO_URL}/issues/{n})' for n in it['issues'])}."
-                if it["issues"]
-                else ""
-            ),
-            f"- **Supporting documents:** {', '.join(f'[`{e}`](evidence/{e})' for e in it['evidence'])}.",
-            "",
-        ]
+        lines += item_lines(it)
+    lines += k8s_markdown(k8s) if k8s else []
     lines += [
         "## Closed items",
         "",
@@ -694,10 +956,14 @@ def main(argv=None):
     missing = [n for n in closed["open_issues"] if n not in linked]
     if missing:
         raise SystemExit(f"open GitHub issues with no POA&M item: {missing}")
+    k8s = k8s_items(evid)
     doc = {"as_of": scan["at"], "status_date": STATUS_DATE[0], "items": items, "closed": closed}
+    if k8s:
+        doc["k8s"] = {k: v for k, v in k8s.items() if k != "items"}
+        doc["items"] = items + k8s["items"]
     (evid / "poam-items.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
-    (docs / "poam.csv").write_text(to_csv(items), encoding="utf-8", newline="")
-    (docs / "poam.md").write_text(to_markdown(items, closed, scan["at"], after), encoding="utf-8")
+    (docs / "poam.csv").write_text(to_csv(doc["items"]), encoding="utf-8", newline="")
+    (docs / "poam.md").write_text(to_markdown(items, closed, scan["at"], after, k8s), encoding="utf-8")
     print(f"as of {scan['at']}: {len(items)} items")
     tab = {}
     for it in items:
@@ -709,6 +975,14 @@ def main(argv=None):
         print(f"{r:26} {t.get('asset', 0):>6} {t.get('unit', 0):>5} {t.get('group', 0):>6} {sum(t.values()):>6}")
     print(f"open GitHub issues linked: {len(closed['open_issues'])} of {len(closed['open_issues'])}")
     print(f"closed: {closed['units']} units, {closed['issues']} issues {closed['issues_by_reason']}")
+    if k8s:
+        kt = {}
+        for it in k8s["items"]:
+            kt[it["reason"]] = kt.get(it["reason"], 0) + 1
+        print(
+            f"k8s (as of {k8s['as_of']}): {len(k8s['items'])} items for {k8s['units']} units {kt};"
+            f" open k8s issues linked {len(k8s['open_issues'])}; drill {k8s['drill']['poam_id']} closed {k8s['drill']['closed']}"
+        )
     print(f"wrote {docs / 'poam.md'}, {docs / 'poam.csv'}, {evid / 'poam-items.json'}")
     return 0
 

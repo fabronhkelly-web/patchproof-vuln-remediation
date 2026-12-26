@@ -3,7 +3,7 @@
     "uuid": "6c88c14f-aa29-55d0-8667-854ea834b0bf",
     "metadata": {
       "title": "PatchProof POA&M",
-      "last-modified": "2026-12-26T01:08:14Z",
+      "last-modified": "2026-12-26T04:28:20Z",
       "version": "phase4-2026-12-25",
       "oscal-version": "1.2.3",
       "roles": [
@@ -43,7 +43,7 @@
           ]
         }
       ],
-      "remarks": "Lab system. The evidence is from Phases 1-3 (2026-12-23 to 2026-12-25); the fleet was torn down after the after-build-#6 scan of 2026-12-25T20:35:49Z. This document is as of that scan. The same items as docs/poam.md and docs/poam.csv."
+      "remarks": "Lab system. The evidence is from Phases 1-3 (2026-12-23 to 2026-12-25); the fleet was torn down after the after-build-#6 scan of 2026-12-25T20:35:49Z. This document is as of that scan. Phase 5 (EKS) evidence is as of the after-drill scan of 2026-12-26T04:28:10Z; the cluster was torn down after it. The same items as docs/poam.md and docs/poam.csv."
     },
     "import-ssp": {
       "href": "ssp.json"
@@ -1022,6 +1022,662 @@
         "subjects": [
           {
             "subject-uuid": "20d79798-4e1f-50f4-9bd5-717c99e9e345",
+            "type": "inventory-item"
+          }
+        ]
+      },
+      {
+        "uuid": "2c4ae263-6273-552e-b68b-4d9cdaae2d1f",
+        "title": "PP-K-01: Rebuild the image on a patched base with sqlite3 NotAvailable, sign it, and roll it out through Argo CD (the k8s-image workflow's digest pull request)",
+        "description": "44 open finding(s) in 1 remediation unit(s) on patchproof-k8s-app:507540587e55-patched (patch group k8s-rebuild, debian_12). Fix: sqlite3 → NotAvailable. Top CVEs: CVE-2026-119586, CVE-2026-119373, CVE-2026-119379, CVE-2026-154740, CVE-2026-119371. Reason: vendor dependency. The vendor has no fixed version yet (Trivy: no fixed version; Inspector: NotAvailable).",
+        "methods": [
+          "EXAMINE",
+          "TEST"
+        ],
+        "types": [
+          "finding"
+        ],
+        "relevant-evidence": [
+          {
+            "href": "#26448622-c14a-5b9d-8504-a55c710090f5",
+            "description": "p5-units-after.json"
+          },
+          {
+            "href": "#ad6ad466-fa32-5655-9385-9663958039b8",
+            "description": "p5-after.json"
+          },
+          {
+            "href": "#b4642c90-2622-5a90-b084-6f026e7c4672",
+            "description": "p5-compare.json"
+          },
+          {
+            "href": "#a44cdcd2-18e0-5ee3-9345-184707dabeb8",
+            "description": "p5-github-issues.json"
+          },
+          {
+            "href": "#1287bd02-7862-5ea0-8510-9266a161ba44",
+            "description": "p5-crosscheck-new.json"
+          }
+        ],
+        "collected": "2026-12-26T04:28:10Z",
+        "subjects": [
+          {
+            "subject-uuid": "0337f73d-aea8-5319-bd31-8dd540df2cba",
+            "type": "inventory-item"
+          }
+        ]
+      },
+      {
+        "uuid": "c6dfb2ea-ccb8-5526-a517-4d3759a0f242",
+        "title": "PP-K-02: No vendor fix yet for zlib on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+        "description": "1 open finding(s) in 1 remediation unit(s) on pp-app/patchproof-k8s-app:app (patch group k8s-rebuild, debian_12). Fix: zlib → None. Top CVEs: CVE-2023-45853. Reason: vendor dependency. The vendor has no fixed version yet (Trivy: no fixed version; Inspector: NotAvailable).",
+        "methods": [
+          "EXAMINE",
+          "TEST"
+        ],
+        "types": [
+          "finding"
+        ],
+        "relevant-evidence": [
+          {
+            "href": "#26448622-c14a-5b9d-8504-a55c710090f5",
+            "description": "p5-units-after.json"
+          },
+          {
+            "href": "#ad6ad466-fa32-5655-9385-9663958039b8",
+            "description": "p5-after.json"
+          },
+          {
+            "href": "#b4642c90-2622-5a90-b084-6f026e7c4672",
+            "description": "p5-compare.json"
+          },
+          {
+            "href": "#a44cdcd2-18e0-5ee3-9345-184707dabeb8",
+            "description": "p5-github-issues.json"
+          },
+          {
+            "href": "#1287bd02-7862-5ea0-8510-9266a161ba44",
+            "description": "p5-crosscheck-new.json"
+          }
+        ],
+        "collected": "2026-12-26T04:28:10Z",
+        "subjects": [
+          {
+            "subject-uuid": "268682d9-8767-5785-ae4b-b88f4e3478fb",
+            "type": "inventory-item"
+          }
+        ]
+      },
+      {
+        "uuid": "8064ae74-de75-51f0-91ed-23825704490e",
+        "title": "PP-K-03: Move the pinned chart, add-on or image to a release with openssl and 1 related package 3.5.10-r0 (argocd/argocd-redis:redis)",
+        "description": "22 open finding(s) in 1 remediation unit(s) on argocd/argocd-redis:redis (patch group k8s-platform, alpine_3_23). Fix: openssl → 3.5.10-r0. Top CVEs: CVE-2026-63073, CVE-2026-14457, CVE-2026-18798, CVE-2026-63076, CVE-2026-95691. Reason: vendor dependency. A fixed openssl (3.5.10-r0) exists in the distribution, but the image is built and published by the Argo CD project and PatchProof runs it pinned by digest (it does not rebuild vendor images: the signature and the chart's tested image would no longer match). The fix arrives with a chart release whose image carries it.",
+        "methods": [
+          "EXAMINE",
+          "TEST"
+        ],
+        "types": [
+          "finding"
+        ],
+        "relevant-evidence": [
+          {
+            "href": "#26448622-c14a-5b9d-8504-a55c710090f5",
+            "description": "p5-units-after.json"
+          },
+          {
+            "href": "#ad6ad466-fa32-5655-9385-9663958039b8",
+            "description": "p5-after.json"
+          },
+          {
+            "href": "#b4642c90-2622-5a90-b084-6f026e7c4672",
+            "description": "p5-compare.json"
+          },
+          {
+            "href": "#a44cdcd2-18e0-5ee3-9345-184707dabeb8",
+            "description": "p5-github-issues.json"
+          },
+          {
+            "href": "#1287bd02-7862-5ea0-8510-9266a161ba44",
+            "description": "p5-crosscheck-new.json"
+          }
+        ],
+        "collected": "2026-12-26T04:28:10Z",
+        "subjects": [
+          {
+            "subject-uuid": "6ab7e1c8-dbaa-5a72-987a-0dbdae9e9c97",
+            "type": "inventory-item"
+          }
+        ]
+      },
+      {
+        "uuid": "f37b3659-de8a-55e4-a861-6332a6c5def6",
+        "title": "PP-K-04: No vendor fix yet for glibc and 1 related package on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+        "description": "31 open finding(s) in 1 remediation unit(s) on pp-app/patchproof-k8s-app:app (patch group k8s-rebuild, debian_12). Fix: glibc → None. Top CVEs: CVE-2019-1010022, CVE-2019-1010023, CVE-2026-146838, CVE-2018-20796, CVE-2019-1010024. Reason: vendor dependency. The vendor has no fixed version yet (Trivy: no fixed version; Inspector: NotAvailable).",
+        "methods": [
+          "EXAMINE",
+          "TEST"
+        ],
+        "types": [
+          "finding"
+        ],
+        "relevant-evidence": [
+          {
+            "href": "#26448622-c14a-5b9d-8504-a55c710090f5",
+            "description": "p5-units-after.json"
+          },
+          {
+            "href": "#ad6ad466-fa32-5655-9385-9663958039b8",
+            "description": "p5-after.json"
+          },
+          {
+            "href": "#b4642c90-2622-5a90-b084-6f026e7c4672",
+            "description": "p5-compare.json"
+          },
+          {
+            "href": "#a44cdcd2-18e0-5ee3-9345-184707dabeb8",
+            "description": "p5-github-issues.json"
+          },
+          {
+            "href": "#1287bd02-7862-5ea0-8510-9266a161ba44",
+            "description": "p5-crosscheck-new.json"
+          }
+        ],
+        "collected": "2026-12-26T04:28:10Z",
+        "subjects": [
+          {
+            "subject-uuid": "268682d9-8767-5785-ae4b-b88f4e3478fb",
+            "type": "inventory-item"
+          }
+        ]
+      },
+      {
+        "uuid": "96748ec3-19fb-563f-b874-bbd70e7dc413",
+        "title": "PP-K-05: Rebuild the image on a patched base with jaraco.context 6.1.0, sign it, and roll it out through Argo CD (the k8s-image workflow's digest pull request)",
+        "description": "1 open finding(s) in 1 remediation unit(s) on patchproof-k8s-app:507540587e55-patched (patch group k8s-rebuild, debian_12). Fix: jaraco.context → 6.1.0. Top CVEs: CVE-2026-23949. Reason: operational requirement. A fix is available (6.1.0). The drill's patched base (python:3.11.18-slim-bookworm, pinned by digest) was chosen to fix the KEV glibc CVE and keep the rest of the image as it was, so the drill measured one change. The remaining fixes come with the next rebuild on a current base, which needs the cluster; the cluster was torn down at the end of Phase 5 under the lab's teardown rule (cost control).",
+        "methods": [
+          "EXAMINE",
+          "TEST"
+        ],
+        "types": [
+          "finding"
+        ],
+        "relevant-evidence": [
+          {
+            "href": "#26448622-c14a-5b9d-8504-a55c710090f5",
+            "description": "p5-units-after.json"
+          },
+          {
+            "href": "#ad6ad466-fa32-5655-9385-9663958039b8",
+            "description": "p5-after.json"
+          },
+          {
+            "href": "#b4642c90-2622-5a90-b084-6f026e7c4672",
+            "description": "p5-compare.json"
+          },
+          {
+            "href": "#a44cdcd2-18e0-5ee3-9345-184707dabeb8",
+            "description": "p5-github-issues.json"
+          },
+          {
+            "href": "#1287bd02-7862-5ea0-8510-9266a161ba44",
+            "description": "p5-crosscheck-new.json"
+          }
+        ],
+        "collected": "2026-12-26T04:28:10Z",
+        "subjects": [
+          {
+            "subject-uuid": "0337f73d-aea8-5319-bd31-8dd540df2cba",
+            "type": "inventory-item"
+          }
+        ]
+      },
+      {
+        "uuid": "2e56d45c-2a67-5885-9d31-2357d023dd62",
+        "title": "PP-K-06: No vendor fix yet for perl on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+        "description": "13 open finding(s) in 1 remediation unit(s) on pp-app/patchproof-k8s-app:app (patch group k8s-rebuild, debian_12). Fix: perl → None. Top CVEs: CVE-2023-31486, CVE-2026-9538, CVE-2026-148636, CVE-2026-15534, CVE-2026-139841. Reason: vendor dependency. The vendor has no fixed version yet (Trivy: no fixed version; Inspector: NotAvailable).",
+        "methods": [
+          "EXAMINE",
+          "TEST"
+        ],
+        "types": [
+          "finding"
+        ],
+        "relevant-evidence": [
+          {
+            "href": "#26448622-c14a-5b9d-8504-a55c710090f5",
+            "description": "p5-units-after.json"
+          },
+          {
+            "href": "#ad6ad466-fa32-5655-9385-9663958039b8",
+            "description": "p5-after.json"
+          },
+          {
+            "href": "#b4642c90-2622-5a90-b084-6f026e7c4672",
+            "description": "p5-compare.json"
+          },
+          {
+            "href": "#a44cdcd2-18e0-5ee3-9345-184707dabeb8",
+            "description": "p5-github-issues.json"
+          },
+          {
+            "href": "#1287bd02-7862-5ea0-8510-9266a161ba44",
+            "description": "p5-crosscheck-new.json"
+          }
+        ],
+        "collected": "2026-12-26T04:28:10Z",
+        "subjects": [
+          {
+            "subject-uuid": "268682d9-8767-5785-ae4b-b88f4e3478fb",
+            "type": "inventory-item"
+          }
+        ]
+      },
+      {
+        "uuid": "2e18f4ef-8b4b-568e-8200-a8ea8552e5bc",
+        "title": "PP-K-07: No vendor fix yet for sqlite3 on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+        "description": "53 open finding(s) in 1 remediation unit(s) on pp-app/patchproof-k8s-app:app (patch group k8s-rebuild, debian_12). Fix: sqlite3 → None. Top CVEs: CVE-2026-119586, CVE-2026-11824, CVE-2026-119379, CVE-2026-154739, CVE-2026-154740. Reason: vendor dependency. The vendor has no fixed version yet (Trivy: no fixed version; Inspector: NotAvailable).",
+        "methods": [
+          "EXAMINE",
+          "TEST"
+        ],
+        "types": [
+          "finding"
+        ],
+        "relevant-evidence": [
+          {
+            "href": "#26448622-c14a-5b9d-8504-a55c710090f5",
+            "description": "p5-units-after.json"
+          },
+          {
+            "href": "#ad6ad466-fa32-5655-9385-9663958039b8",
+            "description": "p5-after.json"
+          },
+          {
+            "href": "#b4642c90-2622-5a90-b084-6f026e7c4672",
+            "description": "p5-compare.json"
+          },
+          {
+            "href": "#a44cdcd2-18e0-5ee3-9345-184707dabeb8",
+            "description": "p5-github-issues.json"
+          },
+          {
+            "href": "#1287bd02-7862-5ea0-8510-9266a161ba44",
+            "description": "p5-crosscheck-new.json"
+          }
+        ],
+        "collected": "2026-12-26T04:28:10Z",
+        "subjects": [
+          {
+            "subject-uuid": "268682d9-8767-5785-ae4b-b88f4e3478fb",
+            "type": "inventory-item"
+          }
+        ]
+      },
+      {
+        "uuid": "6c2a97c6-50f4-5983-bdea-aa22f4166785",
+        "title": "PP-K-08: Rebuild the image on a patched base with krb5 NotAvailable, sign it, and roll it out through Argo CD (the k8s-image workflow's digest pull request)",
+        "description": "25 open finding(s) in 1 remediation unit(s) on patchproof-k8s-app:507540587e55-patched (patch group k8s-rebuild, debian_12). Fix: krb5 → NotAvailable. Top CVEs: CVE-2026-112314, CVE-2026-112320, CVE-2026-112321, CVE-2026-112322, CVE-2026-112323. Reason: vendor dependency. The vendor has no fixed version yet (Trivy: no fixed version; Inspector: NotAvailable).",
+        "methods": [
+          "EXAMINE",
+          "TEST"
+        ],
+        "types": [
+          "finding"
+        ],
+        "relevant-evidence": [
+          {
+            "href": "#26448622-c14a-5b9d-8504-a55c710090f5",
+            "description": "p5-units-after.json"
+          },
+          {
+            "href": "#ad6ad466-fa32-5655-9385-9663958039b8",
+            "description": "p5-after.json"
+          },
+          {
+            "href": "#b4642c90-2622-5a90-b084-6f026e7c4672",
+            "description": "p5-compare.json"
+          },
+          {
+            "href": "#a44cdcd2-18e0-5ee3-9345-184707dabeb8",
+            "description": "p5-github-issues.json"
+          },
+          {
+            "href": "#1287bd02-7862-5ea0-8510-9266a161ba44",
+            "description": "p5-crosscheck-new.json"
+          }
+        ],
+        "collected": "2026-12-26T04:28:10Z",
+        "subjects": [
+          {
+            "subject-uuid": "0337f73d-aea8-5319-bd31-8dd540df2cba",
+            "type": "inventory-item"
+          }
+        ]
+      },
+      {
+        "uuid": "4dfdf482-b8c8-5c8f-bee9-0a93ed2078bd",
+        "title": "PP-K-09: No vendor fix yet for krb5 and 3 related packages on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+        "description": "31 open finding(s) in 1 remediation unit(s) on pp-app/patchproof-k8s-app:app (patch group k8s-rebuild, debian_12). Fix: krb5 → None. Top CVEs: CVE-2026-112314, CVE-2026-112320, CVE-2026-112321, CVE-2026-112322, CVE-2026-112323. Reason: vendor dependency. The vendor has no fixed version yet (Trivy: no fixed version; Inspector: NotAvailable).",
+        "methods": [
+          "EXAMINE",
+          "TEST"
+        ],
+        "types": [
+          "finding"
+        ],
+        "relevant-evidence": [
+          {
+            "href": "#26448622-c14a-5b9d-8504-a55c710090f5",
+            "description": "p5-units-after.json"
+          },
+          {
+            "href": "#ad6ad466-fa32-5655-9385-9663958039b8",
+            "description": "p5-after.json"
+          },
+          {
+            "href": "#b4642c90-2622-5a90-b084-6f026e7c4672",
+            "description": "p5-compare.json"
+          },
+          {
+            "href": "#a44cdcd2-18e0-5ee3-9345-184707dabeb8",
+            "description": "p5-github-issues.json"
+          },
+          {
+            "href": "#1287bd02-7862-5ea0-8510-9266a161ba44",
+            "description": "p5-crosscheck-new.json"
+          }
+        ],
+        "collected": "2026-12-26T04:28:10Z",
+        "subjects": [
+          {
+            "subject-uuid": "268682d9-8767-5785-ae4b-b88f4e3478fb",
+            "type": "inventory-item"
+          }
+        ]
+      },
+      {
+        "uuid": "669f4278-d9a9-5dc2-aeca-1af4cada3f2b",
+        "title": "PP-K-10: Rebuild the image on a patched base with wheel 0.46.2, sign it, and roll it out through Argo CD (the k8s-image workflow's digest pull request)",
+        "description": "1 open finding(s) in 1 remediation unit(s) on patchproof-k8s-app:507540587e55-patched (patch group k8s-rebuild, debian_12). Fix: wheel → 0.46.2. Top CVEs: CVE-2026-24049. Reason: operational requirement. A fix is available (0.46.2). The drill's patched base (python:3.11.18-slim-bookworm, pinned by digest) was chosen to fix the KEV glibc CVE and keep the rest of the image as it was, so the drill measured one change. The remaining fixes come with the next rebuild on a current base, which needs the cluster; the cluster was torn down at the end of Phase 5 under the lab's teardown rule (cost control).",
+        "methods": [
+          "EXAMINE",
+          "TEST"
+        ],
+        "types": [
+          "finding"
+        ],
+        "relevant-evidence": [
+          {
+            "href": "#26448622-c14a-5b9d-8504-a55c710090f5",
+            "description": "p5-units-after.json"
+          },
+          {
+            "href": "#ad6ad466-fa32-5655-9385-9663958039b8",
+            "description": "p5-after.json"
+          },
+          {
+            "href": "#b4642c90-2622-5a90-b084-6f026e7c4672",
+            "description": "p5-compare.json"
+          },
+          {
+            "href": "#a44cdcd2-18e0-5ee3-9345-184707dabeb8",
+            "description": "p5-github-issues.json"
+          },
+          {
+            "href": "#1287bd02-7862-5ea0-8510-9266a161ba44",
+            "description": "p5-crosscheck-new.json"
+          }
+        ],
+        "collected": "2026-12-26T04:28:10Z",
+        "subjects": [
+          {
+            "subject-uuid": "0337f73d-aea8-5319-bd31-8dd540df2cba",
+            "type": "inventory-item"
+          }
+        ]
+      },
+      {
+        "uuid": "8a0438fe-a310-5adb-b870-1de15548f2b2",
+        "title": "PP-KG-01: OS packages on argocd/argocd-application-controller:application-controller: curl, dash, dpkg, expat, gcc-16, git, glibc, gnupg2, gnutls28, krb5, liberror-perl, openssl, p11-kit, perl, rtmpdump, shadow, sqlite3, systemd",
+        "description": "300 open finding(s) in 23 remediation unit(s) on argocd/argocd-application-controller:application-controller (patch group k8s-platform, ubuntu_26_04). Fix: shadow → 1:4.17.4-2ubuntu3.2; git → 1:2.53.0-1ubuntu1.2; krb5 → 1.22.1-2ubuntu4.4; sqlite3 → None; git → None; glibc → 2.43-2ubuntu2.9; dpkg → 1.23.7ubuntu1.1; perl → 5.40.1-7ubuntu0.7; curl → 8.18.0-1ubuntu2.9; openssl → None; gcc-16 → None; p11-kit → None; glibc → None; dash → None; expat → None; krb5 → None; gnutls28 → None; expat → 2.7.4-1ubuntu0.6; rtmpdump → None; liberror-perl → 0.17030-1ubuntu0.26.04.1; shadow → None; gnupg2 → None; systemd → None. Top CVEs: CVE-2024-52005, CVE-2026-111760, CVE-2026-150246, CVE-2026-144713, CVE-2026-114466. Reason: vendor dependency. A fixed shadow (1:4.17.4-2ubuntu3.2) exists in the distribution, but the image is built and published by the Argo CD project and PatchProof runs it pinned by digest (it does not rebuild vendor images: the signature and the chart's tested image would no longer match). The fix arrives with a chart release whose image carries it.",
+        "methods": [
+          "EXAMINE",
+          "TEST"
+        ],
+        "types": [
+          "finding"
+        ],
+        "relevant-evidence": [
+          {
+            "href": "#26448622-c14a-5b9d-8504-a55c710090f5",
+            "description": "p5-units-after.json"
+          },
+          {
+            "href": "#ad6ad466-fa32-5655-9385-9663958039b8",
+            "description": "p5-after.json"
+          },
+          {
+            "href": "#b4642c90-2622-5a90-b084-6f026e7c4672",
+            "description": "p5-compare.json"
+          },
+          {
+            "href": "#a44cdcd2-18e0-5ee3-9345-184707dabeb8",
+            "description": "p5-github-issues.json"
+          },
+          {
+            "href": "#1287bd02-7862-5ea0-8510-9266a161ba44",
+            "description": "p5-crosscheck-new.json"
+          }
+        ],
+        "collected": "2026-12-26T04:28:10Z",
+        "subjects": [
+          {
+            "subject-uuid": "a5b8b3fa-f4ff-5bed-9cd3-d38fca2b9a53",
+            "type": "inventory-item"
+          }
+        ]
+      },
+      {
+        "uuid": "6e46de74-ec72-538d-9c6b-d96293da2f7b",
+        "title": "PP-KG-02: OS packages on argocd/argocd-redis:redis: busybox, musl, util-linux, zlib",
+        "description": "15 open finding(s) in 4 remediation unit(s) on argocd/argocd-redis:redis (patch group k8s-platform, alpine_3_23). Fix: util-linux → 2.41.6-r1; musl → 1.2.5-r24; zlib → 1.4-r0; busybox → 1.37.0-r34. Top CVEs: CVE-2026-107891, CVE-2026-78408, CVE-2026-85091, CVE-2026-76642, CVE-2026-78410. Reason: vendor dependency. A fixed util-linux (2.41.6-r1) exists in the distribution, but the image is built and published by the Argo CD project and PatchProof runs it pinned by digest (it does not rebuild vendor images: the signature and the chart's tested image would no longer match). The fix arrives with a chart release whose image carries it.",
+        "methods": [
+          "EXAMINE",
+          "TEST"
+        ],
+        "types": [
+          "finding"
+        ],
+        "relevant-evidence": [
+          {
+            "href": "#26448622-c14a-5b9d-8504-a55c710090f5",
+            "description": "p5-units-after.json"
+          },
+          {
+            "href": "#ad6ad466-fa32-5655-9385-9663958039b8",
+            "description": "p5-after.json"
+          },
+          {
+            "href": "#b4642c90-2622-5a90-b084-6f026e7c4672",
+            "description": "p5-compare.json"
+          },
+          {
+            "href": "#a44cdcd2-18e0-5ee3-9345-184707dabeb8",
+            "description": "p5-github-issues.json"
+          },
+          {
+            "href": "#1287bd02-7862-5ea0-8510-9266a161ba44",
+            "description": "p5-crosscheck-new.json"
+          }
+        ],
+        "collected": "2026-12-26T04:28:10Z",
+        "subjects": [
+          {
+            "subject-uuid": "6ab7e1c8-dbaa-5a72-987a-0dbdae9e9c97",
+            "type": "inventory-item"
+          }
+        ]
+      },
+      {
+        "uuid": "901bb22c-75ce-5923-b88f-b1120f51865f",
+        "title": "PP-KG-03: OS packages on pp-app/patchproof-k8s-app:app: acl, apt, attr, bash, bzip2, coreutils, dash, diffutils, dpkg, gcc-12, gnupg2, gnutls28, gzip, libgcrypt20, libseccomp, libtasn1-6, libtirpc, ncurses, openssl, p11-kit, pam, shadow, systemd, sysvinit, tar, util-linux, xz-utils",
+        "description": "89 open finding(s) in 27 remediation unit(s) on pp-app/patchproof-k8s-app:app (patch group k8s-rebuild, debian_12). Fix: systemd → None; ncurses → None; libtirpc → None; gcc-12 → None; acl → None; dpkg → None; gzip → None; tar → None; gnutls28 → None; libtasn1-6 → None; pam → None; p11-kit → None; attr → None; gnupg2 → None; util-linux → None; openssl → None; libseccomp → None; bzip2 → None; xz-utils → None; coreutils → None; libgcrypt20 → None; apt → None; dash → None; diffutils → None; shadow → None; bash → None; sysvinit → None. Top CVEs: CVE-2005-2541, CVE-2011-3389, CVE-2026-16742, CVE-2016-2781, CVE-2023-50495. Reason: vendor dependency. The vendor has no fixed version yet (Trivy: no fixed version; Inspector: NotAvailable).",
+        "methods": [
+          "EXAMINE",
+          "TEST"
+        ],
+        "types": [
+          "finding"
+        ],
+        "relevant-evidence": [
+          {
+            "href": "#26448622-c14a-5b9d-8504-a55c710090f5",
+            "description": "p5-units-after.json"
+          },
+          {
+            "href": "#ad6ad466-fa32-5655-9385-9663958039b8",
+            "description": "p5-after.json"
+          },
+          {
+            "href": "#b4642c90-2622-5a90-b084-6f026e7c4672",
+            "description": "p5-compare.json"
+          },
+          {
+            "href": "#a44cdcd2-18e0-5ee3-9345-184707dabeb8",
+            "description": "p5-github-issues.json"
+          },
+          {
+            "href": "#1287bd02-7862-5ea0-8510-9266a161ba44",
+            "description": "p5-crosscheck-new.json"
+          }
+        ],
+        "collected": "2026-12-26T04:28:10Z",
+        "subjects": [
+          {
+            "subject-uuid": "268682d9-8767-5785-ae4b-b88f4e3478fb",
+            "type": "inventory-item"
+          }
+        ]
+      },
+      {
+        "uuid": "e604e11b-f250-58c5-9831-df8a62e7c3e1",
+        "title": "PP-KG-04: OS packages on trivy-system/trivy-operator:trivy-operator: busybox",
+        "description": "5 open finding(s) in 1 remediation unit(s) on trivy-system/trivy-operator:trivy-operator (patch group k8s-platform, alpine_3_24). Fix: busybox → 1.37.0-r35. Top CVEs: CVE-2026-124747, CVE-2026-38753, CVE-2026-38754, CVE-2025-60876, CVE-2026-38755. Reason: vendor dependency. A fixed busybox (1.37.0-r35) exists in the distribution, but the image is built and published by the Aqua Security and PatchProof runs it pinned by digest (it does not rebuild vendor images: the signature and the chart's tested image would no longer match). The fix arrives with a chart release whose image carries it.",
+        "methods": [
+          "EXAMINE",
+          "TEST"
+        ],
+        "types": [
+          "finding"
+        ],
+        "relevant-evidence": [
+          {
+            "href": "#26448622-c14a-5b9d-8504-a55c710090f5",
+            "description": "p5-units-after.json"
+          },
+          {
+            "href": "#ad6ad466-fa32-5655-9385-9663958039b8",
+            "description": "p5-after.json"
+          },
+          {
+            "href": "#b4642c90-2622-5a90-b084-6f026e7c4672",
+            "description": "p5-compare.json"
+          },
+          {
+            "href": "#a44cdcd2-18e0-5ee3-9345-184707dabeb8",
+            "description": "p5-github-issues.json"
+          },
+          {
+            "href": "#1287bd02-7862-5ea0-8510-9266a161ba44",
+            "description": "p5-crosscheck-new.json"
+          }
+        ],
+        "collected": "2026-12-26T04:28:10Z",
+        "subjects": [
+          {
+            "subject-uuid": "eab8988e-abae-5814-a032-b71e93d4d208",
+            "type": "inventory-item"
+          }
+        ]
+      },
+      {
+        "uuid": "3136a1c8-ddcd-58fe-bdcf-722a8f71c880",
+        "title": "PP-KG-05: OS packages on patchproof-k8s-app:507540587e55-patched: libtirpc",
+        "description": "3 open finding(s) in 1 remediation unit(s) on patchproof-k8s-app:507540587e55-patched (patch group k8s-rebuild, debian_12). Fix: libtirpc → NotAvailable. Top CVEs: CVE-2026-85231, CVE-2026-85977, CVE-2026-104357. Reason: vendor dependency. The vendor has no fixed version yet (Trivy: no fixed version; Inspector: NotAvailable).",
+        "methods": [
+          "EXAMINE",
+          "TEST"
+        ],
+        "types": [
+          "finding"
+        ],
+        "relevant-evidence": [
+          {
+            "href": "#26448622-c14a-5b9d-8504-a55c710090f5",
+            "description": "p5-units-after.json"
+          },
+          {
+            "href": "#ad6ad466-fa32-5655-9385-9663958039b8",
+            "description": "p5-after.json"
+          },
+          {
+            "href": "#b4642c90-2622-5a90-b084-6f026e7c4672",
+            "description": "p5-compare.json"
+          },
+          {
+            "href": "#a44cdcd2-18e0-5ee3-9345-184707dabeb8",
+            "description": "p5-github-issues.json"
+          },
+          {
+            "href": "#1287bd02-7862-5ea0-8510-9266a161ba44",
+            "description": "p5-crosscheck-new.json"
+          }
+        ],
+        "collected": "2026-12-26T04:28:10Z",
+        "subjects": [
+          {
+            "subject-uuid": "0337f73d-aea8-5319-bd31-8dd540df2cba",
+            "type": "inventory-item"
+          }
+        ]
+      },
+      {
+        "uuid": "4078217b-c299-505d-8021-83f401cfc5f8",
+        "title": "PP-KG-06: Python packages on patchproof-k8s-app:507540587e55-patched: pip, setuptools",
+        "description": "8 open finding(s) in 2 remediation unit(s) on patchproof-k8s-app:507540587e55-patched (patch group k8s-rebuild, debian_12). Fix: setuptools → 84.1.0; pip → 26.2.0. Top CVEs: CVE-2026-59890, CVE-2026-8643, CVE-2025-8869, CVE-2026-13346, CVE-2026-6357. Reason: operational requirement. A fix is available (84.1.0). The drill's patched base (python:3.11.18-slim-bookworm, pinned by digest) was chosen to fix the KEV glibc CVE and keep the rest of the image as it was, so the drill measured one change. The remaining fixes come with the next rebuild on a current base, which needs the cluster; the cluster was torn down at the end of Phase 5 under the lab's teardown rule (cost control).",
+        "methods": [
+          "EXAMINE",
+          "TEST"
+        ],
+        "types": [
+          "finding"
+        ],
+        "relevant-evidence": [
+          {
+            "href": "#26448622-c14a-5b9d-8504-a55c710090f5",
+            "description": "p5-units-after.json"
+          },
+          {
+            "href": "#ad6ad466-fa32-5655-9385-9663958039b8",
+            "description": "p5-after.json"
+          },
+          {
+            "href": "#b4642c90-2622-5a90-b084-6f026e7c4672",
+            "description": "p5-compare.json"
+          },
+          {
+            "href": "#a44cdcd2-18e0-5ee3-9345-184707dabeb8",
+            "description": "p5-github-issues.json"
+          },
+          {
+            "href": "#1287bd02-7862-5ea0-8510-9266a161ba44",
+            "description": "p5-crosscheck-new.json"
+          }
+        ],
+        "collected": "2026-12-26T04:28:10Z",
+        "subjects": [
+          {
+            "subject-uuid": "0337f73d-aea8-5319-bd31-8dd540df2cba",
             "type": "inventory-item"
           }
         ]
@@ -4231,6 +4887,1697 @@
             "observation-uuid": "7a0359b4-311c-50df-9a13-c811c334a49b"
           }
         ]
+      },
+      {
+        "uuid": "30f95948-46fc-5fdf-a57d-8d262958d645",
+        "title": "PP-K-01: Rebuild the image on a patched base with sqlite3 NotAvailable, sign it, and roll it out through Argo CD (the k8s-image workflow's digest pull request)",
+        "description": "44 open finding(s) in 1 remediation unit(s) on patchproof-k8s-app:507540587e55-patched (patch group k8s-rebuild, debian_12). Fix: sqlite3 → NotAvailable. Top CVEs: CVE-2026-119586, CVE-2026-119373, CVE-2026-119379, CVE-2026-154740, CVE-2026-119371.",
+        "statement": "Vendor dependency: The vendor has no fixed version yet (Trivy: no fixed version; Inspector: NotAvailable).",
+        "props": [
+          {
+            "name": "poam-id",
+            "value": "PP-K-01",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "reason",
+            "value": "vendor dependency",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "tier",
+            "value": "P2",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "original-risk-rating",
+            "value": "High",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "adjusted-risk-rating",
+            "value": "High",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "vendor-dependency",
+            "value": "yes",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "https://security-tracker.debian.org/tracker/source-package/sqlite3"
+          },
+          {
+            "name": "false-positive",
+            "value": "no",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "Inspector reported the vulnerable package version in the image; there is no proof of a false positive."
+          },
+          {
+            "name": "operational-requirement",
+            "value": "no",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "No operational need keeps this open."
+          },
+          {
+            "name": "risk-adjustment",
+            "value": "no",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "Rated by scoring rule 2026-12-24.1 (tier P2); not adjusted."
+          }
+        ],
+        "status": "open",
+        "deadline": "2027-01-09T00:00:00Z",
+        "remediations": [
+          {
+            "uuid": "50a9d2a2-7979-5a0c-ad68-016a768da560",
+            "lifecycle": "planned",
+            "title": "PP-K-01 remediation",
+            "description": "None requested while within the due date (2027-01-09). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue.",
+            "tasks": [
+              {
+                "uuid": "314a947f-b4ad-59ae-b3bb-3f55863d4e9b",
+                "type": "milestone",
+                "title": "Recheck the vendor tracker: https://security-tracker.debian.org/tracker/source-package/sqlite3",
+                "timing": {
+                  "on-date": {
+                    "date": "2027-01-02T00:00:00Z"
+                  }
+                }
+              },
+              {
+                "uuid": "1491cdab-f3eb-5186-9887-fee2e3f29b75",
+                "type": "milestone",
+                "title": "When the fix is published: rebuild the image in CI on a base with the fix, sign it, merge the digest pull request; Argo CD rolls it out",
+                "timing": {
+                  "on-date": {
+                    "date": "2027-01-08T00:00:00Z"
+                  }
+                }
+              },
+              {
+                "uuid": "6e8f2ba3-320d-51ad-a42f-4793044d6eb7",
+                "type": "milestone",
+                "title": "Trivy Operator's report on the running pods and Inspector (ECR) on the image show the findings closed; the GitHub issue (or tracking row) closes by itself (U-4332c1db63)",
+                "timing": {
+                  "on-date": {
+                    "date": "2027-01-09T00:00:00Z"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "2c4ae263-6273-552e-b68b-4d9cdaae2d1f"
+          }
+        ]
+      },
+      {
+        "uuid": "2f9aba99-7c40-58fe-b9b8-9042ad139867",
+        "title": "PP-K-02: No vendor fix yet for zlib on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+        "description": "1 open finding(s) in 1 remediation unit(s) on pp-app/patchproof-k8s-app:app (patch group k8s-rebuild, debian_12). Fix: zlib → None. Top CVEs: CVE-2023-45853.",
+        "statement": "Vendor dependency: The vendor has no fixed version yet (Trivy: no fixed version; Inspector: NotAvailable).",
+        "props": [
+          {
+            "name": "poam-id",
+            "value": "PP-K-02",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "reason",
+            "value": "vendor dependency",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "tier",
+            "value": "P2",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "original-risk-rating",
+            "value": "High",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "adjusted-risk-rating",
+            "value": "High",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "vendor-dependency",
+            "value": "yes",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "https://security-tracker.debian.org/tracker/source-package/zlib"
+          },
+          {
+            "name": "false-positive",
+            "value": "no",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "Trivy Operator reported the vulnerable package version in the image; there is no proof of a false positive."
+          },
+          {
+            "name": "operational-requirement",
+            "value": "no",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "No operational need keeps this open."
+          },
+          {
+            "name": "risk-adjustment",
+            "value": "no",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "Rated by scoring rule 2026-12-24.1 (tier P2); not adjusted."
+          }
+        ],
+        "status": "open",
+        "deadline": "2027-01-09T00:00:00Z",
+        "remediations": [
+          {
+            "uuid": "3cb9e6ca-4ffd-5232-b44d-452dc41e981d",
+            "lifecycle": "planned",
+            "title": "PP-K-02 remediation",
+            "description": "None requested while within the due date (2027-01-09). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue.",
+            "tasks": [
+              {
+                "uuid": "61f66c8f-bb94-5be0-ba80-001f2cbb28e8",
+                "type": "milestone",
+                "title": "Recheck the vendor tracker: https://security-tracker.debian.org/tracker/source-package/zlib",
+                "timing": {
+                  "on-date": {
+                    "date": "2027-01-02T00:00:00Z"
+                  }
+                }
+              },
+              {
+                "uuid": "01467045-fdf5-5220-9ffe-66935c9320f6",
+                "type": "milestone",
+                "title": "When the fix is published: rebuild the image in CI on a base with the fix, sign it, merge the digest pull request; Argo CD rolls it out",
+                "timing": {
+                  "on-date": {
+                    "date": "2027-01-08T00:00:00Z"
+                  }
+                }
+              },
+              {
+                "uuid": "a0eb6dbf-8276-5316-a9b4-f8af4af223ba",
+                "type": "milestone",
+                "title": "Trivy Operator's report on the running pods and Inspector (ECR) on the image show the findings closed; the GitHub issue (or tracking row) closes by itself (U-01cc3f3e2d)",
+                "timing": {
+                  "on-date": {
+                    "date": "2027-01-09T00:00:00Z"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "c6dfb2ea-ccb8-5526-a517-4d3759a0f242"
+          }
+        ]
+      },
+      {
+        "uuid": "bbdf4ade-5c67-512f-9338-e8d56ed4f855",
+        "title": "PP-K-03: Move the pinned chart, add-on or image to a release with openssl and 1 related package 3.5.10-r0 (argocd/argocd-redis:redis)",
+        "description": "22 open finding(s) in 1 remediation unit(s) on argocd/argocd-redis:redis (patch group k8s-platform, alpine_3_23). Fix: openssl → 3.5.10-r0. Top CVEs: CVE-2026-63073, CVE-2026-14457, CVE-2026-18798, CVE-2026-63076, CVE-2026-95691.",
+        "statement": "Vendor dependency: A fixed openssl (3.5.10-r0) exists in the distribution, but the image is built and published by the Argo CD project and PatchProof runs it pinned by digest (it does not rebuild vendor images: the signature and the chart's tested image would no longer match). The fix arrives with a chart release whose image carries it.",
+        "props": [
+          {
+            "name": "poam-id",
+            "value": "PP-K-03",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "reason",
+            "value": "vendor dependency",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "tier",
+            "value": "P2",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "original-risk-rating",
+            "value": "Moderate",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "adjusted-risk-rating",
+            "value": "Moderate",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "vendor-dependency",
+            "value": "yes",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "https://github.com/argoproj/argo-cd/releases"
+          },
+          {
+            "name": "false-positive",
+            "value": "no",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "Trivy Operator reported the vulnerable package version in the image; there is no proof of a false positive."
+          },
+          {
+            "name": "operational-requirement",
+            "value": "no",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "No operational need keeps this open."
+          },
+          {
+            "name": "risk-adjustment",
+            "value": "no",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "Rated by scoring rule 2026-12-24.1 (tier P2); not adjusted."
+          }
+        ],
+        "status": "open",
+        "deadline": "2027-01-09T00:00:00Z",
+        "remediations": [
+          {
+            "uuid": "ebc26c8b-3707-5c8b-af3e-ab27e918dd88",
+            "lifecycle": "planned",
+            "title": "PP-K-03 remediation",
+            "description": "None requested while within the due date (2027-01-09). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue.",
+            "tasks": [
+              {
+                "uuid": "685546a2-12b5-5d28-a0ac-9c1587ab88f5",
+                "type": "milestone",
+                "title": "Recheck the vendor tracker: https://github.com/argoproj/argo-cd/releases",
+                "timing": {
+                  "on-date": {
+                    "date": "2027-01-02T00:00:00Z"
+                  }
+                }
+              },
+              {
+                "uuid": "29580a13-1ed2-55ba-ba89-4431c8e6b49e",
+                "type": "milestone",
+                "title": "When the fix is published: move the pinned chart (deploy/apps) to the release that ships it; Argo CD syncs it and Kyverno admits it",
+                "timing": {
+                  "on-date": {
+                    "date": "2027-01-08T00:00:00Z"
+                  }
+                }
+              },
+              {
+                "uuid": "70569112-08bf-5f20-81e2-24755c6f5895",
+                "type": "milestone",
+                "title": "Trivy Operator's report on the running pods and Inspector (ECR) on the image show the findings closed; the GitHub issue (or tracking row) closes by itself (U-32648968f8)",
+                "timing": {
+                  "on-date": {
+                    "date": "2027-01-09T00:00:00Z"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "8064ae74-de75-51f0-91ed-23825704490e"
+          }
+        ]
+      },
+      {
+        "uuid": "e11f8646-12e2-5547-a32f-885927df1343",
+        "title": "PP-K-04: No vendor fix yet for glibc and 1 related package on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+        "description": "31 open finding(s) in 1 remediation unit(s) on pp-app/patchproof-k8s-app:app (patch group k8s-rebuild, debian_12). Fix: glibc → None. Top CVEs: CVE-2019-1010022, CVE-2019-1010023, CVE-2026-146838, CVE-2018-20796, CVE-2019-1010024.",
+        "statement": "Vendor dependency: The vendor has no fixed version yet (Trivy: no fixed version; Inspector: NotAvailable).",
+        "props": [
+          {
+            "name": "poam-id",
+            "value": "PP-K-04",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "reason",
+            "value": "vendor dependency",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "tier",
+            "value": "P2",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "original-risk-rating",
+            "value": "Moderate",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "adjusted-risk-rating",
+            "value": "Moderate",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "vendor-dependency",
+            "value": "yes",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "https://security-tracker.debian.org/tracker/source-package/glibc"
+          },
+          {
+            "name": "false-positive",
+            "value": "no",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "Trivy Operator reported the vulnerable package version in the image; there is no proof of a false positive."
+          },
+          {
+            "name": "operational-requirement",
+            "value": "no",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "No operational need keeps this open."
+          },
+          {
+            "name": "risk-adjustment",
+            "value": "no",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "Rated by scoring rule 2026-12-24.1 (tier P2); not adjusted."
+          }
+        ],
+        "status": "open",
+        "deadline": "2027-01-09T00:00:00Z",
+        "remediations": [
+          {
+            "uuid": "bf49e414-3873-5c32-a63e-713226ff22ad",
+            "lifecycle": "planned",
+            "title": "PP-K-04 remediation",
+            "description": "None requested while within the due date (2027-01-09). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue.",
+            "tasks": [
+              {
+                "uuid": "fa2b8f01-0e76-5708-a8d0-552292876d0e",
+                "type": "milestone",
+                "title": "Recheck the vendor tracker: https://security-tracker.debian.org/tracker/source-package/glibc",
+                "timing": {
+                  "on-date": {
+                    "date": "2027-01-02T00:00:00Z"
+                  }
+                }
+              },
+              {
+                "uuid": "7ec21a5a-8f8d-597b-a6a4-2e10086fea01",
+                "type": "milestone",
+                "title": "When the fix is published: rebuild the image in CI on a base with the fix, sign it, merge the digest pull request; Argo CD rolls it out",
+                "timing": {
+                  "on-date": {
+                    "date": "2027-01-08T00:00:00Z"
+                  }
+                }
+              },
+              {
+                "uuid": "ee0baa2d-2abc-5951-b60d-eb513bca9c5e",
+                "type": "milestone",
+                "title": "Trivy Operator's report on the running pods and Inspector (ECR) on the image show the findings closed; the GitHub issue (or tracking row) closes by itself (U-b0640a4f67)",
+                "timing": {
+                  "on-date": {
+                    "date": "2027-01-09T00:00:00Z"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "f37b3659-de8a-55e4-a861-6332a6c5def6"
+          }
+        ]
+      },
+      {
+        "uuid": "a44ac0cb-53d7-57c4-a39a-83e689bba201",
+        "title": "PP-K-05: Rebuild the image on a patched base with jaraco.context 6.1.0, sign it, and roll it out through Argo CD (the k8s-image workflow's digest pull request)",
+        "description": "1 open finding(s) in 1 remediation unit(s) on patchproof-k8s-app:507540587e55-patched (patch group k8s-rebuild, debian_12). Fix: jaraco.context → 6.1.0. Top CVEs: CVE-2026-23949.",
+        "statement": "Operational requirement: A fix is available (6.1.0). The drill's patched base (python:3.11.18-slim-bookworm, pinned by digest) was chosen to fix the KEV glibc CVE and keep the rest of the image as it was, so the drill measured one change. The remaining fixes come with the next rebuild on a current base, which needs the cluster; the cluster was torn down at the end of Phase 5 under the lab's teardown rule (cost control).",
+        "props": [
+          {
+            "name": "poam-id",
+            "value": "PP-K-05",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "reason",
+            "value": "operational requirement",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "tier",
+            "value": "P2",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "original-risk-rating",
+            "value": "High",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "adjusted-risk-rating",
+            "value": "High",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "vendor-dependency",
+            "value": "no",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "false-positive",
+            "value": "no",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "Inspector reported the vulnerable package version in the image; there is no proof of a false positive."
+          },
+          {
+            "name": "operational-requirement",
+            "value": "yes",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "A fix is available (6.1.0). The drill's patched base (python:3.11.18-slim-bookworm, pinned by digest) was chosen to fix the KEV glibc CVE and keep the rest of the image as it was, so the drill measured one change. The remaining fixes come with the next rebuild on a current base, which needs the cluster; the cluster was torn down at the end of Phase 5 under the lab's teardown rule (cost control)."
+          },
+          {
+            "name": "risk-adjustment",
+            "value": "no",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "Rated by scoring rule 2026-12-24.1 (tier P2); not adjusted."
+          }
+        ],
+        "status": "open",
+        "deadline": "2027-01-09T00:00:00Z",
+        "remediations": [
+          {
+            "uuid": "f9fd3034-47b2-5060-b34f-014e5bf14335",
+            "lifecycle": "planned",
+            "title": "PP-K-05 remediation",
+            "description": "None requested: remediation is scheduled before the due date (2027-01-09).",
+            "tasks": [
+              {
+                "uuid": "c36c103f-f729-5420-9dd9-ef97ebe7d2b7",
+                "type": "milestone",
+                "title": "Rebuild app/k8s on a current patched base and refresh the hash-pinned requirements; the k8s-image workflow signs and attests it with the KMS key and opens the digest pull request",
+                "timing": {
+                  "on-date": {
+                    "date": "2026-12-27T00:00:00Z"
+                  }
+                }
+              },
+              {
+                "uuid": "6ac0b6ff-1766-568b-96bc-b6df2dba004d",
+                "type": "milestone",
+                "title": "Merge the digest pull request (the change approval); Argo CD rolls it out with the PodDisruptionBudget held",
+                "timing": {
+                  "on-date": {
+                    "date": "2026-12-31T00:00:00Z"
+                  }
+                }
+              },
+              {
+                "uuid": "ee081720-d2dd-5a07-bc26-44123f254e16",
+                "type": "milestone",
+                "title": "Trivy Operator rescans the new pods and Inspector the new digest; retire the old image from ECR",
+                "timing": {
+                  "on-date": {
+                    "date": "2027-01-04T00:00:00Z"
+                  }
+                }
+              },
+              {
+                "uuid": "3f10bd6a-5c65-5f3a-aab1-f193cd15684a",
+                "type": "milestone",
+                "title": "Trivy Operator's report on the running pods and Inspector (ECR) on the image show the findings closed; the GitHub issue (or tracking row) closes by itself (U-7894624ce2)",
+                "timing": {
+                  "on-date": {
+                    "date": "2027-01-09T00:00:00Z"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "96748ec3-19fb-563f-b874-bbd70e7dc413"
+          }
+        ]
+      },
+      {
+        "uuid": "f7a34a2c-634f-5c7b-8f2e-33899cae3f02",
+        "title": "PP-K-06: No vendor fix yet for perl on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+        "description": "13 open finding(s) in 1 remediation unit(s) on pp-app/patchproof-k8s-app:app (patch group k8s-rebuild, debian_12). Fix: perl → None. Top CVEs: CVE-2023-31486, CVE-2026-9538, CVE-2026-148636, CVE-2026-15534, CVE-2026-139841.",
+        "statement": "Vendor dependency: The vendor has no fixed version yet (Trivy: no fixed version; Inspector: NotAvailable).",
+        "props": [
+          {
+            "name": "poam-id",
+            "value": "PP-K-06",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "reason",
+            "value": "vendor dependency",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "tier",
+            "value": "P2",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "original-risk-rating",
+            "value": "High",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "adjusted-risk-rating",
+            "value": "High",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "vendor-dependency",
+            "value": "yes",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "https://security-tracker.debian.org/tracker/source-package/perl"
+          },
+          {
+            "name": "false-positive",
+            "value": "no",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "Trivy Operator reported the vulnerable package version in the image; there is no proof of a false positive."
+          },
+          {
+            "name": "operational-requirement",
+            "value": "no",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "No operational need keeps this open."
+          },
+          {
+            "name": "risk-adjustment",
+            "value": "no",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "Rated by scoring rule 2026-12-24.1 (tier P2); not adjusted."
+          }
+        ],
+        "status": "open",
+        "deadline": "2027-01-09T00:00:00Z",
+        "remediations": [
+          {
+            "uuid": "e5ec114e-10d6-5873-9885-1863093f5876",
+            "lifecycle": "planned",
+            "title": "PP-K-06 remediation",
+            "description": "None requested while within the due date (2027-01-09). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue.",
+            "tasks": [
+              {
+                "uuid": "b33990b5-4ef8-5d97-ba22-2e5ec92e83c0",
+                "type": "milestone",
+                "title": "Recheck the vendor tracker: https://security-tracker.debian.org/tracker/source-package/perl",
+                "timing": {
+                  "on-date": {
+                    "date": "2027-01-02T00:00:00Z"
+                  }
+                }
+              },
+              {
+                "uuid": "19964bff-cc83-5971-bbf1-f0beb55ca544",
+                "type": "milestone",
+                "title": "When the fix is published: rebuild the image in CI on a base with the fix, sign it, merge the digest pull request; Argo CD rolls it out",
+                "timing": {
+                  "on-date": {
+                    "date": "2027-01-08T00:00:00Z"
+                  }
+                }
+              },
+              {
+                "uuid": "7a5412b4-e533-5880-881d-9bfcb5d6aa30",
+                "type": "milestone",
+                "title": "Trivy Operator's report on the running pods and Inspector (ECR) on the image show the findings closed; the GitHub issue (or tracking row) closes by itself (U-9b99b0e6ec)",
+                "timing": {
+                  "on-date": {
+                    "date": "2027-01-09T00:00:00Z"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "2e56d45c-2a67-5885-9d31-2357d023dd62"
+          }
+        ]
+      },
+      {
+        "uuid": "bbab0ee8-b52f-5c41-a783-2202abc25eef",
+        "title": "PP-K-07: No vendor fix yet for sqlite3 on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+        "description": "53 open finding(s) in 1 remediation unit(s) on pp-app/patchproof-k8s-app:app (patch group k8s-rebuild, debian_12). Fix: sqlite3 → None. Top CVEs: CVE-2026-119586, CVE-2026-11824, CVE-2026-119379, CVE-2026-154739, CVE-2026-154740.",
+        "statement": "Vendor dependency: The vendor has no fixed version yet (Trivy: no fixed version; Inspector: NotAvailable).",
+        "props": [
+          {
+            "name": "poam-id",
+            "value": "PP-K-07",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "reason",
+            "value": "vendor dependency",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "tier",
+            "value": "P2",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "original-risk-rating",
+            "value": "High",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "adjusted-risk-rating",
+            "value": "High",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "vendor-dependency",
+            "value": "yes",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "https://security-tracker.debian.org/tracker/source-package/sqlite3"
+          },
+          {
+            "name": "false-positive",
+            "value": "no",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "Trivy Operator reported the vulnerable package version in the image; there is no proof of a false positive."
+          },
+          {
+            "name": "operational-requirement",
+            "value": "no",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "No operational need keeps this open."
+          },
+          {
+            "name": "risk-adjustment",
+            "value": "no",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "Rated by scoring rule 2026-12-24.1 (tier P2); not adjusted."
+          }
+        ],
+        "status": "open",
+        "deadline": "2027-01-09T00:00:00Z",
+        "remediations": [
+          {
+            "uuid": "f210b1fa-afa7-5867-8446-2b979d0b44e6",
+            "lifecycle": "planned",
+            "title": "PP-K-07 remediation",
+            "description": "None requested while within the due date (2027-01-09). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue.",
+            "tasks": [
+              {
+                "uuid": "6c5fe913-4460-5a39-a7ca-f0a27962cd08",
+                "type": "milestone",
+                "title": "Recheck the vendor tracker: https://security-tracker.debian.org/tracker/source-package/sqlite3",
+                "timing": {
+                  "on-date": {
+                    "date": "2027-01-02T00:00:00Z"
+                  }
+                }
+              },
+              {
+                "uuid": "982b750f-050d-5a26-bad4-60e76c13c301",
+                "type": "milestone",
+                "title": "When the fix is published: rebuild the image in CI on a base with the fix, sign it, merge the digest pull request; Argo CD rolls it out",
+                "timing": {
+                  "on-date": {
+                    "date": "2027-01-08T00:00:00Z"
+                  }
+                }
+              },
+              {
+                "uuid": "f9608efd-bc6f-56aa-9431-d8c4be695bad",
+                "type": "milestone",
+                "title": "Trivy Operator's report on the running pods and Inspector (ECR) on the image show the findings closed; the GitHub issue (or tracking row) closes by itself (U-4858bbf8d4)",
+                "timing": {
+                  "on-date": {
+                    "date": "2027-01-09T00:00:00Z"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "2e18f4ef-8b4b-568e-8200-a8ea8552e5bc"
+          }
+        ]
+      },
+      {
+        "uuid": "bb638b17-944f-511d-a182-c9e98e4ca6e1",
+        "title": "PP-K-08: Rebuild the image on a patched base with krb5 NotAvailable, sign it, and roll it out through Argo CD (the k8s-image workflow's digest pull request)",
+        "description": "25 open finding(s) in 1 remediation unit(s) on patchproof-k8s-app:507540587e55-patched (patch group k8s-rebuild, debian_12). Fix: krb5 → NotAvailable. Top CVEs: CVE-2026-112314, CVE-2026-112320, CVE-2026-112321, CVE-2026-112322, CVE-2026-112323.",
+        "statement": "Vendor dependency: The vendor has no fixed version yet (Trivy: no fixed version; Inspector: NotAvailable).",
+        "props": [
+          {
+            "name": "poam-id",
+            "value": "PP-K-08",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "reason",
+            "value": "vendor dependency",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "tier",
+            "value": "P2",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "original-risk-rating",
+            "value": "High",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "adjusted-risk-rating",
+            "value": "High",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "vendor-dependency",
+            "value": "yes",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "https://security-tracker.debian.org/tracker/source-package/krb5"
+          },
+          {
+            "name": "false-positive",
+            "value": "no",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "Inspector reported the vulnerable package version in the image; there is no proof of a false positive."
+          },
+          {
+            "name": "operational-requirement",
+            "value": "no",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "No operational need keeps this open."
+          },
+          {
+            "name": "risk-adjustment",
+            "value": "no",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "Rated by scoring rule 2026-12-24.1 (tier P2); not adjusted."
+          }
+        ],
+        "status": "open",
+        "deadline": "2027-01-09T00:00:00Z",
+        "remediations": [
+          {
+            "uuid": "32bfbb85-69a9-5a47-8fe0-b5332751f217",
+            "lifecycle": "planned",
+            "title": "PP-K-08 remediation",
+            "description": "None requested while within the due date (2027-01-09). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue.",
+            "tasks": [
+              {
+                "uuid": "93e97513-a796-509a-bfbe-4030e2db3775",
+                "type": "milestone",
+                "title": "Recheck the vendor tracker: https://security-tracker.debian.org/tracker/source-package/krb5",
+                "timing": {
+                  "on-date": {
+                    "date": "2027-01-02T00:00:00Z"
+                  }
+                }
+              },
+              {
+                "uuid": "49594bc7-84ed-52cf-9664-d244e4fd678c",
+                "type": "milestone",
+                "title": "When the fix is published: rebuild the image in CI on a base with the fix, sign it, merge the digest pull request; Argo CD rolls it out",
+                "timing": {
+                  "on-date": {
+                    "date": "2027-01-08T00:00:00Z"
+                  }
+                }
+              },
+              {
+                "uuid": "8576430a-1f54-5af4-82cf-b0ecad2e643d",
+                "type": "milestone",
+                "title": "Trivy Operator's report on the running pods and Inspector (ECR) on the image show the findings closed; the GitHub issue (or tracking row) closes by itself (U-7a3441e01c)",
+                "timing": {
+                  "on-date": {
+                    "date": "2027-01-09T00:00:00Z"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "6c2a97c6-50f4-5983-bdea-aa22f4166785"
+          }
+        ]
+      },
+      {
+        "uuid": "457ad68c-1390-55d9-a262-4f37f9e8a357",
+        "title": "PP-K-09: No vendor fix yet for krb5 and 3 related packages on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+        "description": "31 open finding(s) in 1 remediation unit(s) on pp-app/patchproof-k8s-app:app (patch group k8s-rebuild, debian_12). Fix: krb5 → None. Top CVEs: CVE-2026-112314, CVE-2026-112320, CVE-2026-112321, CVE-2026-112322, CVE-2026-112323.",
+        "statement": "Vendor dependency: The vendor has no fixed version yet (Trivy: no fixed version; Inspector: NotAvailable).",
+        "props": [
+          {
+            "name": "poam-id",
+            "value": "PP-K-09",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "reason",
+            "value": "vendor dependency",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "tier",
+            "value": "P2",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "original-risk-rating",
+            "value": "Moderate",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "adjusted-risk-rating",
+            "value": "Moderate",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "vendor-dependency",
+            "value": "yes",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "https://security-tracker.debian.org/tracker/source-package/krb5"
+          },
+          {
+            "name": "false-positive",
+            "value": "no",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "Trivy Operator reported the vulnerable package version in the image; there is no proof of a false positive."
+          },
+          {
+            "name": "operational-requirement",
+            "value": "no",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "No operational need keeps this open."
+          },
+          {
+            "name": "risk-adjustment",
+            "value": "no",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "Rated by scoring rule 2026-12-24.1 (tier P2); not adjusted."
+          }
+        ],
+        "status": "open",
+        "deadline": "2027-01-09T00:00:00Z",
+        "remediations": [
+          {
+            "uuid": "a9ea4c81-2922-5808-849b-9d96f24649f8",
+            "lifecycle": "planned",
+            "title": "PP-K-09 remediation",
+            "description": "None requested while within the due date (2027-01-09). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue.",
+            "tasks": [
+              {
+                "uuid": "ea8afc86-51ee-5936-9d80-ff5ca259af39",
+                "type": "milestone",
+                "title": "Recheck the vendor tracker: https://security-tracker.debian.org/tracker/source-package/krb5",
+                "timing": {
+                  "on-date": {
+                    "date": "2027-01-02T00:00:00Z"
+                  }
+                }
+              },
+              {
+                "uuid": "03917536-2745-5da9-b0e7-23ff8e932872",
+                "type": "milestone",
+                "title": "When the fix is published: rebuild the image in CI on a base with the fix, sign it, merge the digest pull request; Argo CD rolls it out",
+                "timing": {
+                  "on-date": {
+                    "date": "2027-01-08T00:00:00Z"
+                  }
+                }
+              },
+              {
+                "uuid": "83b253a1-d183-5ebf-a874-4e8625af95ad",
+                "type": "milestone",
+                "title": "Trivy Operator's report on the running pods and Inspector (ECR) on the image show the findings closed; the GitHub issue (or tracking row) closes by itself (U-d1e64ddedc)",
+                "timing": {
+                  "on-date": {
+                    "date": "2027-01-09T00:00:00Z"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "4dfdf482-b8c8-5c8f-bee9-0a93ed2078bd"
+          }
+        ]
+      },
+      {
+        "uuid": "b9b5eedd-a104-53a9-848f-86d43de966d4",
+        "title": "PP-K-10: Rebuild the image on a patched base with wheel 0.46.2, sign it, and roll it out through Argo CD (the k8s-image workflow's digest pull request)",
+        "description": "1 open finding(s) in 1 remediation unit(s) on patchproof-k8s-app:507540587e55-patched (patch group k8s-rebuild, debian_12). Fix: wheel → 0.46.2. Top CVEs: CVE-2026-24049.",
+        "statement": "Operational requirement: A fix is available (0.46.2). The drill's patched base (python:3.11.18-slim-bookworm, pinned by digest) was chosen to fix the KEV glibc CVE and keep the rest of the image as it was, so the drill measured one change. The remaining fixes come with the next rebuild on a current base, which needs the cluster; the cluster was torn down at the end of Phase 5 under the lab's teardown rule (cost control).",
+        "props": [
+          {
+            "name": "poam-id",
+            "value": "PP-K-10",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "reason",
+            "value": "operational requirement",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "tier",
+            "value": "P2",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "original-risk-rating",
+            "value": "Moderate",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "adjusted-risk-rating",
+            "value": "Moderate",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "vendor-dependency",
+            "value": "no",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "false-positive",
+            "value": "no",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "Inspector reported the vulnerable package version in the image; there is no proof of a false positive."
+          },
+          {
+            "name": "operational-requirement",
+            "value": "yes",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "A fix is available (0.46.2). The drill's patched base (python:3.11.18-slim-bookworm, pinned by digest) was chosen to fix the KEV glibc CVE and keep the rest of the image as it was, so the drill measured one change. The remaining fixes come with the next rebuild on a current base, which needs the cluster; the cluster was torn down at the end of Phase 5 under the lab's teardown rule (cost control)."
+          },
+          {
+            "name": "risk-adjustment",
+            "value": "no",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "Rated by scoring rule 2026-12-24.1 (tier P2); not adjusted."
+          }
+        ],
+        "status": "open",
+        "deadline": "2027-01-09T00:00:00Z",
+        "remediations": [
+          {
+            "uuid": "4b443330-c5ea-5889-90d9-7dbe6382b107",
+            "lifecycle": "planned",
+            "title": "PP-K-10 remediation",
+            "description": "None requested: remediation is scheduled before the due date (2027-01-09).",
+            "tasks": [
+              {
+                "uuid": "58f409c6-c9eb-505d-9c99-b0ac0cd44179",
+                "type": "milestone",
+                "title": "Rebuild app/k8s on a current patched base and refresh the hash-pinned requirements; the k8s-image workflow signs and attests it with the KMS key and opens the digest pull request",
+                "timing": {
+                  "on-date": {
+                    "date": "2026-12-27T00:00:00Z"
+                  }
+                }
+              },
+              {
+                "uuid": "c42fd776-3ba3-5fc3-bc2f-e5fa19d91109",
+                "type": "milestone",
+                "title": "Merge the digest pull request (the change approval); Argo CD rolls it out with the PodDisruptionBudget held",
+                "timing": {
+                  "on-date": {
+                    "date": "2026-12-31T00:00:00Z"
+                  }
+                }
+              },
+              {
+                "uuid": "05eead52-cfef-5591-95a2-4a8720596fb4",
+                "type": "milestone",
+                "title": "Trivy Operator rescans the new pods and Inspector the new digest; retire the old image from ECR",
+                "timing": {
+                  "on-date": {
+                    "date": "2027-01-04T00:00:00Z"
+                  }
+                }
+              },
+              {
+                "uuid": "f4a206fc-0386-579a-aebd-3e3b8c46cecf",
+                "type": "milestone",
+                "title": "Trivy Operator's report on the running pods and Inspector (ECR) on the image show the findings closed; the GitHub issue (or tracking row) closes by itself (U-d4812d9eab)",
+                "timing": {
+                  "on-date": {
+                    "date": "2027-01-09T00:00:00Z"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "669f4278-d9a9-5dc2-aeca-1af4cada3f2b"
+          }
+        ]
+      },
+      {
+        "uuid": "f4e913db-8bde-5b12-a863-304c4783843c",
+        "title": "PP-KG-01: OS packages on argocd/argocd-application-controller:application-controller: curl, dash, dpkg, expat, gcc-16, git, glibc, gnupg2, gnutls28, krb5, liberror-perl, openssl, p11-kit, perl, rtmpdump, shadow, sqlite3, systemd",
+        "description": "300 open finding(s) in 23 remediation unit(s) on argocd/argocd-application-controller:application-controller (patch group k8s-platform, ubuntu_26_04). Fix: shadow → 1:4.17.4-2ubuntu3.2; git → 1:2.53.0-1ubuntu1.2; krb5 → 1.22.1-2ubuntu4.4; sqlite3 → None; git → None; glibc → 2.43-2ubuntu2.9; dpkg → 1.23.7ubuntu1.1; perl → 5.40.1-7ubuntu0.7; curl → 8.18.0-1ubuntu2.9; openssl → None; gcc-16 → None; p11-kit → None; glibc → None; dash → None; expat → None; krb5 → None; gnutls28 → None; expat → 2.7.4-1ubuntu0.6; rtmpdump → None; liberror-perl → 0.17030-1ubuntu0.26.04.1; shadow → None; gnupg2 → None; systemd → None. Top CVEs: CVE-2024-52005, CVE-2026-111760, CVE-2026-150246, CVE-2026-144713, CVE-2026-114466.",
+        "statement": "Vendor dependency: A fixed shadow (1:4.17.4-2ubuntu3.2) exists in the distribution, but the image is built and published by the Argo CD project and PatchProof runs it pinned by digest (it does not rebuild vendor images: the signature and the chart's tested image would no longer match). The fix arrives with a chart release whose image carries it.",
+        "props": [
+          {
+            "name": "poam-id",
+            "value": "PP-KG-01",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "reason",
+            "value": "vendor dependency",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "tier",
+            "value": "P3",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "original-risk-rating",
+            "value": "High",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "adjusted-risk-rating",
+            "value": "High",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "vendor-dependency",
+            "value": "yes",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "https://github.com/argoproj/argo-cd/releases"
+          },
+          {
+            "name": "false-positive",
+            "value": "no",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "Trivy Operator reported the vulnerable package version in the image; there is no proof of a false positive."
+          },
+          {
+            "name": "operational-requirement",
+            "value": "no",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "No operational need keeps this open."
+          },
+          {
+            "name": "risk-adjustment",
+            "value": "no",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "Rated by scoring rule 2026-12-24.1 (tier P3); not adjusted."
+          }
+        ],
+        "status": "open",
+        "deadline": "2027-01-25T00:00:00Z",
+        "remediations": [
+          {
+            "uuid": "0b06d05c-d353-5348-b061-32438778ea67",
+            "lifecycle": "planned",
+            "title": "PP-KG-01 remediation",
+            "description": "None requested while within the due date (2027-01-25). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue.",
+            "tasks": [
+              {
+                "uuid": "af11d8a8-ef69-53a7-b96b-1817c3a123be",
+                "type": "milestone",
+                "title": "Recheck the vendor tracker: https://github.com/argoproj/argo-cd/releases",
+                "timing": {
+                  "on-date": {
+                    "date": "2027-01-02T00:00:00Z"
+                  }
+                }
+              },
+              {
+                "uuid": "22a798e3-8b9a-5438-8c1b-e6be95d81a5d",
+                "type": "milestone",
+                "title": "When the fix is published: move the pinned chart (deploy/apps) to the release that ships it; Argo CD syncs it and Kyverno admits it",
+                "timing": {
+                  "on-date": {
+                    "date": "2027-01-24T00:00:00Z"
+                  }
+                }
+              },
+              {
+                "uuid": "d2a9b5de-7cb8-52e9-b896-9a4137721a9e",
+                "type": "milestone",
+                "title": "Trivy Operator's report on the running pods and Inspector (ECR) on the image show the findings closed; the GitHub issue (or tracking row) closes by itself (U-d31bb5052a, U-42c2026cfb, U-71de4b0ccb, U-19c9dc8041, U-2f4fdc4467, U-f1865fbbb1, U-a4fb4f033c, U-b5366b3224, U-8d55d72375, U-af34f6f90f, U-be404bf415, U-0196efc9eb, U-22ed6f3bb1, U-537bc756d7, U-d345d7739e, U-00db48ebc6, U-31ea7bd769, U-4b5293c3f5, U-652621b357, U-9aa165f641, U-69332a2268, U-c71353c308, U-0e5d660cf5)",
+                "timing": {
+                  "on-date": {
+                    "date": "2027-01-25T00:00:00Z"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "8a0438fe-a310-5adb-b870-1de15548f2b2"
+          }
+        ]
+      },
+      {
+        "uuid": "682c2daf-781b-5c91-820b-0f0d7a331fa1",
+        "title": "PP-KG-02: OS packages on argocd/argocd-redis:redis: busybox, musl, util-linux, zlib",
+        "description": "15 open finding(s) in 4 remediation unit(s) on argocd/argocd-redis:redis (patch group k8s-platform, alpine_3_23). Fix: util-linux → 2.41.6-r1; musl → 1.2.5-r24; zlib → 1.4-r0; busybox → 1.37.0-r34. Top CVEs: CVE-2026-107891, CVE-2026-78408, CVE-2026-85091, CVE-2026-76642, CVE-2026-78410.",
+        "statement": "Vendor dependency: A fixed util-linux (2.41.6-r1) exists in the distribution, but the image is built and published by the Argo CD project and PatchProof runs it pinned by digest (it does not rebuild vendor images: the signature and the chart's tested image would no longer match). The fix arrives with a chart release whose image carries it.",
+        "props": [
+          {
+            "name": "poam-id",
+            "value": "PP-KG-02",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "reason",
+            "value": "vendor dependency",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "tier",
+            "value": "P3",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "original-risk-rating",
+            "value": "Moderate",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "adjusted-risk-rating",
+            "value": "Moderate",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "vendor-dependency",
+            "value": "yes",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "https://github.com/argoproj/argo-cd/releases"
+          },
+          {
+            "name": "false-positive",
+            "value": "no",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "Trivy Operator reported the vulnerable package version in the image; there is no proof of a false positive."
+          },
+          {
+            "name": "operational-requirement",
+            "value": "no",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "No operational need keeps this open."
+          },
+          {
+            "name": "risk-adjustment",
+            "value": "no",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "Rated by scoring rule 2026-12-24.1 (tier P3); not adjusted."
+          }
+        ],
+        "status": "open",
+        "deadline": "2027-01-25T00:00:00Z",
+        "remediations": [
+          {
+            "uuid": "16c9255c-ff3b-536f-9474-bceaa98bbfbb",
+            "lifecycle": "planned",
+            "title": "PP-KG-02 remediation",
+            "description": "None requested while within the due date (2027-01-25). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue.",
+            "tasks": [
+              {
+                "uuid": "507fe8df-7b32-599e-bebd-a88cad3ad035",
+                "type": "milestone",
+                "title": "Recheck the vendor tracker: https://github.com/argoproj/argo-cd/releases",
+                "timing": {
+                  "on-date": {
+                    "date": "2027-01-02T00:00:00Z"
+                  }
+                }
+              },
+              {
+                "uuid": "f434176e-6de3-59da-aecd-d6cd5bc03a1e",
+                "type": "milestone",
+                "title": "When the fix is published: move the pinned chart (deploy/apps) to the release that ships it; Argo CD syncs it and Kyverno admits it",
+                "timing": {
+                  "on-date": {
+                    "date": "2027-01-24T00:00:00Z"
+                  }
+                }
+              },
+              {
+                "uuid": "39a1f74a-ca10-5fe5-8f27-d31df6fdef13",
+                "type": "milestone",
+                "title": "Trivy Operator's report on the running pods and Inspector (ECR) on the image show the findings closed; the GitHub issue (or tracking row) closes by itself (U-0ecf95a339, U-cee67f2ff4, U-d4d6074706, U-a42c244bcd)",
+                "timing": {
+                  "on-date": {
+                    "date": "2027-01-25T00:00:00Z"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "6e46de74-ec72-538d-9c6b-d96293da2f7b"
+          }
+        ]
+      },
+      {
+        "uuid": "f1bcee3e-124b-597c-8b18-7a6e3094cc6e",
+        "title": "PP-KG-03: OS packages on pp-app/patchproof-k8s-app:app: acl, apt, attr, bash, bzip2, coreutils, dash, diffutils, dpkg, gcc-12, gnupg2, gnutls28, gzip, libgcrypt20, libseccomp, libtasn1-6, libtirpc, ncurses, openssl, p11-kit, pam, shadow, systemd, sysvinit, tar, util-linux, xz-utils",
+        "description": "89 open finding(s) in 27 remediation unit(s) on pp-app/patchproof-k8s-app:app (patch group k8s-rebuild, debian_12). Fix: systemd → None; ncurses → None; libtirpc → None; gcc-12 → None; acl → None; dpkg → None; gzip → None; tar → None; gnutls28 → None; libtasn1-6 → None; pam → None; p11-kit → None; attr → None; gnupg2 → None; util-linux → None; openssl → None; libseccomp → None; bzip2 → None; xz-utils → None; coreutils → None; libgcrypt20 → None; apt → None; dash → None; diffutils → None; shadow → None; bash → None; sysvinit → None. Top CVEs: CVE-2005-2541, CVE-2011-3389, CVE-2026-16742, CVE-2016-2781, CVE-2023-50495.",
+        "statement": "Vendor dependency: The vendor has no fixed version yet (Trivy: no fixed version; Inspector: NotAvailable).",
+        "props": [
+          {
+            "name": "poam-id",
+            "value": "PP-KG-03",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "reason",
+            "value": "vendor dependency",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "tier",
+            "value": "P3",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "original-risk-rating",
+            "value": "High",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "adjusted-risk-rating",
+            "value": "High",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "vendor-dependency",
+            "value": "yes",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "https://security-tracker.debian.org/tracker/source-package/systemd"
+          },
+          {
+            "name": "false-positive",
+            "value": "no",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "Trivy Operator reported the vulnerable package version in the image; there is no proof of a false positive."
+          },
+          {
+            "name": "operational-requirement",
+            "value": "no",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "No operational need keeps this open."
+          },
+          {
+            "name": "risk-adjustment",
+            "value": "no",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "Rated by scoring rule 2026-12-24.1 (tier P3); not adjusted."
+          }
+        ],
+        "status": "open",
+        "deadline": "2027-01-25T00:00:00Z",
+        "remediations": [
+          {
+            "uuid": "67ca4cd5-d261-550c-9193-52a9d46ffb30",
+            "lifecycle": "planned",
+            "title": "PP-KG-03 remediation",
+            "description": "None requested while within the due date (2027-01-25). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue.",
+            "tasks": [
+              {
+                "uuid": "2d58288b-e031-596e-8fd7-72ffb5748c7b",
+                "type": "milestone",
+                "title": "Recheck the vendor tracker: https://security-tracker.debian.org/tracker/source-package/systemd",
+                "timing": {
+                  "on-date": {
+                    "date": "2027-01-02T00:00:00Z"
+                  }
+                }
+              },
+              {
+                "uuid": "1288d4e9-20bd-5499-af05-38b880ab062d",
+                "type": "milestone",
+                "title": "When the fix is published: rebuild the image in CI on a base with the fix, sign it, merge the digest pull request; Argo CD rolls it out",
+                "timing": {
+                  "on-date": {
+                    "date": "2027-01-24T00:00:00Z"
+                  }
+                }
+              },
+              {
+                "uuid": "b03035b0-ebea-5f13-809d-a126b4408022",
+                "type": "milestone",
+                "title": "Trivy Operator's report on the running pods and Inspector (ECR) on the image show the findings closed; the GitHub issue (or tracking row) closes by itself (U-c43be84273, U-be3448d459, U-76d30dfe6b, U-63a6c055ec, U-4a7e9a3555, U-8af25c1073, U-1babb7c3b5, U-6fecdc02fc, U-4b480b5f17, U-1f1f3e9cf1, U-164b846db4, U-17a12a00a4, U-297f918125, U-682d815ffd, U-7315ef501e, U-f06732d75d, U-497a0a52ab, U-a4b5075aac, U-da151dd10f, U-af03666d4e, U-7bf0f8f471, U-0939c05454, U-91861eeb94, U-e051b32424, U-868b656fb6, U-7cabe5be20, U-b3db6b6c2d)",
+                "timing": {
+                  "on-date": {
+                    "date": "2027-01-25T00:00:00Z"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "901bb22c-75ce-5923-b88f-b1120f51865f"
+          }
+        ]
+      },
+      {
+        "uuid": "b45731ab-b4eb-5aaa-a832-1212a14e4920",
+        "title": "PP-KG-04: OS packages on trivy-system/trivy-operator:trivy-operator: busybox",
+        "description": "5 open finding(s) in 1 remediation unit(s) on trivy-system/trivy-operator:trivy-operator (patch group k8s-platform, alpine_3_24). Fix: busybox → 1.37.0-r35. Top CVEs: CVE-2026-124747, CVE-2026-38753, CVE-2026-38754, CVE-2025-60876, CVE-2026-38755.",
+        "statement": "Vendor dependency: A fixed busybox (1.37.0-r35) exists in the distribution, but the image is built and published by the Aqua Security and PatchProof runs it pinned by digest (it does not rebuild vendor images: the signature and the chart's tested image would no longer match). The fix arrives with a chart release whose image carries it.",
+        "props": [
+          {
+            "name": "poam-id",
+            "value": "PP-KG-04",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "reason",
+            "value": "vendor dependency",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "tier",
+            "value": "P3",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "original-risk-rating",
+            "value": "Moderate",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "adjusted-risk-rating",
+            "value": "Moderate",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "vendor-dependency",
+            "value": "yes",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "https://github.com/aquasecurity/trivy-operator/releases"
+          },
+          {
+            "name": "false-positive",
+            "value": "no",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "Trivy Operator reported the vulnerable package version in the image; there is no proof of a false positive."
+          },
+          {
+            "name": "operational-requirement",
+            "value": "no",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "No operational need keeps this open."
+          },
+          {
+            "name": "risk-adjustment",
+            "value": "no",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "Rated by scoring rule 2026-12-24.1 (tier P3); not adjusted."
+          }
+        ],
+        "status": "open",
+        "deadline": "2027-01-25T00:00:00Z",
+        "remediations": [
+          {
+            "uuid": "37c7ee48-6a3c-5683-9c06-140720b64814",
+            "lifecycle": "planned",
+            "title": "PP-KG-04 remediation",
+            "description": "None requested while within the due date (2027-01-25). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue.",
+            "tasks": [
+              {
+                "uuid": "245075d4-bab8-5870-abcd-b3da93d03add",
+                "type": "milestone",
+                "title": "Recheck the vendor tracker: https://github.com/aquasecurity/trivy-operator/releases",
+                "timing": {
+                  "on-date": {
+                    "date": "2027-01-02T00:00:00Z"
+                  }
+                }
+              },
+              {
+                "uuid": "e08156d4-dd2c-517e-9c5c-ed89c4c043de",
+                "type": "milestone",
+                "title": "When the fix is published: move the pinned chart (deploy/apps) to the release that ships it; Argo CD syncs it and Kyverno admits it",
+                "timing": {
+                  "on-date": {
+                    "date": "2027-01-24T00:00:00Z"
+                  }
+                }
+              },
+              {
+                "uuid": "6310ea77-ce7e-570d-999e-41f44f294016",
+                "type": "milestone",
+                "title": "Trivy Operator's report on the running pods and Inspector (ECR) on the image show the findings closed; the GitHub issue (or tracking row) closes by itself (U-c2bbc25a4e)",
+                "timing": {
+                  "on-date": {
+                    "date": "2027-01-25T00:00:00Z"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "e604e11b-f250-58c5-9831-df8a62e7c3e1"
+          }
+        ]
+      },
+      {
+        "uuid": "54bc338c-fd98-5884-a42b-84ddf09da21a",
+        "title": "PP-KG-05: OS packages on patchproof-k8s-app:507540587e55-patched: libtirpc",
+        "description": "3 open finding(s) in 1 remediation unit(s) on patchproof-k8s-app:507540587e55-patched (patch group k8s-rebuild, debian_12). Fix: libtirpc → NotAvailable. Top CVEs: CVE-2026-85231, CVE-2026-85977, CVE-2026-104357.",
+        "statement": "Vendor dependency: The vendor has no fixed version yet (Trivy: no fixed version; Inspector: NotAvailable).",
+        "props": [
+          {
+            "name": "poam-id",
+            "value": "PP-KG-05",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "reason",
+            "value": "vendor dependency",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "tier",
+            "value": "P3",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "original-risk-rating",
+            "value": "Moderate",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "adjusted-risk-rating",
+            "value": "Moderate",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "vendor-dependency",
+            "value": "yes",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "https://security-tracker.debian.org/tracker/source-package/libtirpc"
+          },
+          {
+            "name": "false-positive",
+            "value": "no",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "Inspector reported the vulnerable package version in the image; there is no proof of a false positive."
+          },
+          {
+            "name": "operational-requirement",
+            "value": "no",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "No operational need keeps this open."
+          },
+          {
+            "name": "risk-adjustment",
+            "value": "no",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "Rated by scoring rule 2026-12-24.1 (tier P3); not adjusted."
+          }
+        ],
+        "status": "open",
+        "deadline": "2027-03-26T00:00:00Z",
+        "remediations": [
+          {
+            "uuid": "2f798035-d473-5d50-846d-6b1eba7bea28",
+            "lifecycle": "planned",
+            "title": "PP-KG-05 remediation",
+            "description": "None requested while within the due date (2027-03-26). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue.",
+            "tasks": [
+              {
+                "uuid": "0eafd0c2-a23a-5f5f-ade9-8563e6bc578c",
+                "type": "milestone",
+                "title": "Recheck the vendor tracker: https://security-tracker.debian.org/tracker/source-package/libtirpc",
+                "timing": {
+                  "on-date": {
+                    "date": "2027-01-02T00:00:00Z"
+                  }
+                }
+              },
+              {
+                "uuid": "051d50a1-2832-5624-beeb-caabfa90170d",
+                "type": "milestone",
+                "title": "When the fix is published: rebuild the image in CI on a base with the fix, sign it, merge the digest pull request; Argo CD rolls it out",
+                "timing": {
+                  "on-date": {
+                    "date": "2027-03-25T00:00:00Z"
+                  }
+                }
+              },
+              {
+                "uuid": "92b138eb-171e-5ed9-9fba-dde03fbae706",
+                "type": "milestone",
+                "title": "Trivy Operator's report on the running pods and Inspector (ECR) on the image show the findings closed; the GitHub issue (or tracking row) closes by itself (U-d088de5a97)",
+                "timing": {
+                  "on-date": {
+                    "date": "2027-03-26T00:00:00Z"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "3136a1c8-ddcd-58fe-bdcf-722a8f71c880"
+          }
+        ]
+      },
+      {
+        "uuid": "70c4104c-c1d2-53d9-bd7d-b952793e2a2e",
+        "title": "PP-KG-06: Python packages on patchproof-k8s-app:507540587e55-patched: pip, setuptools",
+        "description": "8 open finding(s) in 2 remediation unit(s) on patchproof-k8s-app:507540587e55-patched (patch group k8s-rebuild, debian_12). Fix: setuptools → 84.1.0; pip → 26.2.0. Top CVEs: CVE-2026-59890, CVE-2026-8643, CVE-2025-8869, CVE-2026-13346, CVE-2026-6357.",
+        "statement": "Operational requirement: A fix is available (84.1.0). The drill's patched base (python:3.11.18-slim-bookworm, pinned by digest) was chosen to fix the KEV glibc CVE and keep the rest of the image as it was, so the drill measured one change. The remaining fixes come with the next rebuild on a current base, which needs the cluster; the cluster was torn down at the end of Phase 5 under the lab's teardown rule (cost control).",
+        "props": [
+          {
+            "name": "poam-id",
+            "value": "PP-KG-06",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "reason",
+            "value": "operational requirement",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "tier",
+            "value": "P3",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "original-risk-rating",
+            "value": "Moderate",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "adjusted-risk-rating",
+            "value": "Moderate",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "vendor-dependency",
+            "value": "no",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "false-positive",
+            "value": "no",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "Inspector reported the vulnerable package version in the image; there is no proof of a false positive."
+          },
+          {
+            "name": "operational-requirement",
+            "value": "yes",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "A fix is available (84.1.0). The drill's patched base (python:3.11.18-slim-bookworm, pinned by digest) was chosen to fix the KEV glibc CVE and keep the rest of the image as it was, so the drill measured one change. The remaining fixes come with the next rebuild on a current base, which needs the cluster; the cluster was torn down at the end of Phase 5 under the lab's teardown rule (cost control)."
+          },
+          {
+            "name": "risk-adjustment",
+            "value": "no",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal",
+            "remarks": "Rated by scoring rule 2026-12-24.1 (tier P3); not adjusted."
+          }
+        ],
+        "status": "open",
+        "deadline": "2027-03-26T00:00:00Z",
+        "remediations": [
+          {
+            "uuid": "69a3f686-7f52-50ab-95c1-8dffb6f1b516",
+            "lifecycle": "planned",
+            "title": "PP-KG-06 remediation",
+            "description": "None requested: remediation is scheduled before the due date (2027-03-26).",
+            "tasks": [
+              {
+                "uuid": "11bcbcf0-e452-5f88-bf58-d623855701a2",
+                "type": "milestone",
+                "title": "Rebuild app/k8s on a current patched base and refresh the hash-pinned requirements; the k8s-image workflow signs and attests it with the KMS key and opens the digest pull request",
+                "timing": {
+                  "on-date": {
+                    "date": "2026-12-27T00:00:00Z"
+                  }
+                }
+              },
+              {
+                "uuid": "999b19fe-9d44-5ed4-9a41-5623e977e6a3",
+                "type": "milestone",
+                "title": "Merge the digest pull request (the change approval); Argo CD rolls it out with the PodDisruptionBudget held",
+                "timing": {
+                  "on-date": {
+                    "date": "2027-01-25T00:00:00Z"
+                  }
+                }
+              },
+              {
+                "uuid": "cf490400-e9e8-59cf-b64c-3c498e5d7933",
+                "type": "milestone",
+                "title": "Trivy Operator rescans the new pods and Inspector the new digest; retire the old image from ECR",
+                "timing": {
+                  "on-date": {
+                    "date": "2027-02-24T00:00:00Z"
+                  }
+                }
+              },
+              {
+                "uuid": "678619b6-972d-5ebc-9555-409106a427e8",
+                "type": "milestone",
+                "title": "Trivy Operator's report on the running pods and Inspector (ECR) on the image show the findings closed; the GitHub issue (or tracking row) closes by itself (U-463312d90a, U-2330c9af9d)",
+                "timing": {
+                  "on-date": {
+                    "date": "2027-03-26T00:00:00Z"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "4078217b-c299-505d-8021-83f401cfc5f8"
+          }
+        ]
       }
     ],
     "poam-items": [
@@ -6658,6 +9005,1386 @@
           }
         ],
         "remarks": "Reason: vendor dependency. The vendor has no fixed version yet (Inspector: NotAvailable). Deviation rationale: None requested while within the due date (2027-03-25). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue."
+      },
+      {
+        "uuid": "5c92049d-23de-5a6f-9dc6-6566d804e19c",
+        "title": "PP-K-01: Rebuild the image on a patched base with sqlite3 NotAvailable, sign it, and roll it out through Argo CD (the k8s-image workflow's digest pull request)",
+        "description": "44 open finding(s) in 1 remediation unit(s) on patchproof-k8s-app:507540587e55-patched (patch group k8s-rebuild, debian_12). Fix: sqlite3 → NotAvailable. Top CVEs: CVE-2026-119586, CVE-2026-119373, CVE-2026-119379, CVE-2026-154740, CVE-2026-119371.",
+        "props": [
+          {
+            "name": "poam-id",
+            "value": "PP-K-01",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "kind",
+            "value": "unit",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "reason",
+            "value": "vendor dependency",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "asset",
+            "value": "patchproof-k8s-app:507540587e55-patched",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "detected",
+            "value": "2026-12-26T03:29:00Z",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "scheduled-completion",
+            "value": "2027-01-09",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "status-date",
+            "value": "2026-12-26",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-4332c1db63",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          }
+        ],
+        "links": [
+          {
+            "href": "#b929df6e-6146-5db8-a0fb-29527a10b5f6",
+            "rel": "reference",
+            "text": "GitHub issue #66"
+          },
+          {
+            "href": "assessment-results.json",
+            "rel": "related",
+            "text": "The same risk and observation UUIDs in the assessment results"
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "2c4ae263-6273-552e-b68b-4d9cdaae2d1f"
+          }
+        ],
+        "related-risks": [
+          {
+            "risk-uuid": "30f95948-46fc-5fdf-a57d-8d262958d645"
+          }
+        ],
+        "remarks": "Reason: vendor dependency. The vendor has no fixed version yet (Trivy: no fixed version; Inspector: NotAvailable). Deviation rationale: None requested while within the due date (2027-01-09). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue."
+      },
+      {
+        "uuid": "c015cb3a-1f73-5c70-8159-7b6402584556",
+        "title": "PP-K-02: No vendor fix yet for zlib on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+        "description": "1 open finding(s) in 1 remediation unit(s) on pp-app/patchproof-k8s-app:app (patch group k8s-rebuild, debian_12). Fix: zlib → None. Top CVEs: CVE-2023-45853.",
+        "props": [
+          {
+            "name": "poam-id",
+            "value": "PP-K-02",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "kind",
+            "value": "unit",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "reason",
+            "value": "vendor dependency",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "asset",
+            "value": "pp-app/patchproof-k8s-app:app",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "detected",
+            "value": "2026-12-26T03:32:15Z",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "scheduled-completion",
+            "value": "2027-01-09",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "status-date",
+            "value": "2026-12-26",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-01cc3f3e2d",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          }
+        ],
+        "links": [
+          {
+            "href": "#1da814fb-58e6-5171-8fff-f4f2c5ea6c91",
+            "rel": "reference",
+            "text": "GitHub issue #77"
+          },
+          {
+            "href": "assessment-results.json",
+            "rel": "related",
+            "text": "The same risk and observation UUIDs in the assessment results"
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "c6dfb2ea-ccb8-5526-a517-4d3759a0f242"
+          }
+        ],
+        "related-risks": [
+          {
+            "risk-uuid": "2f9aba99-7c40-58fe-b9b8-9042ad139867"
+          }
+        ],
+        "remarks": "Reason: vendor dependency. The vendor has no fixed version yet (Trivy: no fixed version; Inspector: NotAvailable). Deviation rationale: None requested while within the due date (2027-01-09). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue."
+      },
+      {
+        "uuid": "43bd8116-36e6-5d77-b3d3-46ea3753e8a4",
+        "title": "PP-K-03: Move the pinned chart, add-on or image to a release with openssl and 1 related package 3.5.10-r0 (argocd/argocd-redis:redis)",
+        "description": "22 open finding(s) in 1 remediation unit(s) on argocd/argocd-redis:redis (patch group k8s-platform, alpine_3_23). Fix: openssl → 3.5.10-r0. Top CVEs: CVE-2026-63073, CVE-2026-14457, CVE-2026-18798, CVE-2026-63076, CVE-2026-95691.",
+        "props": [
+          {
+            "name": "poam-id",
+            "value": "PP-K-03",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "kind",
+            "value": "unit",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "reason",
+            "value": "vendor dependency",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "asset",
+            "value": "argocd/argocd-redis:redis",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "detected",
+            "value": "2026-12-26T03:06:08Z",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "scheduled-completion",
+            "value": "2027-01-09",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "status-date",
+            "value": "2026-12-26",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-32648968f8",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          }
+        ],
+        "links": [
+          {
+            "href": "#b4dc0a38-8806-5994-8957-07f0d7f9d8e0",
+            "rel": "reference",
+            "text": "GitHub issue #78"
+          },
+          {
+            "href": "assessment-results.json",
+            "rel": "related",
+            "text": "The same risk and observation UUIDs in the assessment results"
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "8064ae74-de75-51f0-91ed-23825704490e"
+          }
+        ],
+        "related-risks": [
+          {
+            "risk-uuid": "bbdf4ade-5c67-512f-9338-e8d56ed4f855"
+          }
+        ],
+        "remarks": "Reason: vendor dependency. A fixed openssl (3.5.10-r0) exists in the distribution, but the image is built and published by the Argo CD project and PatchProof runs it pinned by digest (it does not rebuild vendor images: the signature and the chart's tested image would no longer match). The fix arrives with a chart release whose image carries it. Deviation rationale: None requested while within the due date (2027-01-09). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue."
+      },
+      {
+        "uuid": "f26784bc-d024-58df-ad39-9647a49874c8",
+        "title": "PP-K-04: No vendor fix yet for glibc and 1 related package on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+        "description": "31 open finding(s) in 1 remediation unit(s) on pp-app/patchproof-k8s-app:app (patch group k8s-rebuild, debian_12). Fix: glibc → None. Top CVEs: CVE-2019-1010022, CVE-2019-1010023, CVE-2026-146838, CVE-2018-20796, CVE-2019-1010024.",
+        "props": [
+          {
+            "name": "poam-id",
+            "value": "PP-K-04",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "kind",
+            "value": "unit",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "reason",
+            "value": "vendor dependency",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "asset",
+            "value": "pp-app/patchproof-k8s-app:app",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "detected",
+            "value": "2026-12-26T03:32:15Z",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "scheduled-completion",
+            "value": "2027-01-09",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "status-date",
+            "value": "2026-12-26",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-b0640a4f67",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          }
+        ],
+        "links": [
+          {
+            "href": "#47ba14af-85f5-5214-b6ad-4bebe2ec9197",
+            "rel": "reference",
+            "text": "GitHub issue #79"
+          },
+          {
+            "href": "assessment-results.json",
+            "rel": "related",
+            "text": "The same risk and observation UUIDs in the assessment results"
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "f37b3659-de8a-55e4-a861-6332a6c5def6"
+          }
+        ],
+        "related-risks": [
+          {
+            "risk-uuid": "e11f8646-12e2-5547-a32f-885927df1343"
+          }
+        ],
+        "remarks": "Reason: vendor dependency. The vendor has no fixed version yet (Trivy: no fixed version; Inspector: NotAvailable). Deviation rationale: None requested while within the due date (2027-01-09). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue."
+      },
+      {
+        "uuid": "be5633b4-485e-5724-9106-9c1cbb462bc8",
+        "title": "PP-K-05: Rebuild the image on a patched base with jaraco.context 6.1.0, sign it, and roll it out through Argo CD (the k8s-image workflow's digest pull request)",
+        "description": "1 open finding(s) in 1 remediation unit(s) on patchproof-k8s-app:507540587e55-patched (patch group k8s-rebuild, debian_12). Fix: jaraco.context → 6.1.0. Top CVEs: CVE-2026-23949.",
+        "props": [
+          {
+            "name": "poam-id",
+            "value": "PP-K-05",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "kind",
+            "value": "unit",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "reason",
+            "value": "operational requirement",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "asset",
+            "value": "patchproof-k8s-app:507540587e55-patched",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "detected",
+            "value": "2026-12-26T04:13:45Z",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "scheduled-completion",
+            "value": "2027-01-09",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "status-date",
+            "value": "2026-12-26",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-7894624ce2",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          }
+        ],
+        "links": [
+          {
+            "href": "#1b091da8-7891-58a9-8e9b-08da573c4b77",
+            "rel": "reference",
+            "text": "GitHub issue #90"
+          },
+          {
+            "href": "assessment-results.json",
+            "rel": "related",
+            "text": "The same risk and observation UUIDs in the assessment results"
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "96748ec3-19fb-563f-b874-bbd70e7dc413"
+          }
+        ],
+        "related-risks": [
+          {
+            "risk-uuid": "a44ac0cb-53d7-57c4-a39a-83e689bba201"
+          }
+        ],
+        "remarks": "Reason: operational requirement. A fix is available (6.1.0). The drill's patched base (python:3.11.18-slim-bookworm, pinned by digest) was chosen to fix the KEV glibc CVE and keep the rest of the image as it was, so the drill measured one change. The remaining fixes come with the next rebuild on a current base, which needs the cluster; the cluster was torn down at the end of Phase 5 under the lab's teardown rule (cost control). Deviation rationale: None requested: remediation is scheduled before the due date (2027-01-09)."
+      },
+      {
+        "uuid": "aaf638b7-cd67-5338-b7f4-d029aa32decb",
+        "title": "PP-K-06: No vendor fix yet for perl on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+        "description": "13 open finding(s) in 1 remediation unit(s) on pp-app/patchproof-k8s-app:app (patch group k8s-rebuild, debian_12). Fix: perl → None. Top CVEs: CVE-2023-31486, CVE-2026-9538, CVE-2026-148636, CVE-2026-15534, CVE-2026-139841.",
+        "props": [
+          {
+            "name": "poam-id",
+            "value": "PP-K-06",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "kind",
+            "value": "unit",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "reason",
+            "value": "vendor dependency",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "asset",
+            "value": "pp-app/patchproof-k8s-app:app",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "detected",
+            "value": "2026-12-26T03:32:15Z",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "scheduled-completion",
+            "value": "2027-01-09",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "status-date",
+            "value": "2026-12-26",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-9b99b0e6ec",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          }
+        ],
+        "links": [
+          {
+            "href": "#48380b62-0e93-5a7e-8ea0-083961039753",
+            "rel": "reference",
+            "text": "GitHub issue #86"
+          },
+          {
+            "href": "assessment-results.json",
+            "rel": "related",
+            "text": "The same risk and observation UUIDs in the assessment results"
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "2e56d45c-2a67-5885-9d31-2357d023dd62"
+          }
+        ],
+        "related-risks": [
+          {
+            "risk-uuid": "f7a34a2c-634f-5c7b-8f2e-33899cae3f02"
+          }
+        ],
+        "remarks": "Reason: vendor dependency. The vendor has no fixed version yet (Trivy: no fixed version; Inspector: NotAvailable). Deviation rationale: None requested while within the due date (2027-01-09). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue."
+      },
+      {
+        "uuid": "fb9edc6e-19eb-5579-9e29-2487b961f896",
+        "title": "PP-K-07: No vendor fix yet for sqlite3 on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+        "description": "53 open finding(s) in 1 remediation unit(s) on pp-app/patchproof-k8s-app:app (patch group k8s-rebuild, debian_12). Fix: sqlite3 → None. Top CVEs: CVE-2026-119586, CVE-2026-11824, CVE-2026-119379, CVE-2026-154739, CVE-2026-154740.",
+        "props": [
+          {
+            "name": "poam-id",
+            "value": "PP-K-07",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "kind",
+            "value": "unit",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "reason",
+            "value": "vendor dependency",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "asset",
+            "value": "pp-app/patchproof-k8s-app:app",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "detected",
+            "value": "2026-12-26T03:32:15Z",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "scheduled-completion",
+            "value": "2027-01-09",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "status-date",
+            "value": "2026-12-26",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-4858bbf8d4",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          }
+        ],
+        "links": [
+          {
+            "href": "#fccdbf8e-8584-557d-a1a0-f5994e4416a5",
+            "rel": "reference",
+            "text": "GitHub issue #87"
+          },
+          {
+            "href": "assessment-results.json",
+            "rel": "related",
+            "text": "The same risk and observation UUIDs in the assessment results"
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "2e18f4ef-8b4b-568e-8200-a8ea8552e5bc"
+          }
+        ],
+        "related-risks": [
+          {
+            "risk-uuid": "bbab0ee8-b52f-5c41-a783-2202abc25eef"
+          }
+        ],
+        "remarks": "Reason: vendor dependency. The vendor has no fixed version yet (Trivy: no fixed version; Inspector: NotAvailable). Deviation rationale: None requested while within the due date (2027-01-09). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue."
+      },
+      {
+        "uuid": "3f2e67fa-0de1-51d9-b368-e7f9f592f676",
+        "title": "PP-K-08: Rebuild the image on a patched base with krb5 NotAvailable, sign it, and roll it out through Argo CD (the k8s-image workflow's digest pull request)",
+        "description": "25 open finding(s) in 1 remediation unit(s) on patchproof-k8s-app:507540587e55-patched (patch group k8s-rebuild, debian_12). Fix: krb5 → NotAvailable. Top CVEs: CVE-2026-112314, CVE-2026-112320, CVE-2026-112321, CVE-2026-112322, CVE-2026-112323.",
+        "props": [
+          {
+            "name": "poam-id",
+            "value": "PP-K-08",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "kind",
+            "value": "unit",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "reason",
+            "value": "vendor dependency",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "asset",
+            "value": "patchproof-k8s-app:507540587e55-patched",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "detected",
+            "value": "2026-12-26T03:29:00Z",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "scheduled-completion",
+            "value": "2027-01-09",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "status-date",
+            "value": "2026-12-26",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-7a3441e01c",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          }
+        ],
+        "links": [
+          {
+            "href": "#81a096a3-97fd-52f6-96f9-3b0b59e4522f",
+            "rel": "reference",
+            "text": "GitHub issue #71"
+          },
+          {
+            "href": "assessment-results.json",
+            "rel": "related",
+            "text": "The same risk and observation UUIDs in the assessment results"
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "6c2a97c6-50f4-5983-bdea-aa22f4166785"
+          }
+        ],
+        "related-risks": [
+          {
+            "risk-uuid": "bb638b17-944f-511d-a182-c9e98e4ca6e1"
+          }
+        ],
+        "remarks": "Reason: vendor dependency. The vendor has no fixed version yet (Trivy: no fixed version; Inspector: NotAvailable). Deviation rationale: None requested while within the due date (2027-01-09). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue."
+      },
+      {
+        "uuid": "439d9e9d-ace4-51e2-8423-1fb040bdd818",
+        "title": "PP-K-09: No vendor fix yet for krb5 and 3 related packages on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+        "description": "31 open finding(s) in 1 remediation unit(s) on pp-app/patchproof-k8s-app:app (patch group k8s-rebuild, debian_12). Fix: krb5 → None. Top CVEs: CVE-2026-112314, CVE-2026-112320, CVE-2026-112321, CVE-2026-112322, CVE-2026-112323.",
+        "props": [
+          {
+            "name": "poam-id",
+            "value": "PP-K-09",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "kind",
+            "value": "unit",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "reason",
+            "value": "vendor dependency",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "asset",
+            "value": "pp-app/patchproof-k8s-app:app",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "detected",
+            "value": "2026-12-26T03:32:15Z",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "scheduled-completion",
+            "value": "2027-01-09",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "status-date",
+            "value": "2026-12-26",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-d1e64ddedc",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          }
+        ],
+        "links": [
+          {
+            "href": "#6e906bc3-bab8-5505-98fc-27769852ad6d",
+            "rel": "reference",
+            "text": "GitHub issue #88"
+          },
+          {
+            "href": "assessment-results.json",
+            "rel": "related",
+            "text": "The same risk and observation UUIDs in the assessment results"
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "4dfdf482-b8c8-5c8f-bee9-0a93ed2078bd"
+          }
+        ],
+        "related-risks": [
+          {
+            "risk-uuid": "457ad68c-1390-55d9-a262-4f37f9e8a357"
+          }
+        ],
+        "remarks": "Reason: vendor dependency. The vendor has no fixed version yet (Trivy: no fixed version; Inspector: NotAvailable). Deviation rationale: None requested while within the due date (2027-01-09). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue."
+      },
+      {
+        "uuid": "296e1a6b-edba-5995-88a4-3b8cd581df60",
+        "title": "PP-K-10: Rebuild the image on a patched base with wheel 0.46.2, sign it, and roll it out through Argo CD (the k8s-image workflow's digest pull request)",
+        "description": "1 open finding(s) in 1 remediation unit(s) on patchproof-k8s-app:507540587e55-patched (patch group k8s-rebuild, debian_12). Fix: wheel → 0.46.2. Top CVEs: CVE-2026-24049.",
+        "props": [
+          {
+            "name": "poam-id",
+            "value": "PP-K-10",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "kind",
+            "value": "unit",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "reason",
+            "value": "operational requirement",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "asset",
+            "value": "patchproof-k8s-app:507540587e55-patched",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "detected",
+            "value": "2026-12-26T03:29:00Z",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "scheduled-completion",
+            "value": "2027-01-09",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "status-date",
+            "value": "2026-12-26",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-d4812d9eab",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          }
+        ],
+        "links": [
+          {
+            "href": "#2d5caaca-8dc0-5460-83da-0b8e3795daa7",
+            "rel": "reference",
+            "text": "GitHub issue #83"
+          },
+          {
+            "href": "assessment-results.json",
+            "rel": "related",
+            "text": "The same risk and observation UUIDs in the assessment results"
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "669f4278-d9a9-5dc2-aeca-1af4cada3f2b"
+          }
+        ],
+        "related-risks": [
+          {
+            "risk-uuid": "b9b5eedd-a104-53a9-848f-86d43de966d4"
+          }
+        ],
+        "remarks": "Reason: operational requirement. A fix is available (0.46.2). The drill's patched base (python:3.11.18-slim-bookworm, pinned by digest) was chosen to fix the KEV glibc CVE and keep the rest of the image as it was, so the drill measured one change. The remaining fixes come with the next rebuild on a current base, which needs the cluster; the cluster was torn down at the end of Phase 5 under the lab's teardown rule (cost control). Deviation rationale: None requested: remediation is scheduled before the due date (2027-01-09)."
+      },
+      {
+        "uuid": "5529aa47-5a69-5f84-bfb4-fc39f9fdb209",
+        "title": "PP-KG-01: OS packages on argocd/argocd-application-controller:application-controller: curl, dash, dpkg, expat, gcc-16, git, glibc, gnupg2, gnutls28, krb5, liberror-perl, openssl, p11-kit, perl, rtmpdump, shadow, sqlite3, systemd",
+        "description": "300 open finding(s) in 23 remediation unit(s) on argocd/argocd-application-controller:application-controller (patch group k8s-platform, ubuntu_26_04). Fix: shadow → 1:4.17.4-2ubuntu3.2; git → 1:2.53.0-1ubuntu1.2; krb5 → 1.22.1-2ubuntu4.4; sqlite3 → None; git → None; glibc → 2.43-2ubuntu2.9; dpkg → 1.23.7ubuntu1.1; perl → 5.40.1-7ubuntu0.7; curl → 8.18.0-1ubuntu2.9; openssl → None; gcc-16 → None; p11-kit → None; glibc → None; dash → None; expat → None; krb5 → None; gnutls28 → None; expat → 2.7.4-1ubuntu0.6; rtmpdump → None; liberror-perl → 0.17030-1ubuntu0.26.04.1; shadow → None; gnupg2 → None; systemd → None. Top CVEs: CVE-2024-52005, CVE-2026-111760, CVE-2026-150246, CVE-2026-144713, CVE-2026-114466.",
+        "props": [
+          {
+            "name": "poam-id",
+            "value": "PP-KG-01",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "kind",
+            "value": "group",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "reason",
+            "value": "vendor dependency",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "asset",
+            "value": "argocd/argocd-application-controller:application-controller",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "detected",
+            "value": "2026-12-26T03:09:04Z",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "scheduled-completion",
+            "value": "2027-01-25",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "status-date",
+            "value": "2026-12-26",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-d31bb5052a",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-42c2026cfb",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-71de4b0ccb",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-19c9dc8041",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-2f4fdc4467",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-f1865fbbb1",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-a4fb4f033c",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-b5366b3224",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-8d55d72375",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-af34f6f90f",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-be404bf415",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-0196efc9eb",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-22ed6f3bb1",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-537bc756d7",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-d345d7739e",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-00db48ebc6",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-31ea7bd769",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-4b5293c3f5",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-652621b357",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-9aa165f641",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-69332a2268",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-c71353c308",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-0e5d660cf5",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          }
+        ],
+        "links": [
+          {
+            "href": "#c2d2768c-9f1d-5164-83f7-c824ae529dbf",
+            "rel": "reference",
+            "text": "GitHub issue #85"
+          },
+          {
+            "href": "assessment-results.json",
+            "rel": "related",
+            "text": "The same risk and observation UUIDs in the assessment results"
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "8a0438fe-a310-5adb-b870-1de15548f2b2"
+          }
+        ],
+        "related-risks": [
+          {
+            "risk-uuid": "f4e913db-8bde-5b12-a863-304c4783843c"
+          }
+        ],
+        "remarks": "Reason: vendor dependency. A fixed shadow (1:4.17.4-2ubuntu3.2) exists in the distribution, but the image is built and published by the Argo CD project and PatchProof runs it pinned by digest (it does not rebuild vendor images: the signature and the chart's tested image would no longer match). The fix arrives with a chart release whose image carries it. Deviation rationale: None requested while within the due date (2027-01-25). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue."
+      },
+      {
+        "uuid": "2bdedfac-92fa-5115-b7e4-63f21e4bf03d",
+        "title": "PP-KG-02: OS packages on argocd/argocd-redis:redis: busybox, musl, util-linux, zlib",
+        "description": "15 open finding(s) in 4 remediation unit(s) on argocd/argocd-redis:redis (patch group k8s-platform, alpine_3_23). Fix: util-linux → 2.41.6-r1; musl → 1.2.5-r24; zlib → 1.4-r0; busybox → 1.37.0-r34. Top CVEs: CVE-2026-107891, CVE-2026-78408, CVE-2026-85091, CVE-2026-76642, CVE-2026-78410.",
+        "props": [
+          {
+            "name": "poam-id",
+            "value": "PP-KG-02",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "kind",
+            "value": "group",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "reason",
+            "value": "vendor dependency",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "asset",
+            "value": "argocd/argocd-redis:redis",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "detected",
+            "value": "2026-12-26T03:06:08Z",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "scheduled-completion",
+            "value": "2027-01-25",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "status-date",
+            "value": "2026-12-26",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-0ecf95a339",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-cee67f2ff4",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-d4d6074706",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-a42c244bcd",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          }
+        ],
+        "links": [
+          {
+            "href": "#c2d2768c-9f1d-5164-83f7-c824ae529dbf",
+            "rel": "reference",
+            "text": "GitHub issue #85"
+          },
+          {
+            "href": "assessment-results.json",
+            "rel": "related",
+            "text": "The same risk and observation UUIDs in the assessment results"
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "6e46de74-ec72-538d-9c6b-d96293da2f7b"
+          }
+        ],
+        "related-risks": [
+          {
+            "risk-uuid": "682c2daf-781b-5c91-820b-0f0d7a331fa1"
+          }
+        ],
+        "remarks": "Reason: vendor dependency. A fixed util-linux (2.41.6-r1) exists in the distribution, but the image is built and published by the Argo CD project and PatchProof runs it pinned by digest (it does not rebuild vendor images: the signature and the chart's tested image would no longer match). The fix arrives with a chart release whose image carries it. Deviation rationale: None requested while within the due date (2027-01-25). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue."
+      },
+      {
+        "uuid": "c81e1861-7c7c-5d9e-80d5-2b712a7549ca",
+        "title": "PP-KG-03: OS packages on pp-app/patchproof-k8s-app:app: acl, apt, attr, bash, bzip2, coreutils, dash, diffutils, dpkg, gcc-12, gnupg2, gnutls28, gzip, libgcrypt20, libseccomp, libtasn1-6, libtirpc, ncurses, openssl, p11-kit, pam, shadow, systemd, sysvinit, tar, util-linux, xz-utils",
+        "description": "89 open finding(s) in 27 remediation unit(s) on pp-app/patchproof-k8s-app:app (patch group k8s-rebuild, debian_12). Fix: systemd → None; ncurses → None; libtirpc → None; gcc-12 → None; acl → None; dpkg → None; gzip → None; tar → None; gnutls28 → None; libtasn1-6 → None; pam → None; p11-kit → None; attr → None; gnupg2 → None; util-linux → None; openssl → None; libseccomp → None; bzip2 → None; xz-utils → None; coreutils → None; libgcrypt20 → None; apt → None; dash → None; diffutils → None; shadow → None; bash → None; sysvinit → None. Top CVEs: CVE-2005-2541, CVE-2011-3389, CVE-2026-16742, CVE-2016-2781, CVE-2023-50495.",
+        "props": [
+          {
+            "name": "poam-id",
+            "value": "PP-KG-03",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "kind",
+            "value": "group",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "reason",
+            "value": "vendor dependency",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "asset",
+            "value": "pp-app/patchproof-k8s-app:app",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "detected",
+            "value": "2026-12-26T03:32:15Z",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "scheduled-completion",
+            "value": "2027-01-25",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "status-date",
+            "value": "2026-12-26",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-c43be84273",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-be3448d459",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-76d30dfe6b",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-63a6c055ec",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-4a7e9a3555",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-8af25c1073",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-1babb7c3b5",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-6fecdc02fc",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-4b480b5f17",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-1f1f3e9cf1",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-164b846db4",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-17a12a00a4",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-297f918125",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-682d815ffd",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-7315ef501e",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-f06732d75d",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-497a0a52ab",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-a4b5075aac",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-da151dd10f",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-af03666d4e",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-7bf0f8f471",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-0939c05454",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-91861eeb94",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-e051b32424",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-868b656fb6",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-7cabe5be20",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-b3db6b6c2d",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          }
+        ],
+        "links": [
+          {
+            "href": "#c2d2768c-9f1d-5164-83f7-c824ae529dbf",
+            "rel": "reference",
+            "text": "GitHub issue #85"
+          },
+          {
+            "href": "assessment-results.json",
+            "rel": "related",
+            "text": "The same risk and observation UUIDs in the assessment results"
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "901bb22c-75ce-5923-b88f-b1120f51865f"
+          }
+        ],
+        "related-risks": [
+          {
+            "risk-uuid": "f1bcee3e-124b-597c-8b18-7a6e3094cc6e"
+          }
+        ],
+        "remarks": "Reason: vendor dependency. The vendor has no fixed version yet (Trivy: no fixed version; Inspector: NotAvailable). Deviation rationale: None requested while within the due date (2027-01-25). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue."
+      },
+      {
+        "uuid": "85f460e4-8931-59e8-8041-1d3c4b26c309",
+        "title": "PP-KG-04: OS packages on trivy-system/trivy-operator:trivy-operator: busybox",
+        "description": "5 open finding(s) in 1 remediation unit(s) on trivy-system/trivy-operator:trivy-operator (patch group k8s-platform, alpine_3_24). Fix: busybox → 1.37.0-r35. Top CVEs: CVE-2026-124747, CVE-2026-38753, CVE-2026-38754, CVE-2025-60876, CVE-2026-38755.",
+        "props": [
+          {
+            "name": "poam-id",
+            "value": "PP-KG-04",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "kind",
+            "value": "group",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "reason",
+            "value": "vendor dependency",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "asset",
+            "value": "trivy-system/trivy-operator:trivy-operator",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "detected",
+            "value": "2026-12-26T03:07:44Z",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "scheduled-completion",
+            "value": "2027-01-25",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "status-date",
+            "value": "2026-12-26",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-c2bbc25a4e",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          }
+        ],
+        "links": [
+          {
+            "href": "#c2d2768c-9f1d-5164-83f7-c824ae529dbf",
+            "rel": "reference",
+            "text": "GitHub issue #85"
+          },
+          {
+            "href": "assessment-results.json",
+            "rel": "related",
+            "text": "The same risk and observation UUIDs in the assessment results"
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "e604e11b-f250-58c5-9831-df8a62e7c3e1"
+          }
+        ],
+        "related-risks": [
+          {
+            "risk-uuid": "b45731ab-b4eb-5aaa-a832-1212a14e4920"
+          }
+        ],
+        "remarks": "Reason: vendor dependency. A fixed busybox (1.37.0-r35) exists in the distribution, but the image is built and published by the Aqua Security and PatchProof runs it pinned by digest (it does not rebuild vendor images: the signature and the chart's tested image would no longer match). The fix arrives with a chart release whose image carries it. Deviation rationale: None requested while within the due date (2027-01-25). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue."
+      },
+      {
+        "uuid": "1290ed00-0b77-542d-9d74-a0aa7bbbb038",
+        "title": "PP-KG-05: OS packages on patchproof-k8s-app:507540587e55-patched: libtirpc",
+        "description": "3 open finding(s) in 1 remediation unit(s) on patchproof-k8s-app:507540587e55-patched (patch group k8s-rebuild, debian_12). Fix: libtirpc → NotAvailable. Top CVEs: CVE-2026-85231, CVE-2026-85977, CVE-2026-104357.",
+        "props": [
+          {
+            "name": "poam-id",
+            "value": "PP-KG-05",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "kind",
+            "value": "group",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "reason",
+            "value": "vendor dependency",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "asset",
+            "value": "patchproof-k8s-app:507540587e55-patched",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "detected",
+            "value": "2026-12-26T03:29:00Z",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "scheduled-completion",
+            "value": "2027-03-26",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "status-date",
+            "value": "2026-12-26",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-d088de5a97",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          }
+        ],
+        "links": [
+          {
+            "href": "#c2d2768c-9f1d-5164-83f7-c824ae529dbf",
+            "rel": "reference",
+            "text": "GitHub issue #85"
+          },
+          {
+            "href": "assessment-results.json",
+            "rel": "related",
+            "text": "The same risk and observation UUIDs in the assessment results"
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "3136a1c8-ddcd-58fe-bdcf-722a8f71c880"
+          }
+        ],
+        "related-risks": [
+          {
+            "risk-uuid": "54bc338c-fd98-5884-a42b-84ddf09da21a"
+          }
+        ],
+        "remarks": "Reason: vendor dependency. The vendor has no fixed version yet (Trivy: no fixed version; Inspector: NotAvailable). Deviation rationale: None requested while within the due date (2027-03-26). If the vendor has not shipped a fix by then, a vendor dependency deviation request is filed and the item stays open as overdue."
+      },
+      {
+        "uuid": "7bfdb425-452b-55d6-a816-e30fa25b8ca9",
+        "title": "PP-KG-06: Python packages on patchproof-k8s-app:507540587e55-patched: pip, setuptools",
+        "description": "8 open finding(s) in 2 remediation unit(s) on patchproof-k8s-app:507540587e55-patched (patch group k8s-rebuild, debian_12). Fix: setuptools → 84.1.0; pip → 26.2.0. Top CVEs: CVE-2026-59890, CVE-2026-8643, CVE-2025-8869, CVE-2026-13346, CVE-2026-6357.",
+        "props": [
+          {
+            "name": "poam-id",
+            "value": "PP-KG-06",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "kind",
+            "value": "group",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "reason",
+            "value": "operational requirement",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "asset",
+            "value": "patchproof-k8s-app:507540587e55-patched",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "detected",
+            "value": "2026-12-26T03:29:00Z",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "scheduled-completion",
+            "value": "2027-03-26",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "status-date",
+            "value": "2026-12-26",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-463312d90a",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "unit",
+            "value": "U-2330c9af9d",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          }
+        ],
+        "links": [
+          {
+            "href": "#c2d2768c-9f1d-5164-83f7-c824ae529dbf",
+            "rel": "reference",
+            "text": "GitHub issue #85"
+          },
+          {
+            "href": "assessment-results.json",
+            "rel": "related",
+            "text": "The same risk and observation UUIDs in the assessment results"
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "4078217b-c299-505d-8021-83f401cfc5f8"
+          }
+        ],
+        "related-risks": [
+          {
+            "risk-uuid": "70c4104c-c1d2-53d9-bd7d-b952793e2a2e"
+          }
+        ],
+        "remarks": "Reason: operational requirement. A fix is available (84.1.0). The drill's patched base (python:3.11.18-slim-bookworm, pinned by digest) was chosen to fix the KEV glibc CVE and keep the rest of the image as it was, so the drill measured one change. The remaining fixes come with the next rebuild on a current base, which needs the cluster; the cluster was torn down at the end of Phase 5 under the lab's teardown rule (cost control). Deviation rationale: None requested: remediation is scheduled before the due date (2027-03-26)."
       }
     ],
     "back-matter": {
@@ -6867,6 +10594,176 @@
           ]
         },
         {
+          "uuid": "ad6ad466-fa32-5655-9385-9663958039b8",
+          "title": "p5-after.json",
+          "description": "Masked copy of ../.pp-logs/p5-after.json",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/p5-after.json",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "original-sha256",
+              "value": "37d366ae7f164a642b2bcdf7cb31b3d6290c19cf73245211a40e6923e68c3f59",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "written",
+              "value": "2026-12-26T04:28:10Z",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/p5-after.json",
+              "media-type": "application/json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "37d366ae7f164a642b2bcdf7cb31b3d6290c19cf73245211a40e6923e68c3f59"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "b4642c90-2622-5a90-b084-6f026e7c4672",
+          "title": "p5-compare.json",
+          "description": "Masked copy of ../.pp-logs/p5-compare.json",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/p5-compare.json",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "original-sha256",
+              "value": "c26c9fbe58e2c0ee61a616652f3776f8d422c2f221cfbed1e3d2bfb94e51a70b",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "written",
+              "value": "2026-12-26T04:28:15Z",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/p5-compare.json",
+              "media-type": "application/json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "c26c9fbe58e2c0ee61a616652f3776f8d422c2f221cfbed1e3d2bfb94e51a70b"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "1287bd02-7862-5ea0-8510-9266a161ba44",
+          "title": "p5-crosscheck-new.json",
+          "description": "Masked copy of ../.pp-logs/p5-crosscheck-new.json",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/p5-crosscheck-new.json",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "original-sha256",
+              "value": "3e5a536ba0e3c6c1ad5980f34d4d22bc0e4d34afdd9772e64a728303a4ef72a5",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "written",
+              "value": "2026-12-26T04:14:03Z",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/p5-crosscheck-new.json",
+              "media-type": "application/json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "3e5a536ba0e3c6c1ad5980f34d4d22bc0e4d34afdd9772e64a728303a4ef72a5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "a44cdcd2-18e0-5ee3-9345-184707dabeb8",
+          "title": "p5-github-issues.json",
+          "description": "Masked copy of ../.pp-logs/p5-github-issues.json",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/p5-github-issues.json",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "original-sha256",
+              "value": "168036e0d462b7931d61046df8a67ff8afffc07e3949aa76bac3856702868e51",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "written",
+              "value": "2026-12-26T04:28:16Z",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/p5-github-issues.json",
+              "media-type": "application/json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "168036e0d462b7931d61046df8a67ff8afffc07e3949aa76bac3856702868e51"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "26448622-c14a-5b9d-8504-a55c710090f5",
+          "title": "p5-units-after.json",
+          "description": "Masked copy of ../.pp-logs/p5-units-after.json",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/p5-units-after.json",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "original-sha256",
+              "value": "65cf50a3866e2bfc5193be1aeb2d80d9111cc7d64b04c184460d26c484c67fed",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "written",
+              "value": "2026-12-26T04:28:10Z",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/p5-units-after.json",
+              "media-type": "application/json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "65cf50a3866e2bfc5193be1aeb2d80d9111cc7d64b04c184460d26c484c67fed"
+                }
+              ]
+            }
+          ]
+        },
+        {
           "uuid": "bd688d66-7a88-539b-8049-a70037b3a2dc",
           "title": "GitHub issue #46",
           "rlinks": [
@@ -6998,6 +10895,105 @@
           "rlinks": [
             {
               "href": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/63"
+            }
+          ]
+        },
+        {
+          "uuid": "b929df6e-6146-5db8-a0fb-29527a10b5f6",
+          "title": "GitHub issue #66",
+          "rlinks": [
+            {
+              "href": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/66"
+            }
+          ]
+        },
+        {
+          "uuid": "1da814fb-58e6-5171-8fff-f4f2c5ea6c91",
+          "title": "GitHub issue #77",
+          "rlinks": [
+            {
+              "href": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/77"
+            }
+          ]
+        },
+        {
+          "uuid": "b4dc0a38-8806-5994-8957-07f0d7f9d8e0",
+          "title": "GitHub issue #78",
+          "rlinks": [
+            {
+              "href": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/78"
+            }
+          ]
+        },
+        {
+          "uuid": "47ba14af-85f5-5214-b6ad-4bebe2ec9197",
+          "title": "GitHub issue #79",
+          "rlinks": [
+            {
+              "href": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/79"
+            }
+          ]
+        },
+        {
+          "uuid": "1b091da8-7891-58a9-8e9b-08da573c4b77",
+          "title": "GitHub issue #90",
+          "rlinks": [
+            {
+              "href": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/90"
+            }
+          ]
+        },
+        {
+          "uuid": "48380b62-0e93-5a7e-8ea0-083961039753",
+          "title": "GitHub issue #86",
+          "rlinks": [
+            {
+              "href": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/86"
+            }
+          ]
+        },
+        {
+          "uuid": "fccdbf8e-8584-557d-a1a0-f5994e4416a5",
+          "title": "GitHub issue #87",
+          "rlinks": [
+            {
+              "href": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/87"
+            }
+          ]
+        },
+        {
+          "uuid": "81a096a3-97fd-52f6-96f9-3b0b59e4522f",
+          "title": "GitHub issue #71",
+          "rlinks": [
+            {
+              "href": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/71"
+            }
+          ]
+        },
+        {
+          "uuid": "6e906bc3-bab8-5505-98fc-27769852ad6d",
+          "title": "GitHub issue #88",
+          "rlinks": [
+            {
+              "href": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/88"
+            }
+          ]
+        },
+        {
+          "uuid": "2d5caaca-8dc0-5460-83da-0b8e3795daa7",
+          "title": "GitHub issue #83",
+          "rlinks": [
+            {
+              "href": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/83"
+            }
+          ]
+        },
+        {
+          "uuid": "c2d2768c-9f1d-5164-83f7-c824ae529dbf",
+          "title": "GitHub issue #85",
+          "rlinks": [
+            {
+              "href": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/issues/85"
             }
           ]
         }

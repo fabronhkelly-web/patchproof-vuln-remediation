@@ -60,6 +60,21 @@ def resource_status(items):
     }
 
 
+def as_of_items(items, at):
+    """The table as it stood at `at` (Phase 5's before-the-fix view, rebuilt afterwards): an item counts as
+    open if it was first seen by then and was not closed by then (closed_at for Trivy items, Inspector's
+    updatedAt for Inspector items). Pure."""
+    t = ts(at)
+    out = []
+    for it in items:
+        seen = ts(it.get("first_seen"))
+        if not seen or seen > t:
+            continue
+        closed = ts(it.get("closed_at") or it.get("inspector_updated_at")) if it.get("status") == "CLOSED" else None
+        out.append({**it, "status": "OPEN" if it.get("status") == "OPEN" or (closed and closed > t) else "CLOSED"})
+    return out
+
+
 def unit_items(unit, items):
     """The table items (open or closed) that belong to a unit from an earlier units file."""
     names = set(unit.get("package_names") or [])
@@ -129,8 +144,10 @@ def mttr(rows):
 
 
 # --- commands ------------------------------------------------------------------------------------
-def status(session, json_out, units_out):
+def status(session, json_out, units_out, as_of=None):
     items = r2.scan_table(session.client("dynamodb"))
+    if as_of:
+        items = as_of_items(items, as_of)
     res = resource_status(items)
     units_doc = r2.s3_json(session, "units/latest.json") or {"units": []}
     us = units_doc["units"]
@@ -161,7 +178,8 @@ def status(session, json_out, units_out):
     r2.section(f"Remediation units: {len(us)} (units file {units_doc.get('generated_at')})")
     print(r2.table([[t, by_tier.get(t, 0)] for t in TIERS], ["tier", "units"]))
     doc = {
-        "at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "at": as_of or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "at_basis": "rebuilt from item first_seen and close times" if as_of else "scan time",
         "resources": res,
         "totals": dict(zip(["open", *TIERS, "kev_findings", "kev_cves"], tot[3:], strict=True)),
         "units": {"total": len(us), "by_tier": dict(by_tier), "generated_at": units_doc.get("generated_at")},
@@ -313,6 +331,7 @@ def main(argv=None):
     p = sub.add_parser("status")
     p.add_argument("--json-out")
     p.add_argument("--units-out")
+    p.add_argument("--as-of", help="rebuild the table as it stood at this UTC time (the units file is not rebuilt)")
     p = sub.add_parser("compare")
     p.add_argument("--before", required=True)
     p.add_argument("--after", required=True)
@@ -327,7 +346,7 @@ def main(argv=None):
 
     session = boto3.Session()
     if a.cmd == "status":
-        return status(session, a.json_out, a.units_out)
+        return status(session, a.json_out, None if a.as_of else a.units_out, a.as_of)
     if a.cmd == "compare":
         return compare(session, a.before, a.after, a.units_before, a.approval_at, a.json_out)
     return run_report(session, a.run, a.json_out)

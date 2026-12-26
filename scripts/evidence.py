@@ -262,6 +262,41 @@ LATER = [
     ("p4-destroy.txt", "Phase 4 destroy: the dashboard (1 destroyed)", "Phase 4 teardown"),
     ("p4-teardown.txt", "Phase 4 leftovers: Phase 1-3 checks plus the dashboard, all empty", "Only bootstrap left"),
 ]
+# Phase 5 (EKS): copied once they exist, so the reports build without them
+P5 = [
+    ("p5-cost-estimate.json", "Phase 5 expected cost per hour and for the phase, before the plan", "Phase 5 cost"),
+    ("p5-prices.json", "us-east-1 prices for EKS, t3.medium, EBS, public IPv4, KMS (AWS Price List)", "Phase 5 cost"),
+    ("p5-eks-versions.json", "EKS versions in standard support and the add-on versions", "Pinned versions"),
+    ("p5-bootstrap-plan.txt", "Bootstrap plan for Phase 5 (Plan: 0 to add, 1 to change, 0 to destroy)", "Plan line"),
+    ("p5-eks-plan.txt", "EKS stack plan (Plan: 86 to add, 0 to change, 0 to destroy)", "Plan line"),
+    ("p5-scan-wait.json", "Trivy reports for every running container (coverage)", "Trivy scans every workload"),
+    ("p5-cosign-verify-old.json", "cosign verify of the old image with the KMS key", "Signed image"),
+    ("p5-detect.json", "Pod running -> Trivy report with the KEV CVE", "Detection time"),
+    ("p5-score.json", "Scored findings after collect (rule 2026-12-24.1)", "Same scoring rule"),
+    ("p5-rank.json", "The KEV unit's risk rank against severity rank", "KEV above non-exploited Criticals"),
+    ("p5-crosscheck-old.json", "Trivy vs Inspector for the old digest", "Cross-check"),
+    ("p5-unsigned-test.json", "Kyverno's refusal of the unsigned image; pods unchanged", "Kyverno refuses unsigned"),
+    ("p5-fix-run.json", "The k8s-image CI run for the patched build", "Rebuilt, signed, attested"),
+    ("p5-fix-pr.json", "The digest-bump pull request", "Change approval"),
+    ("p5-sync-wait.json", "Merge, Argo CD sync and healthy times", "GitOps rollout"),
+    ("p5-rollout.json", "Deployment and pod samples during the rollout (0 unavailable)", "No downtime"),
+    ("p5-retire-old.json", "ECR delete of the old image", "Old image retired"),
+    ("p5-crosscheck-new.json", "Trivy vs Inspector for the new digest", "Cross-check"),
+    ("p5-verify-after.json", "Trivy and Inspector clean of the KEV CVE; unit closed", "Verified"),
+    ("p5-tickets-closed.json", "The drill unit's GitHub Issue, closed by itself", "Issue closed"),
+    ("p5-timeline.json", "The drill timeline: detected to issue closed", "Drill timeline"),
+    ("p5-units-before.json", "The units file before the merge (an earlier S3 version)", "k8s SLA"),
+    ("p5-before.json", "Open findings at the merge, rebuilt from the table", "Before/after"),
+    ("p5-after.json", "Open findings after the drill", "Before/after"),
+    ("p5-units-after.json", "The units file after the drill", "k8s POA&M"),
+    ("p5-compare.json", "Every k8s unit before the merge: open or closed, detection and close times", "k8s SLA"),
+    ("p5-github-issues.json", "The k8s GitHub Issues: state, unit, times", "k8s POA&M"),
+    ("p5-cost-inputs.json", "Measured Phase 5 hours (apply start to destroy end) and images scanned", "Phase 5 cost"),
+    ("p5-cost-ce.json", "Cost Explorer responses for the Phase 5 days", "Phase 5 actual cost"),
+    ("p5-destroy.txt", "Phase 5 destroy output", "Phase 5 teardown"),
+    ("p5-teardown.txt", "Phase 5 leftovers: Phase 1-4 checks plus EKS, KMS, logs, repo setting", "Only bootstrap left"),
+]
+LATER += P5
 SELECTED += LATER
 LATER_PATHS = {p for p, _, _ in LATER}
 SELECTED_PATHS = [p for p, _, _ in SELECTED]
@@ -306,7 +341,7 @@ def walk(logdir):
         if not p.is_file():
             continue
         rel = p.relative_to(logdir).as_posix()
-        if re.match(r"p4-.*\.log$", rel):
+        if re.match(r"p4-.*\.log$", rel) or re.match(r"p5-(reports|ui)([.-].*)?\.(log|txt)$", rel):
             continue
         out.append((rel, p))
     return out
@@ -377,7 +412,7 @@ def inventory(logdir=LOGDIR, evid=EVID):
         s["copied"] += "masked_copy" in r
     manifest = {
         "source": "../.pp-logs/ (the run logs; not in Git)",
-        "excluded": "p4-*.log (Phase 4's own step logs, written while the inventory runs)",
+        "excluded": "p4-*.log and p5-reports/p5-ui logs (the report steps' own logs, written while the inventory runs)",
         "masking": "account IDs, IPv4 addresses, SSO ids (d-xxxxxxxxxx), hosted zone ids; see scripts/evidence.py",
         "accounts_masked": len(accounts),
         "totals": {"files": len(rows), "bytes": sum(r["size"] for r in rows), "copied": copied},

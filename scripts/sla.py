@@ -47,6 +47,15 @@ SRC = {
     "p3_after5": "p3-after.json",
     "manifest": "manifest.json",
 }
+# Phase 5 (EKS): optional, so the report builds from Phase 1-4 evidence alone
+K8S_SRC = {
+    "compare": "p5-compare.json",
+    "after_units": "p5-units-after.json",
+    "after": "p5-after.json",
+    "before": "p5-before.json",
+    "timeline": "p5-timeline.json",
+    "rank": "p5-rank.json",
+}
 INSTANCE_FILES = {
     "pp-canary-al2023": "p3-artifacts/runs/build-5/canary/pp-canary-al2023.json",
     "pp-canary-ubuntu24": "p3-artifacts/runs/build-5/canary/pp-canary-ubuntu24.json",
@@ -220,6 +229,55 @@ def run_totals(doc):
     return {k: t.get(k) for k in ("open", *TIERS, "kev_findings", "kev_cves")}
 
 
+def k8s_section(evid=EVID):
+    """Phase 5's k8s units on both clocks and the drill timeline; None when the Phase 5 evidence is absent."""
+    if not all((Path(evid) / K8S_SRC[k]).is_file() for k in ("compare", "after_units", "after")):
+        return None
+    compare = load(K8S_SRC["compare"], evid)
+    after = load(K8S_SRC["after"], evid)
+    as_of = ts(after["at"])
+    units = [c for c in compare["units"] if c["patch_group"].startswith("k8s-")]
+    after_doc = load(K8S_SRC["after_units"], evid)
+    det = {c["unit_id"]: c["detected_at"] for c in units if c.get("detected_at")}
+    # units-file entries: KEV from kev_cves; detection from the compare file (else the units file's time)
+    after_units = [
+        {
+            **u,
+            "kev": bool(u.get("kev_cves")),
+            "detected_at": det.get(u["unit_id"]),
+            "first_recorded_at": det.get(u["unit_id"]) or after_doc.get("generated_at"),
+        }
+        for u in after_doc["units"]
+        if u["patch_group"].startswith("k8s-")
+    ]
+    closed, opened = closed_rows(units), open_rows(after_units, as_of)
+    rank = load(K8S_SRC["rank"], evid) if (Path(evid) / K8S_SRC["rank"]).is_file() else {}
+    drill_id = (rank.get("drill_unit") or {}).get("unit_id")
+    drill = next((c for c in units if c["unit_id"] == drill_id), None)
+    if drill:
+        drill = {
+            **drill,
+            "policy_in_sla": next((r["policy_in_sla"] for r in closed if r["unit_id"] == drill_id), None),
+            "detection_in_sla": next((r["detection_in_sla"] for r in closed if r["unit_id"] == drill_id), None),
+            "detection_due": z(detection_due(drill["detected_at"], drill["tier"])) if drill["detected_at"] else None,
+        }
+    tl = load(K8S_SRC["timeline"], evid) if (Path(evid) / K8S_SRC["timeline"]).is_file() else None
+    before = load(K8S_SRC["before"], evid) if (Path(evid) / K8S_SRC["before"]).is_file() else None
+    return {
+        "as_of": after["at"],
+        "sources": {k: f"../.pp-logs/{v} (masked copy docs/evidence/{v})" for k, v in K8S_SRC.items()},
+        "units": {"before": len(units), "closed": len(closed), "open": len(opened)},
+        "metrics": breakdown(closed, opened),
+        "drill_unit": drill,
+        "drill_timeline": tl,
+        "findings": {
+            "before": before and run_totals(before),
+            "before_at": before and before["at"],
+            "after": run_totals(after),
+        },
+    }
+
+
 # --- build the report ----------------------------------------------------------------------------
 def build(evid=EVID):
     compare = load(SRC["compare"], evid)
@@ -299,6 +357,7 @@ def build(evid=EVID):
         "kev_timeline": kev,
         "runs": runs,
         "kev_open_after": load(SRC["kev_after"], evid)["kev_cves"],
+        "k8s": k8s_section(evid),
     }
 
 
@@ -455,7 +514,74 @@ def markdown(d):
         " count is after the fix and matches Inspector (reconcile: 0 differences).",
         "",
     ]
+    if d.get("k8s"):
+        lines += k8s_markdown(d["k8s"])
     return "\n".join(lines)
+
+
+def k8s_markdown(k):
+    m, f = k["metrics"], k["findings"]
+    lines = [
+        "## Phase 5: Kubernetes workloads (EKS)",
+        "",
+        "Trivy Operator's reports and Inspector's ECR findings for the same image, in the same findings table and"
+        f" under the same rule {RULE}. Units are the `k8s-` patch groups (`k8s-rebuild`: fixed by rebuilding the"
+        " image, signing it and rolling it out through Argo CD). The clocks are the ones above; for a Trivy finding"
+        " the detection time is the first report that listed it (`first_seen`), and its close is the first collector"
+        " snapshot without it (`closed_at`). A unit closes when every source has closed its findings: Trivy for the"
+        " pods, Inspector for the image in ECR.",
+        "",
+        f"- **Before the fix** ({f['before_at'] or '–'}, rebuilt from the table: `p5-before.json`): "
+        + (
+            f"{fmt(f['before']['open'])} open findings, "
+            + ", ".join(f"{t} {fmt(f['before'][t])}" for t in TIERS)
+            + f"; KEV findings {fmt(f['before']['kev_findings'])}, KEV CVEs {fmt(f['before']['kev_cves'])}."
+            if f["before"]
+            else "not saved."
+        ),
+        f"- **After** ({k['as_of']}, `p5-after.json`): {fmt(f['after']['open'])} open findings, "
+        + ", ".join(f"{t} {fmt(f['after'][t])}" for t in TIERS)
+        + f"; KEV findings {fmt(f['after']['kev_findings'])}, KEV CVEs {fmt(f['after']['kev_cves'])}.",
+        f"- **Units:** {k['units']['before']} before the fix (`p5-compare.json`), {k['units']['closed']} closed,"
+        f" {k['units']['open']} open after (`p5-units-after.json`; each has a POA&M item).",
+        "",
+        *table([("k8s units", m["overall"])], "Scope"),
+        "",
+        *table([(t, m["by_tier"][t]) for t in TIERS], "Tier"),
+        "",
+    ]
+    du = k.get("drill_unit")
+    if du:
+        lines += [
+            f"**The drill unit** {du['unit_id']} ({du['family']}, {du['tier']}, KEV): detected {du['detected_at']},"
+            f" closed {du['closed_at'] or 'not yet'}"
+            + (
+                f" ({fmt(du['hours_to_close'], ' h')}; {fmt(du['hours_after_approval'], ' h')} after the merge)"
+                if du["closed_at"]
+                else ""
+            )
+            + f". Policy clock: due {du['due_date']} (CISA's due date, years before this cluster existed), so"
+            f" {'within' if du['policy_in_sla'] else 'missed, as every KEV unit in this lab'}. Detection clock: due"
+            f" {du['detection_due']}, {'within' if du['detection_in_sla'] else 'missed' if du['detection_in_sla'] is False else 'open'}.",
+            "",
+        ]
+    tl = k.get("drill_timeline")
+    if tl:
+        lines += [
+            "### k8s drill timeline",
+            "",
+            f"{tl['cve']} (glibc, KEV) in a signed image running on EKS, from the pod starting to the GitHub Issue"
+            " closing (`p5-timeline.json`, from the step files it names).",
+            "",
+            "| Step | At (UTC) | Minutes from previous | Minutes from start |",
+            "|---|---|---|---|",
+            *(
+                f"| {r['step']} | {r['at'] or '–'} | {fmt(r['minutes_from_previous'])} | {fmt(r['minutes_from_start'])} |"
+                for r in tl["rows"]
+            ),
+            "",
+        ]
+    return lines
 
 
 def charts(d, docs=DOCS):
@@ -593,6 +719,9 @@ def cmd_report(args):
     print(
         f"KEV timeline: {len(d['kev_timeline'])} CVE x resource rows; KEV CVEs open after build #6: {d['kev_open_after']}"
     )
+    if d.get("k8s"):
+        k = d["k8s"]
+        print(f"k8s: {k['units']['closed']} closed, {k['units']['open']} open units; overall {k['metrics']['overall']}")
     print(f"wrote {docs / 'sla-report.md'}, {evid / 'sla.json'}" + ("" if args.no_charts else ", 2 charts"))
     return 0
 

@@ -1,0 +1,69 @@
+{
+ "digest": "sha256:58fefb58f045c89ba10cd30979a0e0014150decea3f4bcd33f96649bdebbcb73",
+ "trivy_items": 417,
+ "inspector_items": 82,
+ "cves": {
+  "both": 72,
+  "trivy_only": 146,
+  "inspector_only": 10
+ },
+ "cve_package": {
+  "both": 72,
+  "trivy_only": 146,
+  "inspector_only": 10
+ },
+ "kev": {
+  "trivy": [],
+  "inspector": []
+ },
+ "drill_cve": {
+  "trivy": false,
+  "inspector": false
+ },
+ "trivy_only_sample": [
+  "CVE-2005-2541",
+  "CVE-2007-5686",
+  "CVE-2010-4756",
+  "CVE-2011-3374",
+  "CVE-2011-3389",
+  "CVE-2011-4116",
+  "CVE-2013-4392",
+  "CVE-2016-2781",
+  "CVE-2017-18018",
+  "CVE-2018-20796",
+  "CVE-2018-5709",
+  "CVE-2018-6829",
+  "CVE-2019-1010022",
+  "CVE-2019-1010023",
+  "CVE-2019-1010024"
+ ],
+ "inspector_only_sample": [
+  "CVE-2025-8869",
+  "CVE-2026-13346",
+  "CVE-2026-1703",
+  "CVE-2026-23949",
+  "CVE-2026-24049",
+  "CVE-2026-3219",
+  "CVE-2026-59890",
+  "CVE-2026-6357",
+  "CVE-2026-8643",
+  "GHSA-xmj3-9gf7-h52w"
+ ],
+ "severity_differs": [
+  "CVE-2026-104357",
+  "CVE-2026-107364",
+  "CVE-2026-107884",
+  "CVE-2026-111423",
+  "CVE-2026-112314",
+  "CVE-2026-112315",
+  "CVE-2026-112316",
+  "CVE-2026-112317",
+  "CVE-2026-112318",
+  "CVE-2026-112319",
+  "CVE-2026-112320",
+  "CVE-2026-112321",
+  "CVE-2026-112322",
+  "CVE-2026-112323",
+  "CVE-2026-118380"
+ ]
+}

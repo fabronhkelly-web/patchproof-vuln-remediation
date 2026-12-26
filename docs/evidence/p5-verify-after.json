@@ -1,0 +1,72 @@
+{
+ "new_digest": "sha256:58fefb58f045c89ba10cd30979a0e0014150decea3f4bcd33f96649bdebbcb73",
+ "old_digest": "sha256:3562a44af519f495fa273632c1606cf26c6f79e405e899b2c1e3012b340d6099",
+ "at": "2026-12-26T04:14:09Z",
+ "new_pods": [
+  {
+   "pod": "patchproof-k8s-app-544b8746dd-m2nmh",
+   "uid": "a50a4964-55e2-4dc9-92f4-54fd976b99ae",
+   "rs": "patchproof-k8s-app-544b8746dd",
+   "image_id": "sha256:58fefb58f045c89ba10cd30979a0e0014150decea3f4bcd33f96649bdebbcb73",
+   "ready": true,
+   "started_at": "2026-12-26T04:09:28Z"
+  },
+  {
+   "pod": "patchproof-k8s-app-544b8746dd-zjvqj",
+   "uid": "471672b7-b386-44d3-b63d-4649a0937039",
+   "rs": "patchproof-k8s-app-544b8746dd",
+   "image_id": "sha256:58fefb58f045c89ba10cd30979a0e0014150decea3f4bcd33f96649bdebbcb73",
+   "ready": true,
+   "started_at": "2026-12-26T04:09:16Z"
+  }
+ ],
+ "trivy_new_reports": [
+  {
+   "report": "replicaset-patchproof-k8s-app-544b8746dd-app",
+   "created": "2026-12-26T04:09:42Z",
+   "drill_hits": [],
+   "criticalCount": 2,
+   "highCount": 6,
+   "mediumCount": 16,
+   "lowCount": 96,
+   "unknownCount": 297
+  }
+ ],
+ "table_drill_items": [
+  {
+   "source": "inspector",
+   "resource_id": "patchproof-k8s-app@sha256:3562a44af519f495fa273632c1606cf26c6f79e405e899b2c1e3012b340d6099",
+   "package": "glibc",
+   "status": "CLOSED",
+   "closed_at": null,
+   "closed_reason": null,
+   "image_digest": null
+  },
+  {
+   "source": "trivy-operator",
+   "resource_id": "patchproof-k8s/pp-app/Deployment/patchproof-k8s-app/app@sha256:3562a44af519f495fa273632c1606cf26c6f79e405e899b2c1e3012b340d6099",
+   "package": "libc-bin",
+   "status": "CLOSED",
+   "closed_at": "2026-12-26T04:10:02Z",
+   "closed_reason": "no longer in the cluster's Trivy reports",
+   "image_digest": "sha256:3562a44af519f495fa273632c1606cf26c6f79e405e899b2c1e3012b340d6099"
+  },
+  {
+   "source": "trivy-operator",
+   "resource_id": "patchproof-k8s/pp-app/Deployment/patchproof-k8s-app/app@sha256:3562a44af519f495fa273632c1606cf26c6f79e405e899b2c1e3012b340d6099",
+   "package": "libc6",
+   "status": "CLOSED",
+   "closed_at": "2026-12-26T04:10:02Z",
+   "closed_reason": "no longer in the cluster's Trivy reports",
+   "image_digest": "sha256:3562a44af519f495fa273632c1606cf26c6f79e405e899b2c1e3012b340d6099"
+  }
+ ],
+ "trivy_clean_at": "2026-12-26T04:09:42Z",
+ "units_generated_at": "2026-12-26T04:13:45Z",
+ "drill_unit_open": false,
+ "unit_closed_at": "2026-12-26T04:13:45Z",
+ "trivy_clean": true,
+ "inspector_new_items": 82,
+ "inspector_new_has_drill": false,
+ "open_drill_items": 0
+}

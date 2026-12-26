@@ -1,0 +1,340 @@
+{
+ "units": 92,
+ "tier_summary": {
+  "P1": {
+   "units": 4,
+   "findings": 234
+  },
+  "P2": {
+   "units": 19,
+   "findings": 416
+  },
+  "P3": {
+   "units": 63,
+   "findings": 440
+  },
+  "P4": {
+   "units": 6,
+   "findings": 17
+  }
+ },
+ "scope": {
+  "patch_group_prefix": "k8s-"
+ },
+ "generated_at": "2026-12-26T03:39:28Z",
+ "drill_unit": {
+  "unit_id": "U-90c11a8d51",
+  "patch_group": "k8s-rebuild",
+  "platform": "debian_12",
+  "family": "glibc",
+  "fixable": true,
+  "action": "Rebuild the image on a patched base with glibc and 2 related packages NotAvailable, sign it, and roll it out through Argo CD (the k8s-image workflow's digest pull request)",
+  "target_version": "NotAvailable",
+  "targets": {
+   "glibc": "NotAvailable",
+   "libc-bin": "2.36-9+deb12u15",
+   "libc6": "2.36-9+deb12u15"
+  },
+  "packages": 3,
+  "package_names": [
+   "glibc",
+   "libc-bin",
+   "libc6"
+  ],
+  "tier": "P1",
+  "score": 84,
+  "reason": "KEV + internal + high criticality + CVSS 7.8",
+  "due_date": "2023-12-12",
+  "due_basis": "KEV (CISA due date)",
+  "findings": 59,
+  "cve_count": 35,
+  "kev_cves": [
+   {
+    "cve": "CVE-2023-4911",
+    "kev_due_date": "2023-12-12",
+    "kev_ransomware": false,
+    "severity": "HIGH"
+   }
+  ],
+  "resources": [
+   "patchproof-k8s-app:d3aef89029d5-old",
+   "pp-app/patchproof-k8s-app:app"
+  ],
+  "top_cves": [
+   {
+    "cve": "CVE-2023-4911",
+    "score": 84,
+    "tier": "P1",
+    "severity": "HIGH",
+    "cvss": 7.8,
+    "epss": 0.63769,
+    "epss_percentile": 0.99259,
+    "kev": true,
+    "kev_due_date": "2023-12-12",
+    "kev_ransomware": false
+   },
+   {
+    "cve": "CVE-2024-2961",
+    "score": 77,
+    "tier": "P1",
+    "severity": "HIGH",
+    "cvss": 7.3,
+    "epss": 0.8833,
+    "epss_percentile": 0.99776,
+    "kev": false,
+    "kev_due_date": null,
+    "kev_ransomware": false
+   },
+   {
+    "cve": "CVE-2023-6246",
+    "score": 65,
+    "tier": "P2",
+    "severity": "HIGH",
+    "cvss": 8.4,
+    "epss": 0.04794,
+    "epss_percentile": 0.92422,
+    "kev": false,
+    "kev_due_date": null,
+    "kev_ransomware": false
+   },
+   {
+    "cve": "CVE-2023-6779",
+    "score": 64,
+    "tier": "P2",
+    "severity": "HIGH",
+    "cvss": 8.2,
+    "epss": 0.03127,
+    "epss_percentile": 0.88623,
+    "kev": false,
+    "kev_due_date": null,
+    "kev_ransomware": false
+   },
+   {
+    "cve": "CVE-2023-4527",
+    "score": 57,
+    "tier": "P2",
+    "severity": "MEDIUM",
+    "cvss": 6.5,
+    "epss": 0.01727,
+    "epss_percentile": 0.78944,
+    "kev": false,
+    "kev_due_date": null,
+    "kev_ransomware": false
+   },
+   {
+    "cve": "CVE-2026-0861",
+    "score": 57,
+    "tier": "P2",
+    "severity": "HIGH",
+    "cvss": 8.4,
+    "epss": 0.00414,
+    "epss_percentile": 0.37468,
+    "kev": false,
+    "kev_due_date": null,
+    "kev_ransomware": false
+   },
+   {
+    "cve": "CVE-2025-4802",
+    "score": 54,
+    "tier": "P2",
+    "severity": "HIGH",
+    "cvss": 7.8,
+    "epss": 0.00605,
+    "epss_percentile": 0.50567,
+    "kev": false,
+    "kev_due_date": null,
+    "kev_ransomware": false
+   },
+   {
+    "cve": "CVE-2026-136270",
+    "score": 54,
+    "tier": "P2",
+    "severity": "HIGH",
+    "cvss": 7.8,
+    "epss": 0.00238,
+    "epss_percentile": 0.15359,
+    "kev": false,
+    "kev_due_date": null,
+    "kev_ransomware": false
+   },
+   {
+    "cve": "CVE-2024-33599",
+    "score": 53,
+    "tier": "P2",
+    "severity": "HIGH",
+    "cvss": 8.1,
+    "epss": 0.0131,
+    "epss_percentile": 0.72345,
+    "kev": false,
+    "kev_due_date": null,
+    "kev_ransomware": false
+   },
+   {
+    "cve": "CVE-2026-4046",
+    "score": 53,
+    "tier": "P2",
+    "severity": "HIGH",
+    "cvss": 7.5,
+    "epss": 0.00448,
+    "epss_percentile": 0.40497,
+    "kev": false,
+    "kev_due_date": null,
+    "kev_ransomware": false
+   },
+   {
+    "cve": "CVE-2026-4437",
+    "score": 53,
+    "tier": "P2",
+    "severity": "HIGH",
+    "cvss": 7.5,
+    "epss": 0.00376,
+    "epss_percentile": 0.33329,
+    "kev": false,
+    "kev_due_date": null,
+    "kev_ransomware": false
+   },
+   {
+    "cve": "CVE-2023-6780",
+    "score": 52,
+    "tier": "P2",
+    "severity": "MEDIUM",
+    "cvss": 5.3,
+    "epss": 0.02711,
+    "epss_percentile": 0.8687,
+    "kev": false,
+    "kev_due_date": null,
+    "kev_ransomware": false
+   },
+   {
+    "cve": "CVE-2024-33601",
+    "score": 50,
+    "tier": "P2",
+    "severity": "HIGH",
+    "cvss": 7.3,
+    "epss": 0.01066,
+    "epss_percentile": 0.66691,
+    "kev": false,
+    "kev_due_date": null,
+    "kev_ransomware": false
+   },
+   {
+    "cve": "CVE-2023-4806",
+    "score": 45,
+    "tier": "P3",
+    "severity": "MEDIUM",
+    "cvss": 5.9,
+    "epss": 0.01606,
+    "epss_percentile": 0.77356,
+    "kev": false,
+    "kev_due_date": null,
+    "kev_ransomware": false
+   },
+   {
+    "cve": "CVE-2024-33600",
+    "score": 45,
+    "tier": "P3",
+    "severity": "MEDIUM",
+    "cvss": 5.9,
+    "epss": 0.01216,
+    "epss_percentile": 0.7035,
+    "kev": false,
+    "kev_due_date": null,
+    "kev_ransomware": false
+   },
+   {
+    "cve": "CVE-2026-4438",
+    "score": 45,
+    "tier": "P3",
+    "severity": "MEDIUM",
+    "cvss": 5.4,
+    "epss": 0.00188,
+    "epss_percentile": 0.08324,
+    "kev": false,
+    "kev_due_date": null,
+    "kev_ransomware": false
+   },
+   {
+    "cve": "CVE-2024-33602",
+    "score": 43,
+    "tier": "P3",
+    "severity": "HIGH",
+    "cvss": 7.4,
+    "epss": 0.00403,
+    "epss_percentile": 0.36399,
+    "kev": false,
+    "kev_due_date": null,
+    "kev_ransomware": false
+   },
+   {
+    "cve": "CVE-2025-15281",
+    "score": 43,
+    "tier": "P3",
+    "severity": "HIGH",
+    "cvss": 7.5,
+    "epss": 0.00527,
+    "epss_percentile": 0.46114,
+    "kev": false,
+    "kev_due_date": null,
+    "kev_ransomware": false
+   },
+   {
+    "cve": "CVE-2026-0915",
+    "score": 43,
+    "tier": "P3",
+    "severity": "HIGH",
+    "cvss": 7.5,
+    "epss": 0.00663,
+    "epss_percentile": 0.53412,
+    "kev": false,
+    "kev_due_date": null,
+    "kev_ransomware": false
+   },
+   {
+    "cve": "CVE-2026-146838",
+    "score": 43,
+    "tier": "P3",
+    "severity": "HIGH",
+    "cvss": 7.4,
+    "epss": 0.00205,
+    "epss_percentile": 0.10668,
+    "kev": false,
+    "kev_due_date": null,
+    "kev_ransomware": false
+   }
+  ]
+ },
+ "drill_unit_risk_rank": 1,
+ "drill_unit_severity_rank": 12,
+ "findings": {
+  "overlap_top15": 2,
+  "proven": true,
+  "kev": {
+   "cve": "CVE-2023-4911",
+   "resource_name": "patchproof-k8s-app:d3aef89029d5-old",
+   "package": "glibc",
+   "severity": "HIGH",
+   "cvss": 7.8,
+   "risk_score": 84.0,
+   "risk_tier": "P1",
+   "due_date": "2023-12-12",
+   "due_basis": "KEV (CISA due date)",
+   "risk_reason": "KEV + internal + high criticality + CVSS 7.8",
+   "risk_rank": 3,
+   "severity_rank": 71
+  },
+  "critical": {
+   "cve": "CVE-2023-45853",
+   "resource_name": "pp-app/patchproof-k8s-app:app",
+   "package": "zlib1g",
+   "severity": "CRITICAL",
+   "cvss": 9.8,
+   "risk_score": 60.0,
+   "risk_tier": "P2",
+   "due_date": "2027-01-09",
+   "due_basis": "P2 tier (14 days)",
+   "risk_reason": "EPSS 0.03 (p89) + internal + high criticality + CVSS 9.8 + no fix available",
+   "risk_rank": 35,
+   "severity_rank": 2
+  }
+ }
+}

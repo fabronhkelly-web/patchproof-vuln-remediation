@@ -3,7 +3,7 @@
     "uuid": "00949042-754d-5539-9804-867bb60fc2fe",
     "metadata": {
       "title": "PatchProof SSP extract: vulnerability and flaw remediation controls",
-      "last-modified": "2026-12-26T01:08:14Z",
+      "last-modified": "2026-12-26T04:28:20Z",
       "version": "phase4-2026-12-25",
       "oscal-version": "1.2.3",
       "roles": [
@@ -43,7 +43,7 @@
           ]
         }
       ],
-      "remarks": "An SSP **extract** for the remediation controls (RA-5, RA-5(2), SI-2, SI-2(2), CM-3, CM-4, CM-6, CA-5, CA-7, SA-11), not a full SSP. Lab system. The evidence is from Phases 1-3 (2026-12-23 to 2026-12-25); the fleet was torn down after the after-build-#6 scan of 2026-12-25T20:35:49Z. This document is as of that scan."
+      "remarks": "An SSP **extract** for the remediation controls (RA-5, RA-5(2), SI-2, SI-2(2), CM-3, CM-4, CM-6, CA-5, CA-7, SA-11, and for Phase 5 CM-7(5), SI-7, SR-11), not a full SSP. Lab system. The evidence is from Phases 1-3 (2026-12-23 to 2026-12-25); the fleet was torn down after the after-build-#6 scan of 2026-12-25T20:35:49Z. This document is as of that scan. Phase 5 (EKS) evidence is as of the after-drill scan of 2026-12-26T04:28:10Z; the cluster was torn down after it."
     },
     "import-profile": {
       "href": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_MODERATE-baseline_profile.json",
@@ -214,6 +214,81 @@
           "description": "CI on every push: tests, ruff, Terraform validate, Checkov, shellcheck, actionlint, ansible-lint; image builds with Syft SBOMs and Grype; daily GitHub Issues sync; OIDC to AWS, no stored keys.",
           "status": {
             "state": "operational"
+          },
+          "responsible-roles": [
+            {
+              "role-id": "system-owner"
+            }
+          ]
+        },
+        {
+          "uuid": "8e9dbcdf-7832-5c52-96ee-7a8c5ce3d496",
+          "type": "service",
+          "title": "Amazon EKS cluster patchproof-k8s",
+          "description": "EKS 1.37 (standard support), 2 t3.medium nodes in public subnets with no inbound CIDR rules (security group rules name only the cluster or node security group), IMDSv2 required, encrypted EBS; the API endpoint is public but limited to the owner's /32; Pod Identity for AWS access (no IRSA, no stored keys).",
+          "status": {
+            "state": "disposition",
+            "remarks": "Torn down at the end of Phase 5."
+          },
+          "responsible-roles": [
+            {
+              "role-id": "system-owner"
+            }
+          ]
+        },
+        {
+          "uuid": "1a16f137-a4f8-55f1-a52c-47dc4774edc3",
+          "type": "software",
+          "title": "Trivy Operator 0.39.0",
+          "description": "Scans every running workload (filesystem mode) into VulnerabilityReport and SbomReport objects; a collector CronJob writes them to S3 every 5 minutes and the ingest Lambda puts them in the same findings table (source trivy-operator), scored by the same rule.",
+          "status": {
+            "state": "disposition",
+            "remarks": "Torn down at the end of Phase 5."
+          },
+          "responsible-roles": [
+            {
+              "role-id": "system-owner"
+            }
+          ]
+        },
+        {
+          "uuid": "225a11b9-dd2c-5c54-a793-e36254d4224b",
+          "type": "software",
+          "title": "Argo CD (chart 10.20.14)",
+          "description": "GitOps: an app of apps from deploy/ in this repository; the app's image digest changes only through a merged pull request (the change approval), and Argo CD syncs it with self-heal on.",
+          "status": {
+            "state": "disposition",
+            "remarks": "Torn down at the end of Phase 5."
+          },
+          "responsible-roles": [
+            {
+              "role-id": "system-owner"
+            }
+          ]
+        },
+        {
+          "uuid": "2ba4a6a1-36bb-5121-b87a-ffe9cee61855",
+          "type": "software",
+          "title": "Kyverno 1.20.0 (chart 3.10.0)",
+          "description": "Admission control for the pp-app namespace: only this account's ECR registry, no latest tag, non-root, and the app image must carry a cosign signature made with the KMS key (Deny); the SBOM attestation is checked in Audit mode.",
+          "status": {
+            "state": "disposition",
+            "remarks": "Torn down at the end of Phase 5."
+          },
+          "responsible-roles": [
+            {
+              "role-id": "system-owner"
+            }
+          ]
+        },
+        {
+          "uuid": "46672acf-8aee-5dcf-90c4-5c391f386c45",
+          "type": "software",
+          "title": "cosign with an AWS KMS key",
+          "description": "The k8s-image workflow on main signs the image digest and attests its Syft SPDX SBOM with the KMS key alias/patchproof-k8s-cosign (ECC P-256); no transparency log upload, so no public entry names the account. Only the CI role may sign (key policy); Kyverno's role may only read the public key.",
+          "status": {
+            "state": "disposition",
+            "remarks": "Torn down at the end of Phase 5."
           },
           "responsible-roles": [
             {
@@ -510,6 +585,174 @@
               "component-uuid": "70de3b64-250e-51f6-8a35-7bcccbc0732e"
             }
           ]
+        },
+        {
+          "uuid": "a5b8b3fa-f4ff-5bed-9cd3-d38fca2b9a53",
+          "description": "argocd/argocd-application-controller: workload on EKS cluster patchproof-k8s, patch group k8s-platform.",
+          "props": [
+            {
+              "name": "asset-id",
+              "value": "argocd/argocd-application-controller"
+            },
+            {
+              "name": "virtual",
+              "value": "yes"
+            },
+            {
+              "name": "patch-group",
+              "value": "k8s-platform",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "implemented-components": [
+            {
+              "component-uuid": "1a16f137-a4f8-55f1-a52c-47dc4774edc3"
+            }
+          ]
+        },
+        {
+          "uuid": "6ab7e1c8-dbaa-5a72-987a-0dbdae9e9c97",
+          "description": "argocd/argocd-redis: workload on EKS cluster patchproof-k8s, patch group k8s-platform.",
+          "props": [
+            {
+              "name": "asset-id",
+              "value": "argocd/argocd-redis"
+            },
+            {
+              "name": "virtual",
+              "value": "yes"
+            },
+            {
+              "name": "patch-group",
+              "value": "k8s-platform",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "implemented-components": [
+            {
+              "component-uuid": "1a16f137-a4f8-55f1-a52c-47dc4774edc3"
+            }
+          ]
+        },
+        {
+          "uuid": "66628663-e0c0-52c8-a156-6a2891be14e3",
+          "description": "argocd/argocd-repo-server: workload on EKS cluster patchproof-k8s, patch group k8s-platform.",
+          "props": [
+            {
+              "name": "asset-id",
+              "value": "argocd/argocd-repo-server"
+            },
+            {
+              "name": "virtual",
+              "value": "yes"
+            },
+            {
+              "name": "patch-group",
+              "value": "k8s-platform",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "implemented-components": [
+            {
+              "component-uuid": "1a16f137-a4f8-55f1-a52c-47dc4774edc3"
+            }
+          ]
+        },
+        {
+          "uuid": "91581806-8823-5dec-ac3e-a3454b2a1f4c",
+          "description": "argocd/argocd-server: workload on EKS cluster patchproof-k8s, patch group k8s-platform.",
+          "props": [
+            {
+              "name": "asset-id",
+              "value": "argocd/argocd-server"
+            },
+            {
+              "name": "virtual",
+              "value": "yes"
+            },
+            {
+              "name": "patch-group",
+              "value": "k8s-platform",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "implemented-components": [
+            {
+              "component-uuid": "1a16f137-a4f8-55f1-a52c-47dc4774edc3"
+            }
+          ]
+        },
+        {
+          "uuid": "0337f73d-aea8-5319-bd31-8dd540df2cba",
+          "description": "patchproof-k8s-app: container image in ECR, patch group k8s-rebuild.",
+          "props": [
+            {
+              "name": "asset-id",
+              "value": "patchproof-k8s-app"
+            },
+            {
+              "name": "virtual",
+              "value": "yes"
+            },
+            {
+              "name": "patch-group",
+              "value": "k8s-rebuild",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "implemented-components": [
+            {
+              "component-uuid": "70de3b64-250e-51f6-8a35-7bcccbc0732e"
+            }
+          ]
+        },
+        {
+          "uuid": "268682d9-8767-5785-ae4b-b88f4e3478fb",
+          "description": "pp-app/patchproof-k8s-app: workload on EKS cluster patchproof-k8s, patch group k8s-rebuild.",
+          "props": [
+            {
+              "name": "asset-id",
+              "value": "pp-app/patchproof-k8s-app"
+            },
+            {
+              "name": "virtual",
+              "value": "yes"
+            },
+            {
+              "name": "patch-group",
+              "value": "k8s-rebuild",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "implemented-components": [
+            {
+              "component-uuid": "1a16f137-a4f8-55f1-a52c-47dc4774edc3"
+            }
+          ]
+        },
+        {
+          "uuid": "eab8988e-abae-5814-a032-b71e93d4d208",
+          "description": "trivy-system/trivy-operator: workload on EKS cluster patchproof-k8s, patch group k8s-platform.",
+          "props": [
+            {
+              "name": "asset-id",
+              "value": "trivy-system/trivy-operator"
+            },
+            {
+              "name": "virtual",
+              "value": "yes"
+            },
+            {
+              "name": "patch-group",
+              "value": "k8s-platform",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "implemented-components": [
+            {
+              "component-uuid": "1a16f137-a4f8-55f1-a52c-47dc4774edc3"
+            }
+          ]
         }
       ]
     },
@@ -536,6 +779,21 @@
               "href": "#78229ecf-ca8d-5be3-9d8a-a221e7c0f88e",
               "rel": "reference",
               "text": "p3-after-run-followup.json"
+            },
+            {
+              "href": "#8d04c748-03ec-55eb-ad0a-3f44925104b1",
+              "rel": "reference",
+              "text": "p5-scan-wait.json"
+            },
+            {
+              "href": "#2c12d956-4246-5d4a-89c7-ee1c1b4a0798",
+              "rel": "reference",
+              "text": "p5-detect.json"
+            },
+            {
+              "href": "#1287bd02-7862-5ea0-8510-9266a161ba44",
+              "rel": "reference",
+              "text": "p5-crosscheck-new.json"
             }
           ],
           "by-components": [
@@ -543,6 +801,14 @@
               "component-uuid": "70de3b64-250e-51f6-8a35-7bcccbc0732e",
               "uuid": "86b3a9a2-8b3d-51fb-8095-259bc6c32322",
               "description": "Amazon Inspector scans every fleet instance (agent-based) and every image in ECR (enhanced scanning) continuously; CI also scans each image with Grype from a Syft SBOM. Findings are normalized into one DynamoDB table and reconciled against Inspector (0 differences after the issue 42 fix). Before Phase 3: 15,369 open findings; after build #6: 344.",
+              "implementation-status": {
+                "state": "implemented"
+              }
+            },
+            {
+              "component-uuid": "1a16f137-a4f8-55f1-a52c-47dc4774edc3",
+              "uuid": "497fc099-69a2-5d7a-8a17-832b8fa68d1e",
+              "description": "Phase 5: Trivy Operator scans every running container on EKS (13 of 13 covered) and Inspector scans the app image in ECR; the drill's KEV CVE was in Trivy's report 0.4 min after the pod started. The two sources are cross-checked per digest and kept apart.",
               "implementation-status": {
                 "state": "implemented"
               }
@@ -597,6 +863,21 @@
               "href": "#a0330248-1fb1-531e-a6a4-c27491d53f72",
               "rel": "reference",
               "text": "sla.json"
+            },
+            {
+              "href": "#d5fe84ed-1050-557a-a662-88eaf7d91b27",
+              "rel": "reference",
+              "text": "p5-rank.json"
+            },
+            {
+              "href": "#b4642c90-2622-5a90-b084-6f026e7c4672",
+              "rel": "reference",
+              "text": "p5-compare.json"
+            },
+            {
+              "href": "#83ffe329-247d-5c18-abeb-4fe148aa941c",
+              "rel": "reference",
+              "text": "p5-verify-after.json"
             }
           ],
           "by-components": [
@@ -604,6 +885,14 @@
               "component-uuid": "3399e147-80e8-5dbb-a470-a2fc4372901b",
               "uuid": "0d593f19-2247-56b0-b45f-9955150e9dd1",
               "description": "A written, tested scoring rule (2026-12-24.1) gives every finding a tier and a due date; findings are grouped into remediation units, one per fixing action. SSM Patch Manager and Ansible (AWS-ApplyAnsiblePlaybooks) apply the fixes through the Jenkins pipeline, canary first. 393 units closed in Phase 3 (MTTR mean 6.26 h); 47 remain open, each with a POA&M item.",
+              "implementation-status": {
+                "state": "implemented"
+              }
+            },
+            {
+              "component-uuid": "225a11b9-dd2c-5c54-a793-e36254d4224b",
+              "uuid": "ca7d913c-9be2-5092-bf39-bbd0a78c0a67",
+              "description": "Phase 5: a k8s unit is fixed by rebuilding the image on a patched base in CI, signing it and rolling it out through Argo CD. The drill's KEV unit (rank 3 by risk vs 71 by severity) closed 0.7 h after detection; 25 k8s units closed, 68 open, each with a POA&M item.",
               "implementation-status": {
                 "state": "implemented"
               }
@@ -673,6 +962,21 @@
               "href": "#8b36d41c-4a77-585d-b8a7-a9eda5e21c64",
               "rel": "reference",
               "text": "p3-artifacts/runs/build-6/approval.json"
+            },
+            {
+              "href": "#8829e345-d228-544b-8666-e8fa001d1566",
+              "rel": "reference",
+              "text": "p5-fix-pr.json"
+            },
+            {
+              "href": "#3c29e57d-c09f-5c89-b0cf-b17675fdccc9",
+              "rel": "reference",
+              "text": "p5-sync-wait.json"
+            },
+            {
+              "href": "#520090f7-c387-55ad-b9ab-7705c4ffbf35",
+              "rel": "reference",
+              "text": "p5-rollout.json"
             }
           ],
           "by-components": [
@@ -680,6 +984,14 @@
               "component-uuid": "302e321f-3c1d-5188-b7c9-f007e980f398",
               "uuid": "1a43c1c3-c5be-5273-8b0e-bffc03b94d74",
               "description": "Every remediation run writes a change request (plan.json) to a versioned S3 bucket. The Jenkins approval gate (admin only) re-reads that plan by its S3 version ID and checks its SHA-256 before anything changes; the approver, time and SHA are saved as approval.json. Builds #3-#6 were approved this way.",
+              "implementation-status": {
+                "state": "implemented"
+              }
+            },
+            {
+              "component-uuid": "225a11b9-dd2c-5c54-a793-e36254d4224b",
+              "uuid": "a91b5103-496f-50de-a89a-498914667081",
+              "description": "Phase 5: the image digest in deploy/ changes only through a pull request with green CI; merging it is the change approval (PR #89, merged 2026-12-26T04:08:44Z), and Argo CD synced it 28 s later with 0 pods unavailable.",
               "implementation-status": {
                 "state": "implemented"
               }
@@ -827,6 +1139,121 @@
               "description": "CI runs the unit tests (scoring, ingestion, pipeline helper, reports), ruff, Terraform validate, Checkov, shellcheck, actionlint and ansible-lint on every push, and builds each image with an SBOM and a Grype scan before it is pushed.",
               "implementation-status": {
                 "state": "implemented"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "722a04f3-95c6-5916-8fdc-c884d486944f",
+          "control-id": "cm-7.5",
+          "props": [
+            {
+              "name": "control-title",
+              "value": "Authorize Software — Allow-by-exception",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "links": [
+            {
+              "href": "#7935716a-3546-575d-9327-4dc5182590b0",
+              "rel": "reference",
+              "text": "p5-unsigned-test.json"
+            }
+          ],
+          "by-components": [
+            {
+              "component-uuid": "2ba4a6a1-36bb-5121-b87a-ffe9cee61855",
+              "uuid": "4c08e930-6370-5ab6-a944-1d64c6835f6c",
+              "description": "In the application namespace pp-app, Kyverno denies any pod whose images are not from this account's ECR registry and denies the app image unless it is signed with the PatchProof KMS key; everything else is refused. The drill's unsigned image was refused at pod creation (Policy verify-image-signatures failed: image is not signed with the PatchProof cosign KMS key). Partial: the platform namespaces (Argo CD, Kyverno, Trivy Operator, kube-system) are not under the allow list; their images are pinned by digest in Git instead.",
+              "implementation-status": {
+                "state": "partial"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "e75d72a3-e26f-592f-b1f5-80e3aff7cf51",
+          "control-id": "si-7",
+          "props": [
+            {
+              "name": "control-title",
+              "value": "Software, Firmware, and Information Integrity",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "links": [
+            {
+              "href": "#7935716a-3546-575d-9327-4dc5182590b0",
+              "rel": "reference",
+              "text": "p5-unsigned-test.json"
+            },
+            {
+              "href": "#9576e50c-e034-57fb-a7eb-d605bcdb5c87",
+              "rel": "reference",
+              "text": "p5-cosign-verify-old.json"
+            },
+            {
+              "href": "#e05d4d6c-eb4b-5501-8e38-ae8d2eaf94e5",
+              "rel": "reference",
+              "text": "p5-fix-run.json"
+            }
+          ],
+          "by-components": [
+            {
+              "component-uuid": "46672acf-8aee-5dcf-90c4-5c391f386c45",
+              "uuid": "500f9d60-61fb-53b9-a709-3160380eb127",
+              "description": "The app image is verified at admission: Kyverno checks its cosign signature against the KMS public key and pins the pod to the verified digest (mutateDigest, verifyDigest), so a changed or unsigned image cannot run in pp-app. Every other image the cluster runs is pinned by digest in Git (17 references, checked in CI by k8s-lint). Drill: the unsigned image was refused and the running pods stayed unchanged; the signed patched image sha256:58fefb58f045... was admitted.",
+              "implementation-status": {
+                "state": "implemented"
+              }
+            },
+            {
+              "component-uuid": "2ba4a6a1-36bb-5121-b87a-ffe9cee61855",
+              "uuid": "80ac9733-2bfe-50f6-b621-8db23bdf237f",
+              "description": "The app image is verified at admission: Kyverno checks its cosign signature against the KMS public key and pins the pod to the verified digest (mutateDigest, verifyDigest), so a changed or unsigned image cannot run in pp-app. Every other image the cluster runs is pinned by digest in Git (17 references, checked in CI by k8s-lint). Drill: the unsigned image was refused and the running pods stayed unchanged; the signed patched image sha256:58fefb58f045... was admitted.",
+              "implementation-status": {
+                "state": "implemented"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "137ecd9c-2c53-5379-ada4-b8316f075b69",
+          "control-id": "sr-11",
+          "props": [
+            {
+              "name": "control-title",
+              "value": "Component Authenticity",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "links": [
+            {
+              "href": "#9576e50c-e034-57fb-a7eb-d605bcdb5c87",
+              "rel": "reference",
+              "text": "p5-cosign-verify-old.json"
+            },
+            {
+              "href": "#e05d4d6c-eb4b-5501-8e38-ae8d2eaf94e5",
+              "rel": "reference",
+              "text": "p5-fix-run.json"
+            }
+          ],
+          "by-components": [
+            {
+              "component-uuid": "46672acf-8aee-5dcf-90c4-5c391f386c45",
+              "uuid": "30b425ed-edea-589c-a419-b1f85fc3f86c",
+              "description": "Each app image carries a signed SPDX SBOM attestation (Syft, in CI) next to its signature, both made with the KMS key and verified with cosign verify-attestation in the run; Kyverno checks the attestation in Audit mode. Partial: the attestation is not enforced at admission, and the vendor images (Argo CD, Kyverno, Trivy Operator) are authenticated only by their pinned digests, not by the vendors' signatures.",
+              "implementation-status": {
+                "state": "partial"
+              }
+            },
+            {
+              "component-uuid": "544701a3-b497-5fc5-a73c-d325bb43a35b",
+              "uuid": "1d2a5f2e-da81-50c6-9d6b-4a15996893b4",
+              "description": "Each app image carries a signed SPDX SBOM attestation (Syft, in CI) next to its signature, both made with the KMS key and verified with cosign verify-attestation in the run; Kyverno checks the attestation in Audit mode. Partial: the attestation is not enforced at admission, and the vendor images (Argo CD, Kyverno, Trivy Operator) are authenticated only by their pinned digests, not by the vendors' signatures.",
+              "implementation-status": {
+                "state": "partial"
               }
             }
           ]
@@ -1278,6 +1705,414 @@
           ]
         },
         {
+          "uuid": "b4642c90-2622-5a90-b084-6f026e7c4672",
+          "title": "p5-compare.json",
+          "description": "Masked copy of ../.pp-logs/p5-compare.json",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/p5-compare.json",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "original-sha256",
+              "value": "c26c9fbe58e2c0ee61a616652f3776f8d422c2f221cfbed1e3d2bfb94e51a70b",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "written",
+              "value": "2026-12-26T04:28:15Z",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/p5-compare.json",
+              "media-type": "application/json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "c26c9fbe58e2c0ee61a616652f3776f8d422c2f221cfbed1e3d2bfb94e51a70b"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "9576e50c-e034-57fb-a7eb-d605bcdb5c87",
+          "title": "p5-cosign-verify-old.json",
+          "description": "Masked copy of ../.pp-logs/p5-cosign-verify-old.json",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/p5-cosign-verify-old.json",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "original-sha256",
+              "value": "290ad065cc1150633b2ffa3f046b04e7a978a7596d4a0020566f2fb519cd4d61",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "written",
+              "value": "2026-12-26T03:34:04Z",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/p5-cosign-verify-old.json",
+              "media-type": "application/json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "65205d417f48be84c8f0d5dbb6b2ebc02baf8fb3833bbc1c1b1ac2f895faad74"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "1287bd02-7862-5ea0-8510-9266a161ba44",
+          "title": "p5-crosscheck-new.json",
+          "description": "Masked copy of ../.pp-logs/p5-crosscheck-new.json",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/p5-crosscheck-new.json",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "original-sha256",
+              "value": "3e5a536ba0e3c6c1ad5980f34d4d22bc0e4d34afdd9772e64a728303a4ef72a5",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "written",
+              "value": "2026-12-26T04:14:03Z",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/p5-crosscheck-new.json",
+              "media-type": "application/json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "3e5a536ba0e3c6c1ad5980f34d4d22bc0e4d34afdd9772e64a728303a4ef72a5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "2c12d956-4246-5d4a-89c7-ee1c1b4a0798",
+          "title": "p5-detect.json",
+          "description": "Masked copy of ../.pp-logs/p5-detect.json",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/p5-detect.json",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "original-sha256",
+              "value": "fe6b81d1e39bfed4cc6325fefc58ef2bcead253a98405dd2d9d93c9c373456e2",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "written",
+              "value": "2026-12-26T03:34:20Z",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/p5-detect.json",
+              "media-type": "application/json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "fe6b81d1e39bfed4cc6325fefc58ef2bcead253a98405dd2d9d93c9c373456e2"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "8829e345-d228-544b-8666-e8fa001d1566",
+          "title": "p5-fix-pr.json",
+          "description": "Masked copy of ../.pp-logs/p5-fix-pr.json",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/p5-fix-pr.json",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "original-sha256",
+              "value": "0d654812cbf24ff66fad9efb99e5c9d2f67c7773e86649b0feb3b3455ab12a45",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "written",
+              "value": "2026-12-26T03:54:18Z",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/p5-fix-pr.json",
+              "media-type": "application/json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "0d654812cbf24ff66fad9efb99e5c9d2f67c7773e86649b0feb3b3455ab12a45"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "e05d4d6c-eb4b-5501-8e38-ae8d2eaf94e5",
+          "title": "p5-fix-run.json",
+          "description": "Masked copy of ../.pp-logs/p5-fix-run.json",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/p5-fix-run.json",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "original-sha256",
+              "value": "b5315ebab96e6a0200020376aff720afaa85f8dabb8a6481b8e98da57124f04c",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "written",
+              "value": "2026-12-26T03:54:16Z",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/p5-fix-run.json",
+              "media-type": "application/json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "b5315ebab96e6a0200020376aff720afaa85f8dabb8a6481b8e98da57124f04c"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "d5fe84ed-1050-557a-a662-88eaf7d91b27",
+          "title": "p5-rank.json",
+          "description": "Masked copy of ../.pp-logs/p5-rank.json",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/p5-rank.json",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "original-sha256",
+              "value": "0205be5c21b230f13e0eb96c16200cdba88e4a000da33a13d5fa13003c24e5dc",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "written",
+              "value": "2026-12-26T03:39:57Z",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/p5-rank.json",
+              "media-type": "application/json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "0205be5c21b230f13e0eb96c16200cdba88e4a000da33a13d5fa13003c24e5dc"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "520090f7-c387-55ad-b9ab-7705c4ffbf35",
+          "title": "p5-rollout.json",
+          "description": "Masked copy of ../.pp-logs/p5-rollout.json",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/p5-rollout.json",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "original-sha256",
+              "value": "0f05e622d963f7e25bc75aa03cb7f5bff2bdaae1e07b3793a7e52e042c9823e1",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "written",
+              "value": "2026-12-26T04:09:36Z",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/p5-rollout.json",
+              "media-type": "application/json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "0f05e622d963f7e25bc75aa03cb7f5bff2bdaae1e07b3793a7e52e042c9823e1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "8d04c748-03ec-55eb-ad0a-3f44925104b1",
+          "title": "p5-scan-wait.json",
+          "description": "Masked copy of ../.pp-logs/p5-scan-wait.json",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/p5-scan-wait.json",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "original-sha256",
+              "value": "46f2c221be8ca71d3116ca69f6faa2a4bdd253d58f01ae325895ef565e3273f5",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "written",
+              "value": "2026-12-26T04:10:00Z",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/p5-scan-wait.json",
+              "media-type": "application/json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "46f2c221be8ca71d3116ca69f6faa2a4bdd253d58f01ae325895ef565e3273f5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "3c29e57d-c09f-5c89-b0cf-b17675fdccc9",
+          "title": "p5-sync-wait.json",
+          "description": "Masked copy of ../.pp-logs/p5-sync-wait.json",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/p5-sync-wait.json",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "original-sha256",
+              "value": "fb92c8301a5bae212c2ca090bf0124241f8d70feb2ea6a776c5c7db4ec43e869",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "written",
+              "value": "2026-12-26T04:09:49Z",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/p5-sync-wait.json",
+              "media-type": "application/json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "fb92c8301a5bae212c2ca090bf0124241f8d70feb2ea6a776c5c7db4ec43e869"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "7935716a-3546-575d-9327-4dc5182590b0",
+          "title": "p5-unsigned-test.json",
+          "description": "Masked copy of ../.pp-logs/p5-unsigned-test.json",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/p5-unsigned-test.json",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "original-sha256",
+              "value": "2b77e6ab52199084d1d1e156fde278db7869cbd51357e3f39614a9dab5a418c9",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "written",
+              "value": "2026-12-26T03:43:10Z",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/p5-unsigned-test.json",
+              "media-type": "application/json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "430c9ac4adb53ab7c665602398b53ade9de8be8f29c0d1ef27fc8849673798cc"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "83ffe329-247d-5c18-abeb-4fe148aa941c",
+          "title": "p5-verify-after.json",
+          "description": "Masked copy of ../.pp-logs/p5-verify-after.json",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/p5-verify-after.json",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "original-sha256",
+              "value": "5f7a2b7e5e21f58065f793f5eb204d15550313174705c34646d52e99c41f7cb2",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "written",
+              "value": "2026-12-26T04:14:12Z",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/p5-verify-after.json",
+              "media-type": "application/json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "5f7a2b7e5e21f58065f793f5eb204d15550313174705c34646d52e99c41f7cb2"
+                }
+              ]
+            }
+          ]
+        },
+        {
           "uuid": "69f82624-5ea0-59ff-9866-40c629783545",
           "title": "poam-items.json",
           "description": "Generated by the Phase 4 reports from the masked evidence",
@@ -1295,7 +2130,7 @@
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "205bc2cf201e791610955df930d548b8a18a8bd082eace2bea47c357f9651721"
+                  "value": "53b8cc8c2f5fe7a53e6a197f0e7f901ba18df1452ee7828b5db4ea2c80d0bb73"
                 }
               ]
             }
@@ -1319,7 +2154,7 @@
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "672be98d720a1a2d739054277ecd4c96e5ea4551cbbdff4a1dd4aa7e896ca4f5"
+                  "value": "adbfe673094fccaf5ad80db874771f981db2c2a3ff7ea4bcf0af420d3962e88e"
                 }
               ]
             }

@@ -87,3 +87,41 @@ All times are 2026-12-25 UTC. `*` = the unit's close (an upper bound for the CVE
 - Phase 1 and Phase 2 files have no time inside them: their time is when the file was written (`written` in [`evidence/manifest.json`](evidence/manifest.json)).
 - Each phase rebuilt the fleet from the same Terraform and tore it down at the end, so the runs are separate fleets with the same AMIs.
 - **After build #5** is the table as it stood: its pp-prod-ubuntu22 kernel items were stale (README issue 42: the backfill later closed 4,616 of them). A corrected after-build-#5 count was not saved; the after-build-#6 count is after the fix and matches Inspector (reconcile: 0 differences).
+
+## Phase 5: Kubernetes workloads (EKS)
+
+Trivy Operator's reports and Inspector's ECR findings for the same image, in the same findings table and under the same rule 2026-12-24.1. Units are the `k8s-` patch groups (`k8s-rebuild`: fixed by rebuilding the image, signing it and rolling it out through Argo CD). The clocks are the ones above; for a Trivy finding the detection time is the first report that listed it (`first_seen`), and its close is the first collector snapshot without it (`closed_at`). A unit closes when every source has closed its findings: Trivy for the pods, Inspector for the image in ECR.
+
+- **Before the fix** (2026-12-26T04:08:44Z, rebuilt from the table: `p5-before.json`): 1,189 open findings, P1 9, P2 136, P3 928, P4 116; KEV findings 2, KEV CVEs 1.
+- **After** (2026-12-26T04:28:10Z, `p5-after.json`): 642 open findings, P1 0, P2 27, P3 536, P4 79; KEV findings 0, KEV CVEs 0.
+- **Units:** 92 before the fix (`p5-compare.json`), 25 closed, 68 open after (`p5-units-after.json`; each has a POA&M item).
+
+| Scope | Open | Closed | Overdue (policy) | Overdue (detection) | MTTR mean | median | p90 | Within SLA (policy) | Within SLA (detection) |
+|---|---|---|---|---|---|---|---|---|---|
+| k8s units | 68 | 25 | 0 | 0 | 0.69 h | 0.70 h | 0.70 h | 24 of 25 (96.0 %) | 25 of 25 (100.0 %) |
+
+| Tier | Open | Closed | Overdue (policy) | Overdue (detection) | MTTR mean | median | p90 | Within SLA (policy) | Within SLA (detection) |
+|---|---|---|---|---|---|---|---|---|---|
+| P1 | 0 | 3 | 0 | 0 | 0.70 h | 0.70 h | 0.70 h | 2 of 3 (66.7 %) | 3 of 3 (100.0 %) |
+| P2 | 10 | 10 | 0 | 0 | 0.70 h | 0.70 h | 0.70 h | 10 of 10 (100.0 %) | 10 of 10 (100.0 %) |
+| P3 | 52 | 12 | 0 | 0 | 0.68 h | 0.70 h | 0.70 h | 12 of 12 (100.0 %) | 12 of 12 (100.0 %) |
+| P4 | 6 | 0 | 0 | 0 | – | – | – | 0 of 0 (–) | 0 of 0 (–) |
+
+**The drill unit** U-90c11a8d51 (glibc, P1, KEV): detected 2026-12-26T03:29:00Z, closed 2026-12-26T04:11:12Z (0.70 h; 0.04 h after the merge). Policy clock: due 2023-12-12 (CISA's due date, years before this cluster existed), so missed, as every KEV unit in this lab. Detection clock: due 2027-01-02T03:29:00Z, within.
+
+### k8s drill timeline
+
+CVE-2023-4911 (glibc, KEV) in a signed image running on EKS, from the pod starting to the GitHub Issue closing (`p5-timeline.json`, from the step files it names).
+
+| Step | At (UTC) | Minutes from previous | Minutes from start |
+|---|---|---|---|
+| old pods running | 2026-12-26T03:31:49Z | – | 0.0 |
+| detected: Trivy report shows CVE-2023-4911 | 2026-12-26T03:32:15Z | 0.4 | 0.4 |
+| ranked: scored into the units file | 2026-12-26T03:39:28Z | 7.2 | 7.7 |
+| fix PR opened (CI: rebuilt, signed, attested) | 2026-12-26T03:54:08Z | 14.7 | 22.3 |
+| PR merged (the change approval) | 2026-12-26T04:08:44Z | 14.6 | 36.9 |
+| Argo CD synced the merge | 2026-12-26T04:09:12Z | 0.5 | 37.4 |
+| new pods healthy (2 of 2, PDB held) | 2026-12-26T04:09:36Z | 0.4 | 37.8 |
+| Trivy clean: new report without CVE-2023-4911 | 2026-12-26T04:09:42Z | 0.1 | 37.9 |
+| unit closed (old image retired, Inspector closed) | 2026-12-26T04:13:45Z | 4.0 | 41.9 |
+| GitHub Issue closed | 2026-12-26T04:14:54Z | 1.1 | 43.1 |

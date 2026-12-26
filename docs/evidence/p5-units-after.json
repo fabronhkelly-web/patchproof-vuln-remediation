@@ -1,0 +1,6154 @@
+{
+  "generated_at": "2026-12-26T04:13:45Z",
+  "rule_version": "2026-12-24.1",
+  "intel": {
+    "kev_catalog": "2026.12.23",
+    "kev_count": 1867,
+    "kev_age_hours": 0.6,
+    "kev_stale": false,
+    "epss_date": "2026-12-25",
+    "epss_count": 480,
+    "epss_age_hours": 0.6,
+    "epss_stale": false
+  },
+  "tier_summary": {
+    "P2": {
+      "units": 10,
+      "findings": 222
+    },
+    "P3": {
+      "units": 52,
+      "findings": 403
+    },
+    "P4": {
+      "units": 6,
+      "findings": 17
+    }
+  },
+  "units": [
+    {
+      "unit_id": "U-4332c1db63",
+      "patch_group": "k8s-rebuild",
+      "platform": "debian_12",
+      "family": "sqlite3",
+      "fixable": true,
+      "action": "Rebuild the image on a patched base with sqlite3 NotAvailable, sign it, and roll it out through Argo CD (the k8s-image workflow's digest pull request)",
+      "target_version": "NotAvailable",
+      "targets": {
+        "sqlite3": "NotAvailable"
+      },
+      "packages": 1,
+      "package_names": [
+        "sqlite3"
+      ],
+      "tier": "P2",
+      "score": 62,
+      "reason": "EPSS 0.02 (p76) + public exploit + internal + high criticality + CVSS 7.8 + no fix available",
+      "due_date": "2027-01-09",
+      "due_basis": "P2 tier (14 days)",
+      "findings": 44,
+      "cve_count": 44,
+      "kev_cves": [],
+      "resources": [
+        "patchproof-k8s-app:507540587e55-patched"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2026-119586",
+          "score": 62,
+          "tier": "P2",
+          "severity": "HIGH",
+          "cvss": 7.8,
+          "epss": 0.01577,
+          "epss_percentile": 0.76959,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-119373",
+          "score": 54,
+          "tier": "P2",
+          "severity": "HIGH",
+          "cvss": 7.8,
+          "epss": 0.00315,
+          "epss_percentile": 0.25924,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-119379",
+          "score": 54,
+          "tier": "P2",
+          "severity": "HIGH",
+          "cvss": 7.8,
+          "epss": 0.00274,
+          "epss_percentile": 0.20691,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-154740",
+          "score": 54,
+          "tier": "P2",
+          "severity": "HIGH",
+          "cvss": 7.8,
+          "epss": 0.00547,
+          "epss_percentile": 0.4738,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-119371",
+          "score": 45,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 5.5,
+          "epss": 0.00285,
+          "epss_percentile": 0.22,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-119372",
+          "score": 45,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 5.5,
+          "epss": 0.00184,
+          "epss_percentile": 0.07872,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-119375",
+          "score": 45,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 5.5,
+          "epss": 0.00347,
+          "epss_percentile": 0.29957,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-119376",
+          "score": 45,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 5.5,
+          "epss": 0.00344,
+          "epss_percentile": 0.29531,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-119378",
+          "score": 45,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 5.5,
+          "epss": 0.00485,
+          "epss_percentile": 0.43304,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-119591",
+          "score": 45,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 5.5,
+          "epss": 0.00423,
+          "epss_percentile": 0.383,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-154739",
+          "score": 44,
+          "tier": "P3",
+          "severity": "HIGH",
+          "cvss": 7.8,
+          "epss": 0.0037,
+          "epss_percentile": 0.32608,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-159452",
+          "score": 44,
+          "tier": "P3",
+          "severity": "HIGH",
+          "cvss": 7.8,
+          "epss": 0.00261,
+          "epss_percentile": 0.18594,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-154742",
+          "score": 41,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 4.4,
+          "epss": 0.00432,
+          "epss_percentile": 0.39016,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-156332",
+          "score": 37,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 6.1,
+          "epss": 0.00307,
+          "epss_percentile": 0.24837,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-156335",
+          "score": 37,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 6.1,
+          "epss": 0.00281,
+          "epss_percentile": 0.21536,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-159450",
+          "score": 37,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 6.1,
+          "epss": 0.00214,
+          "epss_percentile": 0.1205,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-159456",
+          "score": 37,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 6.1,
+          "epss": 0.00211,
+          "epss_percentile": 0.1164,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-159457",
+          "score": 37,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 6.1,
+          "epss": 0.00213,
+          "epss_percentile": 0.11891,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-159458",
+          "score": 37,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 6.1,
+          "epss": 0.00222,
+          "epss_percentile": 0.13183,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-159459",
+          "score": 37,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 6.1,
+          "epss": 0.00288,
+          "epss_percentile": 0.22472,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-01cc3f3e2d",
+      "patch_group": "k8s-rebuild",
+      "platform": "debian_12",
+      "family": "zlib",
+      "fixable": false,
+      "action": "No vendor fix yet for zlib on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+      "target_version": null,
+      "targets": {
+        "zlib1g": null
+      },
+      "packages": 1,
+      "package_names": [
+        "zlib1g"
+      ],
+      "tier": "P2",
+      "score": 60,
+      "reason": "EPSS 0.03 (p89) + internal + high criticality + CVSS 9.8 + no fix available",
+      "due_date": "2027-01-09",
+      "due_basis": "P2 tier (14 days)",
+      "findings": 1,
+      "cve_count": 1,
+      "kev_cves": [],
+      "resources": [
+        "pp-app/patchproof-k8s-app:app"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2023-45853",
+          "score": 60,
+          "tier": "P2",
+          "severity": "CRITICAL",
+          "cvss": 9.8,
+          "epss": 0.03448,
+          "epss_percentile": 0.89687,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-32648968f8",
+      "patch_group": "k8s-platform",
+      "platform": "alpine_3_23",
+      "family": "openssl",
+      "fixable": true,
+      "action": "Move the pinned chart, add-on or image to a release with openssl and 1 related package 3.5.10-r0 (argocd/argocd-redis:redis)",
+      "target_version": "3.5.10-r0",
+      "targets": {
+        "libcrypto3": "3.5.10-r0",
+        "libssl3": "3.5.10-r0"
+      },
+      "packages": 2,
+      "package_names": [
+        "libcrypto3",
+        "libssl3"
+      ],
+      "tier": "P2",
+      "score": 60,
+      "reason": "EPSS 0.01 (p66) + internal + high criticality + CVSS 9.8",
+      "due_date": "2027-01-09",
+      "due_basis": "P2 tier (14 days)",
+      "findings": 22,
+      "cve_count": 22,
+      "kev_cves": [],
+      "resources": [
+        "argocd/argocd-redis:redis"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2026-63073",
+          "score": 60,
+          "tier": "P2",
+          "severity": "UNTRIAGED",
+          "cvss": 9.8,
+          "epss": 0.01047,
+          "epss_percentile": 0.6607,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-14457",
+          "score": 51,
+          "tier": "P2",
+          "severity": "UNTRIAGED",
+          "cvss": 7.5,
+          "epss": 0.01147,
+          "epss_percentile": 0.68631,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-18798",
+          "score": 51,
+          "tier": "P2",
+          "severity": "UNTRIAGED",
+          "cvss": 7.5,
+          "epss": 0.01668,
+          "epss_percentile": 0.78186,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-63076",
+          "score": 51,
+          "tier": "P2",
+          "severity": "UNTRIAGED",
+          "cvss": 7.5,
+          "epss": 0.01574,
+          "epss_percentile": 0.76912,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-95691",
+          "score": 45,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 8.1,
+          "epss": 0.0029,
+          "epss_percentile": 0.2264,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-107494",
+          "score": 43,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 7.5,
+          "epss": 0.00499,
+          "epss_percentile": 0.44299,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-107496",
+          "score": 43,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 7.5,
+          "epss": 0.00399,
+          "epss_percentile": 0.35965,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-121482",
+          "score": 43,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 7.5,
+          "epss": 0.00319,
+          "epss_percentile": 0.26438,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-124709",
+          "score": 43,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 7.5,
+          "epss": 0.00518,
+          "epss_percentile": 0.45565,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-14456",
+          "score": 43,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 7.5,
+          "epss": 0.00702,
+          "epss_percentile": 0.55097,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-54874",
+          "score": 43,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 7.5,
+          "epss": 0.00611,
+          "epss_percentile": 0.50869,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-63072",
+          "score": 43,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 7.5,
+          "epss": 0.009,
+          "epss_percentile": 0.61636,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-63074",
+          "score": 43,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 7.5,
+          "epss": 0.00577,
+          "epss_percentile": 0.49137,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-63075",
+          "score": 43,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 7.5,
+          "epss": 0.0056,
+          "epss_percentile": 0.48151,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-95692",
+          "score": 43,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 7.5,
+          "epss": 0.00449,
+          "epss_percentile": 0.40575,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-84786",
+          "score": 37,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 5.9,
+          "epss": 0.00319,
+          "epss_percentile": 0.26438,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-107493",
+          "score": 28,
+          "tier": "P4",
+          "severity": "UNTRIAGED",
+          "cvss": 3.7,
+          "epss": 0.0015,
+          "epss_percentile": 0.04133,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-120666",
+          "score": 28,
+          "tier": "P4",
+          "severity": "UNTRIAGED",
+          "cvss": 3.7,
+          "epss": 0.00411,
+          "epss_percentile": 0.3721,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-75803",
+          "score": 28,
+          "tier": "P4",
+          "severity": "UNTRIAGED",
+          "cvss": 3.7,
+          "epss": 0.00245,
+          "epss_percentile": 0.16295,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-84785",
+          "score": 28,
+          "tier": "P4",
+          "severity": "UNTRIAGED",
+          "cvss": 3.7,
+          "epss": 0.00719,
+          "epss_percentile": 0.55713,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-b0640a4f67",
+      "patch_group": "k8s-rebuild",
+      "platform": "debian_12",
+      "family": "glibc",
+      "fixable": false,
+      "action": "No vendor fix yet for glibc and 1 related package on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+      "target_version": null,
+      "targets": {
+        "libc-bin": null,
+        "libc6": null
+      },
+      "packages": 2,
+      "package_names": [
+        "libc-bin",
+        "libc6"
+      ],
+      "tier": "P2",
+      "score": 60,
+      "reason": "EPSS 0.03 (p89) + internal + high criticality + CVSS 9.8 + no fix available",
+      "due_date": "2027-01-09",
+      "due_basis": "P2 tier (14 days)",
+      "findings": 31,
+      "cve_count": 31,
+      "kev_cves": [],
+      "resources": [
+        "pp-app/patchproof-k8s-app:app"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2019-1010022",
+          "score": 60,
+          "tier": "P2",
+          "severity": "LOW",
+          "cvss": 9.8,
+          "epss": 0.03249,
+          "epss_percentile": 0.89065,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2019-1010023",
+          "score": 52,
+          "tier": "P2",
+          "severity": "LOW",
+          "cvss": 7.8,
+          "epss": 0.03069,
+          "epss_percentile": 0.88415,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-146838",
+          "score": 43,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 7.4,
+          "epss": 0.00205,
+          "epss_percentile": 0.10668,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2018-20796",
+          "score": 42,
+          "tier": "P3",
+          "severity": "LOW",
+          "cvss": 5.3,
+          "epss": 0.05804,
+          "epss_percentile": 0.93532,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2019-1010024",
+          "score": 42,
+          "tier": "P3",
+          "severity": "LOW",
+          "cvss": 5.3,
+          "epss": 0.0322,
+          "epss_percentile": 0.88959,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-84243",
+          "score": 41,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 7.0,
+          "epss": 0.00285,
+          "epss_percentile": 0.22055,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-86805",
+          "score": 41,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 7.0,
+          "epss": 0.00093,
+          "epss_percentile": 0.00528,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-95818",
+          "score": 41,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 7.0,
+          "epss": 0.00102,
+          "epss_percentile": 0.00896,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-19499",
+          "score": 40,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 6.8,
+          "epss": 0.00297,
+          "epss_percentile": 0.23575,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-148716",
+          "score": 39,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 6.5,
+          "epss": 0.00433,
+          "epss_percentile": 0.39174,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-6238",
+          "score": 39,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 6.5,
+          "epss": 0.00398,
+          "epss_percentile": 0.35868,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-121757",
+          "score": 37,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 5.9,
+          "epss": 0.0043,
+          "epss_percentile": 0.38885,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-124024",
+          "score": 37,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 5.9,
+          "epss": 0.00438,
+          "epss_percentile": 0.3964,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-5435",
+          "score": 37,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 5.9,
+          "epss": 0.00278,
+          "epss_percentile": 0.21079,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-6791",
+          "score": 37,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 5.9,
+          "epss": 0.0022,
+          "epss_percentile": 0.12763,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-77117",
+          "score": 37,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 5.9,
+          "epss": 0.00358,
+          "epss_percentile": 0.31245,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-80489",
+          "score": 37,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 5.9,
+          "epss": 0.00345,
+          "epss_percentile": 0.29689,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-6368",
+          "score": 35,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 5.5,
+          "epss": 0.00107,
+          "epss_percentile": 0.01151,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-8674",
+          "score": 34,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 5.3,
+          "epss": 0.00315,
+          "epss_percentile": 0.25909,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2019-1010025",
+          "score": 33,
+          "tier": "P3",
+          "severity": "LOW",
+          "cvss": 2.9,
+          "epss": 0.02478,
+          "epss_percentile": 0.8552,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-7894624ce2",
+      "patch_group": "k8s-rebuild",
+      "platform": "debian_12",
+      "family": "jaraco.context",
+      "fixable": true,
+      "action": "Rebuild the image on a patched base with jaraco.context 6.1.0, sign it, and roll it out through Argo CD (the k8s-image workflow's digest pull request)",
+      "target_version": "6.1.0",
+      "targets": {
+        "jaraco.context": "6.1.0"
+      },
+      "packages": 1,
+      "package_names": [
+        "jaraco.context"
+      ],
+      "tier": "P2",
+      "score": 57,
+      "reason": "public exploit + internal + high criticality + CVSS 8.6",
+      "due_date": "2027-01-09",
+      "due_basis": "P2 tier (14 days)",
+      "findings": 1,
+      "cve_count": 1,
+      "kev_cves": [],
+      "resources": [
+        "patchproof-k8s-app:507540587e55-patched"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2026-23949",
+          "score": 57,
+          "tier": "P2",
+          "severity": "HIGH",
+          "cvss": 8.6,
+          "epss": 0.00677,
+          "epss_percentile": null,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-9b99b0e6ec",
+      "patch_group": "k8s-rebuild",
+      "platform": "debian_12",
+      "family": "perl",
+      "fixable": false,
+      "action": "No vendor fix yet for perl on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+      "target_version": null,
+      "targets": {
+        "perl-base": null
+      },
+      "packages": 1,
+      "package_names": [
+        "perl-base"
+      ],
+      "tier": "P2",
+      "score": 53,
+      "reason": "EPSS 0.02 (p79) + internal + high criticality + CVSS 8.1 + no fix available",
+      "due_date": "2027-01-09",
+      "due_basis": "P2 tier (14 days)",
+      "findings": 13,
+      "cve_count": 13,
+      "kev_cves": [],
+      "resources": [
+        "pp-app/patchproof-k8s-app:app"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2023-31486",
+          "score": 53,
+          "tier": "P2",
+          "severity": "LOW",
+          "cvss": 8.1,
+          "epss": 0.01742,
+          "epss_percentile": 0.79114,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-9538",
+          "score": 43,
+          "tier": "P3",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "epss": 0.00527,
+          "epss_percentile": 0.46108,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-148636",
+          "score": 41,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": null,
+          "epss": 0.01101,
+          "epss_percentile": 0.6755,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-15534",
+          "score": 36,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 5.7,
+          "epss": 0.00161,
+          "epss_percentile": 0.05154,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-139841",
+          "score": 33,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": null,
+          "epss": 0.00154,
+          "epss_percentile": 0.04448,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-139842",
+          "score": 33,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": null,
+          "epss": 0.00227,
+          "epss_percentile": 0.13914,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-139843",
+          "score": 33,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": null,
+          "epss": 0.00193,
+          "epss_percentile": 0.08981,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-139845",
+          "score": 33,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": null,
+          "epss": 0.00156,
+          "epss_percentile": 0.04717,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-151128",
+          "score": 33,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": null,
+          "epss": 0.00746,
+          "epss_percentile": 0.56699,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-151129",
+          "score": 33,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": null,
+          "epss": 0.00816,
+          "epss_percentile": 0.59052,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-40558",
+          "score": 33,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": null,
+          "epss": 0.0051,
+          "epss_percentile": 0.45033,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-82560",
+          "score": 33,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": null,
+          "epss": 0.00529,
+          "epss_percentile": 0.46277,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2011-4116",
+          "score": 26,
+          "tier": "P4",
+          "severity": "LOW",
+          "cvss": 3.3,
+          "epss": 0.00524,
+          "epss_percentile": 0.45984,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-4858bbf8d4",
+      "patch_group": "k8s-rebuild",
+      "platform": "debian_12",
+      "family": "sqlite3",
+      "fixable": false,
+      "action": "No vendor fix yet for sqlite3 on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+      "target_version": null,
+      "targets": {
+        "libsqlite3-0": null
+      },
+      "packages": 1,
+      "package_names": [
+        "libsqlite3-0"
+      ],
+      "tier": "P2",
+      "score": 52,
+      "reason": "EPSS 0.02 (p76) + internal + high criticality + CVSS 7.8 + no fix available",
+      "due_date": "2027-01-09",
+      "due_basis": "P2 tier (14 days)",
+      "findings": 53,
+      "cve_count": 53,
+      "kev_cves": [],
+      "resources": [
+        "pp-app/patchproof-k8s-app:app"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2026-119586",
+          "score": 52,
+          "tier": "P2",
+          "severity": "UNTRIAGED",
+          "cvss": 7.8,
+          "epss": 0.01577,
+          "epss_percentile": 0.76959,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-11824",
+          "score": 44,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 7.8,
+          "epss": 0.00312,
+          "epss_percentile": 0.25522,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-119379",
+          "score": 44,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 7.8,
+          "epss": 0.00274,
+          "epss_percentile": 0.20691,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-154739",
+          "score": 44,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 7.8,
+          "epss": 0.0037,
+          "epss_percentile": 0.32608,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-154740",
+          "score": 44,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 7.8,
+          "epss": 0.00547,
+          "epss_percentile": 0.4738,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-119373",
+          "score": 41,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 7.0,
+          "epss": 0.00315,
+          "epss_percentile": 0.25924,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2021-45346",
+          "score": 38,
+          "tier": "P3",
+          "severity": "LOW",
+          "cvss": 4.3,
+          "epss": 0.01703,
+          "epss_percentile": 0.78642,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2025-7458",
+          "score": 37,
+          "tier": "P3",
+          "severity": "CRITICAL",
+          "cvss": 6.1,
+          "epss": 0.00377,
+          "epss_percentile": 0.33456,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2025-29088",
+          "score": 35,
+          "tier": "P3",
+          "severity": "LOW",
+          "cvss": 5.5,
+          "epss": 0.00224,
+          "epss_percentile": 0.13407,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-119371",
+          "score": 35,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 5.5,
+          "epss": 0.00285,
+          "epss_percentile": 0.22,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-119375",
+          "score": 35,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 5.5,
+          "epss": 0.00347,
+          "epss_percentile": 0.29957,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-119378",
+          "score": 35,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 5.5,
+          "epss": 0.00485,
+          "epss_percentile": 0.43304,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-119591",
+          "score": 35,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 5.5,
+          "epss": 0.00423,
+          "epss_percentile": 0.383,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-50812",
+          "score": 35,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 5.5,
+          "epss": 0.00112,
+          "epss_percentile": 0.01423,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-50813",
+          "score": 35,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 5.5,
+          "epss": 0.0011,
+          "epss_percentile": 0.01296,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-11822",
+          "score": 33,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": null,
+          "epss": 0.00195,
+          "epss_percentile": 0.09215,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-119372",
+          "score": 33,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": null,
+          "epss": 0.00184,
+          "epss_percentile": 0.07872,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-119376",
+          "score": 33,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": null,
+          "epss": 0.00344,
+          "epss_percentile": 0.29531,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-145576",
+          "score": 33,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": null,
+          "epss": 0.00306,
+          "epss_percentile": 0.24802,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-145577",
+          "score": 33,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": null,
+          "epss": 0.00181,
+          "epss_percentile": 0.07603,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-7a3441e01c",
+      "patch_group": "k8s-rebuild",
+      "platform": "debian_12",
+      "family": "krb5",
+      "fixable": true,
+      "action": "Rebuild the image on a patched base with krb5 NotAvailable, sign it, and roll it out through Argo CD (the k8s-image workflow's digest pull request)",
+      "target_version": "NotAvailable",
+      "targets": {
+        "krb5": "NotAvailable"
+      },
+      "packages": 1,
+      "package_names": [
+        "krb5"
+      ],
+      "tier": "P2",
+      "score": 51,
+      "reason": "EPSS 0.02 (p76) + internal + high criticality + CVSS 7.5 + no fix available",
+      "due_date": "2027-01-09",
+      "due_basis": "P2 tier (14 days)",
+      "findings": 25,
+      "cve_count": 25,
+      "kev_cves": [],
+      "resources": [
+        "patchproof-k8s-app:507540587e55-patched"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2026-112314",
+          "score": 51,
+          "tier": "P2",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "epss": 0.0153,
+          "epss_percentile": 0.76266,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-112320",
+          "score": 51,
+          "tier": "P2",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "epss": 0.0138,
+          "epss_percentile": 0.73776,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-112321",
+          "score": 51,
+          "tier": "P2",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "epss": 0.0138,
+          "epss_percentile": 0.73776,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-112322",
+          "score": 51,
+          "tier": "P2",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "epss": 0.01248,
+          "epss_percentile": 0.71093,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-112323",
+          "score": 51,
+          "tier": "P2",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "epss": 0.01248,
+          "epss_percentile": 0.71093,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-119079",
+          "score": 51,
+          "tier": "P2",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "epss": 0.01389,
+          "epss_percentile": 0.73957,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-112316",
+          "score": 47,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 6.5,
+          "epss": 0.01095,
+          "epss_percentile": 0.67393,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-112318",
+          "score": 47,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 6.5,
+          "epss": 0.01095,
+          "epss_percentile": 0.67394,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-112319",
+          "score": 47,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 6.5,
+          "epss": 0.01218,
+          "epss_percentile": 0.70387,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-137717",
+          "score": 47,
+          "tier": "P3",
+          "severity": "HIGH",
+          "cvss": 8.6,
+          "epss": 0.00776,
+          "epss_percentile": 0.57743,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-144714",
+          "score": 47,
+          "tier": "P3",
+          "severity": "HIGH",
+          "cvss": 8.6,
+          "epss": 0.00743,
+          "epss_percentile": 0.56614,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-111423",
+          "score": 46,
+          "tier": "P3",
+          "severity": "HIGH",
+          "cvss": 8.2,
+          "epss": 0.00357,
+          "epss_percentile": 0.31077,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-144713",
+          "score": 46,
+          "tier": "P3",
+          "severity": "HIGH",
+          "cvss": 8.2,
+          "epss": 0.00415,
+          "epss_percentile": 0.37579,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-144715",
+          "score": 45,
+          "tier": "P3",
+          "severity": "HIGH",
+          "cvss": 8.0,
+          "epss": null,
+          "epss_percentile": null,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-112315",
+          "score": 42,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 5.3,
+          "epss": 0.01246,
+          "epss_percentile": 0.71045,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-112317",
+          "score": 42,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 5.3,
+          "epss": 0.01127,
+          "epss_percentile": 0.6819,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-107364",
+          "score": 40,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 6.8,
+          "epss": 0.00717,
+          "epss_percentile": 0.55645,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-144716",
+          "score": 38,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 6.3,
+          "epss": 0.00476,
+          "epss_percentile": 0.42605,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-71200",
+          "score": 38,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 6.3,
+          "epss": 0.00664,
+          "epss_percentile": 0.53484,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-131917",
+          "score": 34,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 5.3,
+          "epss": 0.0061,
+          "epss_percentile": 0.50851,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-d1e64ddedc",
+      "patch_group": "k8s-rebuild",
+      "platform": "debian_12",
+      "family": "krb5",
+      "fixable": false,
+      "action": "No vendor fix yet for krb5 and 3 related packages on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+      "target_version": null,
+      "targets": {
+        "libgssapi-krb5-2": null,
+        "libk5crypto3": null,
+        "libkrb5-3": null,
+        "libkrb5support0": null
+      },
+      "packages": 4,
+      "package_names": [
+        "libgssapi-krb5-2",
+        "libk5crypto3",
+        "libkrb5-3",
+        "libkrb5support0"
+      ],
+      "tier": "P2",
+      "score": 51,
+      "reason": "EPSS 0.01 (p73) + internal + high criticality + CVSS 7.5 + no fix available",
+      "due_date": "2027-01-09",
+      "due_basis": "P2 tier (14 days)",
+      "findings": 31,
+      "cve_count": 31,
+      "kev_cves": [],
+      "resources": [
+        "pp-app/patchproof-k8s-app:app"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2026-112314",
+          "score": 51,
+          "tier": "P2",
+          "severity": "UNTRIAGED",
+          "cvss": 7.5,
+          "epss": 0.0153,
+          "epss_percentile": 0.76266,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-112320",
+          "score": 51,
+          "tier": "P2",
+          "severity": "UNTRIAGED",
+          "cvss": 7.5,
+          "epss": 0.0138,
+          "epss_percentile": 0.73776,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-112321",
+          "score": 51,
+          "tier": "P2",
+          "severity": "UNTRIAGED",
+          "cvss": 7.5,
+          "epss": 0.0138,
+          "epss_percentile": 0.73776,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-112322",
+          "score": 51,
+          "tier": "P2",
+          "severity": "UNTRIAGED",
+          "cvss": 7.5,
+          "epss": 0.01248,
+          "epss_percentile": 0.71093,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-112323",
+          "score": 51,
+          "tier": "P2",
+          "severity": "UNTRIAGED",
+          "cvss": 7.5,
+          "epss": 0.01248,
+          "epss_percentile": 0.71093,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-119079",
+          "score": 51,
+          "tier": "P2",
+          "severity": "UNTRIAGED",
+          "cvss": 7.5,
+          "epss": 0.01389,
+          "epss_percentile": 0.73957,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-112316",
+          "score": 47,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 6.5,
+          "epss": 0.01095,
+          "epss_percentile": 0.67393,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-112318",
+          "score": 47,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 6.5,
+          "epss": 0.01095,
+          "epss_percentile": 0.67394,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-112319",
+          "score": 47,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 6.5,
+          "epss": 0.01218,
+          "epss_percentile": 0.70387,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2018-5709",
+          "score": 46,
+          "tier": "P3",
+          "severity": "LOW",
+          "cvss": 6.3,
+          "epss": 0.02049,
+          "epss_percentile": 0.82374,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-144713",
+          "score": 46,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 8.2,
+          "epss": 0.00415,
+          "epss_percentile": 0.37579,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2024-26461",
+          "score": 45,
+          "tier": "P3",
+          "severity": "LOW",
+          "cvss": 5.9,
+          "epss": 0.01128,
+          "epss_percentile": 0.68211,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-71199",
+          "score": 45,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 8.1,
+          "epss": 0.00458,
+          "epss_percentile": 0.41237,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-107364",
+          "score": 43,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 7.5,
+          "epss": 0.00717,
+          "epss_percentile": 0.55645,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-118380",
+          "score": 43,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 7.4,
+          "epss": 0.00267,
+          "epss_percentile": 0.1958,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-137717",
+          "score": 43,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 7.5,
+          "epss": 0.00776,
+          "epss_percentile": 0.57743,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-71200",
+          "score": 43,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 7.5,
+          "epss": 0.00664,
+          "epss_percentile": 0.53484,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-112315",
+          "score": 42,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 5.3,
+          "epss": 0.01246,
+          "epss_percentile": 0.71045,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-112317",
+          "score": 42,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 5.3,
+          "epss": 0.01127,
+          "epss_percentile": 0.6819,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-144715",
+          "score": 42,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 7.2,
+          "epss": null,
+          "epss_percentile": null,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-d4812d9eab",
+      "patch_group": "k8s-rebuild",
+      "platform": "debian_12",
+      "family": "wheel",
+      "fixable": true,
+      "action": "Rebuild the image on a patched base with wheel 0.46.2, sign it, and roll it out through Argo CD (the k8s-image workflow's digest pull request)",
+      "target_version": "0.46.2",
+      "targets": {
+        "wheel": "0.46.2"
+      },
+      "packages": 1,
+      "package_names": [
+        "wheel"
+      ],
+      "tier": "P2",
+      "score": 51,
+      "reason": "public exploit + internal + high criticality + CVSS 7.1",
+      "due_date": "2027-01-09",
+      "due_basis": "P2 tier (14 days)",
+      "findings": 1,
+      "cve_count": 1,
+      "kev_cves": [],
+      "resources": [
+        "patchproof-k8s-app:507540587e55-patched"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2026-24049",
+          "score": 51,
+          "tier": "P2",
+          "severity": "MEDIUM",
+          "cvss": 7.1,
+          "epss": 0.00375,
+          "epss_percentile": 0.33205,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-c43be84273",
+      "patch_group": "k8s-rebuild",
+      "platform": "debian_12",
+      "family": "systemd",
+      "fixable": false,
+      "action": "No vendor fix yet for systemd and 1 related package on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+      "target_version": null,
+      "targets": {
+        "libsystemd0": null,
+        "libudev1": null
+      },
+      "packages": 2,
+      "package_names": [
+        "libsystemd0",
+        "libudev1"
+      ],
+      "tier": "P3",
+      "score": 48,
+      "reason": "internal + high criticality + CVSS 8.8 + no exploitation signal + no fix available",
+      "due_date": "2027-01-25",
+      "due_basis": "High SLA (30 days)",
+      "findings": 6,
+      "cve_count": 6,
+      "kev_cves": [],
+      "resources": [
+        "pp-app/patchproof-k8s-app:app"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2026-16742",
+          "score": 48,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 8.8,
+          "epss": 0.00057,
+          "epss_percentile": 8e-05,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-15059",
+          "score": 35,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 5.5,
+          "epss": 0.00163,
+          "epss_percentile": 0.05336,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2023-31437",
+          "score": 34,
+          "tier": "P3",
+          "severity": "LOW",
+          "cvss": 5.3,
+          "epss": 0.00341,
+          "epss_percentile": 0.29227,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2023-31438",
+          "score": 34,
+          "tier": "P3",
+          "severity": "LOW",
+          "cvss": 5.3,
+          "epss": 0.00328,
+          "epss_percentile": 0.27513,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2023-31439",
+          "score": 34,
+          "tier": "P3",
+          "severity": "LOW",
+          "cvss": 5.3,
+          "epss": 0.00349,
+          "epss_percentile": 0.30167,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2013-4392",
+          "score": 23,
+          "tier": "P4",
+          "severity": "LOW",
+          "cvss": null,
+          "epss": 0.00468,
+          "epss_percentile": 0.42048,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-d31bb5052a",
+      "patch_group": "k8s-platform",
+      "platform": "ubuntu_26_04",
+      "family": "shadow",
+      "fixable": true,
+      "action": "Move the pinned chart, add-on or image to a release with shadow and 1 related package 1:4.17.4-2ubuntu3.2 (argocd/argocd-application-controller:application-controller, argocd/argocd-repo-server:copyutil, argocd/argocd-repo-server:repo-server ...)",
+      "target_version": "1:4.17.4-2ubuntu3.2",
+      "targets": {
+        "login.defs": "1:4.17.4-2ubuntu3.2",
+        "passwd": "1:4.17.4-2ubuntu3.2"
+      },
+      "packages": 2,
+      "package_names": [
+        "login.defs",
+        "passwd"
+      ],
+      "tier": "P3",
+      "score": 48,
+      "reason": "internal + high criticality + CVSS 8.8 + no exploitation signal",
+      "due_date": "2027-01-25",
+      "due_basis": "High SLA (30 days)",
+      "findings": 4,
+      "cve_count": 1,
+      "kev_cves": [],
+      "resources": [
+        "argocd/argocd-application-controller:application-controller",
+        "argocd/argocd-repo-server:copyutil",
+        "argocd/argocd-repo-server:repo-server",
+        "argocd/argocd-server:server"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2026-150246",
+          "score": 48,
+          "tier": "P3",
+          "severity": "HIGH",
+          "cvss": 8.8,
+          "epss": 0.00471,
+          "epss_percentile": 0.42277,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-be3448d459",
+      "patch_group": "k8s-rebuild",
+      "platform": "debian_12",
+      "family": "ncurses",
+      "fixable": false,
+      "action": "No vendor fix yet for ncurses and 3 related packages on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+      "target_version": null,
+      "targets": {
+        "libncursesw6": null,
+        "libtinfo6": null,
+        "ncurses-base": null,
+        "ncurses-bin": null
+      },
+      "packages": 4,
+      "package_names": [
+        "libncursesw6",
+        "libtinfo6",
+        "ncurses-base",
+        "ncurses-bin"
+      ],
+      "tier": "P3",
+      "score": 47,
+      "reason": "EPSS 0.01 (p70) + internal + high criticality + CVSS 6.5 + no fix available",
+      "due_date": "2027-01-25",
+      "due_basis": "High SLA (30 days)",
+      "findings": 3,
+      "cve_count": 3,
+      "kev_cves": [],
+      "resources": [
+        "pp-app/patchproof-k8s-app:app"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2023-50495",
+          "score": 47,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 6.5,
+          "epss": 0.01203,
+          "epss_percentile": 0.70014,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2025-69720",
+          "score": 44,
+          "tier": "P3",
+          "severity": "HIGH",
+          "cvss": 7.8,
+          "epss": 0.00513,
+          "epss_percentile": 0.45248,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2025-6141",
+          "score": 26,
+          "tier": "P4",
+          "severity": "UNTRIAGED",
+          "cvss": 3.3,
+          "epss": 0.0021,
+          "epss_percentile": 0.11359,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-0ecf95a339",
+      "patch_group": "k8s-platform",
+      "platform": "alpine_3_23",
+      "family": "util-linux",
+      "fixable": true,
+      "action": "Move the pinned chart, add-on or image to a release with util-linux 2.41.6-r1 (argocd/argocd-redis:redis)",
+      "target_version": "2.41.6-r1",
+      "targets": {
+        "setpriv": "2.41.6-r1"
+      },
+      "packages": 1,
+      "package_names": [
+        "setpriv"
+      ],
+      "tier": "P3",
+      "score": 45,
+      "reason": "internal + high criticality + CVSS 7.9 + no exploitation signal",
+      "due_date": "2027-01-25",
+      "due_basis": "High SLA (30 days)",
+      "findings": 6,
+      "cve_count": 6,
+      "kev_cves": [],
+      "resources": [
+        "argocd/argocd-redis:redis"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2026-78408",
+          "score": 45,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 7.9,
+          "epss": 0.00237,
+          "epss_percentile": 0.15279,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-76642",
+          "score": 44,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 7.8,
+          "epss": 0.00216,
+          "epss_percentile": 0.12255,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-78410",
+          "score": 44,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 7.8,
+          "epss": 0.00198,
+          "epss_percentile": 0.0966,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-53612",
+          "score": 41,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 7.0,
+          "epss": 0.00152,
+          "epss_percentile": 0.04276,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-53613",
+          "score": 41,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 7.0,
+          "epss": 0.00163,
+          "epss_percentile": 0.05364,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-53614",
+          "score": 41,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 7.0,
+          "epss": 0.00133,
+          "epss_percentile": 0.02805,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-76d30dfe6b",
+      "patch_group": "k8s-rebuild",
+      "platform": "debian_12",
+      "family": "libtirpc",
+      "fixable": false,
+      "action": "No vendor fix yet for libtirpc and 1 related package on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+      "target_version": null,
+      "targets": {
+        "libtirpc-common": null,
+        "libtirpc3": null
+      },
+      "packages": 2,
+      "package_names": [
+        "libtirpc-common",
+        "libtirpc3"
+      ],
+      "tier": "P3",
+      "score": 45,
+      "reason": "internal + high criticality + CVSS 8.1 + no exploitation signal + no fix available",
+      "due_date": "2027-01-25",
+      "due_basis": "High SLA (30 days)",
+      "findings": 4,
+      "cve_count": 4,
+      "kev_cves": [],
+      "resources": [
+        "pp-app/patchproof-k8s-app:app"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2026-141999",
+          "score": 45,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 8.1,
+          "epss": null,
+          "epss_percentile": null,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-85231",
+          "score": 39,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 6.5,
+          "epss": 0.00516,
+          "epss_percentile": 0.45458,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-85977",
+          "score": 34,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 5.3,
+          "epss": 0.00453,
+          "epss_percentile": 0.40881,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-104357",
+          "score": 32,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 4.8,
+          "epss": 0.00268,
+          "epss_percentile": 0.19616,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-cee67f2ff4",
+      "patch_group": "k8s-platform",
+      "platform": "alpine_3_23",
+      "family": "musl",
+      "fixable": true,
+      "action": "Move the pinned chart, add-on or image to a release with musl and 1 related package 1.2.5-r24 (argocd/argocd-redis:redis)",
+      "target_version": "1.2.5-r24",
+      "targets": {
+        "musl": "1.2.5-r24",
+        "musl-utils": "1.2.5-r24"
+      },
+      "packages": 2,
+      "package_names": [
+        "musl",
+        "musl-utils"
+      ],
+      "tier": "P3",
+      "score": 45,
+      "reason": "internal + high criticality + CVSS 8.1 + no exploitation signal",
+      "due_date": "2027-01-25",
+      "due_basis": "High SLA (30 days)",
+      "findings": 1,
+      "cve_count": 1,
+      "kev_cves": [],
+      "resources": [
+        "argocd/argocd-redis:redis"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2026-107891",
+          "score": 45,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 8.1,
+          "epss": 0.00549,
+          "epss_percentile": 0.47477,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-d4d6074706",
+      "patch_group": "k8s-platform",
+      "platform": "alpine_3_23",
+      "family": "zlib",
+      "fixable": true,
+      "action": "Move the pinned chart, add-on or image to a release with zlib 1.4-r0 (argocd/argocd-redis:redis)",
+      "target_version": "1.4-r0",
+      "targets": {
+        "zlib": "1.4-r0"
+      },
+      "packages": 1,
+      "package_names": [
+        "zlib"
+      ],
+      "tier": "P3",
+      "score": 45,
+      "reason": "internal + high criticality + CVSS 8.1 + no exploitation signal",
+      "due_date": "2027-01-25",
+      "due_basis": "High SLA (30 days)",
+      "findings": 2,
+      "cve_count": 2,
+      "kev_cves": [],
+      "resources": [
+        "argocd/argocd-redis:redis"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2026-85091",
+          "score": 45,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 8.1,
+          "epss": 0.00531,
+          "epss_percentile": 0.46421,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-4738",
+          "score": 33,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": null,
+          "epss": 0.00373,
+          "epss_percentile": 0.32943,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-63a6c055ec",
+      "patch_group": "k8s-rebuild",
+      "platform": "debian_12",
+      "family": "gcc-12",
+      "fixable": false,
+      "action": "No vendor fix yet for gcc-12 and 2 related packages on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+      "target_version": null,
+      "targets": {
+        "gcc-12-base": null,
+        "libgcc-s1": null,
+        "libstdc++6": null
+      },
+      "packages": 3,
+      "package_names": [
+        "gcc-12-base",
+        "libgcc-s1",
+        "libstdc++6"
+      ],
+      "tier": "P3",
+      "score": 44,
+      "reason": "internal + high criticality + CVSS 7.7 + no exploitation signal + no fix available",
+      "due_date": "2027-01-25",
+      "due_basis": "High SLA (30 days)",
+      "findings": 7,
+      "cve_count": 7,
+      "kev_cves": [],
+      "resources": [
+        "pp-app/patchproof-k8s-app:app"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2026-95619",
+          "score": 44,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 7.7,
+          "epss": 0.00608,
+          "epss_percentile": 0.50706,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-102010",
+          "score": 41,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 7.0,
+          "epss": 0.00464,
+          "epss_percentile": 0.41702,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-114690",
+          "score": 38,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 6.2,
+          "epss": 0.00196,
+          "epss_percentile": 0.09302,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-114691",
+          "score": 37,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 5.9,
+          "epss": 0.00619,
+          "epss_percentile": 0.51332,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2022-27943",
+          "score": 35,
+          "tier": "P3",
+          "severity": "LOW",
+          "cvss": 5.5,
+          "epss": 0.00953,
+          "epss_percentile": 0.63284,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-125709",
+          "score": 30,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 4.2,
+          "epss": 0.00277,
+          "epss_percentile": 0.21043,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-115456",
+          "score": 28,
+          "tier": "P4",
+          "severity": "UNTRIAGED",
+          "cvss": 3.7,
+          "epss": 0.00547,
+          "epss_percentile": 0.47399,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-a42c244bcd",
+      "patch_group": "k8s-platform",
+      "platform": "alpine_3_23",
+      "family": "busybox",
+      "fixable": true,
+      "action": "Move the pinned chart, add-on or image to a release with busybox and 2 related packages 1.37.0-r34 (argocd/argocd-redis:redis)",
+      "target_version": "1.37.0-r34",
+      "targets": {
+        "busybox": "1.37.0-r34",
+        "busybox-binsh": "1.37.0-r34",
+        "ssl_client": "1.37.0-r34"
+      },
+      "packages": 3,
+      "package_names": [
+        "busybox",
+        "busybox-binsh",
+        "ssl_client"
+      ],
+      "tier": "P3",
+      "score": 43,
+      "reason": "internal + high criticality + CVSS 7.5 + no exploitation signal",
+      "due_date": "2027-01-25",
+      "due_basis": "High SLA (30 days)",
+      "findings": 6,
+      "cve_count": 6,
+      "kev_cves": [],
+      "resources": [
+        "argocd/argocd-redis:redis"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2026-124747",
+          "score": 43,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 7.5,
+          "epss": 0.00357,
+          "epss_percentile": 0.31126,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-140044",
+          "score": 43,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 7.5,
+          "epss": 0.00726,
+          "epss_percentile": 0.55963,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-38753",
+          "score": 43,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 7.5,
+          "epss": 0.00145,
+          "epss_percentile": 0.03731,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-38754",
+          "score": 43,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 7.5,
+          "epss": 0.00235,
+          "epss_percentile": 0.15015,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2025-60876",
+          "score": 35,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 5.4,
+          "epss": 0.00312,
+          "epss_percentile": 0.2556,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-38755",
+          "score": 35,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 5.5,
+          "epss": 0.00207,
+          "epss_percentile": 0.10965,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-c2bbc25a4e",
+      "patch_group": "k8s-platform",
+      "platform": "alpine_3_24",
+      "family": "busybox",
+      "fixable": true,
+      "action": "Move the pinned chart, add-on or image to a release with busybox and 2 related packages 1.37.0-r35 (trivy-system/trivy-operator:trivy-operator)",
+      "target_version": "1.37.0-r35",
+      "targets": {
+        "busybox": "1.37.0-r35",
+        "busybox-binsh": "1.37.0-r35",
+        "ssl_client": "1.37.0-r35"
+      },
+      "packages": 3,
+      "package_names": [
+        "busybox",
+        "busybox-binsh",
+        "ssl_client"
+      ],
+      "tier": "P3",
+      "score": 43,
+      "reason": "internal + high criticality + CVSS 7.5 + no exploitation signal",
+      "due_date": "2027-01-25",
+      "due_basis": "High SLA (30 days)",
+      "findings": 5,
+      "cve_count": 5,
+      "kev_cves": [],
+      "resources": [
+        "trivy-system/trivy-operator:trivy-operator"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2026-124747",
+          "score": 43,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 7.5,
+          "epss": 0.00357,
+          "epss_percentile": 0.31126,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-38753",
+          "score": 43,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 7.5,
+          "epss": 0.00145,
+          "epss_percentile": 0.03731,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-38754",
+          "score": 43,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 7.5,
+          "epss": 0.00235,
+          "epss_percentile": 0.15015,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2025-60876",
+          "score": 35,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 5.4,
+          "epss": 0.00312,
+          "epss_percentile": 0.2556,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-38755",
+          "score": 35,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 5.5,
+          "epss": 0.00207,
+          "epss_percentile": 0.10965,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-4a7e9a3555",
+      "patch_group": "k8s-rebuild",
+      "platform": "debian_12",
+      "family": "acl",
+      "fixable": false,
+      "action": "No vendor fix yet for acl on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+      "target_version": null,
+      "targets": {
+        "libacl1": null
+      },
+      "packages": 1,
+      "package_names": [
+        "libacl1"
+      ],
+      "tier": "P3",
+      "score": 41,
+      "reason": "internal + high criticality + CVSS 7.1 + no exploitation signal + no fix available",
+      "due_date": "2027-01-25",
+      "due_basis": "High SLA (30 days)",
+      "findings": 2,
+      "cve_count": 2,
+      "kev_cves": [],
+      "resources": [
+        "pp-app/patchproof-k8s-app:app"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2026-54369",
+          "score": 41,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 7.1,
+          "epss": 0.00153,
+          "epss_percentile": 0.04379,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-54370",
+          "score": 38,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 6.3,
+          "epss": 0.00088,
+          "epss_percentile": 0.00369,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-8af25c1073",
+      "patch_group": "k8s-rebuild",
+      "platform": "debian_12",
+      "family": "dpkg",
+      "fixable": false,
+      "action": "No vendor fix yet for dpkg on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+      "target_version": null,
+      "targets": {
+        "dpkg": null
+      },
+      "packages": 1,
+      "package_names": [
+        "dpkg"
+      ],
+      "tier": "P3",
+      "score": 41,
+      "reason": "internal + high criticality + CVSS 7.1 + no exploitation signal + no fix available",
+      "due_date": "2027-01-25",
+      "due_basis": "High SLA (30 days)",
+      "findings": 1,
+      "cve_count": 1,
+      "kev_cves": [],
+      "resources": [
+        "pp-app/patchproof-k8s-app:app"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2026-91094",
+          "score": 41,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 7.1,
+          "epss": 0.0025,
+          "epss_percentile": 0.16985,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-1babb7c3b5",
+      "patch_group": "k8s-rebuild",
+      "platform": "debian_12",
+      "family": "gzip",
+      "fixable": false,
+      "action": "No vendor fix yet for gzip on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+      "target_version": null,
+      "targets": {
+        "gzip": null
+      },
+      "packages": 1,
+      "package_names": [
+        "gzip"
+      ],
+      "tier": "P3",
+      "score": 37,
+      "reason": "internal + high criticality + CVSS 6 + no exploitation signal + no fix available",
+      "due_date": "2027-01-25",
+      "due_basis": "High SLA (30 days)",
+      "findings": 2,
+      "cve_count": 2,
+      "kev_cves": [],
+      "resources": [
+        "pp-app/patchproof-k8s-app:app"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2026-41991",
+          "score": 37,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 6.0,
+          "epss": 0.00117,
+          "epss_percentile": 0.01701,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-41992",
+          "score": 27,
+          "tier": "P4",
+          "severity": "HIGH",
+          "cvss": 3.6,
+          "epss": 0.0062,
+          "epss_percentile": 0.51339,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-6fecdc02fc",
+      "patch_group": "k8s-rebuild",
+      "platform": "debian_12",
+      "family": "tar",
+      "fixable": false,
+      "action": "No vendor fix yet for tar on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+      "target_version": null,
+      "targets": {
+        "tar": null
+      },
+      "packages": 1,
+      "package_names": [
+        "tar"
+      ],
+      "tier": "P3",
+      "score": 49,
+      "reason": "EPSS 0.04 (p90) + internal + high criticality + CVSS 7 + no fix available",
+      "due_date": "2027-03-26",
+      "due_basis": "Moderate SLA (90 days)",
+      "findings": 5,
+      "cve_count": 5,
+      "kev_cves": [],
+      "resources": [
+        "pp-app/patchproof-k8s-app:app"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2005-2541",
+          "score": 49,
+          "tier": "P3",
+          "severity": "LOW",
+          "cvss": 7.0,
+          "epss": 0.03884,
+          "epss_percentile": 0.90837,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-5704",
+          "score": 33,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 5.0,
+          "epss": 0.0053,
+          "epss_percentile": 0.46375,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-18477",
+          "score": 31,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 4.4,
+          "epss": 0.00109,
+          "epss_percentile": 0.01234,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-18508",
+          "score": 31,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 4.4,
+          "epss": 0.00189,
+          "epss_percentile": 0.08395,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "TEMP-0290435-0B57B5",
+          "score": 23,
+          "tier": "P4",
+          "severity": "LOW",
+          "cvss": null,
+          "epss": null,
+          "epss_percentile": null,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-42c2026cfb",
+      "patch_group": "k8s-platform",
+      "platform": "ubuntu_26_04",
+      "family": "git",
+      "fixable": true,
+      "action": "Move the pinned chart, add-on or image to a release with git 1:2.53.0-1ubuntu1.2 (argocd/argocd-application-controller:application-controller, argocd/argocd-repo-server:copyutil, argocd/argocd-repo-server:repo-server ...)",
+      "target_version": "1:2.53.0-1ubuntu1.2",
+      "targets": {
+        "git": "1:2.53.0-1ubuntu1.2"
+      },
+      "packages": 1,
+      "package_names": [
+        "git"
+      ],
+      "tier": "P3",
+      "score": 48,
+      "reason": "internal + high criticality + CVSS 8.8 + no exploitation signal",
+      "due_date": "2027-03-26",
+      "due_basis": "Moderate SLA (90 days)",
+      "findings": 12,
+      "cve_count": 3,
+      "kev_cves": [],
+      "resources": [
+        "argocd/argocd-application-controller:application-controller",
+        "argocd/argocd-repo-server:copyutil",
+        "argocd/argocd-repo-server:repo-server",
+        "argocd/argocd-server:server"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2024-52005",
+          "score": 48,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 8.8,
+          "epss": 0.0054,
+          "epss_percentile": 0.46963,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-111760",
+          "score": 48,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 8.8,
+          "epss": 0.0066,
+          "epss_percentile": 0.5332,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-105437",
+          "score": 43,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 7.5,
+          "epss": 0.00511,
+          "epss_percentile": 0.45073,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-4b480b5f17",
+      "patch_group": "k8s-rebuild",
+      "platform": "debian_12",
+      "family": "gnutls28",
+      "fixable": false,
+      "action": "No vendor fix yet for gnutls28 on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+      "target_version": null,
+      "targets": {
+        "libgnutls30": null
+      },
+      "packages": 1,
+      "package_names": [
+        "libgnutls30"
+      ],
+      "tier": "P3",
+      "score": 48,
+      "reason": "EPSS 0.73 (p99) + internal + high criticality + Low + no fix available",
+      "due_date": "2027-03-26",
+      "due_basis": "Moderate SLA (90 days, untriaged)",
+      "findings": 9,
+      "cve_count": 9,
+      "kev_cves": [],
+      "resources": [
+        "pp-app/patchproof-k8s-app:app"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2011-3389",
+          "score": 48,
+          "tier": "P3",
+          "severity": "LOW",
+          "cvss": null,
+          "epss": 0.73327,
+          "epss_percentile": 0.99485,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-127039",
+          "score": 33,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": null,
+          "epss": 0.00411,
+          "epss_percentile": 0.37169,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-127040",
+          "score": 33,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": null,
+          "epss": 0.00587,
+          "epss_percentile": 0.49668,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-127231",
+          "score": 33,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": null,
+          "epss": 0.00376,
+          "epss_percentile": 0.33303,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-67693",
+          "score": 23,
+          "tier": "P4",
+          "severity": "LOW",
+          "cvss": null,
+          "epss": 0.00198,
+          "epss_percentile": 0.09563,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-88647",
+          "score": 23,
+          "tier": "P4",
+          "severity": "LOW",
+          "cvss": null,
+          "epss": 0.00268,
+          "epss_percentile": 0.19629,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-88648",
+          "score": 23,
+          "tier": "P4",
+          "severity": "LOW",
+          "cvss": null,
+          "epss": 0.0024,
+          "epss_percentile": 0.15698,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-95184",
+          "score": 23,
+          "tier": "P4",
+          "severity": "LOW",
+          "cvss": null,
+          "epss": 0.00286,
+          "epss_percentile": 0.22223,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-95210",
+          "score": 23,
+          "tier": "P4",
+          "severity": "LOW",
+          "cvss": null,
+          "epss": 0.00204,
+          "epss_percentile": 0.10539,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-463312d90a",
+      "patch_group": "k8s-rebuild",
+      "platform": "debian_12",
+      "family": "setuptools",
+      "fixable": true,
+      "action": "Rebuild the image on a patched base with setuptools 84.1.0, sign it, and roll it out through Argo CD (the k8s-image workflow's digest pull request)",
+      "target_version": "84.1.0",
+      "targets": {
+        "setuptools": "84.1.0"
+      },
+      "packages": 1,
+      "package_names": [
+        "setuptools"
+      ],
+      "tier": "P3",
+      "score": 47,
+      "reason": "public exploit + internal + high criticality + CVSS 6.1",
+      "due_date": "2027-03-26",
+      "due_basis": "Moderate SLA (90 days)",
+      "findings": 2,
+      "cve_count": 2,
+      "kev_cves": [],
+      "resources": [
+        "patchproof-k8s-app:507540587e55-patched"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2026-59890",
+          "score": 47,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 6.1,
+          "epss": 0.0053,
+          "epss_percentile": 0.46359,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "GHSA-xmj3-9gf7-h52w",
+          "score": 17,
+          "tier": "P4",
+          "severity": "LOW",
+          "cvss": 1.0,
+          "epss": null,
+          "epss_percentile": null,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-71de4b0ccb",
+      "patch_group": "k8s-platform",
+      "platform": "ubuntu_26_04",
+      "family": "krb5",
+      "fixable": true,
+      "action": "Move the pinned chart, add-on or image to a release with krb5 and 3 related packages 1.22.1-2ubuntu4.4 (argocd/argocd-application-controller:application-controller, argocd/argocd-repo-server:copyutil, argocd/argocd-repo-server:repo-server ...)",
+      "target_version": "1.22.1-2ubuntu4.4",
+      "targets": {
+        "libgssapi-krb5-2": "1.22.1-2ubuntu4.4",
+        "libk5crypto3": "1.22.1-2ubuntu4.4",
+        "libkrb5-3": "1.22.1-2ubuntu4.4",
+        "libkrb5support0": "1.22.1-2ubuntu4.4"
+      },
+      "packages": 4,
+      "package_names": [
+        "libgssapi-krb5-2",
+        "libk5crypto3",
+        "libkrb5-3",
+        "libkrb5support0"
+      ],
+      "tier": "P3",
+      "score": 46,
+      "reason": "internal + high criticality + CVSS 8.2 + no exploitation signal",
+      "due_date": "2027-03-26",
+      "due_basis": "Moderate SLA (90 days)",
+      "findings": 24,
+      "cve_count": 6,
+      "kev_cves": [],
+      "resources": [
+        "argocd/argocd-application-controller:application-controller",
+        "argocd/argocd-repo-server:copyutil",
+        "argocd/argocd-repo-server:repo-server",
+        "argocd/argocd-server:server"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2026-144713",
+          "score": 46,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 8.2,
+          "epss": 0.00415,
+          "epss_percentile": 0.37579,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-137717",
+          "score": 43,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 7.5,
+          "epss": 0.00776,
+          "epss_percentile": 0.57743,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-144714",
+          "score": 39,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 6.5,
+          "epss": 0.00743,
+          "epss_percentile": 0.56614,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-131918",
+          "score": 34,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 5.3,
+          "epss": 0.00338,
+          "epss_percentile": 0.28769,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-138338",
+          "score": 34,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 5.3,
+          "epss": 0.00464,
+          "epss_percentile": 0.41727,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-144716",
+          "score": 34,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 5.3,
+          "epss": 0.00476,
+          "epss_percentile": 0.42605,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-1f1f3e9cf1",
+      "patch_group": "k8s-rebuild",
+      "platform": "debian_12",
+      "family": "libtasn1-6",
+      "fixable": false,
+      "action": "No vendor fix yet for libtasn1-6 on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+      "target_version": null,
+      "targets": {
+        "libtasn1-6": null
+      },
+      "packages": 1,
+      "package_names": [
+        "libtasn1-6"
+      ],
+      "tier": "P3",
+      "score": 45,
+      "reason": "EPSS 0.01 (p75) + internal + high criticality + CVSS 5.9 + no fix available",
+      "due_date": "2027-03-26",
+      "due_basis": "Moderate SLA (90 days)",
+      "findings": 1,
+      "cve_count": 1,
+      "kev_cves": [],
+      "resources": [
+        "pp-app/patchproof-k8s-app:app"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2025-13151",
+          "score": 45,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 5.9,
+          "epss": 0.01468,
+          "epss_percentile": 0.75291,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-2330c9af9d",
+      "patch_group": "k8s-rebuild",
+      "platform": "debian_12",
+      "family": "pip",
+      "fixable": true,
+      "action": "Rebuild the image on a patched base with pip 26.2.0, sign it, and roll it out through Argo CD (the k8s-image workflow's digest pull request)",
+      "target_version": "26.2.0",
+      "targets": {
+        "pip": "26.2.0"
+      },
+      "packages": 1,
+      "package_names": [
+        "pip"
+      ],
+      "tier": "P3",
+      "score": 45,
+      "reason": "internal + high criticality + CVSS 8 + no exploitation signal",
+      "due_date": "2027-03-26",
+      "due_basis": "Moderate SLA (90 days)",
+      "findings": 6,
+      "cve_count": 6,
+      "kev_cves": [],
+      "resources": [
+        "patchproof-k8s-app:507540587e55-patched"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2026-8643",
+          "score": 45,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 8.0,
+          "epss": 0.0032,
+          "epss_percentile": 0.26499,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2025-8869",
+          "score": 39,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 6.5,
+          "epss": 0.00588,
+          "epss_percentile": 0.4971,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-13346",
+          "score": 39,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 6.5,
+          "epss": 0.00292,
+          "epss_percentile": 0.22981,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-6357",
+          "score": 36,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 5.8,
+          "epss": 0.00143,
+          "epss_percentile": 0.03542,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-1703",
+          "score": 27,
+          "tier": "P4",
+          "severity": "LOW",
+          "cvss": 3.5,
+          "epss": 0.00436,
+          "epss_percentile": 0.39481,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-3219",
+          "score": 26,
+          "tier": "P4",
+          "severity": "MEDIUM",
+          "cvss": 3.3,
+          "epss": 0.00154,
+          "epss_percentile": 0.04493,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-19c9dc8041",
+      "patch_group": "k8s-platform",
+      "platform": "ubuntu_26_04",
+      "family": "sqlite3",
+      "fixable": false,
+      "action": "No vendor fix yet for sqlite3 on k8s-platform (ubuntu_26_04): mitigate, or accept with a POA&M entry",
+      "target_version": null,
+      "targets": {
+        "libsqlite3-0": null
+      },
+      "packages": 1,
+      "package_names": [
+        "libsqlite3-0"
+      ],
+      "tier": "P3",
+      "score": 44,
+      "reason": "internal + high criticality + CVSS 7.8 + no exploitation signal + no fix available",
+      "due_date": "2027-03-26",
+      "due_basis": "Moderate SLA (90 days)",
+      "findings": 16,
+      "cve_count": 4,
+      "kev_cves": [],
+      "resources": [
+        "argocd/argocd-application-controller:application-controller",
+        "argocd/argocd-repo-server:copyutil",
+        "argocd/argocd-repo-server:repo-server",
+        "argocd/argocd-server:server"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2026-154739",
+          "score": 44,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 7.8,
+          "epss": 0.0037,
+          "epss_percentile": 0.32608,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-154740",
+          "score": 44,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 7.8,
+          "epss": 0.00547,
+          "epss_percentile": 0.4738,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-145576",
+          "score": 33,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": null,
+          "epss": 0.00306,
+          "epss_percentile": 0.24802,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-145577",
+          "score": 33,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": null,
+          "epss": 0.00181,
+          "epss_percentile": 0.07603,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-2f4fdc4467",
+      "patch_group": "k8s-platform",
+      "platform": "ubuntu_26_04",
+      "family": "git",
+      "fixable": false,
+      "action": "No vendor fix yet for git and 1 related package on k8s-platform (ubuntu_26_04): mitigate, or accept with a POA&M entry",
+      "target_version": null,
+      "targets": {
+        "git": null,
+        "git-man": null
+      },
+      "packages": 2,
+      "package_names": [
+        "git",
+        "git-man"
+      ],
+      "tier": "P3",
+      "score": 44,
+      "reason": "internal + high criticality + CVSS 7.8 + no exploitation signal + no fix available",
+      "due_date": "2027-03-26",
+      "due_basis": "Moderate SLA (90 days)",
+      "findings": 20,
+      "cve_count": 5,
+      "kev_cves": [],
+      "resources": [
+        "argocd/argocd-application-controller:application-controller",
+        "argocd/argocd-repo-server:copyutil",
+        "argocd/argocd-repo-server:repo-server",
+        "argocd/argocd-server:server"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2026-114466",
+          "score": 44,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 7.8,
+          "epss": 0.00254,
+          "epss_percentile": 0.17601,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-114467",
+          "score": 39,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 6.5,
+          "epss": 0.00264,
+          "epss_percentile": 0.19009,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-113408",
+          "score": 35,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 5.4,
+          "epss": 0.00283,
+          "epss_percentile": 0.21801,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-114469",
+          "score": 35,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 5.5,
+          "epss": 0.00283,
+          "epss_percentile": 0.21763,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-100407",
+          "score": 33,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": null,
+          "epss": 0.00155,
+          "epss_percentile": 0.04498,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-f1865fbbb1",
+      "patch_group": "k8s-platform",
+      "platform": "ubuntu_26_04",
+      "family": "glibc",
+      "fixable": true,
+      "action": "Move the pinned chart, add-on or image to a release with glibc and 2 related packages 2.43-2ubuntu2.9 (argocd/argocd-application-controller:application-controller, argocd/argocd-repo-server:copyutil, argocd/argocd-repo-server:repo-server ...)",
+      "target_version": "2.43-2ubuntu2.9",
+      "targets": {
+        "libc-bin": "2.43-2ubuntu2.9",
+        "libc-gconv-modules-extra": "2.43-2ubuntu2.9",
+        "libc6": "2.43-2ubuntu2.9"
+      },
+      "packages": 3,
+      "package_names": [
+        "libc-bin",
+        "libc-gconv-modules-extra",
+        "libc6"
+      ],
+      "tier": "P3",
+      "score": 43,
+      "reason": "internal + high criticality + CVSS 7.4 + no exploitation signal",
+      "due_date": "2027-03-26",
+      "due_basis": "Moderate SLA (90 days)",
+      "findings": 12,
+      "cve_count": 3,
+      "kev_cves": [],
+      "resources": [
+        "argocd/argocd-application-controller:application-controller",
+        "argocd/argocd-repo-server:copyutil",
+        "argocd/argocd-repo-server:repo-server",
+        "argocd/argocd-server:server"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2026-146838",
+          "score": 43,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 7.4,
+          "epss": 0.00205,
+          "epss_percentile": 0.10668,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-148716",
+          "score": 39,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 6.5,
+          "epss": 0.00433,
+          "epss_percentile": 0.39174,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-146837",
+          "score": 33,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": null,
+          "epss": 0.00336,
+          "epss_percentile": 0.28473,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-164b846db4",
+      "patch_group": "k8s-rebuild",
+      "platform": "debian_12",
+      "family": "pam",
+      "fixable": false,
+      "action": "No vendor fix yet for pam and 3 related packages on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+      "target_version": null,
+      "targets": {
+        "libpam-modules": null,
+        "libpam-modules-bin": null,
+        "libpam-runtime": null,
+        "libpam0g": null
+      },
+      "packages": 4,
+      "package_names": [
+        "libpam-modules",
+        "libpam-modules-bin",
+        "libpam-runtime",
+        "libpam0g"
+      ],
+      "tier": "P3",
+      "score": 42,
+      "reason": "internal + high criticality + CVSS 7.3 + no exploitation signal + no fix available",
+      "due_date": "2027-03-26",
+      "due_basis": "Moderate SLA (90 days)",
+      "findings": 3,
+      "cve_count": 3,
+      "kev_cves": [],
+      "resources": [
+        "pp-app/patchproof-k8s-app:app"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2026-137898",
+          "score": 42,
+          "tier": "P3",
+          "severity": "LOW",
+          "cvss": 7.3,
+          "epss": 0.00263,
+          "epss_percentile": 0.18787,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2024-10041",
+          "score": 32,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 4.7,
+          "epss": 0.00309,
+          "epss_percentile": 0.25137,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-54411",
+          "score": 32,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 4.8,
+          "epss": 0.0032,
+          "epss_percentile": 0.26581,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-a4fb4f033c",
+      "patch_group": "k8s-platform",
+      "platform": "ubuntu_26_04",
+      "family": "dpkg",
+      "fixable": true,
+      "action": "Move the pinned chart, add-on or image to a release with dpkg 1.23.7ubuntu1.1 (argocd/argocd-application-controller:application-controller, argocd/argocd-repo-server:copyutil, argocd/argocd-repo-server:repo-server ...)",
+      "target_version": "1.23.7ubuntu1.1",
+      "targets": {
+        "dpkg": "1.23.7ubuntu1.1"
+      },
+      "packages": 1,
+      "package_names": [
+        "dpkg"
+      ],
+      "tier": "P3",
+      "score": 41,
+      "reason": "internal + high criticality + CVSS 7.1 + no exploitation signal",
+      "due_date": "2027-03-26",
+      "due_basis": "Moderate SLA (90 days)",
+      "findings": 4,
+      "cve_count": 1,
+      "kev_cves": [],
+      "resources": [
+        "argocd/argocd-application-controller:application-controller",
+        "argocd/argocd-repo-server:copyutil",
+        "argocd/argocd-repo-server:repo-server",
+        "argocd/argocd-server:server"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2026-91094",
+          "score": 41,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 7.1,
+          "epss": 0.0025,
+          "epss_percentile": 0.16985,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-b5366b3224",
+      "patch_group": "k8s-platform",
+      "platform": "ubuntu_26_04",
+      "family": "perl",
+      "fixable": true,
+      "action": "Move the pinned chart, add-on or image to a release with perl and 3 related packages 5.40.1-7ubuntu0.7 (argocd/argocd-application-controller:application-controller, argocd/argocd-repo-server:copyutil, argocd/argocd-repo-server:repo-server ...)",
+      "target_version": "5.40.1-7ubuntu0.7",
+      "targets": {
+        "libperl5.40": "5.40.1-7ubuntu0.7",
+        "perl": "5.40.1-7ubuntu0.7",
+        "perl-base": "5.40.1-7ubuntu0.7",
+        "perl-modules-5.40": "5.40.1-7ubuntu0.7"
+      },
+      "packages": 4,
+      "package_names": [
+        "libperl5.40",
+        "perl",
+        "perl-base",
+        "perl-modules-5.40"
+      ],
+      "tier": "P3",
+      "score": 41,
+      "reason": "EPSS 0.01 (p67) + internal + high criticality + Medium",
+      "due_date": "2027-03-26",
+      "due_basis": "Moderate SLA (90 days)",
+      "findings": 36,
+      "cve_count": 9,
+      "kev_cves": [],
+      "resources": [
+        "argocd/argocd-application-controller:application-controller",
+        "argocd/argocd-repo-server:copyutil",
+        "argocd/argocd-repo-server:repo-server",
+        "argocd/argocd-server:server"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2026-148636",
+          "score": 41,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": null,
+          "epss": 0.01101,
+          "epss_percentile": 0.6755,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2025-15649",
+          "score": 39,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 6.5,
+          "epss": 0.00176,
+          "epss_percentile": 0.0703,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-139841",
+          "score": 33,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": null,
+          "epss": 0.00154,
+          "epss_percentile": 0.04448,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-139842",
+          "score": 33,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": null,
+          "epss": 0.00227,
+          "epss_percentile": 0.13914,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-139843",
+          "score": 33,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": null,
+          "epss": 0.00193,
+          "epss_percentile": 0.08981,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-139845",
+          "score": 33,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": null,
+          "epss": 0.00156,
+          "epss_percentile": 0.04717,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-151128",
+          "score": 33,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": null,
+          "epss": 0.00746,
+          "epss_percentile": 0.56699,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-151129",
+          "score": 33,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": null,
+          "epss": 0.00816,
+          "epss_percentile": 0.59052,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-40558",
+          "score": 33,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": null,
+          "epss": 0.0051,
+          "epss_percentile": 0.45033,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-8d55d72375",
+      "patch_group": "k8s-platform",
+      "platform": "ubuntu_26_04",
+      "family": "curl",
+      "fixable": true,
+      "action": "Move the pinned chart, add-on or image to a release with curl 8.18.0-1ubuntu2.9 (argocd/argocd-application-controller:application-controller, argocd/argocd-repo-server:copyutil, argocd/argocd-repo-server:repo-server ...)",
+      "target_version": "8.18.0-1ubuntu2.9",
+      "targets": {
+        "libcurl3t64-gnutls": "8.18.0-1ubuntu2.9"
+      },
+      "packages": 1,
+      "package_names": [
+        "libcurl3t64-gnutls"
+      ],
+      "tier": "P3",
+      "score": 39,
+      "reason": "internal + high criticality + CVSS 6.5 + no exploitation signal",
+      "due_date": "2027-03-26",
+      "due_basis": "Moderate SLA (90 days)",
+      "findings": 44,
+      "cve_count": 11,
+      "kev_cves": [],
+      "resources": [
+        "argocd/argocd-application-controller:application-controller",
+        "argocd/argocd-repo-server:copyutil",
+        "argocd/argocd-repo-server:repo-server",
+        "argocd/argocd-server:server"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2026-111878",
+          "score": 39,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 6.5,
+          "epss": 0.00795,
+          "epss_percentile": 0.58334,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-111952",
+          "score": 39,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 6.5,
+          "epss": 0.0049,
+          "epss_percentile": 0.43654,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-111954",
+          "score": 39,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 6.5,
+          "epss": 0.00788,
+          "epss_percentile": 0.58121,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-125700",
+          "score": 39,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 6.5,
+          "epss": 0.00818,
+          "epss_percentile": 0.59097,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-111480",
+          "score": 38,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 6.2,
+          "epss": 0.00713,
+          "epss_percentile": 0.55485,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-111481",
+          "score": 37,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 5.9,
+          "epss": 0.00805,
+          "epss_percentile": 0.58711,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-111482",
+          "score": 37,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 5.9,
+          "epss": 0.00805,
+          "epss_percentile": 0.58711,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-111950",
+          "score": 37,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 5.9,
+          "epss": 0.00756,
+          "epss_percentile": 0.57062,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-111951",
+          "score": 37,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 5.9,
+          "epss": 0.00818,
+          "epss_percentile": 0.59097,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-124333",
+          "score": 37,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 5.9,
+          "epss": null,
+          "epss_percentile": null,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-124334",
+          "score": 28,
+          "tier": "P4",
+          "severity": "MEDIUM",
+          "cvss": 3.7,
+          "epss": 0.00975,
+          "epss_percentile": 0.64013,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-af34f6f90f",
+      "patch_group": "k8s-platform",
+      "platform": "ubuntu_26_04",
+      "family": "openssl",
+      "fixable": false,
+      "action": "No vendor fix yet for openssl and 2 related packages on k8s-platform (ubuntu_26_04): mitigate, or accept with a POA&M entry",
+      "target_version": null,
+      "targets": {
+        "libssl3t64": null,
+        "openssl": null,
+        "openssl-provider-legacy": null
+      },
+      "packages": 3,
+      "package_names": [
+        "libssl3t64",
+        "openssl",
+        "openssl-provider-legacy"
+      ],
+      "tier": "P3",
+      "score": 39,
+      "reason": "internal + high criticality + CVSS 6.5 + no exploitation signal + no fix available",
+      "due_date": "2027-03-26",
+      "due_basis": "Moderate SLA (90 days)",
+      "findings": 24,
+      "cve_count": 6,
+      "kev_cves": [],
+      "resources": [
+        "argocd/argocd-application-controller:application-controller",
+        "argocd/argocd-repo-server:copyutil",
+        "argocd/argocd-repo-server:repo-server",
+        "argocd/argocd-server:server"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2026-84785",
+          "score": 39,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 6.5,
+          "epss": 0.00719,
+          "epss_percentile": 0.55713,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-88822",
+          "score": 39,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 6.5,
+          "epss": 0.00305,
+          "epss_percentile": 0.24663,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-35190",
+          "score": 37,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 5.9,
+          "epss": 0.00254,
+          "epss_percentile": 0.17492,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-95690",
+          "score": 34,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 5.3,
+          "epss": 0.00356,
+          "epss_percentile": 0.30949,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-120666",
+          "score": 28,
+          "tier": "P4",
+          "severity": "MEDIUM",
+          "cvss": 3.7,
+          "epss": 0.00411,
+          "epss_percentile": 0.3721,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-121481",
+          "score": 28,
+          "tier": "P4",
+          "severity": "MEDIUM",
+          "cvss": 3.7,
+          "epss": 0.00737,
+          "epss_percentile": 0.56392,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-be404bf415",
+      "patch_group": "k8s-platform",
+      "platform": "ubuntu_26_04",
+      "family": "gcc-16",
+      "fixable": false,
+      "action": "No vendor fix yet for gcc-16 and 2 related packages on k8s-platform (ubuntu_26_04): mitigate, or accept with a POA&M entry",
+      "target_version": null,
+      "targets": {
+        "gcc-16-base": null,
+        "libgcc-s1": null,
+        "libstdc++6": null
+      },
+      "packages": 3,
+      "package_names": [
+        "gcc-16-base",
+        "libgcc-s1",
+        "libstdc++6"
+      ],
+      "tier": "P3",
+      "score": 39,
+      "reason": "internal + high criticality + CVSS 6.5 + no exploitation signal + no fix available",
+      "due_date": "2027-03-26",
+      "due_basis": "Moderate SLA (90 days)",
+      "findings": 20,
+      "cve_count": 5,
+      "kev_cves": [],
+      "resources": [
+        "argocd/argocd-application-controller:application-controller",
+        "argocd/argocd-repo-server:copyutil",
+        "argocd/argocd-repo-server:repo-server",
+        "argocd/argocd-server:server"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2026-115455",
+          "score": 39,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 6.5,
+          "epss": 0.00535,
+          "epss_percentile": 0.46711,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-114690",
+          "score": 38,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 6.2,
+          "epss": 0.00196,
+          "epss_percentile": 0.09302,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-114691",
+          "score": 37,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 5.9,
+          "epss": 0.00619,
+          "epss_percentile": 0.51332,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-125709",
+          "score": 30,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 4.2,
+          "epss": 0.00277,
+          "epss_percentile": 0.21043,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-115456",
+          "score": 28,
+          "tier": "P4",
+          "severity": "MEDIUM",
+          "cvss": 3.7,
+          "epss": 0.00547,
+          "epss_percentile": 0.47399,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-d088de5a97",
+      "patch_group": "k8s-rebuild",
+      "platform": "debian_12",
+      "family": "libtirpc",
+      "fixable": true,
+      "action": "Rebuild the image on a patched base with libtirpc NotAvailable, sign it, and roll it out through Argo CD (the k8s-image workflow's digest pull request)",
+      "target_version": "NotAvailable",
+      "targets": {
+        "libtirpc": "NotAvailable"
+      },
+      "packages": 1,
+      "package_names": [
+        "libtirpc"
+      ],
+      "tier": "P3",
+      "score": 39,
+      "reason": "internal + high criticality + CVSS 6.5 + no exploitation signal + no fix available",
+      "due_date": "2027-03-26",
+      "due_basis": "Moderate SLA (90 days)",
+      "findings": 3,
+      "cve_count": 3,
+      "kev_cves": [],
+      "resources": [
+        "patchproof-k8s-app:507540587e55-patched"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2026-85231",
+          "score": 39,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 6.5,
+          "epss": 0.00516,
+          "epss_percentile": 0.45458,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-85977",
+          "score": 34,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 5.3,
+          "epss": 0.00453,
+          "epss_percentile": 0.40881,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-104357",
+          "score": 32,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 4.8,
+          "epss": 0.00268,
+          "epss_percentile": 0.19616,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-0196efc9eb",
+      "patch_group": "k8s-platform",
+      "platform": "ubuntu_26_04",
+      "family": "p11-kit",
+      "fixable": false,
+      "action": "No vendor fix yet for p11-kit on k8s-platform (ubuntu_26_04): mitigate, or accept with a POA&M entry",
+      "target_version": null,
+      "targets": {
+        "libp11-kit0": null
+      },
+      "packages": 1,
+      "package_names": [
+        "libp11-kit0"
+      ],
+      "tier": "P3",
+      "score": 38,
+      "reason": "internal + high criticality + CVSS 6.2 + no exploitation signal + no fix available",
+      "due_date": "2027-03-26",
+      "due_basis": "Moderate SLA (90 days)",
+      "findings": 8,
+      "cve_count": 2,
+      "kev_cves": [],
+      "resources": [
+        "argocd/argocd-application-controller:application-controller",
+        "argocd/argocd-repo-server:copyutil",
+        "argocd/argocd-repo-server:repo-server",
+        "argocd/argocd-server:server"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2026-13757",
+          "score": 38,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 6.2,
+          "epss": 0.00209,
+          "epss_percentile": 0.11311,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-18938",
+          "score": 38,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 6.2,
+          "epss": 0.00107,
+          "epss_percentile": 0.01141,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-17a12a00a4",
+      "patch_group": "k8s-rebuild",
+      "platform": "debian_12",
+      "family": "p11-kit",
+      "fixable": false,
+      "action": "No vendor fix yet for p11-kit on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+      "target_version": null,
+      "targets": {
+        "libp11-kit0": null
+      },
+      "packages": 1,
+      "package_names": [
+        "libp11-kit0"
+      ],
+      "tier": "P3",
+      "score": 38,
+      "reason": "internal + high criticality + CVSS 6.2 + no exploitation signal + no fix available",
+      "due_date": "2027-03-26",
+      "due_basis": "Moderate SLA (90 days)",
+      "findings": 2,
+      "cve_count": 2,
+      "kev_cves": [],
+      "resources": [
+        "pp-app/patchproof-k8s-app:app"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2026-13757",
+          "score": 38,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 6.2,
+          "epss": 0.00209,
+          "epss_percentile": 0.11311,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-18938",
+          "score": 38,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 6.2,
+          "epss": 0.00107,
+          "epss_percentile": 0.01141,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-297f918125",
+      "patch_group": "k8s-rebuild",
+      "platform": "debian_12",
+      "family": "attr",
+      "fixable": false,
+      "action": "No vendor fix yet for attr on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+      "target_version": null,
+      "targets": {
+        "libattr1": null
+      },
+      "packages": 1,
+      "package_names": [
+        "libattr1"
+      ],
+      "tier": "P3",
+      "score": 38,
+      "reason": "internal + high criticality + CVSS 6.3 + no exploitation signal + no fix available",
+      "due_date": "2027-03-26",
+      "due_basis": "Moderate SLA (90 days)",
+      "findings": 1,
+      "cve_count": 1,
+      "kev_cves": [],
+      "resources": [
+        "pp-app/patchproof-k8s-app:app"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2026-54371",
+          "score": 38,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 6.3,
+          "epss": 0.00146,
+          "epss_percentile": 0.03746,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-682d815ffd",
+      "patch_group": "k8s-rebuild",
+      "platform": "debian_12",
+      "family": "gnupg2",
+      "fixable": false,
+      "action": "No vendor fix yet for gnupg2 on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+      "target_version": null,
+      "targets": {
+        "gpgv": null
+      },
+      "packages": 1,
+      "package_names": [
+        "gpgv"
+      ],
+      "tier": "P3",
+      "score": 38,
+      "reason": "internal + high criticality + CVSS 6.2 + no exploitation signal + no fix available",
+      "due_date": "2027-03-26",
+      "due_basis": "Moderate SLA (90 days)",
+      "findings": 5,
+      "cve_count": 5,
+      "kev_cves": [],
+      "resources": [
+        "pp-app/patchproof-k8s-app:app"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2022-3219",
+          "score": 38,
+          "tier": "P3",
+          "severity": "LOW",
+          "cvss": 6.2,
+          "epss": 0.00306,
+          "epss_percentile": 0.24811,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2025-68972",
+          "score": 37,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 5.9,
+          "epss": 0.00122,
+          "epss_percentile": 0.01965,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2025-30258",
+          "score": 32,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 4.7,
+          "epss": 0.00196,
+          "epss_percentile": 0.09372,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-105712",
+          "score": 27,
+          "tier": "P4",
+          "severity": "UNTRIAGED",
+          "cvss": 3.6,
+          "epss": 0.00128,
+          "epss_percentile": 0.02449,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-57062",
+          "score": 25,
+          "tier": "P4",
+          "severity": "UNTRIAGED",
+          "cvss": 2.9,
+          "epss": 0.00142,
+          "epss_percentile": 0.03507,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-22ed6f3bb1",
+      "patch_group": "k8s-platform",
+      "platform": "ubuntu_26_04",
+      "family": "glibc",
+      "fixable": false,
+      "action": "No vendor fix yet for glibc and 2 related packages on k8s-platform (ubuntu_26_04): mitigate, or accept with a POA&M entry",
+      "target_version": null,
+      "targets": {
+        "libc-bin": null,
+        "libc-gconv-modules-extra": null,
+        "libc6": null
+      },
+      "packages": 3,
+      "package_names": [
+        "libc-bin",
+        "libc-gconv-modules-extra",
+        "libc6"
+      ],
+      "tier": "P3",
+      "score": 37,
+      "reason": "internal + high criticality + CVSS 5.9 + no exploitation signal + no fix available",
+      "due_date": "2027-03-26",
+      "due_basis": "Moderate SLA (90 days)",
+      "findings": 8,
+      "cve_count": 2,
+      "kev_cves": [],
+      "resources": [
+        "argocd/argocd-application-controller:application-controller",
+        "argocd/argocd-repo-server:copyutil",
+        "argocd/argocd-repo-server:repo-server",
+        "argocd/argocd-server:server"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2026-121757",
+          "score": 37,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 5.9,
+          "epss": 0.0043,
+          "epss_percentile": 0.38885,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-145112",
+          "score": 33,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": null,
+          "epss": 0.00388,
+          "epss_percentile": 0.34785,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-7315ef501e",
+      "patch_group": "k8s-rebuild",
+      "platform": "debian_12",
+      "family": "util-linux",
+      "fixable": false,
+      "action": "No vendor fix yet for util-linux and 7 related packages on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+      "target_version": null,
+      "targets": {
+        "bsdutils": null,
+        "libblkid1": null,
+        "libmount1": null,
+        "libsmartcols1": null,
+        "libuuid1": null,
+        "mount": null,
+        "util-linux": null,
+        "util-linux-extra": null
+      },
+      "packages": 8,
+      "package_names": [
+        "bsdutils",
+        "libblkid1",
+        "libmount1",
+        "libsmartcols1",
+        "libuuid1",
+        "mount",
+        "util-linux",
+        "util-linux-extra"
+      ],
+      "tier": "P3",
+      "score": 37,
+      "reason": "internal + high criticality + CVSS 6.1 + no exploitation signal + no fix available",
+      "due_date": "2027-03-26",
+      "due_basis": "Moderate SLA (90 days)",
+      "findings": 3,
+      "cve_count": 3,
+      "kev_cves": [],
+      "resources": [
+        "pp-app/patchproof-k8s-app:app"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2025-14104",
+          "score": 37,
+          "tier": "P3",
+          "severity": "LOW",
+          "cvss": 6.1,
+          "epss": 0.0022,
+          "epss_percentile": 0.12803,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2022-0563",
+          "score": 35,
+          "tier": "P3",
+          "severity": "LOW",
+          "cvss": 5.5,
+          "epss": 0.00463,
+          "epss_percentile": 0.41662,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-3184",
+          "score": 28,
+          "tier": "P4",
+          "severity": "MEDIUM",
+          "cvss": 3.7,
+          "epss": 0.00523,
+          "epss_percentile": 0.45926,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-f06732d75d",
+      "patch_group": "k8s-rebuild",
+      "platform": "debian_12",
+      "family": "openssl",
+      "fixable": false,
+      "action": "No vendor fix yet for openssl and 1 related package on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+      "target_version": null,
+      "targets": {
+        "libssl3": null,
+        "openssl": null
+      },
+      "packages": 2,
+      "package_names": [
+        "libssl3",
+        "openssl"
+      ],
+      "tier": "P3",
+      "score": 37,
+      "reason": "internal + high criticality + CVSS 5.9 + no exploitation signal + no fix available",
+      "due_date": "2027-03-26",
+      "due_basis": "Moderate SLA (90 days)",
+      "findings": 8,
+      "cve_count": 8,
+      "kev_cves": [],
+      "resources": [
+        "pp-app/patchproof-k8s-app:app"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2026-107496",
+          "score": 37,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 5.9,
+          "epss": 0.00399,
+          "epss_percentile": 0.35965,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-84786",
+          "score": 37,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 5.9,
+          "epss": 0.00319,
+          "epss_percentile": 0.26438,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-95690",
+          "score": 34,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 5.3,
+          "epss": 0.00356,
+          "epss_percentile": 0.30949,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-120664",
+          "score": 33,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": null,
+          "epss": 0.00639,
+          "epss_percentile": 0.52319,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-107493",
+          "score": 28,
+          "tier": "P4",
+          "severity": "UNTRIAGED",
+          "cvss": 3.7,
+          "epss": 0.0015,
+          "epss_percentile": 0.04133,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-120666",
+          "score": 28,
+          "tier": "P4",
+          "severity": "UNTRIAGED",
+          "cvss": 3.7,
+          "epss": 0.00411,
+          "epss_percentile": 0.3721,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-121481",
+          "score": 28,
+          "tier": "P4",
+          "severity": "UNTRIAGED",
+          "cvss": 3.7,
+          "epss": 0.00737,
+          "epss_percentile": 0.56392,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2025-27587",
+          "score": 23,
+          "tier": "P4",
+          "severity": "LOW",
+          "cvss": null,
+          "epss": 0.00475,
+          "epss_percentile": 0.4255,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-537bc756d7",
+      "patch_group": "k8s-platform",
+      "platform": "ubuntu_26_04",
+      "family": "dash",
+      "fixable": false,
+      "action": "No vendor fix yet for dash on k8s-platform (ubuntu_26_04): mitigate, or accept with a POA&M entry",
+      "target_version": null,
+      "targets": {
+        "dash": null
+      },
+      "packages": 1,
+      "package_names": [
+        "dash"
+      ],
+      "tier": "P3",
+      "score": 35,
+      "reason": "internal + high criticality + CVSS 5.5 + no exploitation signal + no fix available",
+      "due_date": "2027-03-26",
+      "due_basis": "Moderate SLA (90 days)",
+      "findings": 8,
+      "cve_count": 2,
+      "kev_cves": [],
+      "resources": [
+        "argocd/argocd-application-controller:application-controller",
+        "argocd/argocd-repo-server:copyutil",
+        "argocd/argocd-repo-server:repo-server",
+        "argocd/argocd-server:server"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2026-102473",
+          "score": 35,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 5.5,
+          "epss": 0.00102,
+          "epss_percentile": 0.00917,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-102474",
+          "score": 29,
+          "tier": "P4",
+          "severity": "MEDIUM",
+          "cvss": 4.0,
+          "epss": 0.00113,
+          "epss_percentile": 0.01468,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-d345d7739e",
+      "patch_group": "k8s-platform",
+      "platform": "ubuntu_26_04",
+      "family": "expat",
+      "fixable": false,
+      "action": "No vendor fix yet for expat on k8s-platform (ubuntu_26_04): mitigate, or accept with a POA&M entry",
+      "target_version": null,
+      "targets": {
+        "libexpat1": null
+      },
+      "packages": 1,
+      "package_names": [
+        "libexpat1"
+      ],
+      "tier": "P3",
+      "score": 35,
+      "reason": "internal + high criticality + CVSS 5.5 + no exploitation signal + no fix available",
+      "due_date": "2027-03-26",
+      "due_basis": "Moderate SLA (90 days)",
+      "findings": 4,
+      "cve_count": 1,
+      "kev_cves": [],
+      "resources": [
+        "argocd/argocd-application-controller:application-controller",
+        "argocd/argocd-repo-server:copyutil",
+        "argocd/argocd-repo-server:repo-server",
+        "argocd/argocd-server:server"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2025-66382",
+          "score": 35,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 5.5,
+          "epss": 0.00217,
+          "epss_percentile": 0.12495,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-00db48ebc6",
+      "patch_group": "k8s-platform",
+      "platform": "ubuntu_26_04",
+      "family": "krb5",
+      "fixable": false,
+      "action": "No vendor fix yet for krb5 and 3 related packages on k8s-platform (ubuntu_26_04): mitigate, or accept with a POA&M entry",
+      "target_version": null,
+      "targets": {
+        "libgssapi-krb5-2": null,
+        "libk5crypto3": null,
+        "libkrb5-3": null,
+        "libkrb5support0": null
+      },
+      "packages": 4,
+      "package_names": [
+        "libgssapi-krb5-2",
+        "libk5crypto3",
+        "libkrb5-3",
+        "libkrb5support0"
+      ],
+      "tier": "P3",
+      "score": 34,
+      "reason": "internal + high criticality + CVSS 5.3 + no exploitation signal + no fix available",
+      "due_date": "2027-03-26",
+      "due_basis": "Moderate SLA (90 days)",
+      "findings": 4,
+      "cve_count": 1,
+      "kev_cves": [],
+      "resources": [
+        "argocd/argocd-application-controller:application-controller",
+        "argocd/argocd-repo-server:copyutil",
+        "argocd/argocd-repo-server:repo-server",
+        "argocd/argocd-server:server"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2026-131917",
+          "score": 34,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": 5.3,
+          "epss": 0.0061,
+          "epss_percentile": 0.50851,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-31ea7bd769",
+      "patch_group": "k8s-platform",
+      "platform": "ubuntu_26_04",
+      "family": "gnutls28",
+      "fixable": false,
+      "action": "No vendor fix yet for gnutls28 on k8s-platform (ubuntu_26_04): mitigate, or accept with a POA&M entry",
+      "target_version": null,
+      "targets": {
+        "libgnutls30t64": null
+      },
+      "packages": 1,
+      "package_names": [
+        "libgnutls30t64"
+      ],
+      "tier": "P3",
+      "score": 33,
+      "reason": "internal + high criticality + Medium + no exploitation signal + no fix available",
+      "due_date": "2027-03-26",
+      "due_basis": "Moderate SLA (90 days)",
+      "findings": 28,
+      "cve_count": 7,
+      "kev_cves": [],
+      "resources": [
+        "argocd/argocd-application-controller:application-controller",
+        "argocd/argocd-repo-server:copyutil",
+        "argocd/argocd-repo-server:repo-server",
+        "argocd/argocd-server:server"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2026-127039",
+          "score": 33,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": null,
+          "epss": 0.00411,
+          "epss_percentile": 0.37169,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-127040",
+          "score": 33,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": null,
+          "epss": 0.00587,
+          "epss_percentile": 0.49668,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-67693",
+          "score": 33,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": null,
+          "epss": 0.00198,
+          "epss_percentile": 0.09563,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-88647",
+          "score": 33,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": null,
+          "epss": 0.00268,
+          "epss_percentile": 0.19629,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-88648",
+          "score": 33,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": null,
+          "epss": 0.0024,
+          "epss_percentile": 0.15698,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-95184",
+          "score": 33,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": null,
+          "epss": 0.00286,
+          "epss_percentile": 0.22223,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-95210",
+          "score": 33,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": null,
+          "epss": 0.00204,
+          "epss_percentile": 0.10539,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-497a0a52ab",
+      "patch_group": "k8s-rebuild",
+      "platform": "debian_12",
+      "family": "libseccomp",
+      "fixable": false,
+      "action": "No vendor fix yet for libseccomp on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+      "target_version": null,
+      "targets": {
+        "libseccomp2": null
+      },
+      "packages": 1,
+      "package_names": [
+        "libseccomp2"
+      ],
+      "tier": "P3",
+      "score": 33,
+      "reason": "internal + high criticality + untriaged: no CVSS, scored as Moderate + no exploitation signal + no fix available",
+      "due_date": "2027-03-26",
+      "due_basis": "Moderate SLA (90 days, untriaged)",
+      "findings": 7,
+      "cve_count": 7,
+      "kev_cves": [],
+      "resources": [
+        "pp-app/patchproof-k8s-app:app"
+      ],
+      "top_cves": [
+        {
+          "cve": "TEMP-0000000-402D17",
+          "score": 33,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": null,
+          "epss": null,
+          "epss_percentile": null,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "TEMP-0000000-414660",
+          "score": 33,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": null,
+          "epss": null,
+          "epss_percentile": null,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "TEMP-0000000-43231F",
+          "score": 33,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": null,
+          "epss": null,
+          "epss_percentile": null,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "TEMP-0000000-AE2C66",
+          "score": 33,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": null,
+          "epss": null,
+          "epss_percentile": null,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "TEMP-0000000-ED49F3",
+          "score": 33,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": null,
+          "epss": null,
+          "epss_percentile": null,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "TEMP-0000000-F88C7E",
+          "score": 33,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": null,
+          "epss": null,
+          "epss_percentile": null,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "TEMP-0000000-FCA4C0",
+          "score": 33,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": null,
+          "epss": null,
+          "epss_percentile": null,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-4b5293c3f5",
+      "patch_group": "k8s-platform",
+      "platform": "ubuntu_26_04",
+      "family": "expat",
+      "fixable": true,
+      "action": "Move the pinned chart, add-on or image to a release with expat 2.7.4-1ubuntu0.6 (argocd/argocd-application-controller:application-controller, argocd/argocd-repo-server:copyutil, argocd/argocd-repo-server:repo-server ...)",
+      "target_version": "2.7.4-1ubuntu0.6",
+      "targets": {
+        "libexpat1": "2.7.4-1ubuntu0.6"
+      },
+      "packages": 1,
+      "package_names": [
+        "libexpat1"
+      ],
+      "tier": "P3",
+      "score": 33,
+      "reason": "internal + high criticality + Medium + no exploitation signal",
+      "due_date": "2027-03-26",
+      "due_basis": "Moderate SLA (90 days)",
+      "findings": 4,
+      "cve_count": 1,
+      "kev_cves": [],
+      "resources": [
+        "argocd/argocd-application-controller:application-controller",
+        "argocd/argocd-repo-server:copyutil",
+        "argocd/argocd-repo-server:repo-server",
+        "argocd/argocd-server:server"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2026-154165",
+          "score": 33,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": null,
+          "epss": 0.00742,
+          "epss_percentile": 0.56583,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-652621b357",
+      "patch_group": "k8s-platform",
+      "platform": "ubuntu_26_04",
+      "family": "rtmpdump",
+      "fixable": false,
+      "action": "No vendor fix yet for rtmpdump on k8s-platform (ubuntu_26_04): mitigate, or accept with a POA&M entry",
+      "target_version": null,
+      "targets": {
+        "librtmp1": null
+      },
+      "packages": 1,
+      "package_names": [
+        "librtmp1"
+      ],
+      "tier": "P3",
+      "score": 33,
+      "reason": "internal + high criticality + Medium + no exploitation signal + no fix available",
+      "due_date": "2027-03-26",
+      "due_basis": "Moderate SLA (90 days)",
+      "findings": 4,
+      "cve_count": 1,
+      "kev_cves": [],
+      "resources": [
+        "argocd/argocd-application-controller:application-controller",
+        "argocd/argocd-repo-server:copyutil",
+        "argocd/argocd-repo-server:repo-server",
+        "argocd/argocd-server:server"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2026-112060",
+          "score": 33,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": null,
+          "epss": 0.00222,
+          "epss_percentile": 0.13109,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-9aa165f641",
+      "patch_group": "k8s-platform",
+      "platform": "ubuntu_26_04",
+      "family": "liberror-perl",
+      "fixable": true,
+      "action": "Move the pinned chart, add-on or image to a release with liberror-perl 0.17030-1ubuntu0.26.04.1 (argocd/argocd-application-controller:application-controller, argocd/argocd-repo-server:copyutil, argocd/argocd-repo-server:repo-server ...)",
+      "target_version": "0.17030-1ubuntu0.26.04.1",
+      "targets": {
+        "liberror-perl": "0.17030-1ubuntu0.26.04.1"
+      },
+      "packages": 1,
+      "package_names": [
+        "liberror-perl"
+      ],
+      "tier": "P3",
+      "score": 33,
+      "reason": "internal + high criticality + Medium + no exploitation signal",
+      "due_date": "2027-03-26",
+      "due_basis": "Moderate SLA (90 days)",
+      "findings": 4,
+      "cve_count": 1,
+      "kev_cves": [],
+      "resources": [
+        "argocd/argocd-application-controller:application-controller",
+        "argocd/argocd-repo-server:copyutil",
+        "argocd/argocd-repo-server:repo-server",
+        "argocd/argocd-server:server"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2026-119252",
+          "score": 33,
+          "tier": "P3",
+          "severity": "MEDIUM",
+          "cvss": null,
+          "epss": 0.00883,
+          "epss_percentile": 0.61135,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-a4b5075aac",
+      "patch_group": "k8s-rebuild",
+      "platform": "debian_12",
+      "family": "bzip2",
+      "fixable": false,
+      "action": "No vendor fix yet for bzip2 on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+      "target_version": null,
+      "targets": {
+        "libbz2-1.0": null
+      },
+      "packages": 1,
+      "package_names": [
+        "libbz2-1.0"
+      ],
+      "tier": "P3",
+      "score": 33,
+      "reason": "internal + high criticality + CVSS 5 + no exploitation signal + no fix available",
+      "due_date": "2027-03-26",
+      "due_basis": "Moderate SLA (90 days)",
+      "findings": 1,
+      "cve_count": 1,
+      "kev_cves": [],
+      "resources": [
+        "pp-app/patchproof-k8s-app:app"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2026-42250",
+          "score": 33,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": 5.0,
+          "epss": 0.00131,
+          "epss_percentile": 0.02692,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-da151dd10f",
+      "patch_group": "k8s-rebuild",
+      "platform": "debian_12",
+      "family": "xz-utils",
+      "fixable": false,
+      "action": "No vendor fix yet for xz-utils on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+      "target_version": null,
+      "targets": {
+        "liblzma5": null
+      },
+      "packages": 1,
+      "package_names": [
+        "liblzma5"
+      ],
+      "tier": "P3",
+      "score": 33,
+      "reason": "internal + high criticality + untriaged: no CVSS, scored as Moderate + no exploitation signal + no fix available",
+      "due_date": "2027-03-26",
+      "due_basis": "Moderate SLA (90 days, untriaged)",
+      "findings": 3,
+      "cve_count": 3,
+      "kev_cves": [],
+      "resources": [
+        "pp-app/patchproof-k8s-app:app"
+      ],
+      "top_cves": [
+        {
+          "cve": "TEMP-0000000-071C74",
+          "score": 33,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": null,
+          "epss": null,
+          "epss_percentile": null,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "TEMP-0000000-6EAC3E",
+          "score": 33,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": null,
+          "epss": null,
+          "epss_percentile": null,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "TEMP-0000000-BA0480",
+          "score": 33,
+          "tier": "P3",
+          "severity": "UNTRIAGED",
+          "cvss": null,
+          "epss": null,
+          "epss_percentile": null,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-af03666d4e",
+      "patch_group": "k8s-rebuild",
+      "platform": "debian_12",
+      "family": "coreutils",
+      "fixable": false,
+      "action": "No vendor fix yet for coreutils on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+      "target_version": null,
+      "targets": {
+        "coreutils": null
+      },
+      "packages": 1,
+      "package_names": [
+        "coreutils"
+      ],
+      "tier": "P3",
+      "score": 47,
+      "reason": "internal + high criticality + CVSS 8.6 + no exploitation signal + no fix available",
+      "due_date": "2027-06-24",
+      "due_basis": "Low SLA (180 days)",
+      "findings": 5,
+      "cve_count": 5,
+      "kev_cves": [],
+      "resources": [
+        "pp-app/patchproof-k8s-app:app"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2016-2781",
+          "score": 47,
+          "tier": "P3",
+          "severity": "LOW",
+          "cvss": 8.6,
+          "epss": 0.00425,
+          "epss_percentile": 0.38473,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-56391",
+          "score": 37,
+          "tier": "P3",
+          "severity": "LOW",
+          "cvss": 6.1,
+          "epss": 0.00131,
+          "epss_percentile": 0.02681,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-56392",
+          "score": 37,
+          "tier": "P3",
+          "severity": "LOW",
+          "cvss": 6.1,
+          "epss": 0.00146,
+          "epss_percentile": 0.03772,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2025-5278",
+          "score": 31,
+          "tier": "P3",
+          "severity": "LOW",
+          "cvss": 4.4,
+          "epss": 0.00324,
+          "epss_percentile": 0.27028,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2017-18018",
+          "score": 30,
+          "tier": "P3",
+          "severity": "LOW",
+          "cvss": 4.2,
+          "epss": 0.00348,
+          "epss_percentile": 0.30055,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-7bf0f8f471",
+      "patch_group": "k8s-rebuild",
+      "platform": "debian_12",
+      "family": "libgcrypt20",
+      "fixable": false,
+      "action": "No vendor fix yet for libgcrypt20 on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+      "target_version": null,
+      "targets": {
+        "libgcrypt20": null
+      },
+      "packages": 1,
+      "package_names": [
+        "libgcrypt20"
+      ],
+      "tier": "P3",
+      "score": 45,
+      "reason": "EPSS 0.01 (p68) + internal + high criticality + CVSS 5.9 + no fix available",
+      "due_date": "2027-06-24",
+      "due_basis": "Low SLA (180 days)",
+      "findings": 2,
+      "cve_count": 2,
+      "kev_cves": [],
+      "resources": [
+        "pp-app/patchproof-k8s-app:app"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2024-2236",
+          "score": 45,
+          "tier": "P3",
+          "severity": "LOW",
+          "cvss": 5.9,
+          "epss": 0.0114,
+          "epss_percentile": 0.68463,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2018-6829",
+          "score": 42,
+          "tier": "P3",
+          "severity": "LOW",
+          "cvss": 5.3,
+          "epss": 0.01777,
+          "epss_percentile": 0.79546,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-0939c05454",
+      "patch_group": "k8s-rebuild",
+      "platform": "debian_12",
+      "family": "apt",
+      "fixable": false,
+      "action": "No vendor fix yet for apt and 1 related package on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+      "target_version": null,
+      "targets": {
+        "apt": null,
+        "libapt-pkg6.0": null
+      },
+      "packages": 2,
+      "package_names": [
+        "apt",
+        "libapt-pkg6.0"
+      ],
+      "tier": "P3",
+      "score": 36,
+      "reason": "EPSS 0.01 (p69) + internal + high criticality + CVSS 3.7 + no fix available",
+      "due_date": "2027-06-24",
+      "due_basis": "Low SLA (180 days)",
+      "findings": 1,
+      "cve_count": 1,
+      "kev_cves": [],
+      "resources": [
+        "pp-app/patchproof-k8s-app:app"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2011-3374",
+          "score": 36,
+          "tier": "P3",
+          "severity": "LOW",
+          "cvss": 3.7,
+          "epss": 0.01191,
+          "epss_percentile": 0.69768,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-91861eeb94",
+      "patch_group": "k8s-rebuild",
+      "platform": "debian_12",
+      "family": "dash",
+      "fixable": false,
+      "action": "No vendor fix yet for dash on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+      "target_version": null,
+      "targets": {
+        "dash": null
+      },
+      "packages": 1,
+      "package_names": [
+        "dash"
+      ],
+      "tier": "P3",
+      "score": 35,
+      "reason": "internal + high criticality + CVSS 5.5 + no exploitation signal + no fix available",
+      "due_date": "2027-06-24",
+      "due_basis": "Low SLA (180 days)",
+      "findings": 2,
+      "cve_count": 2,
+      "kev_cves": [],
+      "resources": [
+        "pp-app/patchproof-k8s-app:app"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2026-102473",
+          "score": 35,
+          "tier": "P3",
+          "severity": "LOW",
+          "cvss": 5.5,
+          "epss": 0.00102,
+          "epss_percentile": 0.00917,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2026-102474",
+          "score": 29,
+          "tier": "P4",
+          "severity": "LOW",
+          "cvss": 4.0,
+          "epss": 0.00113,
+          "epss_percentile": 0.01468,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-e051b32424",
+      "patch_group": "k8s-rebuild",
+      "platform": "debian_12",
+      "family": "diffutils",
+      "fixable": false,
+      "action": "No vendor fix yet for diffutils on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+      "target_version": null,
+      "targets": {
+        "diffutils": null
+      },
+      "packages": 1,
+      "package_names": [
+        "diffutils"
+      ],
+      "tier": "P3",
+      "score": 34,
+      "reason": "internal + high criticality + CVSS 5.3 + no exploitation signal + no fix available",
+      "due_date": "2027-06-24",
+      "due_basis": "Low SLA (180 days)",
+      "findings": 1,
+      "cve_count": 1,
+      "kev_cves": [],
+      "resources": [
+        "pp-app/patchproof-k8s-app:app"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2026-53910",
+          "score": 34,
+          "tier": "P3",
+          "severity": "LOW",
+          "cvss": 5.3,
+          "epss": 0.00291,
+          "epss_percentile": 0.22873,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-69332a2268",
+      "patch_group": "k8s-platform",
+      "platform": "ubuntu_26_04",
+      "family": "shadow",
+      "fixable": false,
+      "action": "No vendor fix yet for shadow and 1 related package on k8s-platform (ubuntu_26_04): mitigate, or accept with a POA&M entry",
+      "target_version": null,
+      "targets": {
+        "login.defs": null,
+        "passwd": null
+      },
+      "packages": 2,
+      "package_names": [
+        "login.defs",
+        "passwd"
+      ],
+      "tier": "P4",
+      "score": 27,
+      "reason": "internal + high criticality + CVSS 3.6 + no exploitation signal + no fix available",
+      "due_date": "2027-06-24",
+      "due_basis": "Low SLA (180 days)",
+      "findings": 4,
+      "cve_count": 1,
+      "kev_cves": [],
+      "resources": [
+        "argocd/argocd-application-controller:application-controller",
+        "argocd/argocd-repo-server:copyutil",
+        "argocd/argocd-repo-server:repo-server",
+        "argocd/argocd-server:server"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2024-56433",
+          "score": 27,
+          "tier": "P4",
+          "severity": "LOW",
+          "cvss": 3.6,
+          "epss": 0.00426,
+          "epss_percentile": 0.38621,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-868b656fb6",
+      "patch_group": "k8s-rebuild",
+      "platform": "debian_12",
+      "family": "shadow",
+      "fixable": false,
+      "action": "No vendor fix yet for shadow and 1 related package on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+      "target_version": null,
+      "targets": {
+        "login": null,
+        "passwd": null
+      },
+      "packages": 2,
+      "package_names": [
+        "login",
+        "passwd"
+      ],
+      "tier": "P4",
+      "score": 27,
+      "reason": "internal + high criticality + CVSS 3.6 + no exploitation signal + no fix available",
+      "due_date": "2027-06-24",
+      "due_basis": "Low SLA (180 days)",
+      "findings": 3,
+      "cve_count": 3,
+      "kev_cves": [],
+      "resources": [
+        "pp-app/patchproof-k8s-app:app"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2024-56433",
+          "score": 27,
+          "tier": "P4",
+          "severity": "UNTRIAGED",
+          "cvss": 3.6,
+          "epss": 0.00426,
+          "epss_percentile": 0.38621,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "CVE-2007-5686",
+          "score": 23,
+          "tier": "P4",
+          "severity": "LOW",
+          "cvss": null,
+          "epss": 0.00942,
+          "epss_percentile": 0.6294,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        },
+        {
+          "cve": "TEMP-0628843-DBAD28",
+          "score": 23,
+          "tier": "P4",
+          "severity": "LOW",
+          "cvss": null,
+          "epss": null,
+          "epss_percentile": null,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-c71353c308",
+      "patch_group": "k8s-platform",
+      "platform": "ubuntu_26_04",
+      "family": "gnupg2",
+      "fixable": false,
+      "action": "No vendor fix yet for gnupg2 and 3 related packages on k8s-platform (ubuntu_26_04): mitigate, or accept with a POA&M entry",
+      "target_version": null,
+      "targets": {
+        "gpg": null,
+        "gpg-agent": null,
+        "gpgconf": null,
+        "gpgv": null
+      },
+      "packages": 4,
+      "package_names": [
+        "gpg",
+        "gpg-agent",
+        "gpgconf",
+        "gpgv"
+      ],
+      "tier": "P4",
+      "score": 27,
+      "reason": "internal + high criticality + CVSS 3.6 + no exploitation signal + no fix available",
+      "due_date": "2027-06-24",
+      "due_basis": "Low SLA (180 days)",
+      "findings": 4,
+      "cve_count": 1,
+      "kev_cves": [],
+      "resources": [
+        "argocd/argocd-application-controller:application-controller",
+        "argocd/argocd-repo-server:copyutil",
+        "argocd/argocd-repo-server:repo-server",
+        "argocd/argocd-server:server"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2026-105712",
+          "score": 27,
+          "tier": "P4",
+          "severity": "LOW",
+          "cvss": 3.6,
+          "epss": 0.00128,
+          "epss_percentile": 0.02449,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-0e5d660cf5",
+      "patch_group": "k8s-platform",
+      "platform": "ubuntu_26_04",
+      "family": "systemd",
+      "fixable": false,
+      "action": "No vendor fix yet for systemd and 1 related package on k8s-platform (ubuntu_26_04): mitigate, or accept with a POA&M entry",
+      "target_version": null,
+      "targets": {
+        "libsystemd0": null,
+        "libudev1": null
+      },
+      "packages": 2,
+      "package_names": [
+        "libsystemd0",
+        "libudev1"
+      ],
+      "tier": "P4",
+      "score": 25,
+      "reason": "internal + high criticality + CVSS 2.9 + no exploitation signal + no fix available",
+      "due_date": "2027-06-24",
+      "due_basis": "Low SLA (180 days)",
+      "findings": 4,
+      "cve_count": 1,
+      "kev_cves": [],
+      "resources": [
+        "argocd/argocd-application-controller:application-controller",
+        "argocd/argocd-repo-server:copyutil",
+        "argocd/argocd-repo-server:repo-server",
+        "argocd/argocd-server:server"
+      ],
+      "top_cves": [
+        {
+          "cve": "CVE-2026-40228",
+          "score": 25,
+          "tier": "P4",
+          "severity": "LOW",
+          "cvss": 2.9,
+          "epss": 0.00195,
+          "epss_percentile": 0.09211,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-7cabe5be20",
+      "patch_group": "k8s-rebuild",
+      "platform": "debian_12",
+      "family": "bash",
+      "fixable": false,
+      "action": "No vendor fix yet for bash on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+      "target_version": null,
+      "targets": {
+        "bash": null
+      },
+      "packages": 1,
+      "package_names": [
+        "bash"
+      ],
+      "tier": "P4",
+      "score": 23,
+      "reason": "internal + high criticality + Low + no exploitation signal + no fix available",
+      "due_date": "2027-06-24",
+      "due_basis": "Low SLA (180 days)",
+      "findings": 1,
+      "cve_count": 1,
+      "kev_cves": [],
+      "resources": [
+        "pp-app/patchproof-k8s-app:app"
+      ],
+      "top_cves": [
+        {
+          "cve": "TEMP-0841856-B18BAF",
+          "score": 23,
+          "tier": "P4",
+          "severity": "LOW",
+          "cvss": null,
+          "epss": null,
+          "epss_percentile": null,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    },
+    {
+      "unit_id": "U-b3db6b6c2d",
+      "patch_group": "k8s-rebuild",
+      "platform": "debian_12",
+      "family": "sysvinit",
+      "fixable": false,
+      "action": "No vendor fix yet for sysvinit on k8s-rebuild (debian_12): mitigate, or accept with a POA&M entry",
+      "target_version": null,
+      "targets": {
+        "sysvinit-utils": null
+      },
+      "packages": 1,
+      "package_names": [
+        "sysvinit-utils"
+      ],
+      "tier": "P4",
+      "score": 23,
+      "reason": "internal + high criticality + Low + no exploitation signal + no fix available",
+      "due_date": "2027-06-24",
+      "due_basis": "Low SLA (180 days)",
+      "findings": 1,
+      "cve_count": 1,
+      "kev_cves": [],
+      "resources": [
+        "pp-app/patchproof-k8s-app:app"
+      ],
+      "top_cves": [
+        {
+          "cve": "TEMP-0517018-A83CE6",
+          "score": 23,
+          "tier": "P4",
+          "severity": "LOW",
+          "cvss": null,
+          "epss": null,
+          "epss_percentile": null,
+          "kev": false,
+          "kev_due_date": null,
+          "kev_ransomware": false
+        }
+      ]
+    }
+  ],
+  "scope": {
+    "patch_group_prefix": "k8s-"
+  }
+}

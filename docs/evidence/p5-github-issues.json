@@ -1,0 +1,254 @@
+{
+ "issues": [
+  {
+   "number": 65,
+   "state": "closed",
+   "state_reason": "completed",
+   "title": "[P1] Rebuild image: glibc on k8s-rebuild (debian_12)",
+   "unit_id": "U-90c11a8d51",
+   "tracking": false,
+   "created_at": "2026-12-26T03:37:41Z",
+   "closed_at": "2026-12-26T04:14:54Z"
+  },
+  {
+   "number": 66,
+   "state": "open",
+   "state_reason": null,
+   "title": "[P2] Rebuild image: sqlite3 on k8s-rebuild (debian_12)",
+   "unit_id": "U-4332c1db63",
+   "tracking": false,
+   "created_at": "2026-12-26T03:37:42Z",
+   "closed_at": null
+  },
+  {
+   "number": 67,
+   "state": "closed",
+   "state_reason": "completed",
+   "title": "[P1] Rebuild image: openssl on k8s-rebuild (debian_12)",
+   "unit_id": "U-cec1899fa1",
+   "tracking": false,
+   "created_at": "2026-12-26T03:37:44Z",
+   "closed_at": "2026-12-26T04:14:56Z"
+  },
+  {
+   "number": 68,
+   "state": "closed",
+   "state_reason": "completed",
+   "title": "[P1] Rebuild image: systemd on k8s-rebuild (debian_12)",
+   "unit_id": "U-2f862b918e",
+   "tracking": false,
+   "created_at": "2026-12-26T03:37:46Z",
+   "closed_at": "2026-12-26T04:14:58Z"
+  },
+  {
+   "number": 69,
+   "state": "closed",
+   "state_reason": "not_planned",
+   "title": "[P2] Rebuild image: setuptools on k8s-rebuild (debian_12)",
+   "unit_id": "U-463312d90a",
+   "tracking": false,
+   "created_at": "2026-12-26T03:37:47Z",
+   "closed_at": "2026-12-26T04:15:01Z"
+  },
+  {
+   "number": 70,
+   "state": "closed",
+   "state_reason": "completed",
+   "title": "[P2] Rebuild image: perl on k8s-rebuild (debian_12)",
+   "unit_id": "U-4eb2390bb6",
+   "tracking": false,
+   "created_at": "2026-12-26T03:37:49Z",
+   "closed_at": "2026-12-26T04:15:03Z"
+  },
+  {
+   "number": 71,
+   "state": "open",
+   "state_reason": null,
+   "title": "[P2] Rebuild image: krb5 on k8s-rebuild (debian_12)",
+   "unit_id": "U-7a3441e01c",
+   "tracking": false,
+   "created_at": "2026-12-26T03:37:50Z",
+   "closed_at": null
+  },
+  {
+   "number": 72,
+   "state": "closed",
+   "state_reason": "completed",
+   "title": "[P2] Rebuild image: gnutls28 on k8s-rebuild (debian_12)",
+   "unit_id": "U-9e19cbd456",
+   "tracking": false,
+   "created_at": "2026-12-26T03:37:52Z",
+   "closed_at": "2026-12-26T04:15:05Z"
+  },
+  {
+   "number": 73,
+   "state": "closed",
+   "state_reason": "completed",
+   "title": "[P2] Rebuild image: expat on k8s-rebuild (debian_12)",
+   "unit_id": "U-de0cc9cb09",
+   "tracking": false,
+   "created_at": "2026-12-26T03:37:53Z",
+   "closed_at": "2026-12-26T04:15:08Z"
+  },
+  {
+   "number": 74,
+   "state": "closed",
+   "state_reason": "completed",
+   "title": "[P2] Rebuild image: zlib on k8s-rebuild (debian_12)",
+   "unit_id": "U-4d14dd4e24",
+   "tracking": false,
+   "created_at": "2026-12-26T03:37:55Z",
+   "closed_at": "2026-12-26T04:15:10Z"
+  },
+  {
+   "number": 75,
+   "state": "closed",
+   "state_reason": "completed",
+   "title": "[P2] Rebuild image: pcre2 on k8s-rebuild (debian_12)",
+   "unit_id": "U-dd332981fb",
+   "tracking": false,
+   "created_at": "2026-12-26T03:37:57Z",
+   "closed_at": "2026-12-26T04:15:12Z"
+  },
+  {
+   "number": 76,
+   "state": "closed",
+   "state_reason": "completed",
+   "title": "[P2] Rebuild image: tar on k8s-rebuild (debian_12)",
+   "unit_id": "U-dec0e8ad4f",
+   "tracking": false,
+   "created_at": "2026-12-26T03:37:58Z",
+   "closed_at": "2026-12-26T04:15:14Z"
+  },
+  {
+   "number": 77,
+   "state": "open",
+   "state_reason": null,
+   "title": "[P2] No fix yet: zlib on k8s-rebuild (debian_12)",
+   "unit_id": "U-01cc3f3e2d",
+   "tracking": false,
+   "created_at": "2026-12-26T03:38:00Z",
+   "closed_at": null
+  },
+  {
+   "number": 78,
+   "state": "open",
+   "state_reason": null,
+   "title": "[P2] Upgrade: openssl on k8s-platform (alpine_3_23)",
+   "unit_id": "U-32648968f8",
+   "tracking": false,
+   "created_at": "2026-12-26T03:38:01Z",
+   "closed_at": null
+  },
+  {
+   "number": 79,
+   "state": "open",
+   "state_reason": null,
+   "title": "[P2] No fix yet: glibc on k8s-rebuild (debian_12)",
+   "unit_id": "U-b0640a4f67",
+   "tracking": false,
+   "created_at": "2026-12-26T03:38:03Z",
+   "closed_at": null
+  },
+  {
+   "number": 80,
+   "state": "closed",
+   "state_reason": "completed",
+   "title": "[P2] Rebuild image: apt on k8s-rebuild (debian_12)",
+   "unit_id": "U-d7a98d6958",
+   "tracking": false,
+   "created_at": "2026-12-26T03:38:04Z",
+   "closed_at": "2026-12-26T04:15:17Z"
+  },
+  {
+   "number": 81,
+   "state": "closed",
+   "state_reason": "completed",
+   "title": "[P2] Rebuild image: libcap2 on k8s-rebuild (debian_12)",
+   "unit_id": "U-9c969504d4",
+   "tracking": false,
+   "created_at": "2026-12-26T03:38:06Z",
+   "closed_at": "2026-12-26T04:15:19Z"
+  },
+  {
+   "number": 82,
+   "state": "closed",
+   "state_reason": "completed",
+   "title": "[P2] Rebuild image: util-linux on k8s-rebuild (debian_12)",
+   "unit_id": "U-c5e1f989df",
+   "tracking": false,
+   "created_at": "2026-12-26T03:38:08Z",
+   "closed_at": "2026-12-26T04:15:21Z"
+  },
+  {
+   "number": 83,
+   "state": "open",
+   "state_reason": null,
+   "title": "[P2] Rebuild image: wheel on k8s-rebuild (debian_12)",
+   "unit_id": "U-d4812d9eab",
+   "tracking": false,
+   "created_at": "2026-12-26T03:38:09Z",
+   "closed_at": null
+  },
+  {
+   "number": 84,
+   "state": "closed",
+   "state_reason": "completed",
+   "title": "[P2] Rebuild image: gcc-12 on k8s-rebuild (debian_12)",
+   "unit_id": "U-fa07d247fd",
+   "tracking": false,
+   "created_at": "2026-12-26T03:38:11Z",
+   "closed_at": "2026-12-26T04:15:24Z"
+  },
+  {
+   "number": 85,
+   "state": "open",
+   "state_reason": null,
+   "title": "Remediation backlog (k8s): 52 P2/P3 units without their own issue (tracking)",
+   "unit_id": null,
+   "tracking": true,
+   "created_at": "2026-12-26T03:38:12Z",
+   "closed_at": null
+  },
+  {
+   "number": 86,
+   "state": "open",
+   "state_reason": null,
+   "title": "[P2] No fix yet: perl on k8s-rebuild (debian_12)",
+   "unit_id": "U-9b99b0e6ec",
+   "tracking": false,
+   "created_at": "2026-12-26T03:40:42Z",
+   "closed_at": null
+  },
+  {
+   "number": 87,
+   "state": "open",
+   "state_reason": null,
+   "title": "[P2] No fix yet: sqlite3 on k8s-rebuild (debian_12)",
+   "unit_id": "U-4858bbf8d4",
+   "tracking": false,
+   "created_at": "2026-12-26T03:40:49Z",
+   "closed_at": null
+  },
+  {
+   "number": 88,
+   "state": "open",
+   "state_reason": null,
+   "title": "[P2] No fix yet: krb5 on k8s-rebuild (debian_12)",
+   "unit_id": "U-d1e64ddedc",
+   "tracking": false,
+   "created_at": "2026-12-26T03:40:54Z",
+   "closed_at": null
+  },
+  {
+   "number": 90,
+   "state": "open",
+   "state_reason": null,
+   "title": "[P2] Rebuild image: jaraco.context on k8s-rebuild (debian_12)",
+   "unit_id": "U-7894624ce2",
+   "tracking": false,
+   "created_at": "2026-12-26T04:14:43Z",
+   "closed_at": null
+  }
+ ]
+}

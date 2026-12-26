@@ -154,6 +154,15 @@ LAB_NOTE = (
 )
 
 
+K8S_NOTE = " Phase 5 (EKS) evidence is as of the after-drill scan of {k8s_as_of}; the cluster was torn down after it."
+
+
+def lab_note(ctx):
+    return LAB_NOTE.format(as_of=ctx["as_of"]) + (
+        K8S_NOTE.format(k8s_as_of=ctx["k8s"]["sla"]["as_of"]) if ctx.get("k8s") else ""
+    )
+
+
 # --- SSP extract ---------------------------------------------------------------------------------------
 COMPONENTS = (
     (
@@ -264,6 +273,141 @@ CONTROLS = (
 )
 
 
+# Phase 5 (EKS): added when its evidence exists
+K8S_COMPONENTS = (
+    (
+        "eks",
+        "service",
+        "Amazon EKS cluster patchproof-k8s",
+        "EKS 1.37 (standard support), 2 t3.medium nodes in public subnets with no inbound CIDR rules (security group"
+        " rules name only the cluster or node security group), IMDSv2 required, encrypted EBS; the API endpoint is"
+        " public but limited to the owner's /32; Pod Identity for AWS access (no IRSA, no stored keys).",
+    ),
+    (
+        "trivy-operator",
+        "software",
+        "Trivy Operator 0.39.0",
+        "Scans every running workload (filesystem mode) into VulnerabilityReport and SbomReport objects; a collector"
+        " CronJob writes them to S3 every 5 minutes and the ingest Lambda puts them in the same findings table"
+        " (source trivy-operator), scored by the same rule.",
+    ),
+    (
+        "argo-cd",
+        "software",
+        "Argo CD (chart 10.20.14)",
+        "GitOps: an app of apps from deploy/ in this repository; the app's image digest changes only through a merged"
+        " pull request (the change approval), and Argo CD syncs it with self-heal on.",
+    ),
+    (
+        "kyverno",
+        "software",
+        "Kyverno 1.20.0 (chart 3.10.0)",
+        "Admission control for the pp-app namespace: only this account's ECR registry, no latest tag, non-root, and"
+        " the app image must carry a cosign signature made with the KMS key (Deny); the SBOM attestation is checked in"
+        " Audit mode.",
+    ),
+    (
+        "cosign",
+        "software",
+        "cosign with an AWS KMS key",
+        "The k8s-image workflow on main signs the image digest and attests its Syft SPDX SBOM with the KMS key"
+        " alias/patchproof-k8s-cosign (ECC P-256); no transparency log upload, so no public entry names the account."
+        " Only the CI role may sign (key policy); Kyverno's role may only read the public key.",
+    ),
+)
+# (control id, components, title, implementation state, text, evidence)
+K8S_CONTROLS = (
+    (
+        "cm-7.5",
+        ["kyverno"],
+        "Authorize Software — Allow-by-exception",
+        "partial",
+        "In the application namespace pp-app, Kyverno denies any pod whose images are not from this account's ECR"
+        " registry and denies the app image unless it is signed with the PatchProof KMS key; everything else is"
+        " refused. The drill's unsigned image was refused at pod creation ({refusal}). Partial: the platform"
+        " namespaces (Argo CD, Kyverno, Trivy Operator, kube-system) are not under the allow list; their images are"
+        " pinned by digest in Git instead.",
+        ["p5-unsigned-test.json"],
+    ),
+    (
+        "si-7",
+        ["cosign", "kyverno"],
+        "Software, Firmware, and Information Integrity",
+        "implemented",
+        "The app image is verified at admission: Kyverno checks its cosign signature against the KMS public key and"
+        " pins the pod to the verified digest (mutateDigest, verifyDigest), so a changed or unsigned image cannot run"
+        " in pp-app. Every other image the cluster runs is pinned by digest in Git (17 references, checked in CI by"
+        " k8s-lint). Drill: the unsigned image was refused and the running pods stayed unchanged; the signed patched"
+        " image {new} was admitted.",
+        ["p5-unsigned-test.json", "p5-cosign-verify-old.json", "p5-fix-run.json"],
+    ),
+    (
+        "sr-11",
+        ["cosign", "github-actions"],
+        "Component Authenticity",
+        "partial",
+        "Each app image carries a signed SPDX SBOM attestation (Syft, in CI) next to its signature, both made with the"
+        " KMS key and verified with cosign verify-attestation in the run; Kyverno checks the attestation in Audit mode."
+        " Partial: the attestation is not enforced at admission, and the vendor images (Argo CD, Kyverno, Trivy"
+        " Operator) are authenticated only by their pinned digests, not by the vendors' signatures.",
+        ["p5-cosign-verify-old.json", "p5-fix-run.json"],
+    ),
+)
+# extra by-components on the Phase 1-4 controls: (control id, component, text, evidence)
+K8S_BY = (
+    (
+        "ra-5",
+        "trivy-operator",
+        "Phase 5: Trivy Operator scans every running container on EKS ({covered} of {covered} covered) and Inspector"
+        " scans the app image in ECR; the drill's KEV CVE was in Trivy's report {detect_min} min after the pod"
+        " started. The two sources are cross-checked per digest and kept apart.",
+        ["p5-scan-wait.json", "p5-detect.json", "p5-crosscheck-new.json"],
+    ),
+    (
+        "si-2",
+        "argo-cd",
+        "Phase 5: a k8s unit is fixed by rebuilding the image on a patched base in CI, signing it and rolling it out"
+        " through Argo CD. The drill's KEV unit (rank {risk_rank} by risk vs {sev_rank} by severity) closed"
+        " {drill_h} h after detection; {k_closed} k8s units closed, {k_open} open, each with a POA&M item.",
+        ["p5-rank.json", "p5-compare.json", "p5-verify-after.json"],
+    ),
+    (
+        "cm-3",
+        "argo-cd",
+        "Phase 5: the image digest in deploy/ changes only through a pull request with green CI; merging it is the"
+        " change approval (PR #{pr}, merged {merged}), and Argo CD synced it {sync_s} s later with 0 pods unavailable.",
+        ["p5-fix-pr.json", "p5-sync-wait.json", "p5-rollout.json"],
+    ),
+)
+
+
+def all_controls(ctx):
+    return [c for c, *_ in CONTROLS] + ([c for c, *_ in K8S_CONTROLS] if ctx.get("k8s") else [])
+
+
+def k8s_fill(ctx):
+    k = ctx["k8s"]
+    s, du = k["sla"], k["sla"]["drill_unit"] or {}
+    return {
+        "refusal": "Policy verify-image-signatures failed: image is not signed with the PatchProof cosign KMS key",
+        "new": k["verify"]["new_digest"][:19] + "...",
+        "covered": k["scan_wait"]["covered"],
+        "detect_min": k["detect"]["minutes_running_to_report"],
+        "risk_rank": k["rank"]["findings"]["kev"].get("risk_rank", k["rank"]["drill_unit_risk_rank"]),
+        "sev_rank": k["rank"]["findings"]["kev"].get("severity_rank", k["rank"]["drill_unit_severity_rank"]),
+        "drill_h": du.get("hours_to_close"),
+        "k_closed": s["units"]["closed"],
+        "k_open": s["units"]["open"],
+        "pr": k["fix_pr"]["pr"]["number"],
+        "merged": k["sync"]["merged_at"],
+        "sync_s": round((ts(k["sync"]["synced_at"]) - ts(k["sync"]["merged_at"])).total_seconds()),
+    }
+
+
+def ts(text):
+    return datetime.fromisoformat(text.replace("Z", "+00:00"))
+
+
 def ssp(ev, ctx, now):
     comp = {k: uid("component", k) for k, *_ in COMPONENTS}
     components = [
@@ -280,6 +424,19 @@ def ssp(ev, ctx, now):
         }
         for k, t, title, desc, state in COMPONENTS
     ]
+    if ctx.get("k8s"):
+        for k, t, title, desc in K8S_COMPONENTS:
+            comp[k] = uid("component", k)
+            components.append(
+                {
+                    "uuid": comp[k],
+                    "type": t,
+                    "title": title,
+                    "description": desc,
+                    "status": {"state": "disposition", "remarks": "Torn down at the end of Phase 5."},
+                    "responsible-roles": [{"role-id": "system-owner"}],
+                }
+            )
     inv = [
         {
             "uuid": uid("inventory", name),
@@ -314,6 +471,28 @@ def ssp(ev, ctx, now):
                     "implemented-components": [{"component-uuid": comp["inspector"]}],
                 }
             )
+    if ctx.get("k8s"):
+        seen = {i["uuid"] for i in inv}
+        for res, r in ctx["k8s"]["after"]["resources"].items():
+            key = res.split(":")[0]
+            if uid("inventory", key) in seen:
+                continue
+            seen.add(uid("inventory", key))
+            image = r["type"] == "ECR_IMAGE"
+            inv.append(
+                {
+                    "uuid": uid("inventory", key),
+                    "description": f"{key}: "
+                    + ("container image in ECR" if image else "workload on EKS cluster patchproof-k8s")
+                    + f", patch group {r['patch_group']}.",
+                    "props": [
+                        prop("asset-id", key, ns=None),
+                        prop("virtual", "yes", ns=None),
+                        prop("patch-group", r["patch_group"]),
+                    ],
+                    "implemented-components": [{"component-uuid": comp["inspector" if image else "trivy-operator"]}],
+                }
+            )
     s = ctx["sla"]["metrics"]["overall"]
     fill = {
         "before": f"{ctx['baseline']['totals']['open']:,}",
@@ -323,7 +502,7 @@ def ssp(ev, ctx, now):
         "mttr": f"{s['mttr_mean_h']:.2f}",
         "rollback_s": ctx["rollback"]["total_seconds"],
         "untouched": sum(1 for v in ctx["rollback"]["untouched_targets"].values() if v["unchanged"]),
-        "items": len(ctx["poam"]["items"]),
+        "items": sum(1 for i in ctx["poam"]["items"] if i.get("phase") != "p5"),
     }
     evidence_for = {
         "ra-5": ["p3-baseline.json", "p3-after-run-followup.json"],
@@ -355,6 +534,37 @@ def ssp(ev, ctx, now):
                 ],
             }
         )
+    if ctx.get("k8s"):
+        kf = k8s_fill(ctx)
+        by_id = {r["control-id"]: r for r in reqs}
+        for cid, ck, text, evs in K8S_BY:
+            by_id[cid]["by-components"].append(
+                {
+                    "component-uuid": comp[ck],
+                    "uuid": uid("by-component", cid, ck),
+                    "description": text.format(**kf),
+                    "implementation-status": {"state": "implemented"},
+                }
+            )
+            by_id[cid]["links"] += [{"href": ev.ref(e), "rel": "reference", "text": e} for e in evs]
+        for cid, cks, title, state, text, evs in K8S_CONTROLS:
+            reqs.append(
+                {
+                    "uuid": uid("implemented-requirement", cid),
+                    "control-id": cid,
+                    "props": [prop("control-title", title)],
+                    "links": [{"href": ev.ref(e), "rel": "reference", "text": e} for e in evs],
+                    "by-components": [
+                        {
+                            "component-uuid": comp[ck],
+                            "uuid": uid("by-component", cid, ck),
+                            "description": text.format(**kf),
+                            "implementation-status": {"state": state},
+                        }
+                        for ck in cks
+                    ],
+                }
+            )
     return {
         "system-security-plan": {
             "uuid": uid("document", "ssp"),
@@ -363,7 +573,10 @@ def ssp(ev, ctx, now):
                 ctx["as_of"],
                 now,
                 "An SSP **extract** for the remediation controls (RA-5, RA-5(2), SI-2, SI-2(2), CM-3, CM-4, CM-6, CA-5,"
-                " CA-7, SA-11), not a full SSP. " + LAB_NOTE.format(as_of=ctx["as_of"]),
+                " CA-7, SA-11"
+                + (", and for Phase 5 CM-7(5), SI-7, SR-11" if ctx.get("k8s") else "")
+                + "), not a full SSP. "
+                + lab_note(ctx),
             ),
             "import-profile": {
                 "href": PROFILE,
@@ -472,6 +685,20 @@ ACTIVITIES = (
 )
 
 
+K8S_ACTIVITIES = (
+    (
+        "k8s-drill",
+        "TEST",
+        "Kubernetes KEV drill (Phase 5)",
+        "A signed image with a KEV-listed glibc runs on EKS; expected: Trivy reports it, the shared rule ranks it P1"
+        " above non-exploited Criticals, an unsigned image is refused, the patched image is rebuilt, signed, approved"
+        " as a merged pull request and rolled out with no downtime, both scanners show the CVE gone and the issue"
+        " closes by itself.",
+        ["p5-detect.json", "p5-rank.json", "p5-unsigned-test.json", "p5-sync-wait.json", "p5-verify-after.json"],
+    ),
+)
+
+
 def assessment_plan(ev, ctx, now):
     acts = [
         {
@@ -481,7 +708,7 @@ def assessment_plan(ev, ctx, now):
             "props": [prop("method", m, ns=None)],
             "links": [{"href": ev.ref(e), "rel": "reference", "text": e} for e in evs],
         }
-        for k, m, title, desc, evs in ACTIVITIES
+        for k, m, title, desc, evs in ACTIVITIES + (K8S_ACTIVITIES if ctx.get("k8s") else ())
     ]
     return {
         "assessment-plan": {
@@ -490,14 +717,19 @@ def assessment_plan(ev, ctx, now):
                 "PatchProof assessment plan: remediation controls",
                 ctx["as_of"],
                 now,
-                LAB_NOTE.format(as_of=ctx["as_of"]),
+                lab_note(ctx),
             ),
             "import-ssp": {"href": "ssp.json"},
             "local-definitions": {"activities": acts},
-            "reviewed-controls": control_selection(),
+            "reviewed-controls": control_selection(all_controls(ctx)),
             "assessment-subjects": [
                 {"type": "component", "include-all": {}, "description": "Every component of the SSP extract."},
-                {"type": "inventory-item", "include-all": {}, "description": "The 6 hosts and 2 images."},
+                {
+                    "type": "inventory-item",
+                    "include-all": {},
+                    "description": "The 6 hosts and 2 images"
+                    + ("; in Phase 5 the EKS workloads and the app image." if ctx.get("k8s") else "."),
+                },
             ],
             "tasks": [
                 {
@@ -508,15 +740,16 @@ def assessment_plan(ev, ctx, now):
                         {"activity-uuid": uid("activity", k), "subjects": [{"type": "component", "include-all": {}}]}
                     ],
                 }
-                for k, _, title, _, _ in ACTIVITIES
+                for k, _, title, _, _ in ACTIVITIES + (K8S_ACTIVITIES if ctx.get("k8s") else ())
             ],
             "back-matter": ev.back_matter(),
         }
     }
 
 
-def control_selection():
-    return {"control-selections": [{"include-controls": [{"control-id": c} for c, *_ in CONTROLS]}]}
+def control_selection(ids=None):
+    ids = ids or [c for c, *_ in CONTROLS]
+    return {"control-selections": [{"include-controls": [{"control-id": c} for c in ids]}]}
 
 
 # --- assessment results and POA&M -----------------------------------------------------------------------
@@ -716,19 +949,19 @@ def assessment_results(ev, ctx, now):
         c["scan"]["at"],
         ev,
     )
-    items = c["poam"]["items"]
+    items = [it for it in c["poam"]["items"] if it.get("phase") != "p5"]
     item_obs = [item_observation(it, ev, c["scan"]["at"]) for it in items]
     risks = [item_risk(it, ev) for it in items]
     risk_ids = [r["uuid"] for r in risks]
 
-    def res(key, title, start, end, obs, finds, rks=None, remarks=None):
+    def res(key, title, start, end, obs, finds, rks=None, remarks=None, controls=None):
         r = {
             "uuid": uid("result", key),
             "title": title,
             "description": title,
             "start": start,
             "end": end,
-            "reviewed-controls": control_selection(),
+            "reviewed-controls": control_selection(controls),
             "observations": obs,
             "findings": finds,
         }
@@ -848,14 +1081,170 @@ def assessment_results(ev, ctx, now):
                 "PatchProof assessment results: baseline, after build #5, after build #6",
                 c["as_of"],
                 now,
-                LAB_NOTE.format(as_of=c["as_of"]),
+                lab_note(c),
             ),
             "import-ap": {"href": "assessment-plan.json"},
             "results": [r1, r2, r3],
             "back-matter": ev.back_matter(),
         }
     }
+    if c.get("k8s"):
+        r4, k_obs, k_risks = k8s_result(ev, c, res)
+        doc["assessment-results"]["results"].append(r4)
+        doc["assessment-results"]["metadata"]["title"] += "; Phase 5 Kubernetes drill"
+        doc["assessment-results"]["back-matter"] = ev.back_matter()
+        item_obs, risks = item_obs + k_obs, risks + k_risks
     return doc, item_obs, risks
+
+
+def k8s_result(ev, c, res):
+    """Phase 5's result: the k8s KEV drill, from detection to the issue closing."""
+    k = c["k8s"]
+    s, du, det, rk, un = k["sla"], k["sla"]["drill_unit"] or {}, k["detect"], k["rank"], k["unsigned"]
+    ver, sync, ro, tl = k["verify"], k["sync"], k["rollout"], k["timeline"]
+    kev, crit = rk["findings"]["kev"], rk["findings"]["critical"]
+    items = [it for it in c["poam"]["items"] if it.get("phase") == "p5"]
+    k_obs = [item_observation(it, ev, s["as_of"]) for it in items]
+    k_risks = [item_risk(it, ev) for it in items]
+    f_before, f_after = s["findings"]["before"], s["findings"]["after"]
+    o_det = observation(
+        "k8s-detect",
+        "Trivy Operator detects the KEV package",
+        f"Pod running {det['pod_running_at']}; Trivy's report listed {det['cve']} ({', '.join(p['package'] if isinstance(p, dict) else str(p) for p in det['packages'])})"
+        f" at {det['report_created_at']}: {det['minutes_running_to_report']} min.",
+        ["TEST"],
+        ["p5-detect.json", "p5-scan-wait.json"],
+        det["report_created_at"],
+        ev,
+    )
+    o_rank = observation(
+        "k8s-rank",
+        "The shared rule ranks the KEV CVE above non-exploited Criticals",
+        f"{kev['cve']} ({kev['severity']}, KEV) is risk rank {kev['risk_rank']} vs severity rank {kev['severity_rank']}, tier"
+        f" {kev['risk_tier']}; the top non-exploited Critical {crit['cve']} is risk rank {crit['risk_rank']} (severity rank"
+        f" {crit['severity_rank']}), tier {crit['risk_tier']}. Unit {du.get('unit_id')} is #{rk['drill_unit_risk_rank']}"
+        f" of {rk['units']} units.",
+        ["EXAMINE"],
+        ["p5-rank.json", "p5-score.json"],
+        rk["generated_at"],
+        ev,
+    )
+    o_unsigned = observation(
+        "k8s-unsigned",
+        "Kyverno refuses an unsigned image",
+        "An image built locally and pushed under another tag was set on the Deployment; its pods were refused at"
+        f" creation (Policy verify-image-signatures failed: image is not signed with the PatchProof cosign KMS key)."
+        f" Pods unchanged: {un['pods_unchanged']}; Deployment back to Git by Argo CD: {un['deployment_back_to_git']}.",
+        ["TEST"],
+        ["p5-unsigned-test.json"],
+        un["message"][:20],
+        ev,
+    )
+    o_roll = observation(
+        "k8s-rollout",
+        "Signed patched image approved and rolled out with no downtime",
+        f"CI rebuilt the image on the patched base, signed and attested it with the KMS key and opened PR"
+        f" #{k['fix_pr']['pr']['number']}; merged (the approval) {sync['merged_at']}, Argo CD synced {sync['synced_at']},"
+        f" healthy {sync['healthy_at']}. Minimum available replicas during the rollout: {ro['min_available']} of 2 over"
+        f" {ro['samples']} samples.",
+        ["TEST"],
+        ["p5-fix-pr.json", "p5-fix-run.json", "p5-sync-wait.json", "p5-rollout.json"],
+        sync["healthy_at"],
+        ev,
+    )
+    o_ver = observation(
+        "k8s-verify",
+        "Both scanners show the CVE gone; the unit and its issue close",
+        f"Trivy on the new pods clean of {det['cve']}: {ver['trivy_clean']} ({ver['trivy_clean_at']}); Inspector on the"
+        f" new digest: {ver['inspector_new_items']} findings, {det['cve']} among them: {ver['inspector_new_has_drill']}."
+        f" The old image was deleted from ECR; unit closed {ver['unit_closed_at']}; issue #{k['tickets']['issue']['number']}"
+        f" closed {k['tickets']['closed_at']}. Open findings at the merge {f_before['open'] if f_before else '–'} ->"
+        f" after {f_after['open']}; KEV CVEs {f_before['kev_cves'] if f_before else '–'} -> {f_after['kev_cves']}."
+        f" End to end: {tl['rows'][-1]['minutes_from_start']} min.",
+        ["TEST"],
+        [
+            "p5-verify-after.json",
+            "p5-crosscheck-new.json",
+            "p5-retire-old.json",
+            "p5-tickets-closed.json",
+            "p5-timeline.json",
+        ],
+        k["tickets"]["closed_at"],
+        ev,
+    )
+    k_ids = [r["uuid"] for r in k_risks]
+    r4 = res(
+        "k8s-drill",
+        "Phase 5: Kubernetes KEV drill (EKS)",
+        det["pod_running_at"],
+        k["tickets"]["closed_at"],
+        [o_det, o_rank, o_unsigned, o_roll, o_ver, *k_obs],
+        [
+            finding(
+                "k8s:ra-5",
+                "Running workloads are scanned",
+                "Trivy reported the planted KEV package in minutes; Inspector agrees per digest.",
+                "ra-5",
+                "satisfied",
+                [o_det["uuid"], o_ver["uuid"]],
+            ),
+            finding(
+                "k8s:si-2",
+                "The KEV unit was remediated; the rest tracked",
+                f"The drill unit closed in {du.get('hours_to_close')} h; {s['units']['open']} k8s units remain open, each a"
+                " risk with a POA&M item.",
+                "si-2",
+                "not-satisfied",
+                [o_rank["uuid"], o_ver["uuid"]],
+                k_ids,
+            ),
+            finding(
+                "k8s:cm-3",
+                "The change was approved as a merged pull request",
+                "Argo CD deployed only what was merged.",
+                "cm-3",
+                "satisfied",
+                [o_roll["uuid"]],
+            ),
+            finding(
+                "k8s:si-7",
+                "Only signed app images run",
+                "The unsigned image was refused; the signed one was admitted at its verified digest.",
+                "si-7",
+                "satisfied",
+                [o_unsigned["uuid"], o_roll["uuid"]],
+            ),
+            finding(
+                "k8s:cm-7.5",
+                "Allow-by-exception in pp-app only",
+                "Refusal confirmed in pp-app; the platform namespaces are not under the allow list (partial in the SSP).",
+                "cm-7.5",
+                "not-satisfied",
+                [o_unsigned["uuid"]],
+            ),
+            finding(
+                "k8s:sr-11",
+                "SBOM attestation signed and verified, not enforced",
+                "cosign verified the attestation; Kyverno audits it, and vendor images are authenticated by digest only (partial in the SSP).",
+                "sr-11",
+                "not-satisfied",
+                [o_roll["uuid"]],
+            ),
+            finding(
+                "k8s:ca-5",
+                "POA&M covers every open k8s unit",
+                f"{len(items)} k8s POA&M items, each with a written reason; the drill item is closed with its evidence.",
+                "ca-5",
+                "satisfied",
+                [o["uuid"] for o in k_obs],
+                k_ids,
+            ),
+        ],
+        k_risks,
+        remarks="CM-7(5) and SR-11 are partially implemented by design in this lab; the SSP states what is missing.",
+        controls=all_controls(c),
+    )
+    return r4, k_obs, k_risks
 
 
 def poam_doc(ev, ctx, now, item_obs, risks):
@@ -883,7 +1272,10 @@ def poam_doc(ev, ctx, now, item_obs, risks):
                     prop("asset", it["asset"]),
                     prop("detected", it["detected"]),
                     prop("scheduled-completion", it["due"]),
-                    prop("status-date", ctx["poam"]["status_date"]),
+                    prop(
+                        "status-date",
+                        ctx["k8s"]["sla"]["as_of"][:10] if it.get("phase") == "p5" else ctx["poam"]["status_date"],
+                    ),
                     *[prop("unit", u) for u in it["units"]],
                 ],
                 "links": links
@@ -906,7 +1298,7 @@ def poam_doc(ev, ctx, now, item_obs, risks):
                 "PatchProof POA&M",
                 ctx["as_of"],
                 now,
-                LAB_NOTE.format(as_of=ctx["as_of"]) + " The same items as docs/poam.md and docs/poam.csv.",
+                lab_note(ctx) + " The same items as docs/poam.md and docs/poam.csv.",
             ),
             "import-ssp": {"href": "ssp.json"},
             "system-id": {"identifier-type": "https://ietf.org/rfc/rfc4122", "id": uid("system", "patchproof")},
@@ -940,7 +1332,29 @@ def context(evid=EVID):
         "patched": {n: load(f"p3-artifacts/runs/build-5/{g}/{n}.json", evid)["patched_at"] for n, g in groups.items()},
         "groups": groups,
         "manifest": {r["path"]: r for r in load("manifest.json", evid)["files"]},
+        "k8s": k8s_context(evid, sla),
     }
+
+
+K8S_FILES = {
+    "detect": "p5-detect.json",
+    "rank": "p5-rank.json",
+    "unsigned": "p5-unsigned-test.json",
+    "fix_pr": "p5-fix-pr.json",
+    "sync": "p5-sync-wait.json",
+    "rollout": "p5-rollout.json",
+    "verify": "p5-verify-after.json",
+    "tickets": "p5-tickets-closed.json",
+    "timeline": "p5-timeline.json",
+    "scan_wait": "p5-scan-wait.json",
+    "after": "p5-after.json",
+}
+
+
+def k8s_context(evid, sla):
+    if not sla.get("k8s") or not all((Path(evid) / f).is_file() for f in K8S_FILES.values()):
+        return None
+    return {"sla": sla["k8s"], **{k: load(f, evid) for k, f in K8S_FILES.items()}}
 
 
 def generate(evid=EVID, out=OUT, now=None):
@@ -993,6 +1407,15 @@ CONTROL_SHOTS = {
     "ca-7": ["32-evidence-manifest", "33-sla-report", "37-sla-dashboard"],
     "sa-11": ["06-ci-sbom-grype", "11-scoring-tests", "35-oscal-validate"],
 }
+# Phase 5 screenshots, listed once the SSP has the Phase 5 parts
+K8S_SHOTS = {
+    "ra-5": ["43-trivy-report"],
+    "si-2": ["44-k8s-rank", "48-argocd-synced", "49-trivy-clean-and-timeline"],
+    "cm-3": ["47-digest-bump-pr"],
+    "cm-7.5": ["45-kyverno-refuses-unsigned"],
+    "si-7": ["45-kyverno-refuses-unsigned", "46-signed-image"],
+    "sr-11": ["46-signed-image"],
+}
 
 
 def control_label(cid):
@@ -1008,17 +1431,25 @@ def controls_md(ssp_doc):
         "Generated by `scripts/oscal.py generate` from [`oscal/ssp.json`](../oscal/ssp.json), the SSP extract for the"
         " remediation controls (NIST SP 800-53 Rev. 5). Each row says what PatchProof does, the masked evidence file that"
         " proves it (its SHA-256 is in [`docs/evidence/manifest.json`](evidence/manifest.json) and in the OSCAL back-matter),"
-        " and the screenshots that show it. This is a lab: the fleet is torn down after each phase.",
+        " and the screenshots that show it. This is a lab: the fleet (in Phase 5, the EKS cluster) is torn down after each phase.",
         "",
         "| Control | What PatchProof does | Evidence | Screenshots |",
         "|---|---|---|---|",
     ]
+    k8s = any(r["control-id"] == "si-7" for r in reqs)
     for r in reqs:
         cid = r["control-id"]
         title = next(p["value"] for p in r["props"] if p["name"] == "control-title")
-        what = " ".join(b["description"] for b in r["by-components"]).replace("|", "\\|")
+        states = {b["implementation-status"]["state"] for b in r["by-components"]}
+        what = ("**Partial.** " if "partial" in states else "") + " ".join(
+            b["description"] for b in r["by-components"]
+        ).replace("|", "\\|")
         ev = ", ".join(f"[`{x['text']}`](evidence/{x['text']})" for x in r.get("links", []))
-        shots = ", ".join(f"[{n}](screenshots/{n}.png)" for n in CONTROL_SHOTS.get(cid, []))
+        # a Phase 5 screenshot is listed once it is in the repository (they are taken after the run)
+        names = CONTROL_SHOTS.get(cid, []) + [
+            n for n in (K8S_SHOTS.get(cid, []) if k8s else []) if (ROOT / "docs" / "screenshots" / f"{n}.png").is_file()
+        ]
+        shots = ", ".join(f"[{n}](screenshots/{n}.png)" for n in names)
         lines.append(f"| **{control_label(cid)}** {title} | {what} | {ev} | {shots} |")
     lines += [
         "",
