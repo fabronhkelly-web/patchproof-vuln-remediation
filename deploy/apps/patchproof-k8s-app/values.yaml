@@ -2,5 +2,5 @@
 # merge is the change approval); Argo CD syncs the merge. The registry (it holds the account ID) is
 # not here: the Application gets it from scripts/p5.sh at run time.
 image:
-  digest: "sha256:3562a44af519f495fa273632c1606cf26c6f79e405e899b2c1e3012b340d6099"
-  tag: "d3aef89029d5-old"
+  digest: "sha256:58fefb58f045c89ba10cd30979a0e0014150decea3f4bcd33f96649bdebbcb73"
+  tag: "507540587e55-patched"
