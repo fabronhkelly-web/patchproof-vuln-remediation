@@ -17,7 +17,7 @@
 #   collect        run the collector now; the ingest Lambda stores the snapshot; the real fixture is saved
 #   score          feeds refresh, then score every finding (rule 2026-12-24.1); Trivy against Inspector ECR
 #   rank           the KEV unit against severity order; open the k8s unit issues (tickets workflow)
-#   unsigned-test  push an unsigned image (other tag); kubectl set image must be refused; pods unchanged
+#   unsigned-test  push an unsigned image (other tag); kubectl set image: its pods are refused; pods unchanged
 #   fix            CI builds base-patched, signs, attests, opens the digest PR: STOP (the owner merges it)
 #   sync-wait      wait for Argo CD to sync the merge and the rolling update to finish (0 unavailable)
 #   verify         Trivy and Inspector clean for the new digest; retire the old image; the unit closes
@@ -356,25 +356,31 @@ unsigned-test)
   DIG=$(aws ecr describe-images --repository-name "$APP" --image-ids imageTag="$TAG" --query 'imageDetails[0].imageDigest' --output text | strip)
   echo "Unsigned image: $APP:$TAG @ $DIG (pushed from this laptop, never signed)"
   P0=$(kubectl -n $NS get pods -o jsonpath='{range .items[*]}{.metadata.uid} {.status.containerStatuses[0].imageID}{"\n"}{end}' | sort)
-  D0=$(kubectl -n $NS get deploy $APP -o jsonpath='{.spec.template.spec.containers[0].image} gen={.metadata.generation}')
-  printf '\n\033[1;36m$ kubectl -n %s set image deploy/%s app=%s\033[0m\n' "$NS" "$APP" "$REG/$APP@$DIG"
-  kubectl -n $NS set image "deploy/$APP" "app=$REG/$APP@$DIG" > "$LOGDIR/p5-unsigned-refusal.txt" 2>&1; RC=$?
-  cat "$LOGDIR/p5-unsigned-refusal.txt"
-  sleep 20
+  T0=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+  # The policy checks pods (autogen off), so the Deployment change itself is accepted: the refusal comes
+  # when its new ReplicaSet tries to create a pod. maxUnavailable 0 keeps the old pods; Argo CD's
+  # self-heal then puts the Deployment back to what Git says.
+  c "kubectl -n $NS set image deploy/$APP app=$REG/$APP@$DIG"
+  echo "Waiting 45 s for the new ReplicaSet's pod creation to be refused..."
+  sleep 45
+  kubectl -n $NS get events --field-selector reason=FailedCreate -o json > "$LOGDIR/p5-unsigned-events.json"
+  "$PY" -c 'import json,sys; [print(e["lastTimestamp"] or e["eventTime"], e["involvedObject"]["name"], e["message"]) for e in json.load(open(sys.argv[1]))["items"] if (e["lastTimestamp"] or e["eventTime"] or "") >= sys.argv[2]]' \
+    "$LOGDIR/p5-unsigned-events.json" "$T0" | tee "$LOGDIR/p5-unsigned-refusal.txt"
+  app_wait "$APP" 300 || echo "Argo CD has not healed the Deployment yet"
+  c "kubectl -n $NS get rs -o custom-columns=RS:.metadata.name,DESIRED:.spec.replicas,READY:.status.readyReplicas,IMAGE:.spec.template.spec.containers[0].image"
   P1=$(kubectl -n $NS get pods -o jsonpath='{range .items[*]}{.metadata.uid} {.status.containerStatuses[0].imageID}{"\n"}{end}' | sort)
-  D1=$(kubectl -n $NS get deploy $APP -o jsonpath='{.spec.template.spec.containers[0].image} gen={.metadata.generation}')
-  "$PY" - "$RC" "$LOGDIR/p5-unsigned-refusal.txt" "$P0" "$P1" "$D0" "$D1" "$DIG" "$TAG" << 'PYCHK' || die "the guardrail test failed (see above)"
+  D1=$(kubectl -n $NS get deploy $APP -o jsonpath='{.spec.template.spec.containers[0].image}')
+  "$PY" - "$LOGDIR/p5-unsigned-refusal.txt" "$P0" "$P1" "$D1" "$DIG" "$TAG" << 'PYCHK' || die "the guardrail test failed (see above)"
 import json, sys
-rc, f, p0, p1, d0, d1, dig, tag = sys.argv[1:]
+f, p0, p1, d1, dig, tag = sys.argv[1:]
 msg = open(f, encoding="utf-8").read()
-doc = {"exit_code": int(rc), "refused": int(rc) != 0 and "verify-image-signatures" in msg, "message": msg.strip(),
-       "pods_unchanged": p0 == p1 and bool(p0), "deployment_unchanged": d0 == d1, "unsigned_digest": dig, "tag": tag,
-       "pods_before": p0.split("\n"), "pods_after": p1.split("\n")}
+doc = {"refused": "not signed by this repository" in msg or "verify-image-signatures" in msg, "message": msg.strip(),
+       "pods_unchanged": p0 == p1 and bool(p0), "deployment_back_to_git": dig not in d1, "deployment_image": d1,
+       "unsigned_digest": dig, "tag": tag, "pods_before": p0.split("\n"), "pods_after": p1.split("\n")}
 json.dump(doc, open(f.replace("refusal.txt", "test.json"), "w"), indent=1)
-print(f"refused by Kyverno: {doc['refused']}; pods unchanged: {doc['pods_unchanged']}; deployment unchanged: {doc['deployment_unchanged']}")
-sys.exit(0 if doc["refused"] and doc["pods_unchanged"] and doc["deployment_unchanged"] else 1)
+print(f"refused by Kyverno: {doc['refused']}; pods unchanged: {doc['pods_unchanged']}; Deployment back to Git: {doc['deployment_back_to_git']}")
+sys.exit(0 if doc["refused"] and doc["pods_unchanged"] else 1)
 PYCHK
-  c "kubectl get events -n $NS --field-selector reason=PolicyViolation --sort-by=.lastTimestamp 2> /dev/null | tail -5"
   # Retire the unsigned image now: it never ran, and its Inspector findings would only duplicate the patched image's
   c "aws ecr batch-delete-image --repository-name $APP --image-ids imageTag=$TAG --query '{deleted: imageIds[].imageTag, failures: failures}' --output json"
   ok "Kyverno refused the unsigned image; the pods did not change. Saved $LOGDIR/p5-unsigned-test.json. Next: bash scripts/p5.sh fix"
