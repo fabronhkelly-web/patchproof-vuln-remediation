@@ -1998,14 +1998,16 @@
    "risk_accepted": true,
    "acceptance": {
     "owner": "PatchProof system owner (the lab's owner)",
+    "decided": "2026-12-25",
+    "statement": "I accept both ESM risks; go ahead with E and F",
     "expires": "2027-02-23",
     "compensating_controls": "no inbound security group rules on any instance; management only through AWS Systems Manager (no SSH); IMDSv2 required; encrypted EBS; and since 2026-12-25 the lab fleet is torn down (no running asset)"
    },
-   "deviation_rationale": "Risk acceptance (deviation request) for the out-of-scope ESM fix, with an owner, an expiry and compensating controls.",
+   "deviation_rationale": "Risk acceptance approved by the system owner on 2026-12-25 for the out-of-scope ESM fix, with an expiry and compensating controls (p4-risk-acceptance.json).",
    "milestones": [
     [
      "2026-12-25",
-     "Risk accepted by PatchProof system owner (the lab's owner), with compensating controls"
+     "Risk accepted by PatchProof system owner (the lab's owner) on 2026-12-25 (p4-risk-acceptance.json), with compensating controls"
     ],
     [
      "2027-02-23",
@@ -2018,7 +2020,8 @@
    "evidence": [
     "p4-units-after.json",
     "p3-after-run-followup.json",
-    "p4-github-issues.json"
+    "p4-github-issues.json",
+    "p4-risk-acceptance.json"
    ],
    "comments": "Original detection date is the first PatchProof record of this unit (not saved: first in build-6 units); the scanner's own first-observed time was not saved."
   },
@@ -2156,14 +2159,16 @@
    "risk_accepted": true,
    "acceptance": {
     "owner": "PatchProof system owner (the lab's owner)",
+    "decided": "2026-12-25",
+    "statement": "I accept both ESM risks; go ahead with E and F",
     "expires": "2027-02-23",
     "compensating_controls": "no inbound security group rules on any instance; management only through AWS Systems Manager (no SSH); IMDSv2 required; encrypted EBS; and since 2026-12-25 the lab fleet is torn down (no running asset)"
    },
-   "deviation_rationale": "Risk acceptance (deviation request) for the out-of-scope ESM fix, with an owner, an expiry and compensating controls.",
+   "deviation_rationale": "Risk acceptance approved by the system owner on 2026-12-25 for the out-of-scope ESM fix, with an expiry and compensating controls (p4-risk-acceptance.json).",
    "milestones": [
     [
      "2026-12-25",
-     "Risk accepted by PatchProof system owner (the lab's owner), with compensating controls"
+     "Risk accepted by PatchProof system owner (the lab's owner) on 2026-12-25 (p4-risk-acceptance.json), with compensating controls"
     ],
     [
      "2027-02-23",
@@ -2176,7 +2181,8 @@
    "evidence": [
     "p4-units-after.json",
     "p3-after-run-followup.json",
-    "p4-github-issues.json"
+    "p4-github-issues.json",
+    "p4-risk-acceptance.json"
    ],
    "comments": "Original detection date is the first PatchProof record of this unit (not saved: first in build-6 units); the scanner's own first-observed time was not saved."
   },

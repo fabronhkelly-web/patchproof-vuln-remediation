@@ -4,9 +4,9 @@
  "masking": "account IDs, IPv4 addresses, SSO ids (d-xxxxxxxxxx), hosted zone ids; see scripts/evidence.py",
  "accounts_masked": 1,
  "totals": {
-  "files": 450,
-  "bytes": 33955217,
-  "copied": 65
+  "files": 451,
+  "bytes": 33955617,
+  "copied": 66
  },
  "by_phase": {
   "p1": {
@@ -25,9 +25,9 @@
    "copied": 54
   },
   "p4": {
-   "files": 2,
-   "bytes": 237460,
-   "copied": 2
+   "files": 3,
+   "bytes": 237860,
+   "copied": 3
   }
  },
  "files": [
@@ -3678,6 +3678,16 @@
    "written": "2026-12-25T23:10:06Z",
    "masked_copy": "docs/evidence/p4-github-issues.json",
    "masked_sha256": "2eddb4fa8778daf3a57d8e3a64d7c41b5ccc63657cf7ffa9a590ec5bc0ce5e2d"
+  },
+  {
+   "path": "p4-risk-acceptance.json",
+   "phase": "p4",
+   "step": "risk-acceptance",
+   "size": 400,
+   "sha256": "f8b079b63ab2594b89451d9fc475b14c6f7518dc2cf63d0893d28c325e4d3bce",
+   "written": "2026-12-25T23:45:47Z",
+   "masked_copy": "docs/evidence/p4-risk-acceptance.json",
+   "masked_sha256": "f8b079b63ab2594b89451d9fc475b14c6f7518dc2cf63d0893d28c325e4d3bce"
   },
   {
    "path": "p4-units-after.json",

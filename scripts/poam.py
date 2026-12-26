@@ -32,6 +32,8 @@ COMPENSATING = (
     "no inbound security group rules on any instance; management only through AWS Systems Manager (no SSH);"
     " IMDSv2 required; encrypted EBS; and since 2026-12-25 the lab fleet is torn down (no running asset)"
 )
+# The owner's recorded risk acceptances (docs/evidence/p4-risk-acceptance.json), by unit; filled in main()
+ACCEPTED = {}
 IMAGES = {"image-rebuild": "patchproof-app", "image-rebuild-jenkins": "patchproof-jenkins"}
 # Components bundled inside jenkins.war or the Jenkins image's plugin manager: only a Jenkins release fixes them
 JENKINS_BUNDLED = ("org.springframework.security:", "commons-lang:", "org.json:")
@@ -181,7 +183,7 @@ def clamp(d, lo, hi):
     return max(lo, min(d, hi))
 
 
-def milestones(reason, as_of, due, asset, unit_ids, url=None, expiry=None):
+def milestones(reason, as_of, due, asset, unit_ids, url=None, expiry=None, decided=None):
     """Planned milestones with dates, from the as-of date and the due date (deterministic)."""
     a, d = date.fromisoformat(as_of), date.fromisoformat(due)
     check = clamp(a + timedelta(days=7), a + timedelta(days=1), d - timedelta(days=1))
@@ -208,7 +210,14 @@ def milestones(reason, as_of, due, asset, unit_ids, url=None, expiry=None):
         return [*steps, (d.isoformat(), close)]
     if reason == "risk accepted":
         return [
-            (as_of, f"Risk accepted by {OWNER}, with compensating controls"),
+            (
+                (
+                    decided,
+                    f"Risk accepted by {OWNER} on {decided} (p4-risk-acceptance.json), with compensating controls",
+                )
+                if decided
+                else (as_of, f"Risk acceptance requested from {OWNER}, with compensating controls")
+            ),
             (
                 expiry,
                 "Acceptance expires: re-review (take ESM, or the fix in the standard archive, or renew the acceptance)",
@@ -240,7 +249,11 @@ def unit_item(units, poam_id, as_of, kind):
     sev = [c["severity"] for u in units for c in u.get("top_cves") or []]
     rating = risk_rating(sev, tiers[0])
     detected = min((u.get("detected_at") or u.get("first_recorded_at")) for u in units)
-    expiry = due if reason == "risk accepted" else None
+    rec = [ACCEPTED[u["unit_id"]] for u in units if u["unit_id"] in ACCEPTED] if reason == "risk accepted" else []
+    if rec and len(rec) != len(units):
+        raise ValueError(f"{poam_id}: only some units have a recorded acceptance")
+    decided = rec[0]["decided_on"] if rec else None
+    expiry = (rec[0]["expires"] if rec else due) if reason == "risk accepted" else None
     families = sorted({u["family"] for u in units})
     findings = sum(u["findings"] or 0 for u in units)
     issues = sorted({u["issue"] for u in units if u.get("issue")})
@@ -294,12 +307,21 @@ def unit_item(units, poam_id, as_of, kind):
         if reason == "operational requirement"
         else ("No", "No operational need keeps this open."),
         "risk_accepted": reason == "risk accepted",
-        "acceptance": {"owner": OWNER, "expires": expiry, "compensating_controls": COMPENSATING} if expiry else None,
-        "deviation_rationale": deviation(reason, due),
-        "milestones": milestones(reason, as_of, due, asset, [u["unit_id"] for u in units], url, expiry),
+        "acceptance": {
+            "owner": OWNER,
+            "decided": decided,
+            "statement": rec[0]["statement"] if rec else None,
+            "expires": expiry,
+            "compensating_controls": COMPENSATING,
+        }
+        if expiry
+        else None,
+        "deviation_rationale": deviation(reason, due, decided),
+        "milestones": milestones(reason, as_of, due, asset, [u["unit_id"] for u in units], url, expiry, decided),
         "issues": issues,
         "evidence": ["p4-units-after.json", "p3-after-run-followup.json", "p4-github-issues.json"]
-        + (["p3-image.log"] if first["patch_group"] == "image-rebuild" else []),
+        + (["p3-image.log"] if first["patch_group"] == "image-rebuild" else [])
+        + (["p4-risk-acceptance.json"] if rec else []),
         "comments": (
             f"Original detection date is the first PatchProof record of this unit ({first.get('detected_basis')});"
             " the scanner's own first-observed time was not saved."
@@ -310,13 +332,18 @@ def unit_item(units, poam_id, as_of, kind):
     return item
 
 
-def deviation(reason, due):
+def deviation(reason, due, decided=None):
     if reason == "vendor dependency":
         return (
             f"None requested while within the due date ({due}). If the vendor has not shipped a fix by then, a vendor"
             " dependency deviation request is filed and the item stays open as overdue."
         )
     if reason == "risk accepted":
+        if decided:
+            return (
+                f"Risk acceptance approved by the system owner on {decided} for the out-of-scope ESM fix, with an"
+                " expiry and compensating controls (p4-risk-acceptance.json)."
+            )
         return "Risk acceptance (deviation request) for the out-of-scope ESM fix, with an owner, an expiry and compensating controls."
     return f"None requested: remediation is scheduled before the due date ({due})."
 
@@ -602,7 +629,13 @@ def to_markdown(items, closed, as_of_at, after):
         if it["acceptance"]:
             a = it["acceptance"]
             lines.append(
-                f"- **Risk acceptance:** owner {a['owner']}; expires {a['expires']}; compensating controls: {a['compensating_controls']}."
+                f"- **Risk acceptance:** {'accepted on ' + a['decided'] + ' by' if a['decided'] else 'requested from'} {a['owner']}"
+                + (
+                    f' ("{a["statement"]}", [`p4-risk-acceptance.json`](evidence/p4-risk-acceptance.json))'
+                    if a["decided"]
+                    else ""
+                )
+                + f"; expires {a['expires']}; compensating controls: {a['compensating_controls']}."
             )
         lines += [
             f"- **Risk:** original {it['risk_original']}, adjusted {it['risk_adjusted']}. Risk adjustment {yn(it['risk_adjustment'])}"
@@ -651,6 +684,10 @@ def main(argv=None):
     after = load("p4-units-after.json", evid)
     scan = load("p3-after-run-followup.json", evid)
     STATUS_DATE[0] = scan["at"][:10]
+    ACCEPTED.clear()
+    if (evid / "p4-risk-acceptance.json").is_file():
+        acc = load("p4-risk-acceptance.json", evid)
+        ACCEPTED.update(dict.fromkeys(acc["units"], acc))
     items = build_items(after, scan)
     closed = closed_summary(load("p3-compare-run-followup.json", evid), load("p4-github-issues.json", evid)["issues"])
     linked = {n for it in items for n in it["issues"]}

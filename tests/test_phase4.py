@@ -10,7 +10,7 @@ import importlib.util
 import json
 import re
 import shutil
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
@@ -30,6 +30,7 @@ ev = load("evidence", "scripts/evidence.py")
 sla = load("sla", "scripts/sla.py")
 poam = load("poam", "scripts/poam.py")
 oscal = load("oscal", "scripts/oscal.py")
+cost = load("cost", "scripts/cost.py")
 
 FAKE_ACCT = "4" * 6 + "1" * 6
 
@@ -79,6 +80,7 @@ def test_committed_evidence_has_no_account_ip_or_sso_id():
         ROOT / "docs" / "poam.md",
         ROOT / "docs" / "poam.csv",
         ROOT / "docs" / "sla-report.md",
+        *[p for p in [ROOT / "docs" / "cost-report.md"] if p.exists()],
     ]:
         assert ev.leaks(p.read_text(encoding="utf-8")) == [], p.name
 
@@ -87,9 +89,11 @@ def test_committed_evidence_has_no_account_ip_or_sso_id():
 def test_manifest_rows_and_masked_copy_hashes():
     m = js("manifest.json")
     rows = {r["path"]: r for r in m["files"]}
-    assert m["totals"]["files"] == len(m["files"]) and m["totals"]["copied"] == len(ev.SELECTED)
+    present = [p for p in ev.SELECTED_PATHS if p in rows]
+    assert set(ev.SELECTED_PATHS) - set(present) <= ev.LATER_PATHS  # only step E/F files may be missing
+    assert m["totals"]["files"] == len(m["files"]) and m["totals"]["copied"] == len(present)
     assert not any(re.match(r"p4-.*\.log$", p) for p in rows)
-    for rel in ev.SELECTED_PATHS:
+    for rel in present:
         r = rows[rel]
         assert r["masked_sha256"] == hashlib.sha256((EVID / rel).read_bytes()).hexdigest(), rel
         assert set(r) >= {"path", "phase", "step", "size", "sha256", "written"}
@@ -384,7 +388,8 @@ def test_poam_reproduces_and_covers_every_open_unit_and_issue(tmp_path):
     assert poam.main(["--evid", str(tmp_path / "evidence"), "--docs", str(tmp_path / "docs")]) == 0
     assert json.loads((tmp_path / "evidence" / "poam-items.json").read_text()) == js("poam-items.json")
     assert (tmp_path / "docs" / "poam.csv").read_text() == (ROOT / "docs" / "poam.csv").read_text()
-    assert (tmp_path / "docs" / "poam.md").read_text() == (ROOT / "docs" / "poam.md").read_text()
+    md = (ROOT / "docs" / "poam.md").read_text(encoding="utf-8")
+    assert (tmp_path / "docs" / "poam.md").read_text(encoding="utf-8") == md
     d = js("poam-items.json")
     units = {u["unit_id"] for u in js("p4-units-after.json")["units"]}
     covered = {u for it in d["items"] if it["kind"] != "asset" for u in it["units"]}
@@ -400,6 +405,10 @@ def test_poam_reproduces_and_covers_every_open_unit_and_issue(tmp_path):
                 and it["acceptance"]["expires"]
                 and "IMDSv2" in it["acceptance"]["compensating_controls"]
             )
+            # the owner's decision is recorded in the evidence, for exactly these units
+            acc = json.loads((EVID / "p4-risk-acceptance.json").read_text(encoding="utf-8"))
+            assert set(it["units"]) <= set(acc["units"]) and it["acceptance"]["decided"] == acc["decided_on"]
+            assert "p4-risk-acceptance.json" in it["evidence"]
         if it["reason"] == "vendor dependency" and it["kind"] != "asset":
             assert it["vendor_tracker"] and it["vendor_checked"]
 
@@ -516,3 +525,209 @@ def test_generated_at_is_not_in_the_future():
     for d in oscal_docs().values():
         root = next(iter(d.values()))
         assert utc(root["metadata"]["last-modified"]) <= now
+
+
+def test_accepted_risks_are_deviation_approved_in_oscal():
+    doc = json.loads((ROOT / "oscal" / "assessment-results.json").read_text(encoding="utf-8"))
+    risks = [r for res in doc["assessment-results"]["results"] for r in res.get("risks", [])]
+    accepted = [r for r in risks if any(p["name"] == "reason" and p["value"] == "risk accepted" for p in r["props"])]
+    assert len(accepted) == 2
+    assert {r["status"] for r in accepted} == {"deviation-approved"}
+    assert all(any(p["name"] == "acceptance-date" for p in r["props"]) for r in accepted)
+
+
+# --- step E: CloudWatch metrics -----------------------------------------------------------------------------
+def test_datums_cover_every_sla_series_with_real_times():
+    d = js("sla.json")
+    pts = sla.datums(d)
+    keys = {sla.metric_key(p) for p in pts}
+    assert len(keys) == 42 and len(pts) == 62  # fits one PutMetricData request (1,000) and the 50-metric dashboard
+    # every run's open findings at the run's own time; Phase 1 is untiered (total only)
+    runs = {r["at"]: r for r in d["runs"]}
+    of = [p for p in pts if p["MetricName"] == "OpenFindings"]
+    assert {p["Timestamp"] for p in of} == set(runs)
+    for p in of:
+        tier = {x["Name"]: x["Value"] for x in p["Dimensions"]}["Tier"]
+        assert p["Value"] == runs[p["Timestamp"]]["open" if tier == "ALL" else tier]
+    first = d["runs"][0]
+    assert [p for p in of if p["Timestamp"] == first["at"]] == [
+        sla.datum("OpenFindings", first["open"], first["at"], "Count")
+    ]
+    kev = {p["Timestamp"]: p["Value"] for p in pts if p["MetricName"] == "KEVOpenCVEs"}
+    assert kev[d["as_of"]] == 0 and max(kev.values()) == 8
+    # both clocks are separate metrics, never one series
+    pct = {
+        ({x["Name"]: x["Value"] for x in p["Dimensions"]}["Clock"]): p
+        for p in pts
+        if p["MetricName"] == "PctWithinSLA" and p["Dimensions"][0]["Value"] == "ALL"
+    }
+    assert pct["Policy"]["Value"] == 98.5 and pct["Detection"]["Value"] == 100.0
+    assert all(
+        p["Timestamp"] == d["as_of"]
+        for p in pts
+        if p["MetricName"] in ("OpenUnits", "OverdueUnits", "MTTRHours", "PctWithinSLA")
+    )
+
+
+def test_publish_window_and_readback_compare():
+    d = js("sla.json")
+    pts = sla.datums(d)
+    now = sla.ts(d["as_of"]) + timedelta(days=1)
+    assert sla.too_old(pts, now) == []
+    assert sla.too_old(pts, sla.ts(d["runs"][0]["at"]) + timedelta(days=14)) != []
+    for i, p in enumerate(pts):
+        p["_id"], p["_dims"] = f"m{i}", ""
+    res = [{"Id": p["_id"], "Timestamps": [p["Timestamp"]], "Values": [p["Value"]]} for p in pts[:-2]]
+    res.append({"Id": pts[-2]["_id"], "Timestamps": [pts[-2]["Timestamp"]], "Values": [pts[-2]["Value"] + 1]})
+    rows = sla.compare(pts, res)
+    states = [r["state"] for r in rows]
+    assert states.count("matched") == len(pts) - 2 and states[-2] == "mismatched" and states[-1] == "pending"
+
+
+def test_dashboard_metric_lines_parse():
+    body = {
+        "widgets": [
+            {"type": "text", "properties": {"markdown": "x"}},
+            {
+                "type": "metric",
+                "properties": {
+                    "metrics": [["PatchProof/SLA", "KEVOpen", "Tier", "ALL", "PatchGroup", "ALL", {"label": "k"}]]
+                },
+            },
+            {"type": "metric", "properties": {"metrics": [["AWS/EC2", "CPUUtilization", "InstanceId", "i-1"]]}},
+        ]
+    }
+    assert sla.dashboard_metrics(body) == {("KEVOpen", (("PatchGroup", "ALL"), ("Tier", "ALL")))}
+
+
+def test_dashboard_terraform_uses_setproduct_not_flatten():
+    tf = (ROOT / "terraform" / "reporting" / "main.tf").read_text(encoding="utf-8")
+    assert "flatten(" not in tf  # flatten() would also flatten each metric line into loose strings
+    assert tf.count("setproduct(") == 2
+
+
+# --- step F: cost model -------------------------------------------------------------------------------------
+PRICES = {
+    "fetched_at": "2026-12-26T00:00:00Z",
+    "prices": {
+        k: {"usd": v, "unit": "u", "description": k, "source": "test", "begin": "0", "end": "Inf"}
+        for k, v in {
+            "ec2_t3.micro_Linux": 0.0104,
+            "ec2_t3.small_Linux": 0.0208,
+            "ec2_t3.micro_RHEL": 0.0392,
+            "ec2_t3.small_RHEL": 0.0496,
+            "public_ipv4_hour": 0.005,
+            "ebs_gp3_gb_month": 0.08,
+            "ebs_snapshot_gb_month": 0.05,
+            "inspector_ec2_hour": 0.00174,
+            "inspector_ecr_initial": 0.09,
+            "kms_key_month": 1.0,
+            "cw_metric_month": 0.30,
+            "cw_requests": 0.00001,
+            "cw_gmd_metrics": 0.00001,
+        }.items()
+    },
+}
+PRICES["prices"]["cw_free_dashboards"] = {
+    "usd": 0.0,
+    "unit": "Dashboards",
+    "begin": "0",
+    "end": "3",
+    "description": "",
+    "source": "test",
+}
+
+
+def test_cost_parsers():
+    text = (
+        "resource  launched (UTC)  first\n"
+        "pp-canary-al2023      2026-12-24 06:47:03     2026-12-24 06:48:29       1.4\n"
+        "patchproof-app:28bb86643659 2026-12-24 07:15:40 x"
+    )
+    assert cost.p1_launches(text) == {"pp-canary-al2023": "2026-12-24T06:47:03Z"}
+    plan = {
+        "resource_changes": [
+            {
+                "type": "aws_instance",
+                "index": "a",
+                "change": {
+                    "after": {
+                        "instance_type": "t3.small",
+                        "root_block_device": [{"volume_size": 20}],
+                        "associate_public_ip_address": True,
+                    }
+                },
+            }
+        ]
+    }
+    assert cost.plan_instances(plan) == {"a": {"type": "t3.small", "root_gib": 20, "public_ip": True}}
+    assert cost.os_of("pp-prod-rhel9") == "RHEL" and cost.os_of("pp-prod-al2023") == "Linux"
+
+
+def test_cost_model_arithmetic():
+    seg = {
+        "instance": "pp-prod-rhel9",
+        "type": "t3.micro",
+        "os": "RHEL",
+        "root_gib": 10,
+        "public_ip": True,
+        "start": "2026-12-24T00:00:00Z",
+        "end": "2026-12-24T10:00:00Z",
+        "hours": 10.0,
+    }
+    inputs = {
+        "phases": {
+            "p1": {
+                "window": {"start": seg["start"], "end": seg["end"]},
+                "segments": [seg],
+                "images": ["a:1"],
+                "amis": [{"gib": 10, "hours": 73.0}],
+            }
+        },
+        "bootstrap_since": "2026-12-23T22:00:00Z",
+    }
+    m = cost.model(inputs, PRICES, publish={"metrics": 42, "requests": 1}, dashboards={"count": 1})
+    by = {(r["group"], r["item"].split(":")[0]): r["usd"] for r in m["rows"]}
+    assert by[("EC2 instances", "t3.micro RHEL")] == 0.392
+    assert by[("Public IPv4", "10.00 address-h")] == 0.05
+    assert by[("EBS volumes and snapshots", "gp3 root volumes")] == round(100 * 0.08 / 730, 4)
+    assert by[("EBS volumes and snapshots", "1 pre-patch AMI snapshots")] == 0.05
+    assert by[("Inspector", "ECR initial scans")] == 0.09
+    assert by[("KMS", "1 customer managed key")] == round(12 / 730, 4)
+    assert by[("CloudWatch", "42 custom metrics, 1 hour sent (before the 10-metric free tier)")] == round(
+        42 * 0.30 / 730, 4
+    )
+    assert m["idle_per_hour"]["p1"] == round(0.0392 + 0.005 + 10 * 0.08 / 730 + 0.00174, 4)
+    assert m["dashboard"] == {"before": 1, "free": 3, "within_free_tier": True}
+
+
+def test_cost_actual_groups_services():
+    ce = {
+        "by_service_daily_tagged": None,
+        "by_service_daily": {
+            "ResultsByTime": [
+                {
+                    "TimePeriod": {"Start": "2026-12-24"},
+                    "Estimated": False,
+                    "Groups": [
+                        {
+                            "Keys": ["Amazon Elastic Compute Cloud - Compute"],
+                            "Metrics": {"UnblendedCost": {"Amount": "1.5"}},
+                        },
+                        {"Keys": ["Something New"], "Metrics": {"UnblendedCost": {"Amount": "0.25"}}},
+                    ],
+                },
+                {
+                    "TimePeriod": {"Start": "2026-12-25"},
+                    "Estimated": True,
+                    "Groups": [
+                        {"Keys": ["EC2 - Other"], "Metrics": {"UnblendedCost": {"Amount": "0.5"}}},
+                    ],
+                },
+            ]
+        },
+    }
+    a = cost.actual(ce)
+    assert a["by_group"] == {"EBS volumes and snapshots": 0.5, "EC2 instances": 1.5, "Other services": 0.25}
+    assert a["unmapped_services"] == {"Something New": 0.25} and a["estimated_days"] == ["2026-12-25"]
+    assert a["total_usd"] == 2.25 and a["by_day"] == {"2026-12-24": 1.75, "2026-12-25": 0.5}

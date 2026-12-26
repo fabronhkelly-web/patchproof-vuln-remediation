@@ -13,8 +13,10 @@ Two clocks, never mixed:
 """
 
 import argparse
+import hashlib
 import json
 import statistics
+import subprocess  # noqa: S404  (the AWS CLI, with fixed arguments and a request file)
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -595,6 +597,231 @@ def cmd_report(args):
     return 0
 
 
+# --- step E: CloudWatch custom metrics ------------------------------------------------------------------
+NAMESPACE = "PatchProof/SLA"
+LOGDIR = ROOT.parent / ".pp-logs"
+CLOCKS = {"Policy": "policy", "Detection": "detection"}
+MEASURES = {"Mean": "mttr_mean_h", "Median": "mttr_median_h", "P90": "mttr_p90_h"}
+GROUPS = ("canary", "prod", "image-rebuild", "image-rebuild-jenkins")
+# PutMetricData accepts time stamps "as much as two weeks before the current date" (API reference, checked
+# 2026-12-25). Keep a 1-hour margin. Points 24 h old or more "can take at least 48 hours" to be readable.
+MAX_AGE = timedelta(days=14) - timedelta(hours=1)
+
+
+def datum(name, value, at, unit, tier="ALL", group="ALL", **extra):
+    dims = [{"Name": "Tier", "Value": tier}, {"Name": "PatchGroup", "Value": group}]
+    dims += [{"Name": k, "Value": v} for k, v in extra.items()]
+    return {"MetricName": name, "Dimensions": dims, "Timestamp": at, "Value": float(value), "Unit": unit}
+
+
+def datums(d):
+    """Every data point to publish, from sla.json (pure). Run series at each run's time; the rest at as_of."""
+    out = []
+    for r in d["runs"]:
+        out.append(datum("OpenFindings", r["open"], r["at"], "Count"))
+        out += [datum("OpenFindings", r[t], r["at"], "Count", tier=t) for t in TIERS if r.get(t) is not None]
+        if r.get("kev_findings") is not None:
+            out.append(datum("KEVOpen", r["kev_findings"], r["at"], "Count"))
+            out.append(datum("KEVOpenCVEs", r["kev_cves"], r["at"], "Count"))
+    at, m = d["as_of"], d["metrics"]
+    out += [datum("OpenUnits", m["by_tier"][t]["open_units"], at, "Count", tier=t) for t in TIERS]
+    out += [datum("OpenUnits", m["by_patch_group"][g]["open_units"], at, "Count", group=g) for g in GROUPS]
+    out += [datum("OverdueUnits", m["overall"][f"overdue_{k}"], at, "Count", Clock=c) for c, k in CLOCKS.items()]
+    for t in (*TIERS, "ALL"):
+        row = m["overall"] if t == "ALL" else m["by_tier"][t]
+        out += [datum("MTTRHours", row[k], at, "None", tier=t, Measure=s) for s, k in MEASURES.items()]
+        out += [
+            datum("PctWithinSLA", row[f"pct_within_sla_{k}"], at, "Percent", tier=t, Clock=c) for c, k in CLOCKS.items()
+        ]
+    return out
+
+
+def metric_key(x):
+    dims = x.get("Dimensions") or x.get("dimensions")
+    return (x.get("MetricName") or x["metricName"], tuple(sorted((v["Name"], v["Value"]) for v in dims)))
+
+
+def too_old(points, now):
+    return [p for p in points if now - ts(p["Timestamp"]) > MAX_AGE]
+
+
+def aws_json(*args):
+    res = subprocess.run(["aws", *args, "--output", "json"], capture_output=True, text=True, check=False)  # noqa: S603, S607
+    if res.returncode:
+        raise SystemExit(f"aws {args[0]} {args[1]} failed: {res.stderr.strip()}")
+    return json.loads(res.stdout or "{}")
+
+
+def cmd_publish(args):
+    d = load("sla.json", args.evid)
+    points = datums(d)
+    marker = LOGDIR / "p4-publish.json"
+    if marker.exists() and not args.again:
+        print(f"{marker.name} exists: already published ({json.loads(marker.read_text())['published_at']}).")
+        print("A second publish adds duplicate samples at the same times; use --again only on purpose.")
+        return 0
+    now = datetime.now(timezone.utc)
+    old = too_old(points, now)
+    if old:
+        raise SystemExit(f"{len(old)} points are older than PutMetricData's 2-week limit: {old[0]['Timestamp']}")
+    req = {"Namespace": NAMESPACE, "MetricData": points}
+    path = LOGDIR / "p4-publish-request.json"
+    body = json.dumps(req, indent=1) + "\n"
+    path.write_text(body, encoding="utf-8")
+    metrics = sorted({metric_key(p) for p in points})
+    print(f"{len(points)} data points, {len(metrics)} custom metrics, namespace {NAMESPACE}: 1 PutMetricData request")
+    aws_json("cloudwatch", "put-metric-data", "--cli-input-json", f"file://{path.as_posix()}")
+    doc = {
+        "published_at": z(now),
+        "namespace": NAMESPACE,
+        "requests": 1,
+        "datums": len(points),
+        "metrics": len(metrics),
+        "request_file": path.name,
+        "request_sha256": hashlib.sha256(body.encode()).hexdigest(),
+        "oldest": min(p["Timestamp"] for p in points),
+        "newest": max(p["Timestamp"] for p in points),
+        "readable_late": sorted({p["Timestamp"] for p in points if now - ts(p["Timestamp"]) >= timedelta(hours=24)}),
+    }
+    marker.write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
+    print(f"published at {doc['published_at']}; oldest point {doc['oldest']}, newest {doc['newest']}")
+    if doc["readable_late"]:
+        print(
+            f"{len(doc['readable_late'])} run time(s) are 24 h old or more: AWS says such points can take at least"
+            f" 48 h to be readable ({', '.join(doc['readable_late'])})"
+        )
+    return 0
+
+
+def compare(points, results):
+    """Each published point: matched, mismatched or pending (not readable yet), against GetMetricData."""
+    got = {}
+    for r in results:
+        for t, v in zip(r["Timestamps"], r["Values"], strict=True):
+            got[(r["Id"], ts(t).replace(second=0))] = v
+    rows = []
+    for p in points:
+        k = (p["_id"], ts(p["Timestamp"]).replace(second=0))
+        v = got.get(k)
+        state = "pending" if v is None else ("matched" if abs(v - p["Value"]) < 1e-6 else "mismatched")
+        rows.append(
+            {**{x: p[x] for x in ("MetricName", "Timestamp", "Value")}, "dims": p["_dims"], "read": v, "state": state}
+        )
+    return rows
+
+
+def dashboard_metrics(body):
+    """(metric name, dimensions) for every metric line in a dashboard body."""
+    keys = set()
+    for w in body.get("widgets", []):
+        for line in (w.get("properties") or {}).get("metrics", []):
+            parts = [x for x in line if not isinstance(x, dict)]
+            ns, name, rest = parts[0], parts[1], parts[2:]
+            if ns == NAMESPACE:
+                keys.add((name, tuple(sorted(zip(rest[::2], rest[1::2], strict=True)))))
+    return keys
+
+
+def cmd_plan_check(args):
+    """The dashboard in a saved Terraform plan (terraform show -json) reads exactly the metrics publish writes."""
+    plan = json.loads(Path(args.plan).read_text(encoding="utf-8"))
+    bodies = [
+        json.loads(r["change"]["after"]["dashboard_body"])
+        for r in plan.get("resource_changes", [])
+        if r["type"] == "aws_cloudwatch_dashboard" and r["change"].get("after")
+    ]
+    if len(bodies) != 1:
+        raise SystemExit(f"expected 1 dashboard in the plan, found {len(bodies)}")
+    refs = dashboard_metrics(bodies[0])
+    pub = {metric_key(p) for p in datums(load("sla.json", args.evid))}
+    print(
+        f"dashboard reads {len(refs)} metrics; publish writes {len(pub)} metrics ({len(datums(load('sla.json', args.evid)))} points)"
+    )
+    for label, keys in (
+        ("on the dashboard, never published", refs - pub),
+        ("published, not on the dashboard", pub - refs),
+    ):
+        for k in sorted(keys):
+            print(f"  {label}: {k}")
+    return 0 if refs == pub else 1
+
+
+def cmd_check(args):
+    d = load("sla.json", args.evid)
+    points = datums(d)
+    ids = {}
+    for p in points:
+        k = metric_key(p)
+        ids.setdefault(k, f"m{len(ids)}")
+        p["_id"] = ids[k]
+        p["_dims"] = ", ".join(f"{a}={b}" for a, b in k[1])
+    now = datetime.now(timezone.utc)
+    queries = [
+        {
+            "Id": i,
+            "MetricStat": {
+                "Metric": {
+                    "Namespace": NAMESPACE,
+                    "MetricName": k[0],
+                    "Dimensions": [{"Name": a, "Value": b} for a, b in k[1]],
+                },
+                "Period": 60,
+                "Stat": "Maximum",
+            },
+            "ReturnData": True,
+        }
+        for k, i in ids.items()
+    ]
+    start = min(ts(p["Timestamp"]) for p in points).replace(second=0) - timedelta(minutes=1)
+    req = {"MetricDataQueries": queries, "StartTime": z(start), "EndTime": z(now), "ScanBy": "TimestampAscending"}
+    path = LOGDIR / "p4-dash-check-request.json"
+    results, token, calls = [], None, 0
+    while True:
+        path.write_text(json.dumps({**req, **({"NextToken": token} if token else {})}, indent=1), encoding="utf-8")
+        res = aws_json("cloudwatch", "get-metric-data", "--cli-input-json", f"file://{path.as_posix()}")
+        calls += 1
+        results += res.get("MetricDataResults", [])
+        token = res.get("NextToken")
+        if not token:
+            break
+    merged = {}
+    for r in results:
+        m = merged.setdefault(r["Id"], {"Id": r["Id"], "Timestamps": [], "Values": []})
+        m["Timestamps"] += r["Timestamps"]
+        m["Values"] += r["Values"]
+    rows = compare(points, list(merged.values()))
+    dash = aws_json("cloudwatch", "get-dashboard", "--dashboard-name", args.dashboard)
+    refs = dashboard_metrics(json.loads(dash["DashboardBody"]))
+    unpublished = sorted(refs - set(ids))
+    count = {s: sum(r["state"] == s for r in rows) for s in ("matched", "mismatched", "pending")}
+    doc = {
+        "checked_at": z(now),
+        "get_metric_data_calls": calls,
+        "metrics_requested": len(queries) * calls,
+        "dashboard": args.dashboard,
+        "dashboard_metrics": len(refs),
+        "dashboard_metrics_not_published": [list(k) for k in unpublished],
+        "counts": count,
+        "rows": rows,
+    }
+    (LOGDIR / "p4-dash-check.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
+    print(
+        f"GetMetricData: {calls} call(s), {doc['metrics_requested']} metrics requested; dashboard {args.dashboard}: {len(refs)} metrics"
+    )
+    print(f"{'metric':14} {'dimensions':48} {'time (UTC)':22} {'sla.json':>9} {'CloudWatch':>10}  state")
+    for r in rows:
+        read = "-" if r["read"] is None else f"{r['read']:g}"
+        print(f"{r['MetricName']:14} {r['dims']:48} {r['Timestamp']:22} {r['Value']:>9g} {read:>10}  {r['state']}")
+    print(
+        f"matched {count['matched']}, mismatched {count['mismatched']}, pending {count['pending']} (of {len(rows)} points)"
+    )
+    if unpublished:
+        print(f"dashboard metrics with no published data: {unpublished}")
+    if count["pending"]:
+        print("pending = not readable yet: points 24 h old or more can take at least 48 h after publishing (AWS docs)")
+    return 1 if count["mismatched"] or unpublished else 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -602,8 +829,17 @@ def main(argv=None):
     r.add_argument("--evid", default=str(EVID))
     r.add_argument("--docs", default=str(DOCS))
     r.add_argument("--no-charts", action="store_true")
+    p = sub.add_parser("publish")
+    p.add_argument("--evid", default=str(EVID))
+    p.add_argument("--again", action="store_true", help="publish even though p4-publish.json exists")
+    k = sub.add_parser("check")
+    k.add_argument("--evid", default=str(EVID))
+    k.add_argument("--dashboard", default="patchproof-sla")
+    q = sub.add_parser("plan-check")
+    q.add_argument("plan", help="terraform show -json output of the reporting plan")
+    q.add_argument("--evid", default=str(EVID))
     a = ap.parse_args(argv)
-    return {"report": cmd_report}[a.cmd](a)
+    return {"report": cmd_report, "publish": cmd_publish, "check": cmd_check, "plan-check": cmd_plan_check}[a.cmd](a)
 
 
 if __name__ == "__main__":

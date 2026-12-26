@@ -3,7 +3,7 @@
     "uuid": "6c88c14f-aa29-55d0-8667-854ea834b0bf",
     "metadata": {
       "title": "PatchProof POA&M",
-      "last-modified": "2026-12-25T23:32:02Z",
+      "last-modified": "2026-12-25T23:47:55Z",
       "version": "phase4-2026-12-25",
       "oscal-version": "1.2.3",
       "roles": [
@@ -843,6 +843,10 @@
           {
             "href": "#d41af000-8de4-5d9d-9288-575fc7015066",
             "description": "p4-github-issues.json"
+          },
+          {
+            "href": "#a2cab776-404b-5476-8927-217a660eccad",
+            "description": "p4-risk-acceptance.json"
           }
         ],
         "collected": "2026-12-25T20:35:49Z",
@@ -909,6 +913,10 @@
           {
             "href": "#d41af000-8de4-5d9d-9288-575fc7015066",
             "description": "p4-github-issues.json"
+          },
+          {
+            "href": "#a2cab776-404b-5476-8927-217a660eccad",
+            "description": "p4-risk-acceptance.json"
           }
         ],
         "collected": "2026-12-25T20:35:49Z",
@@ -3624,21 +3632,26 @@
             "name": "acceptance-expires",
             "value": "2027-02-23",
             "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "acceptance-date",
+            "value": "2026-12-25",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
           }
         ],
-        "status": "deviation-requested",
+        "status": "deviation-approved",
         "deadline": "2027-02-23T00:00:00Z",
         "remediations": [
           {
             "uuid": "0b1ab59b-46ae-5ad5-b846-4a7c38105957",
             "lifecycle": "planned",
             "title": "PP-G-06 remediation",
-            "description": "Risk acceptance (deviation request) for the out-of-scope ESM fix, with an owner, an expiry and compensating controls.",
+            "description": "Risk acceptance approved by the system owner on 2026-12-25 for the out-of-scope ESM fix, with an expiry and compensating controls (p4-risk-acceptance.json).",
             "tasks": [
               {
                 "uuid": "5c320c29-b386-5808-aeee-896841ab5c14",
                 "type": "milestone",
-                "title": "Risk accepted by PatchProof system owner (the lab's owner), with compensating controls",
+                "title": "Risk accepted by PatchProof system owner (the lab's owner) on 2026-12-25 (p4-risk-acceptance.json), with compensating controls",
                 "timing": {
                   "on-date": {
                     "date": "2026-12-25T00:00:00Z"
@@ -3837,21 +3850,26 @@
             "name": "acceptance-expires",
             "value": "2027-02-23",
             "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+          },
+          {
+            "name": "acceptance-date",
+            "value": "2026-12-25",
+            "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
           }
         ],
-        "status": "deviation-requested",
+        "status": "deviation-approved",
         "deadline": "2027-02-23T00:00:00Z",
         "remediations": [
           {
             "uuid": "6ed53025-766b-56e8-9b28-873f569dd964",
             "lifecycle": "planned",
             "title": "PP-G-08 remediation",
-            "description": "Risk acceptance (deviation request) for the out-of-scope ESM fix, with an owner, an expiry and compensating controls.",
+            "description": "Risk acceptance approved by the system owner on 2026-12-25 for the out-of-scope ESM fix, with an expiry and compensating controls (p4-risk-acceptance.json).",
             "tasks": [
               {
                 "uuid": "600bedad-0cdd-5af4-abac-fdbb1f878e08",
                 "type": "milestone",
-                "title": "Risk accepted by PatchProof system owner (the lab's owner), with compensating controls",
+                "title": "Risk accepted by PatchProof system owner (the lab's owner) on 2026-12-25 (p4-risk-acceptance.json), with compensating controls",
                 "timing": {
                   "on-date": {
                     "date": "2026-12-25T00:00:00Z"
@@ -6224,7 +6242,7 @@
             "risk-uuid": "f70e3f6d-bf3b-50a4-b44c-dfa856d8d968"
           }
         ],
-        "remarks": "Reason: risk accepted. The fix (0:9.2.0+dfsg-0ubuntu5+esm1) is published only in Ubuntu Pro Expanded Security Maintenance (ESM), which is out of scope for this lab (no Ubuntu Pro subscription). Deviation rationale: Risk acceptance (deviation request) for the out-of-scope ESM fix, with an owner, an expiry and compensating controls."
+        "remarks": "Reason: risk accepted. The fix (0:9.2.0+dfsg-0ubuntu5+esm1) is published only in Ubuntu Pro Expanded Security Maintenance (ESM), which is out of scope for this lab (no Ubuntu Pro subscription). Deviation rationale: Risk acceptance approved by the system owner on 2026-12-25 for the out-of-scope ESM fix, with an expiry and compensating controls (p4-risk-acceptance.json)."
       },
       {
         "uuid": "6e40e7cd-4fe7-5884-bd1c-510296581df5",
@@ -6394,7 +6412,7 @@
             "risk-uuid": "a67b5647-ec35-51fc-894e-d59c14bf73dd"
           }
         ],
-        "remarks": "Reason: risk accepted. The fix (0:0.12.0-2ubuntu0.1~esm1) is published only in Ubuntu Pro Expanded Security Maintenance (ESM), which is out of scope for this lab (no Ubuntu Pro subscription). Deviation rationale: Risk acceptance (deviation request) for the out-of-scope ESM fix, with an owner, an expiry and compensating controls."
+        "remarks": "Reason: risk accepted. The fix (0:0.12.0-2ubuntu0.1~esm1) is published only in Ubuntu Pro Expanded Security Maintenance (ESM), which is out of scope for this lab (no Ubuntu Pro subscription). Deviation rationale: Risk acceptance approved by the system owner on 2026-12-25 for the out-of-scope ESM fix, with an expiry and compensating controls (p4-risk-acceptance.json)."
       },
       {
         "uuid": "aa96603c-af88-5534-8797-8d2980c0d007",
@@ -6775,6 +6793,40 @@
                 {
                   "algorithm": "SHA-256",
                   "value": "2eddb4fa8778daf3a57d8e3a64d7c41b5ccc63657cf7ffa9a590ec5bc0ce5e2d"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "a2cab776-404b-5476-8927-217a660eccad",
+          "title": "p4-risk-acceptance.json",
+          "description": "Masked copy of ../.pp-logs/p4-risk-acceptance.json",
+          "props": [
+            {
+              "name": "evidence-path",
+              "value": "docs/evidence/p4-risk-acceptance.json",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "original-sha256",
+              "value": "f8b079b63ab2594b89451d9fc475b14c6f7518dc2cf63d0893d28c325e4d3bce",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            },
+            {
+              "name": "written",
+              "value": "2026-12-25T23:45:47Z",
+              "ns": "https://github.com/fabronhkelly-web/patchproof-vuln-remediation/ns/oscal"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "../docs/evidence/p4-risk-acceptance.json",
+              "media-type": "application/json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "f8b079b63ab2594b89451d9fc475b14c6f7518dc2cf63d0893d28c325e4d3bce"
                 }
               ]
             }

@@ -1,0 +1,12 @@
+{
+ "decided_on": "2026-12-25",
+ "decided_by": "PatchProof system owner (the lab's owner)",
+ "how": "in the Claude Code session, replying to the Phase 4 step-1 report that listed the 2 risk-accepted items",
+ "statement": "I accept both ESM risks; go ahead with E and F",
+ "units": [
+  "U-71a476becf",
+  "U-c83653bcc8"
+ ],
+ "expires": "2027-02-23",
+ "recorded_at": "2026-12-25T23:45:47Z"
+}

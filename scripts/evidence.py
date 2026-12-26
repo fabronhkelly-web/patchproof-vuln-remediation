@@ -156,6 +156,11 @@ SELECTED = [
         "The 47 after-build-#6 units: 46 from GitHub Issues, 1 (P4) from the compare file",
         "47 units after",
     ),
+    (
+        "p4-risk-acceptance.json",
+        "The system owner's recorded acceptance of the 2 ESM-only units, with expiry and compensating controls",
+        "2 risks accepted",
+    ),
     # change control: approvals and plans, builds #2-#6
     *[
         (f"p3-artifacts/runs/build-{b}/{f}", what, claim)
@@ -226,6 +231,27 @@ SELECTED = [
     ("p3-teardown.txt", "Phase 3 leftovers check: only bootstrap left", "Phase 3 teardown"),
     ("p3-destroy.txt", "Phase 3 destroy: 72 destroyed", "Phase 3 teardown"),
 ]
+# Written by Phase 4 steps E and F (AWS calls): copied once they exist, not required before
+LATER = [
+    ("p4-dashboards.json", "Dashboards in the account before dash-apply (free tier: 3)", "Dashboard cost"),
+    ("p4-reporting-plan.txt", "The reporting stack's plan (Plan: line)", "Dashboard plan"),
+    (
+        "p4-publish-request.json",
+        "The exact PutMetricData request: every SLA data point and its timestamp",
+        "Dashboard data",
+    ),
+    ("p4-publish.json", "When the SLA metrics were published, and how many", "Dashboard data"),
+    ("p4-dash-check.json", "GetMetricData read-back of every published point against sla.json", "Dashboard = sla.json"),
+    ("p4-cost-inputs.json", "Fleet hours, sizes, images and AMIs per phase, from the run logs", "Expected cost"),
+    (
+        "p4-prices.json",
+        "us-east-1 on-demand prices from the AWS Price List (offer files and Query API)",
+        "Expected cost",
+    ),
+    ("p4-cost-ce.json", "Cost Explorer responses (actual cost) and the request count", "Actual cost"),
+]
+SELECTED += LATER
+LATER_PATHS = {p for p, _, _ in LATER}
 SELECTED_PATHS = [p for p, _, _ in SELECTED]
 COMPACT_ABOVE = 300_000  # bytes: large JSON is copied without indentation
 
@@ -297,7 +323,7 @@ def inventory(logdir=LOGDIR, evid=EVID):
     files = walk(logdir)
     if not files:
         raise SystemExit(f"no evidence under {logdir}")
-    missing = [p for p in SELECTED_PATHS if not (Path(logdir) / p).is_file()]
+    missing = [p for p in SELECTED_PATHS if p not in LATER_PATHS and not (Path(logdir) / p).is_file()]
     if missing:
         raise SystemExit(f"selected evidence missing from {logdir}: {missing}")
     starts = {}
@@ -649,15 +675,37 @@ def write_readme(manifest, evid=EVID):
         "|---|---|---|---|",
     ]
     for path, what, claim in SELECTED:
-        r = rows[path]
+        r = rows.get(path)
+        if r is None:  # a step E/F file not written yet
+            continue
         lines.append(f"| [`{path}`]({path}) | {what} | {claim} | `{r['masked_sha256'][:16]}…` |")
     lines += [
         "",
         "Derived files written by the reports (not copies): [`sla.json`](sla.json) (`scripts/sla.py`),"
-        " [`poam-items.json`](poam-items.json) (`scripts/poam.py`).",
+        " [`poam-items.json`](poam-items.json) (`scripts/poam.py`), [`cost.json`](cost.json) (`scripts/cost.py`).",
         "",
     ]
     (Path(evid) / "README.md").write_text("\n".join(lines), encoding="utf-8")
+
+
+def cmd_accept(args):
+    """Record the system owner's risk acceptance (once; the decision is the owner's, quoted as given)."""
+    path = Path(args.logdir) / "p4-risk-acceptance.json"
+    if path.exists():
+        print(f"{path.name} already saved; not overwritten")
+        return 0
+    doc = {
+        "decided_on": args.date,
+        "decided_by": "PatchProof system owner (the lab's owner)",
+        "how": "in the Claude Code session, replying to the Phase 4 step-1 report that listed the 2 risk-accepted items",
+        "statement": args.statement,
+        "units": sorted(args.unit),
+        "expires": args.expires,
+        "recorded_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    }
+    path.write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
+    print(f"wrote {path}: {doc['units']} accepted on {doc['decided_on']}, expires {doc['expires']}")
+    return 0
 
 
 def main(argv=None):
@@ -668,8 +716,14 @@ def main(argv=None):
     i = sub.add_parser("inventory")
     i.add_argument("--logdir", default=str(LOGDIR))
     i.add_argument("--evid", default=str(EVID))
+    c = sub.add_parser("accept")
+    c.add_argument("--unit", action="append", required=True)
+    c.add_argument("--date", required=True)
+    c.add_argument("--expires", required=True)
+    c.add_argument("--statement", required=True)
+    c.add_argument("--logdir", default=str(LOGDIR))
     a = ap.parse_args(argv)
-    return {"github": cmd_github, "inventory": cmd_inventory}[a.cmd](a)
+    return {"github": cmd_github, "inventory": cmd_inventory, "accept": cmd_accept}[a.cmd](a)
 
 
 if __name__ == "__main__":

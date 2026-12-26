@@ -35,11 +35,12 @@ cd "$(dirname "$0")/.." || exit 1
 STEP=${1:-}
 LOGDIR=../.pp-logs
 mkdir -p "$LOGDIR"
-PHASE_LABEL="Phase 3"
-LOG="$LOGDIR/p3-${STEP:-none}.log"
+PHASE_LABEL=${PP_PHASE_LABEL:-Phase 3}
+# p4.sh reuses `leftovers` with P3_PREFIX=p4, so that run's log is p4-*
+LOG="$LOGDIR/${P3_PREFIX:-p3}-${STEP:-none}.log"
 [ "$STEP" = down ] || [ "$STEP" = jenkins-tunnel ] || keep "$LOG"
 p1() { PP_LOG_PREFIX=p3 PP_PHASE_LABEL="Phase 3" bash scripts/p1.sh "$@"; }
-p2() { PP_LOG_PREFIX=${P2_PREFIX:-p3} PP_PHASE_LABEL="Phase 3" bash scripts/p2.sh "$@"; }
+p2() { PP_LOG_PREFIX=${P2_PREFIX:-p3} PP_PHASE_LABEL="$PHASE_LABEL" bash scripts/p2.sh "$@"; }
 
 out() { tf fleet output -raw "$1" 2> /dev/null | strip; }
 # The id is read from Terraform state once per step and kept: Terraform needs a valid SSO token,
@@ -453,7 +454,8 @@ down)
 
 leftovers)
   hdr "leftovers: Phase 3 additions (each list should be empty)"; login
-  P2_PREFIX=p3 p2 leftovers
+  T=${P3_PREFIX:-p3}  # Phase 4 reuses these checks with P3_PREFIX=p4 (saved to p4-teardown.txt)
+  P2_PREFIX=$T p2 leftovers
   {
     echo "PatchProof Phase 3 additions, $(date '+%F %T %Z')"
     q() { printf '\n%s\n' "--- $1"; shift; "$@" 2>&1 | strip; }
@@ -468,8 +470,8 @@ leftovers)
     q "S3 artifacts bucket" aws s3api list-buckets --query "Buckets[?starts_with(Name,'patchproof-artifacts')].Name" --output text
     q "IAM role patchproof-jenkins" aws iam list-roles --query "Roles[?RoleName=='patchproof-jenkins'].RoleName" --output text
     q "Evidence kept locally" sh -c "find $LOGDIR/p3-artifacts -type f 2> /dev/null | wc -l"
-  } | tee -a "$LOGDIR/p3-teardown.txt"
-  ok "Saved to $LOGDIR/p3-teardown.txt (the Phase 1-2 checks above, then these)"
+  } | tee -a "$LOGDIR/$T-teardown.txt"
+  ok "Saved to $LOGDIR/$T-teardown.txt (the Phase 1-2 checks above, then these)"
   ;;
 
 *) sed -n '3,32p' "$0"; exit 1 ;;

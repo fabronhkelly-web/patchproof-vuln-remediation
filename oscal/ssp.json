@@ -3,7 +3,7 @@
     "uuid": "00949042-754d-5539-9804-867bb60fc2fe",
     "metadata": {
       "title": "PatchProof SSP extract: vulnerability and flaw remediation controls",
-      "last-modified": "2026-12-25T23:32:02Z",
+      "last-modified": "2026-12-25T23:47:55Z",
       "version": "phase4-2026-12-25",
       "oscal-version": "1.2.3",
       "roles": [
@@ -1295,7 +1295,7 @@
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "41132ff8b6f53d2b044debcc0c7c67603beac94711d33c1ceb54c7280f8c98c3"
+                  "value": "205bc2cf201e791610955df930d548b8a18a8bd082eace2bea47c357f9651721"
                 }
               ]
             }

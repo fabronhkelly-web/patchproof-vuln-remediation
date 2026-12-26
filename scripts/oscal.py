@@ -561,7 +561,10 @@ def item_observation(it, ev, as_of):
 
 
 def item_risk(it, ev):
-    status = "deviation-requested" if it["reason"] == "risk accepted" else "open"
+    if it["reason"] == "risk accepted":
+        status = "deviation-approved" if it["acceptance"]["decided"] else "deviation-requested"
+    else:
+        status = "open"
     r = {
         "uuid": uid("risk", it["poam_id"]),
         "title": f"{it['poam_id']}: {it['name']}",
@@ -612,6 +615,8 @@ def item_risk(it, ev):
             }
         ]
         r["props"] += [prop("acceptance-owner", a["owner"]), prop("acceptance-expires", a["expires"])]
+        if a["decided"]:
+            r["props"].append(prop("acceptance-date", a["decided"]))
     return r
 
 
