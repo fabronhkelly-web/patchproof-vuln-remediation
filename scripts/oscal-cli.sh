@@ -19,7 +19,7 @@ host() { if command -v cygpath > /dev/null; then cygpath -m "$1"; else printf '%
 
 if [ ! -x "$CACHE/bin/oscal-cli" ]; then
   mkdir -p "$CACHE"
-  curl -sSfL "$URL" -o "$(host "$CACHE")/cli.zip" # a Windows curl needs C:/..., not /c/...
+  curl -sSfL --retry 5 --retry-all-errors --retry-delay 10 "$URL" -o "$(host "$CACHE")/cli.zip" # a Windows curl needs C:/..., not /c/...
   echo "$SHA256  $CACHE/cli.zip" | sha256sum -c - || { rm -f "$CACHE/cli.zip"; echo "oscal-cli $VER: SHA-256 mismatch" >&2; exit 1; }
   (cd "$CACHE" && unzip -q -o cli.zip && rm cli.zip)
 fi
