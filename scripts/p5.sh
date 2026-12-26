@@ -104,30 +104,23 @@ build_pr() {
   echo "$pr" > "$LOGDIR/p5-$name-pr.txt"
 }
 
-# Wait for the pull request's checks (CI runs through workflow_dispatch on the branch: README, Phase 5).
-# They show up only once a runner picks the run up. GitHub also starts a pull_request run for the bot's
-# PR and holds it as "action_required" (approval needed): that one is not waited for.
+# Wait for CI on the pull request's head commit. The bump job starts ci.yml by workflow_dispatch on the
+# branch (events made with GITHUB_TOKEN start no pull_request run): its check runs are on the head commit,
+# but GitHub lists only pull_request/push runs under the PR's checks. GitHub also starts a pull_request
+# run for the bot's PR and holds it as "action_required" (someone must approve it): not waited for.
 pr_checks() {
-  local br out; br=$(gh pr view "$1" --repo "$REPO" --json headRefName -q .headRefName)
-  for _ in $(seq 1 40); do
-    out=$(gh pr checks "$1" --repo "$REPO" 2>&1)
-    [ -n "$out" ] && ! grep -q 'no checks reported' <<< "$out" && break
-    printf '%s  no checks on PR #%s yet (the ci run on %s is queued)\n' "$(date +%T)" "$1" "$br"; sleep 15
+  local sha n bad pending
+  sha=$(gh pr view "$1" --repo "$REPO" --json headRefOid -q .headRefOid)
+  for _ in $(seq 1 60); do
+    n=$(gh api "repos/$REPO/commits/$sha/check-runs?per_page=100" -q '.total_count')
+    pending=$(gh api "repos/$REPO/commits/$sha/check-runs?per_page=100" -q '[.check_runs[] | select(.status != "completed")] | length')
+    [ "${n:-0}" -gt 0 ] && [ "$pending" = 0 ] && break
+    printf '%s  CI on %s: %s check runs, %s not finished\n' "$(date +%T)" "${sha:0:7}" "${n:-0}" "${pending:-?}"; sleep 20
   done
-  c "gh pr checks $1 --repo $REPO --watch --interval 20" || die "checks failed on PR #$1"
-}
-
-# docker and cosign log in to ECR through a throwaway Docker config: the Windows credential store
-# refuses ECR's long tokens ("The stub received bad data"), and the 12-hour token is never kept
-ecr_login() {
-  local d; d=$(mktemp -d)
-  # shellcheck disable=SC2064 # expand now: the token file goes when the step ends
-  trap "rm -rf '$d'" EXIT
-  DOCKER_CONFIG=$(cygpath -m "$d" 2> /dev/null || echo "$d"); export DOCKER_CONFIG
-  # With no auth entry at all, docker on Windows picks the credential store anyway: a placeholder stops it
-  # and the plugin directory keeps buildx (docker build --provenance) available
-  printf '{"auths": {"placeholder.invalid": {}}, "cliPluginsExtraDirs": ["%s"]}\n' "$(cygpath -m "$HOME/.docker/cli-plugins" 2> /dev/null || echo "$HOME/.docker/cli-plugins")" > "$d/config.json"
-  c "aws ecr get-login-password | docker login --username AWS --password-stdin $1 > /dev/null && echo 'docker login: OK (temporary config, removed when the step ends)'" || die "ECR login failed"
+  c "gh api 'repos/$REPO/commits/$sha/check-runs?per_page=100' -q '.check_runs[] | \"\\(.name)\t\\(.conclusion)\"' | sort"
+  bad=$(gh api "repos/$REPO/commits/$sha/check-runs?per_page=100" -q '[.check_runs[] | select(.conclusion != "success" and .conclusion != "skipped")] | length')
+  [ "${n:-0}" -gt 0 ] && [ "$bad" = 0 ] || die "CI is not green on PR #$1 (${sha:0:7})"
+  echo "CI green on PR #$1 head ${sha:0:7}: $n check runs (on the commit; GitHub does not list workflow_dispatch runs under the PR)"
 }
 
 # An open digest PR from an earlier run of this step is reused (no second build)
@@ -436,8 +429,14 @@ fix)
   NEW=$(values_digest "$BR"); [ -n "$NEW" ] || die "no digest on $BR"
   echo "$NEW" > "$LOGDIR/p5-new-digest.txt"; echo "New (patched) digest: $NEW"
   # Watch the rollout from now on: the samples show whether availability ever dropped (PDB, maxUnavailable 0)
-  nohup bash scripts/p5.sh rollout-watch > /dev/null 2>&1 &
-  echo "Rollout watcher started in the background (pid $!): $LOGDIR/p5-rollout-watch.log"
+  W="$LOGDIR/p5-rollout-watch.pid"
+  if [ -f "$W" ] && kill -0 "$(cat "$W")" 2> /dev/null; then
+    echo "The rollout watcher from the earlier run is still sampling (pid $(cat "$W")): $LOGDIR/p5-rollout-watch.log"
+  else
+    nohup bash scripts/p5.sh rollout-watch > /dev/null 2>&1 &
+    echo $! > "$W"
+    echo "Rollout watcher started in the background (pid $!): $LOGDIR/p5-rollout-watch.log"
+  fi
   pr_checks "$PR"
   echo
   echo "STOP. The change approval is yours: review and merge PR #$PR on GitHub:"
