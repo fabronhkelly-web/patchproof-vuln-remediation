@@ -361,6 +361,7 @@ P5_ASSUMPTIONS = {
     "hours_expected": 7,
     "hours_worst": 11,  # Inspector closing the retired image's findings can take hours (Phase 3: about 3 h)
     "kms_pending_days": 7,
+    "kms_keys": 2,  # EKS secrets encryption, cosign signing (asymmetric; signing requests are a few cents)
 }
 
 
@@ -377,7 +378,7 @@ def p5_estimate(p4, p5, a=None):
         ("Public IPv4: one per node", a["public_ipv4"], price["public_ipv4_hour"]),
         ("NAT gateway / VPC endpoints: none (public subnets, S3 gateway endpoint free)", 0, 0.0),
         ("Load balancer: none (kubectl port-forward)", 0, 0.0),
-        ("KMS key for EKS secrets ($1/month, prorated)", 1, price["kms_key_month"] / m),
+        ("KMS keys: EKS secrets + cosign signing ($1/month each, prorated)", a["kms_keys"], price["kms_key_month"] / m),
         ("Inspector EC2 scanning of the nodes", a["nodes"], price["inspector_ec2_hour"]),
         (
             f"Control-plane logs: about {a['audit_log_gb_per_hour']} GB/h ingested (estimate)",
@@ -399,8 +400,8 @@ def p5_estimate(p4, p5, a=None):
             price["inspector_ecr_rescan"],
         ),
         (
-            f"KMS key while pending deletion: up to {a['kms_pending_days']} days (upper bound)",
-            a["kms_pending_days"] * 24,
+            f"KMS keys while pending deletion: {a['kms_keys']} x up to {a['kms_pending_days']} days (upper bound)",
+            a["kms_keys"] * a["kms_pending_days"] * 24,
             price["kms_key_month"] / m,
         ),
     ]

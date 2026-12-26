@@ -1,8 +1,9 @@
-# The app's images run only if THIS repository's k8s-image workflow signed them on main.
-# cosign keyless (Sigstore): the Fulcio certificate names the workflow, Rekor proves when it
-# signed. No signing key exists, so there is none to store, leak or rotate, and nothing beyond
-# the public Fulcio and Rekor is needed (so no KMS key). The signature is an OCI referrer of the
-# image digest in ECR; Kyverno reads it there with its Pod Identity role (ECR read on this repo only).
+# The app's images run only if they carry a cosign signature made with the KMS key
+# alias/patchproof-k8s-cosign (terraform/eks/signing.tf). Only the k8s-image workflow on main may
+# use the key (its key policy names the CI role, whose trust allows the main branch only).
+# KMS, not keyless (the owner's choice): no public transparency log entry names this account's
+# registry. Kyverno fetches the public key from KMS and reads the signature (an OCI referrer of the
+# digest in ECR) with its Pod Identity role: ECR read on this repository, GetPublicKey on this key.
 # From OrbitWatch (deploy/policies/verify-orbitwatch-images.yaml); Kyverno 1.20's successor to
 # ClusterPolicy verifyImages.
 apiVersion: policies.kyverno.io/v1
@@ -36,15 +37,14 @@ spec:
   attestors:
     - name: k8sImage
       cosign:
-        keyless:
-          identities:
-            - issuer: https://token.actions.githubusercontent.com
-              subjectRegExp: ^https://github\.com/fabronhkelly-web/patchproof-vuln-remediation/\.github/workflows/k8s-image\.yml@refs/heads/main$
+        key:
+          kms: awskms:///alias/patchproof-k8s-cosign # an alias: no account ID in Git
+          hashAlgorithm: sha256
         ctlog:
-          url: https://rekor.sigstore.dev
-          insecureIgnoreTlog: false
+          insecureIgnoreTlog: true # signed with no transparency log (no public Rekor entry)
+          insecureIgnoreSCT: true
   validations:
     - expression: >-
         (images.containers + images.?initContainers.orValue([]) + images.?ephemeralContainers.orValue([]))
         .all(image, verifyImageSignatures(image, [attestors.k8sImage]) > 0)
-      message: image is not signed by this repository's k8s-image workflow on main (cosign keyless)
+      message: image is not signed with the PatchProof cosign KMS key (the k8s-image workflow on main)

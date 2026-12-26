@@ -305,7 +305,9 @@ deploy-old)
   c "kubectl -n $NS get pods -o custom-columns=POD:.metadata.name,READY:.status.containerStatuses[0].ready,STARTED:.status.containerStatuses[0].state.running.startedAt,IMAGE:.status.containerStatuses[0].imageID"
   c "kubectl -n $NS get deploy,rs,pdb,networkpolicy,svc"
   c "kubectl get ns $NS --show-labels"
-  c "cosign verify $REG/$APP@$OLD --certificate-identity-regexp '^https://github.com/$REPO/.github/workflows/k8s-image.yml@refs/heads/main\$' --certificate-oidc-issuer https://token.actions.githubusercontent.com -o text > /dev/null && echo 'cosign verify: OK (keyless, GitHub OIDC identity)'" || echo "local cosign verify needs ECR login: docker login is done in unsigned-test"
+  c "aws ecr get-login-password | docker login --username AWS --password-stdin $REG > /dev/null && echo 'docker login: OK'" || die "ECR login failed"
+  c "cosign verify --key awskms:///alias/$CLUSTER-cosign --insecure-ignore-tlog=true $REG/$APP@$OLD > $LOGDIR/p5-cosign-verify-old.json 2> $LOGDIR/p5-cosign-verify-old.txt; cat $LOGDIR/p5-cosign-verify-old.txt" || die "cosign verify failed"
+  c "cosign verify-attestation --key awskms:///alias/$CLUSTER-cosign --insecure-ignore-tlog=true --type spdxjson $REG/$APP@$OLD > /dev/null && echo 'SBOM attestation: verified'" || die "attestation verify failed"
   ok "The signed base-old image runs (2 pods). Next: bash scripts/p5.sh detect"
   ;;
 
@@ -536,7 +538,8 @@ down)
   VPC=$(tf eks output -raw vpc_id 2> /dev/null | strip)
   tfplan eks tfdestroy "$LOGDIR/p5-destroy-plan.txt" -destroy
   echo "This destroys the cluster, nodes, VPC, ECR repository (with its images), the findings table, the intel"
-  echo "bucket, the Lambdas and turns Inspector EC2 and ECR scanning off. The KMS key waits 7 days, then goes."
+  echo "bucket, the Lambdas and turns Inspector EC2 and ECR scanning off. The two KMS keys (EKS secrets, cosign)"
+  echo "wait 7 days, then go. Then GitHub Actions is no longer allowed to open pull requests."
   read -r -p "Type yes to destroy: " A; [ "$A" = yes ] || die "cancelled"
   c "terraform -chdir=terraform/eks apply -input=false -no-color tfdestroy 2>&1 | tee $LOGDIR/p5-destroy.txt | grep -E 'Destruction complete|Error|Apply complete'"
   rm -f terraform/eks/tfdestroy
@@ -551,7 +554,10 @@ down)
     grep -q 'Apply complete' "$LOGDIR/p5-destroy2.txt" || die "destroy did not finish: see $LOGDIR/p5-destroy2.txt"
   fi
   rm -f "$KUBECONFIG" terraform/eks/p5.auto.tfvars
-  ok "EKS stack destroyed. Next: bash scripts/p5.sh leftovers"
+  # Turned on for the digest PRs only (Phase 5): off again, as before the phase
+  c "gh api -X PUT repos/$REPO/actions/permissions/workflow -f default_workflow_permissions=read -F can_approve_pull_request_reviews=false"
+  c "gh api repos/$REPO/actions/permissions/workflow"
+  ok "EKS stack destroyed; GitHub Actions may no longer open pull requests. Next: bash scripts/p5.sh leftovers"
   ;;
 
 leftovers)
@@ -571,6 +577,8 @@ leftovers)
     q "EBS volumes left by PVCs" aws ec2 describe-volumes --filters "Name=tag-key,Values=kubernetes.io/created-for/pvc/name" --query 'Volumes[].VolumeId' --output text
     q "EBS volumes tagged for the cluster" aws ec2 describe-volumes --filters "Name=tag:eks:cluster-name,Values=$CLUSTER" --query 'Volumes[].VolumeId' --output text
     q "KMS key of the cluster (alias/eks/$CLUSTER): state and deletion date (7-day waiting period)" sh -c "k=\$(aws kms list-aliases --query \"Aliases[?AliasName=='alias/eks/$CLUSTER'].TargetKeyId\" --output text); if [ -n \"\$k\" ]; then aws kms describe-key --key-id \"\$k\" --query 'KeyMetadata.{state:KeyState,deletion:DeletionDate}' --output text; else echo 'alias gone (deleted with the key schedule)'; fi"
+    q "KMS cosign signing key (alias/$CLUSTER-cosign)" sh -c "k=\$(aws kms list-aliases --query \"Aliases[?AliasName=='alias/$CLUSTER-cosign'].TargetKeyId\" --output text); if [ -n \"\$k\" ]; then aws kms describe-key --key-id \"\$k\" --query 'KeyMetadata.{state:KeyState,deletion:DeletionDate}' --output text; else echo 'alias gone'; fi"
+    q "GitHub Actions may open pull requests (should be false)" gh api "repos/$REPO/actions/permissions/workflow" -q .can_approve_pull_request_reviews
     q "KMS keys pending deletion with an EKS or PatchProof description" sh -c "for k in \$(aws kms list-keys --query 'Keys[].KeyId' --output text); do aws kms describe-key --key-id \$k --query \"KeyMetadata.[KeyState,DeletionDate,Description]\" --output text 2>/dev/null; done | grep -iE 'patchproof|$CLUSTER' || true"
     q "Log groups /aws/eks/$CLUSTER and /aws/lambda/patchproof-*" sh -c "aws logs describe-log-groups --log-group-name-prefix /aws/eks/$CLUSTER --query 'logGroups[].logGroupName' --output text; aws logs describe-log-groups --log-group-name-prefix /aws/lambda/patchproof --query 'logGroups[].logGroupName' --output text"
     q "IAM roles patchproof-k8s*" aws iam list-roles --query "Roles[?starts_with(RoleName,'patchproof-k8s')].RoleName" --output text

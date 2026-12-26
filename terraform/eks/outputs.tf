@@ -19,6 +19,10 @@ output "ecr_repository_url" {
   value       = aws_ecr_repository.app.repository_url
 }
 
+output "cosign_key_alias" {
+  value = aws_kms_alias.cosign.name
+}
+
 output "kms_key_arn" {
   value = module.eks.kms_key_arn
 }

@@ -27,6 +27,9 @@ admissionController:
     resources:
       requests: { cpu: 100m, memory: 192Mi }
       limits: { memory: 512Mi }
+    # cosign's awskms:///alias/... key URI names no region: the SDK takes it from here
+    extraEnvVars:
+      - { name: AWS_REGION, value: us-east-1 }
 
 reportsController:
   image:
@@ -34,6 +37,8 @@ reportsController:
   resources:
     requests: { cpu: 50m, memory: 96Mi }
     limits: { memory: 256Mi }
+  extraEnvVars: # background scans verify images too (see admissionController)
+    - { name: AWS_REGION, value: us-east-1 }
   # Read access to what the policies match; pods/ephemeralcontainers is not in the "view" role (OrbitWatch)
   rbac:
     clusterRole:

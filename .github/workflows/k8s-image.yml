@@ -35,6 +35,7 @@ env:
   SYFT_VERSION: v1.58.0
   GRYPE_VERSION: v0.124.0
   COSIGN_VERSION: v3.1.7
+  COSIGN_KEY_ALIAS: alias/patchproof-k8s-cosign # terraform/eks/signing.tf
 
 jobs:
   image:
@@ -170,26 +171,30 @@ jobs:
         with:
           cosign-release: ${{ env.COSIGN_VERSION }}
 
-      # Keyless: Fulcio issues a 10-minute certificate for this workflow's OIDC identity and Rekor logs the
-      # signature. Rekor is public: it holds hashes, the signature and the certificate (this repository and
-      # workflow), not the image reference. The signature and the attestation are OCI referrers in ECR.
+      # KMS key signing (terraform/eks/signing.tf): the private key never leaves KMS, and only this role
+      # (main branch) may Sign through the key policy. No transparency log: the signing config has no
+      # Rekor service, so no public entry names this account's registry (the owner's choice). The
+      # signature and the attestation are OCI referrers of the digest in ECR.
       - name: Sign the digest, attest the SBOM, verify both
         id: sign
         if: steps.push.outputs.digest != ''
         env:
           REF: ${{ steps.push.outputs.ref }}
         run: |
-          identity="^https://github\.com/${GITHUB_REPOSITORY}/\.github/workflows/k8s-image\.yml@refs/heads/main$"
-          cosign sign --yes "${REF}"
-          cosign attest --yes --type spdxjson --predicate sbom.spdx.json "${REF}"
-          cosign verify "${REF}" --certificate-identity-regexp "${identity}" \
-            --certificate-oidc-issuer https://token.actions.githubusercontent.com > verify.json
-          cosign verify-attestation "${REF}" --type spdxjson --certificate-identity-regexp "${identity}" \
-            --certificate-oidc-issuer https://token.actions.githubusercontent.com > verify-attestation.json
+          key="awskms:///${COSIGN_KEY_ALIAS}"
+          # cosign 3 refuses --tlog-upload=false: an empty signing config means no Rekor, no TSA
+          cosign signing-config create --out no-tlog-signing-config.json
+          cosign sign --yes --key "${key}" --signing-config no-tlog-signing-config.json "${REF}"
+          cosign attest --yes --key "${key}" --signing-config no-tlog-signing-config.json \
+            --type spdxjson --predicate sbom.spdx.json "${REF}"
+          cosign verify --key "${key}" --insecure-ignore-tlog=true "${REF}" > verify.json
+          cosign verify-attestation --key "${key}" --insecure-ignore-tlog=true --type spdxjson "${REF}" \
+            > verify-attestation.json
+          cosign public-key --key "${key}" > cosign.pub
           echo "signed=true" >> "$GITHUB_OUTPUT"
           {
-            echo "### Signed and attested with cosign ${COSIGN_VERSION} (keyless), both verified"
-            echo "- signature: $(jq -r 'length' verify.json) verified, identity ${identity}"
+            echo "### Signed and attested with cosign ${COSIGN_VERSION} (KMS key ${COSIGN_KEY_ALIAS}, no transparency log), both verified"
+            echo "- signature: $(jq -r 'length' verify.json) verified with the KMS public key (sha256 $(sha256sum < cosign.pub | cut -c1-16))"
             echo "- SBOM attestation (https://spdx.dev/Document): verified"
           } | tee -a "$GITHUB_STEP_SUMMARY"
 
@@ -204,6 +209,7 @@ jobs:
             image-digest.txt
             verify.json
             verify-attestation.json
+            cosign.pub
           if-no-files-found: warn
           retention-days: 30
 

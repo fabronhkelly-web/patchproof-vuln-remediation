@@ -507,9 +507,17 @@ def test_no_account_id_in_gitops_files():
         assert not ids, p
 
 
-def test_policies_name_the_signing_workflow():
-    pol = (ROOT / "deploy/policies/verify-image-signatures.yaml").read_text(encoding="utf-8")
-    assert r"\.github/workflows/k8s-image\.yml@refs/heads/main$" in pol and "validationActions: [Deny]" in pol
+def test_policies_verify_with_the_kms_key_and_no_public_log():
+    for name, action in (("verify-image-signatures", "Deny"), ("verify-sbom-attestation", "Audit")):
+        pol = (ROOT / f"deploy/policies/{name}.yaml").read_text(encoding="utf-8")
+        assert "kms: awskms:///alias/patchproof-k8s-cosign" in pol and f"validationActions: [{action}]" in pol
+        assert "keyless:" not in pol and "rekor.sigstore.dev" not in pol and "insecureIgnoreTlog: true" in pol
+    wf = (ROOT / ".github/workflows/k8s-image.yml").read_text(encoding="utf-8")
+    assert (
+        "COSIGN_KEY_ALIAS: alias/patchproof-k8s-cosign" in wf and "--signing-config no-tlog-signing-config.json" in wf
+    )
+    tf = (ROOT / "terraform/eks/signing.tf").read_text(encoding="utf-8")
+    assert 'name          = "alias/${var.cluster_name}-cosign"' in tf and '"kms:Sign"' in tf
 
 
 # --- the real snapshot, once captured from the cluster ---------------------------------------------
@@ -666,9 +674,9 @@ def test_p5_estimate_adds_up():
     )
     e = cost.p5_estimate(p4, p5)
     assert e["usd_per_hour"] == pytest.approx(
-        0.10 + 2 * 0.0416 + 40 * 0.08 / 730 + 0.01 + 1 / 730 + 2 * 0.00174 + 0.05, abs=1e-4
+        0.10 + 2 * 0.0416 + 40 * 0.08 / 730 + 0.01 + 2 / 730 + 2 * 0.00174 + 0.05, abs=1e-4
     )
-    assert e["one_time_usd"] == pytest.approx(0.27 + 0.03 + 168 / 730, abs=1e-4)
+    assert e["one_time_usd"] == pytest.approx(0.27 + 0.03 + 2 * 168 / 730, abs=1e-4)
     assert e["expected"]["usd"] == round(e["usd_per_hour"] * 7 + e["one_time_usd"], 2)
     assert (
         e["network"]["chosen"]["usd_per_hour"]

@@ -1,7 +1,8 @@
 ###############################################################################
 # EKS Pod Identity: one IAM role per service account, nothing on the node role.
 #   collector (pp-collector/trivy-collector): PUT the Trivy snapshot to s3://<intel>/trivy/ only
-#   kyverno (admission + reports controllers): read the app image and its signature referrers
+#   kyverno (admission + reports controllers): read the app image, its signature referrers and the
+#   cosign public key (KMS GetPublicKey; signing.tf)
 ###############################################################################
 
 data "aws_iam_policy_document" "pod_identity_trust" {
@@ -73,6 +74,12 @@ resource "aws_iam_role_policy" "kyverno" {
           "ecr:ListImageReferrers", # cosign 3 stores signatures and attestations as OCI referrers
         ]
         Resource = aws_ecr_repository.app.arn
+      },
+      {
+        Sid      = "CosignPublicKey" # verify only: Sign is not here
+        Effect   = "Allow"
+        Action   = ["kms:GetPublicKey", "kms:DescribeKey"]
+        Resource = aws_kms_key.cosign.arn
       },
       {
         Sid      = "RegistryLogin" # has no resource-level permissions
