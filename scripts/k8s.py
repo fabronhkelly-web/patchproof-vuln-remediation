@@ -30,7 +30,7 @@ DRILL_CVE = "CVE-2023-4911"  # glibc "Looney Tunables": KEV since 2023-11-21 (ca
 APP_NS, APP = "pp-app", "patchproof-k8s-app"
 REPO = "patchproof-k8s-app"
 FAKE_ACCOUNT = "111122223333"  # AWS's documentation account ID: the only one allowed in Git
-TRANSIENT_NS = {"trivy-system"}  # Trivy's own scan job pods come and go
+SCAN_JOB_NS = "trivy-system"  # Trivy's scan job pods come and go (the operator itself is checked)
 
 
 def now():
@@ -82,13 +82,13 @@ def owner(obj):
 
 
 def running_containers(pods):
-    """(namespace, owner kind, owner name, container) for every running, non-transient container."""
+    """(namespace, owner kind, owner name, container) for every running container but Trivy's scan jobs."""
     out = set()
     for p in pods:
         md, st = p["metadata"], p.get("status") or {}
-        if st.get("phase") != "Running" or md["namespace"] in TRANSIENT_NS:
-            continue
         kind, name = owner(p)
+        if st.get("phase") != "Running" or (md["namespace"] == SCAN_JOB_NS and kind == "Job"):
+            continue
         for cs in st.get("containerStatuses") or []:
             out.add((md["namespace"], kind, name, cs["name"]))
     return out

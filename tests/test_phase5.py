@@ -571,6 +571,7 @@ def test_coverage_skips_scan_jobs_and_finished_pods():
         _pod("pp-app", "a-1", "ReplicaSet", "app-rs"),
         _pod("pp-app", "a-2", "ReplicaSet", "app-rs"),
         _pod("trivy-system", "scan-x", "Job", "scan-x"),
+        _pod("trivy-system", "op-1", "ReplicaSet", "trivy-operator-rs"),
         _pod("pp-collector", "c-1", "Job", "collect-1", phase="Succeeded"),
         _pod("kyverno", "k-1", "ReplicaSet", "kyverno-rs", containers=("kyverno", "init")),
     ]
@@ -580,7 +581,10 @@ def test_coverage_skips_scan_jobs_and_finished_pods():
     ]
     have, missing = k8s.coverage(pods, reports)
     assert have == [("kyverno", "ReplicaSet", "kyverno-rs", "kyverno"), ("pp-app", "ReplicaSet", "app-rs", "app")]
-    assert missing == [("kyverno", "ReplicaSet", "kyverno-rs", "init")]
+    assert missing == [
+        ("kyverno", "ReplicaSet", "kyverno-rs", "init"),
+        ("trivy-system", "ReplicaSet", "trivy-operator-rs", "app"),
+    ]
 
 
 def test_drill_hits_and_summary():
