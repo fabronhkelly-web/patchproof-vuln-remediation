@@ -1,0 +1,1105 @@
+{
+ "Namespace": "PatchProof/SLA",
+ "MetricData": [
+  {
+   "MetricName": "OpenFindings",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "ALL"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    }
+   ],
+   "Timestamp": "2026-12-24T08:40:56Z",
+   "Value": 15263.0,
+   "Unit": "Count"
+  },
+  {
+   "MetricName": "OpenFindings",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "ALL"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    }
+   ],
+   "Timestamp": "2026-12-24T19:57:36Z",
+   "Value": 15261.0,
+   "Unit": "Count"
+  },
+  {
+   "MetricName": "OpenFindings",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "P1"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    }
+   ],
+   "Timestamp": "2026-12-24T19:57:36Z",
+   "Value": 367.0,
+   "Unit": "Count"
+  },
+  {
+   "MetricName": "OpenFindings",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "P2"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    }
+   ],
+   "Timestamp": "2026-12-24T19:57:36Z",
+   "Value": 6010.0,
+   "Unit": "Count"
+  },
+  {
+   "MetricName": "OpenFindings",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "P3"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    }
+   ],
+   "Timestamp": "2026-12-24T19:57:36Z",
+   "Value": 5865.0,
+   "Unit": "Count"
+  },
+  {
+   "MetricName": "OpenFindings",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "P4"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    }
+   ],
+   "Timestamp": "2026-12-24T19:57:36Z",
+   "Value": 3019.0,
+   "Unit": "Count"
+  },
+  {
+   "MetricName": "OpenFindings",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "ALL"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    }
+   ],
+   "Timestamp": "2026-12-25T02:49:02Z",
+   "Value": 15369.0,
+   "Unit": "Count"
+  },
+  {
+   "MetricName": "OpenFindings",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "P1"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    }
+   ],
+   "Timestamp": "2026-12-25T02:49:02Z",
+   "Value": 367.0,
+   "Unit": "Count"
+  },
+  {
+   "MetricName": "OpenFindings",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "P2"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    }
+   ],
+   "Timestamp": "2026-12-25T02:49:02Z",
+   "Value": 6028.0,
+   "Unit": "Count"
+  },
+  {
+   "MetricName": "OpenFindings",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "P3"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    }
+   ],
+   "Timestamp": "2026-12-25T02:49:02Z",
+   "Value": 5944.0,
+   "Unit": "Count"
+  },
+  {
+   "MetricName": "OpenFindings",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "P4"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    }
+   ],
+   "Timestamp": "2026-12-25T02:49:02Z",
+   "Value": 3030.0,
+   "Unit": "Count"
+  },
+  {
+   "MetricName": "KEVOpen",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "ALL"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    }
+   ],
+   "Timestamp": "2026-12-25T02:49:02Z",
+   "Value": 12.0,
+   "Unit": "Count"
+  },
+  {
+   "MetricName": "KEVOpenCVEs",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "ALL"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    }
+   ],
+   "Timestamp": "2026-12-25T02:49:02Z",
+   "Value": 8.0,
+   "Unit": "Count"
+  },
+  {
+   "MetricName": "OpenFindings",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "ALL"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    }
+   ],
+   "Timestamp": "2026-12-25T15:12:38Z",
+   "Value": 4996.0,
+   "Unit": "Count"
+  },
+  {
+   "MetricName": "OpenFindings",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "P1"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    }
+   ],
+   "Timestamp": "2026-12-25T15:12:38Z",
+   "Value": 11.0,
+   "Unit": "Count"
+  },
+  {
+   "MetricName": "OpenFindings",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "P2"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    }
+   ],
+   "Timestamp": "2026-12-25T15:12:38Z",
+   "Value": 260.0,
+   "Unit": "Count"
+  },
+  {
+   "MetricName": "OpenFindings",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "P3"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    }
+   ],
+   "Timestamp": "2026-12-25T15:12:38Z",
+   "Value": 2568.0,
+   "Unit": "Count"
+  },
+  {
+   "MetricName": "OpenFindings",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "P4"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    }
+   ],
+   "Timestamp": "2026-12-25T15:12:38Z",
+   "Value": 2157.0,
+   "Unit": "Count"
+  },
+  {
+   "MetricName": "KEVOpen",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "ALL"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    }
+   ],
+   "Timestamp": "2026-12-25T15:12:38Z",
+   "Value": 3.0,
+   "Unit": "Count"
+  },
+  {
+   "MetricName": "KEVOpenCVEs",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "ALL"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    }
+   ],
+   "Timestamp": "2026-12-25T15:12:38Z",
+   "Value": 3.0,
+   "Unit": "Count"
+  },
+  {
+   "MetricName": "OpenFindings",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "ALL"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    }
+   ],
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 344.0,
+   "Unit": "Count"
+  },
+  {
+   "MetricName": "OpenFindings",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "P1"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    }
+   ],
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 6.0,
+   "Unit": "Count"
+  },
+  {
+   "MetricName": "OpenFindings",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "P2"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    }
+   ],
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 190.0,
+   "Unit": "Count"
+  },
+  {
+   "MetricName": "OpenFindings",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "P3"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    }
+   ],
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 134.0,
+   "Unit": "Count"
+  },
+  {
+   "MetricName": "OpenFindings",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "P4"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    }
+   ],
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 14.0,
+   "Unit": "Count"
+  },
+  {
+   "MetricName": "KEVOpen",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "ALL"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    }
+   ],
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 0.0,
+   "Unit": "Count"
+  },
+  {
+   "MetricName": "KEVOpenCVEs",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "ALL"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    }
+   ],
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 0.0,
+   "Unit": "Count"
+  },
+  {
+   "MetricName": "OpenUnits",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "P1"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    }
+   ],
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 2.0,
+   "Unit": "Count"
+  },
+  {
+   "MetricName": "OpenUnits",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "P2"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    }
+   ],
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 12.0,
+   "Unit": "Count"
+  },
+  {
+   "MetricName": "OpenUnits",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "P3"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    }
+   ],
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 32.0,
+   "Unit": "Count"
+  },
+  {
+   "MetricName": "OpenUnits",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "P4"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    }
+   ],
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 1.0,
+   "Unit": "Count"
+  },
+  {
+   "MetricName": "OpenUnits",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "ALL"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "canary"
+    }
+   ],
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 10.0,
+   "Unit": "Count"
+  },
+  {
+   "MetricName": "OpenUnits",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "ALL"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "prod"
+    }
+   ],
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 9.0,
+   "Unit": "Count"
+  },
+  {
+   "MetricName": "OpenUnits",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "ALL"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "image-rebuild"
+    }
+   ],
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 4.0,
+   "Unit": "Count"
+  },
+  {
+   "MetricName": "OpenUnits",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "ALL"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "image-rebuild-jenkins"
+    }
+   ],
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 24.0,
+   "Unit": "Count"
+  },
+  {
+   "MetricName": "OverdueUnits",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "ALL"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    },
+    {
+     "Name": "Clock",
+     "Value": "Policy"
+    }
+   ],
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 0.0,
+   "Unit": "Count"
+  },
+  {
+   "MetricName": "OverdueUnits",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "ALL"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    },
+    {
+     "Name": "Clock",
+     "Value": "Detection"
+    }
+   ],
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 0.0,
+   "Unit": "Count"
+  },
+  {
+   "MetricName": "MTTRHours",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "P1"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    },
+    {
+     "Name": "Measure",
+     "Value": "Mean"
+    }
+   ],
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 6.01,
+   "Unit": "None"
+  },
+  {
+   "MetricName": "MTTRHours",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "P1"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    },
+    {
+     "Name": "Measure",
+     "Value": "Median"
+    }
+   ],
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 5.56,
+   "Unit": "None"
+  },
+  {
+   "MetricName": "MTTRHours",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "P1"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    },
+    {
+     "Name": "Measure",
+     "Value": "P90"
+    }
+   ],
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 6.22,
+   "Unit": "None"
+  },
+  {
+   "MetricName": "PctWithinSLA",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "P1"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    },
+    {
+     "Name": "Clock",
+     "Value": "Policy"
+    }
+   ],
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 73.9,
+   "Unit": "Percent"
+  },
+  {
+   "MetricName": "PctWithinSLA",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "P1"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    },
+    {
+     "Name": "Clock",
+     "Value": "Detection"
+    }
+   ],
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 100.0,
+   "Unit": "Percent"
+  },
+  {
+   "MetricName": "MTTRHours",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "P2"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    },
+    {
+     "Name": "Measure",
+     "Value": "Mean"
+    }
+   ],
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 6.67,
+   "Unit": "None"
+  },
+  {
+   "MetricName": "MTTRHours",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "P2"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    },
+    {
+     "Name": "Measure",
+     "Value": "Median"
+    }
+   ],
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 5.56,
+   "Unit": "None"
+  },
+  {
+   "MetricName": "MTTRHours",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "P2"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    },
+    {
+     "Name": "Measure",
+     "Value": "P90"
+    }
+   ],
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 6.88,
+   "Unit": "None"
+  },
+  {
+   "MetricName": "PctWithinSLA",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "P2"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    },
+    {
+     "Name": "Clock",
+     "Value": "Policy"
+    }
+   ],
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 100.0,
+   "Unit": "Percent"
+  },
+  {
+   "MetricName": "PctWithinSLA",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "P2"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    },
+    {
+     "Name": "Clock",
+     "Value": "Detection"
+    }
+   ],
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 100.0,
+   "Unit": "Percent"
+  },
+  {
+   "MetricName": "MTTRHours",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "P3"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    },
+    {
+     "Name": "Measure",
+     "Value": "Mean"
+    }
+   ],
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 5.9,
+   "Unit": "None"
+  },
+  {
+   "MetricName": "MTTRHours",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "P3"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    },
+    {
+     "Name": "Measure",
+     "Value": "Median"
+    }
+   ],
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 6.21,
+   "Unit": "None"
+  },
+  {
+   "MetricName": "MTTRHours",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "P3"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    },
+    {
+     "Name": "Measure",
+     "Value": "P90"
+    }
+   ],
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 6.88,
+   "Unit": "None"
+  },
+  {
+   "MetricName": "PctWithinSLA",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "P3"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    },
+    {
+     "Name": "Clock",
+     "Value": "Policy"
+    }
+   ],
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 100.0,
+   "Unit": "Percent"
+  },
+  {
+   "MetricName": "PctWithinSLA",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "P3"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    },
+    {
+     "Name": "Clock",
+     "Value": "Detection"
+    }
+   ],
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 100.0,
+   "Unit": "Percent"
+  },
+  {
+   "MetricName": "MTTRHours",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "P4"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    },
+    {
+     "Name": "Measure",
+     "Value": "Mean"
+    }
+   ],
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 6.32,
+   "Unit": "None"
+  },
+  {
+   "MetricName": "MTTRHours",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "P4"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    },
+    {
+     "Name": "Measure",
+     "Value": "Median"
+    }
+   ],
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 6.88,
+   "Unit": "None"
+  },
+  {
+   "MetricName": "MTTRHours",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "P4"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    },
+    {
+     "Name": "Measure",
+     "Value": "P90"
+    }
+   ],
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 6.88,
+   "Unit": "None"
+  },
+  {
+   "MetricName": "PctWithinSLA",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "P4"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    },
+    {
+     "Name": "Clock",
+     "Value": "Policy"
+    }
+   ],
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 100.0,
+   "Unit": "Percent"
+  },
+  {
+   "MetricName": "PctWithinSLA",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "P4"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    },
+    {
+     "Name": "Clock",
+     "Value": "Detection"
+    }
+   ],
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 100.0,
+   "Unit": "Percent"
+  },
+  {
+   "MetricName": "MTTRHours",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "ALL"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    },
+    {
+     "Name": "Measure",
+     "Value": "Mean"
+    }
+   ],
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 6.26,
+   "Unit": "None"
+  },
+  {
+   "MetricName": "MTTRHours",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "ALL"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    },
+    {
+     "Name": "Measure",
+     "Value": "Median"
+    }
+   ],
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 5.56,
+   "Unit": "None"
+  },
+  {
+   "MetricName": "MTTRHours",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "ALL"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    },
+    {
+     "Name": "Measure",
+     "Value": "P90"
+    }
+   ],
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 6.88,
+   "Unit": "None"
+  },
+  {
+   "MetricName": "PctWithinSLA",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "ALL"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    },
+    {
+     "Name": "Clock",
+     "Value": "Policy"
+    }
+   ],
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 98.5,
+   "Unit": "Percent"
+  },
+  {
+   "MetricName": "PctWithinSLA",
+   "Dimensions": [
+    {
+     "Name": "Tier",
+     "Value": "ALL"
+    },
+    {
+     "Name": "PatchGroup",
+     "Value": "ALL"
+    },
+    {
+     "Name": "Clock",
+     "Value": "Detection"
+    }
+   ],
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 100.0,
+   "Unit": "Percent"
+  }
+ ]
+}

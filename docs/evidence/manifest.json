@@ -4,9 +4,9 @@
  "masking": "account IDs, IPv4 addresses, SSO ids (d-xxxxxxxxxx), hosted zone ids; see scripts/evidence.py",
  "accounts_masked": 1,
  "totals": {
-  "files": 451,
-  "bytes": 33955617,
-  "copied": 66
+  "files": 462,
+  "bytes": 34112686,
+  "copied": 74
  },
  "by_phase": {
   "p1": {
@@ -25,9 +25,9 @@
    "copied": 54
   },
   "p4": {
-   "files": 3,
-   "bytes": 237860,
-   "copied": 3
+   "files": 14,
+   "bytes": 394929,
+   "copied": 11
   }
  },
  "files": [
@@ -3670,6 +3670,54 @@
    "written": "2026-12-25T02:48:24Z"
   },
   {
+   "path": "p4-cost-ce.json",
+   "phase": "p4",
+   "step": "cost-ce",
+   "size": 26936,
+   "sha256": "58453a3fe77d01fdb606fb08291fa2d903b83091d06d58cda7874b41df06f263",
+   "written": "2026-12-26T00:34:28Z",
+   "masked_copy": "docs/evidence/p4-cost-ce.json",
+   "masked_sha256": "58453a3fe77d01fdb606fb08291fa2d903b83091d06d58cda7874b41df06f263"
+  },
+  {
+   "path": "p4-cost-inputs.json",
+   "phase": "p4",
+   "step": "cost-inputs",
+   "size": 11665,
+   "sha256": "cb083ed472fda1e5a17206e5f9bc197a5d80ea4f26f25f19596d093695239995",
+   "written": "2026-12-26T00:34:24Z",
+   "masked_copy": "docs/evidence/p4-cost-inputs.json",
+   "masked_sha256": "cb083ed472fda1e5a17206e5f9bc197a5d80ea4f26f25f19596d093695239995"
+  },
+  {
+   "path": "p4-dash-check-request.json",
+   "phase": "p4",
+   "step": "dash-check-request",
+   "size": 18144,
+   "sha256": "e2d3d51e0271ed864ea9cc53e32d1e144528964f03c8b0b04643f3a234c20ae6",
+   "written": "2026-12-26T00:41:24Z"
+  },
+  {
+   "path": "p4-dash-check.json",
+   "phase": "p4",
+   "step": "dash-check",
+   "size": 12166,
+   "sha256": "5ce2eb510f93e8b1560db23090ede47883b12fe479a8de2813f277dd3bd8d248",
+   "written": "2026-12-26T00:41:26Z",
+   "masked_copy": "docs/evidence/p4-dash-check.json",
+   "masked_sha256": "5ce2eb510f93e8b1560db23090ede47883b12fe479a8de2813f277dd3bd8d248"
+  },
+  {
+   "path": "p4-dashboards.json",
+   "phase": "p4",
+   "step": "dashboards",
+   "size": 40,
+   "sha256": "6c74d63424440b4d9137e0c5b9f116fe58457e157ae43c117ae1a13c5e6df6a8",
+   "written": "2026-12-26T00:29:46Z",
+   "masked_copy": "docs/evidence/p4-dashboards.json",
+   "masked_sha256": "6c74d63424440b4d9137e0c5b9f116fe58457e157ae43c117ae1a13c5e6df6a8"
+  },
+  {
    "path": "p4-github-issues.json",
    "phase": "p4",
    "step": "github-issues",
@@ -3678,6 +3726,62 @@
    "written": "2026-12-25T23:10:06Z",
    "masked_copy": "docs/evidence/p4-github-issues.json",
    "masked_sha256": "2eddb4fa8778daf3a57d8e3a64d7c41b5ccc63657cf7ffa9a590ec5bc0ce5e2d"
+  },
+  {
+   "path": "p4-prices.json",
+   "phase": "p4",
+   "step": "prices",
+   "size": 14417,
+   "sha256": "029aaa6924cf35362d8645b2cb7c41597e70fcb177600140cab70d4fe985e7f6",
+   "written": "2026-12-26T00:29:30Z",
+   "masked_copy": "docs/evidence/p4-prices.json",
+   "masked_sha256": "029aaa6924cf35362d8645b2cb7c41597e70fcb177600140cab70d4fe985e7f6"
+  },
+  {
+   "path": "p4-publish-request.json",
+   "phase": "p4",
+   "step": "publish-request",
+   "size": 18621,
+   "sha256": "8ca5cbd91f27b06d27879d9e7a093bb158c20a8939ed9f1ddb0024761828e208",
+   "written": "2026-12-26T00:32:21Z",
+   "masked_copy": "docs/evidence/p4-publish-request.json",
+   "masked_sha256": "8ca5cbd91f27b06d27879d9e7a093bb158c20a8939ed9f1ddb0024761828e208"
+  },
+  {
+   "path": "p4-publish.json",
+   "phase": "p4",
+   "step": "publish",
+   "size": 414,
+   "sha256": "1b090925d4c3528b632c15aa03a15a659f22dd7386c53f3f8d1d45c71b2ac4b8",
+   "written": "2026-12-26T00:32:22Z",
+   "masked_copy": "docs/evidence/p4-publish.json",
+   "masked_sha256": "1b090925d4c3528b632c15aa03a15a659f22dd7386c53f3f8d1d45c71b2ac4b8"
+  },
+  {
+   "path": "p4-reporting-apply.txt",
+   "phase": "p4",
+   "step": "reporting-apply",
+   "size": 371,
+   "sha256": "08fc04d5f48a678866ae458f927bcef537d2ef9111e0de46d6200a4ce8fc2229",
+   "written": "2026-12-26T00:32:16Z"
+  },
+  {
+   "path": "p4-reporting-plan.json",
+   "phase": "p4",
+   "step": "reporting-plan",
+   "size": 21831,
+   "sha256": "94e7abd96280dd8feff0c1a1e9a52b468b36d18146d5abc5d99422434fd91208",
+   "written": "2026-12-26T00:29:45Z"
+  },
+  {
+   "path": "p4-reporting-plan.txt",
+   "phase": "p4",
+   "step": "reporting-plan",
+   "size": 32464,
+   "sha256": "c7460ff59081e19fabc5b561fc4486eea3da67d530b555ecc0580b4569908b83",
+   "written": "2026-12-26T00:29:42Z",
+   "masked_copy": "docs/evidence/p4-reporting-plan.txt",
+   "masked_sha256": "c7460ff59081e19fabc5b561fc4486eea3da67d530b555ecc0580b4569908b83"
   },
   {
    "path": "p4-risk-acceptance.json",

@@ -1,0 +1,410 @@
+{
+ "generated_from": "../.pp-logs (raw run logs); times are each file's write time unless named otherwise",
+ "phases": {
+  "p1": {
+   "window": {
+    "start": "2026-12-24T06:47:03Z",
+    "end": "2026-12-24T16:50:31Z"
+   },
+   "window_hours": 10.0578,
+   "plan": "p2-fleet-plan.20261224-110227.json",
+   "plan_basis": "Phase 1's create plan was overwritten; Phase 2 planned the same code (t3.micro, 10 GiB)",
+   "segments": [
+    {
+     "instance": "pp-canary-al2023",
+     "type": "t3.micro",
+     "root_gib": 10,
+     "public_ip": true,
+     "os": "Linux",
+     "start": "2026-12-24T06:47:03Z",
+     "end": "2026-12-24T16:50:31Z",
+     "hours": 10.0578
+    },
+    {
+     "instance": "pp-canary-ubuntu24",
+     "type": "t3.micro",
+     "root_gib": 10,
+     "public_ip": true,
+     "os": "Linux",
+     "start": "2026-12-24T06:47:06Z",
+     "end": "2026-12-24T16:50:31Z",
+     "hours": 10.0569
+    },
+    {
+     "instance": "pp-prod-al2023",
+     "type": "t3.micro",
+     "root_gib": 10,
+     "public_ip": true,
+     "os": "Linux",
+     "start": "2026-12-24T06:47:03Z",
+     "end": "2026-12-24T16:50:31Z",
+     "hours": 10.0578
+    },
+    {
+     "instance": "pp-prod-rhel9",
+     "type": "t3.micro",
+     "root_gib": 10,
+     "public_ip": true,
+     "os": "RHEL",
+     "start": "2026-12-24T07:04:33Z",
+     "end": "2026-12-24T16:50:31Z",
+     "hours": 9.7661
+    },
+    {
+     "instance": "pp-prod-ubuntu22",
+     "type": "t3.micro",
+     "root_gib": 10,
+     "public_ip": true,
+     "os": "Linux",
+     "start": "2026-12-24T06:47:03Z",
+     "end": "2026-12-24T16:50:31Z",
+     "hours": 10.0578
+    }
+   ],
+   "images": [
+    "patchproof-app:28bb86643659"
+   ],
+   "amis": []
+  },
+  "p2": {
+   "window": {
+    "start": "2026-12-24T18:04:08Z",
+    "end": "2026-12-24T22:54:35Z"
+   },
+   "window_hours": 4.8408,
+   "plan": "p2-fleet-plan.20261224-110227.json",
+   "plan_basis": null,
+   "segments": [
+    {
+     "instance": "pp-canary-al2023",
+     "type": "t3.micro",
+     "root_gib": 10,
+     "public_ip": true,
+     "os": "Linux",
+     "start": "2026-12-24T18:04:08Z",
+     "end": "2026-12-24T22:54:35Z",
+     "hours": 4.8408
+    },
+    {
+     "instance": "pp-canary-ubuntu24",
+     "type": "t3.micro",
+     "root_gib": 10,
+     "public_ip": true,
+     "os": "Linux",
+     "start": "2026-12-24T18:04:08Z",
+     "end": "2026-12-24T22:54:35Z",
+     "hours": 4.8408
+    },
+    {
+     "instance": "pp-prod-al2023",
+     "type": "t3.micro",
+     "root_gib": 10,
+     "public_ip": true,
+     "os": "Linux",
+     "start": "2026-12-24T18:04:08Z",
+     "end": "2026-12-24T22:54:35Z",
+     "hours": 4.8408
+    },
+    {
+     "instance": "pp-prod-rhel9",
+     "type": "t3.micro",
+     "root_gib": 10,
+     "public_ip": true,
+     "os": "RHEL",
+     "start": "2026-12-24T18:04:08Z",
+     "end": "2026-12-24T22:54:35Z",
+     "hours": 4.8408
+    },
+    {
+     "instance": "pp-prod-ubuntu22",
+     "type": "t3.micro",
+     "root_gib": 10,
+     "public_ip": true,
+     "os": "Linux",
+     "start": "2026-12-24T18:04:08Z",
+     "end": "2026-12-24T22:54:35Z",
+     "hours": 4.8408
+    }
+   ],
+   "images": [
+    "patchproof-app:d528c5cebdea"
+   ],
+   "amis": []
+  },
+  "p3": {
+   "window": {
+    "start": "2026-12-25T01:41:33Z",
+    "end": "2026-12-25T21:31:37Z"
+   },
+   "window_hours": 19.8344,
+   "plan": "p3-fleet-plan.20261224-183712.json",
+   "plan_basis": null,
+   "segments": [
+    {
+     "instance": "pp-canary-al2023",
+     "type": "t3.micro",
+     "root_gib": 10,
+     "public_ip": true,
+     "os": "Linux",
+     "start": "2026-12-25T01:41:33Z",
+     "end": "2026-12-25T05:34:40Z",
+     "hours": 3.8853
+    },
+    {
+     "instance": "pp-canary-al2023",
+     "type": "t3.small",
+     "root_gib": 10,
+     "public_ip": true,
+     "os": "Linux",
+     "start": "2026-12-25T05:34:40Z",
+     "end": "2026-12-25T21:31:37Z",
+     "hours": 15.9492
+    },
+    {
+     "instance": "pp-canary-ubuntu24",
+     "type": "t3.micro",
+     "root_gib": 10,
+     "public_ip": true,
+     "os": "Linux",
+     "start": "2026-12-25T01:41:33Z",
+     "end": "2026-12-25T05:34:40Z",
+     "hours": 3.8853
+    },
+    {
+     "instance": "pp-canary-ubuntu24",
+     "type": "t3.small",
+     "root_gib": 10,
+     "public_ip": true,
+     "os": "Linux",
+     "start": "2026-12-25T05:34:40Z",
+     "end": "2026-12-25T21:31:37Z",
+     "hours": 15.9492
+    },
+    {
+     "instance": "pp-prod-al2023",
+     "type": "t3.micro",
+     "root_gib": 10,
+     "public_ip": true,
+     "os": "Linux",
+     "start": "2026-12-25T01:41:33Z",
+     "end": "2026-12-25T05:34:40Z",
+     "hours": 3.8853
+    },
+    {
+     "instance": "pp-prod-al2023",
+     "type": "t3.small",
+     "root_gib": 10,
+     "public_ip": true,
+     "os": "Linux",
+     "start": "2026-12-25T05:34:40Z",
+     "end": "2026-12-25T21:31:37Z",
+     "hours": 15.9492
+    },
+    {
+     "instance": "pp-prod-rhel9",
+     "type": "t3.micro",
+     "root_gib": 10,
+     "public_ip": true,
+     "os": "RHEL",
+     "start": "2026-12-25T01:41:33Z",
+     "end": "2026-12-25T05:34:40Z",
+     "hours": 3.8853
+    },
+    {
+     "instance": "pp-prod-rhel9",
+     "type": "t3.small",
+     "root_gib": 10,
+     "public_ip": true,
+     "os": "RHEL",
+     "start": "2026-12-25T05:34:40Z",
+     "end": "2026-12-25T21:31:37Z",
+     "hours": 15.9492
+    },
+    {
+     "instance": "pp-prod-ubuntu22",
+     "type": "t3.micro",
+     "root_gib": 10,
+     "public_ip": true,
+     "os": "Linux",
+     "start": "2026-12-25T01:41:33Z",
+     "end": "2026-12-25T05:34:40Z",
+     "hours": 3.8853
+    },
+    {
+     "instance": "pp-prod-ubuntu22",
+     "type": "t3.small",
+     "root_gib": 10,
+     "public_ip": true,
+     "os": "Linux",
+     "start": "2026-12-25T05:34:40Z",
+     "end": "2026-12-25T21:31:37Z",
+     "hours": 15.9492
+    },
+    {
+     "instance": "pp-tools-jenkins",
+     "type": "t3.small",
+     "root_gib": 20,
+     "public_ip": true,
+     "os": "Linux",
+     "start": "2026-12-25T01:41:33Z",
+     "end": "2026-12-25T21:31:37Z",
+     "hours": 19.8344
+    }
+   ],
+   "images": [
+    "patchproof-app:788ccd21ca8a",
+    "patchproof-jenkins:2.580.3-788ccd21ca8a",
+    "patchproof-app:078a25e999de"
+   ],
+   "amis": [
+    {
+     "build": "build-3",
+     "instance": "pp-canary-al2023",
+     "gib": 10,
+     "start": "2026-12-25T04:11:18Z",
+     "end": "2026-12-25T21:31:37Z",
+     "hours": 17.3386
+    },
+    {
+     "build": "build-4",
+     "instance": "pp-canary-al2023",
+     "gib": 10,
+     "start": "2026-12-25T05:40:42Z",
+     "end": "2026-12-25T21:31:37Z",
+     "hours": 15.8486
+    },
+    {
+     "build": "build-5",
+     "instance": "pp-canary-al2023",
+     "gib": 10,
+     "start": "2026-12-25T06:10:34Z",
+     "end": "2026-12-25T21:31:37Z",
+     "hours": 15.3508
+    },
+    {
+     "build": "build-5",
+     "instance": "pp-canary-ubuntu24",
+     "gib": 10,
+     "start": "2026-12-25T06:25:05Z",
+     "end": "2026-12-25T21:31:37Z",
+     "hours": 15.1089
+    },
+    {
+     "build": "build-5",
+     "instance": "pp-prod-al2023",
+     "gib": 10,
+     "start": "2026-12-25T07:00:15Z",
+     "end": "2026-12-25T21:31:37Z",
+     "hours": 14.5228
+    },
+    {
+     "build": "build-5",
+     "instance": "pp-prod-rhel9",
+     "gib": 10,
+     "start": "2026-12-25T07:17:55Z",
+     "end": "2026-12-25T21:31:37Z",
+     "hours": 14.2283
+    },
+    {
+     "build": "build-5",
+     "instance": "pp-prod-ubuntu22",
+     "gib": 10,
+     "start": "2026-12-25T08:08:21Z",
+     "end": "2026-12-25T21:31:37Z",
+     "hours": 13.3878
+    },
+    {
+     "build": "build-6",
+     "instance": "pp-prod-ubuntu22",
+     "gib": 10,
+     "start": "2026-12-25T15:47:27Z",
+     "end": "2026-12-25T21:31:37Z",
+     "hours": 5.7361
+    }
+   ]
+  }
+ },
+ "bootstrap_since": "2026-12-24T06:42:06Z",
+ "notes": [
+  "Instance start = the apply file's write time (the apply finished minutes after the instances started); end = the destroy file's write time. Phase 1 uses Inspector's launch times.",
+  "Pre-patch AMI snapshots are counted at the full root volume size from the instance step's start to the Phase 3 teardown: an upper bound (EBS snapshots bill only the blocks written)."
+ ],
+ "sources": {
+  "p2-fleet-plan.20261224-110227.json": {
+   "sha256": "c4ad7fba6fb00510b68795d8bcc41c58986015b7c5b0c4c99d0503b724b3a78a",
+   "written": "2026-12-24T18:02:27Z"
+  },
+  "p1-destroy.txt": {
+   "sha256": "4e01110f7993f78ee756163649d1b540058a7b3ca7c3c16e94ad8b4381e6887e",
+   "written": "2026-12-24T16:50:31Z"
+  },
+  "p1-time-to-detect.txt": {
+   "sha256": "1dfb225903b17c89e5175f4eec53c5a2a053b5193ad4f7a9fe1937dcaddaa4f6",
+   "written": "2026-12-24T08:21:54Z"
+  },
+  "p2-destroy.txt": {
+   "sha256": "377f6b9254bddc1544e1f6a92236f7ba2059bac3a65bc1221d328db88513e9ad",
+   "written": "2026-12-24T22:54:35Z"
+  },
+  "p2-fleet-apply.20261224-110408.txt": {
+   "sha256": "7f9fa47cbe9ace7a351a2fb32bfc1b4c9054eccb94b86d0e2ad56af577c0efe9",
+   "written": "2026-12-24T18:04:08Z"
+  },
+  "p3-fleet-plan.20261224-183712.json": {
+   "sha256": "2f1373d060fb6112cbf85ae2f541999123a917ea410282e0fb6730f6001958b4",
+   "written": "2026-12-25T01:37:12Z"
+  },
+  "p3-destroy.txt": {
+   "sha256": "04395f0887fde9f4166843758dfa86dc3e1f0dab6a2067b183639a6c662340f3",
+   "written": "2026-12-25T21:31:37Z"
+  },
+  "p3-fleet-apply.20261224-184133.txt": {
+   "sha256": "78930148f3d1d36c333a18e209ddbc4003234ffbdb48ffc984237ab9b9b661f2",
+   "written": "2026-12-25T01:41:33Z"
+  },
+  "p3-fleet-apply.20261224-223440.txt": {
+   "sha256": "f181e0da657d080d2b178e0d18df739d7c6ff45a8cfb5deea08bf70de15af8df",
+   "written": "2026-12-25T05:34:40Z"
+  },
+  "p3-fleet-plan.20261224-222558.json": {
+   "sha256": "2c6458bf94ab47db7b01e3838656512de7859536d439ba3c74765faedb3ec96c",
+   "written": "2026-12-25T05:25:58Z"
+  },
+  "p3-artifacts/runs/build-3/canary/pp-canary-al2023.json": {
+   "sha256": "2ee30117764ca18e48d303428c1abcf715a233dc6f1300296293c77378771db9",
+   "written": "2026-12-25T05:16:03Z"
+  },
+  "p3-artifacts/runs/build-4/canary/pp-canary-al2023.json": {
+   "sha256": "d831276ffd7def04e0e41d8ee780dad7c352777981d20f442e2f1b4520ed5a05",
+   "written": "2026-12-25T05:55:53Z"
+  },
+  "p3-artifacts/runs/build-5/canary/pp-canary-al2023.json": {
+   "sha256": "58c641be4e0c24fd3a3b77fc284468b50c158200b9b82ff7bd2822b8639ac10a",
+   "written": "2026-12-25T06:25:06Z"
+  },
+  "p3-artifacts/runs/build-5/canary/pp-canary-ubuntu24.json": {
+   "sha256": "ed66aef152a623fb590905550ba522a3e8d1db0474b5af29827aea12c17317dc",
+   "written": "2026-12-25T06:54:53Z"
+  },
+  "p3-artifacts/runs/build-5/prod/pp-prod-al2023.json": {
+   "sha256": "596a8a520bb9c6e1fea65fe1d40cd613930da1126c4be5b18f16e578698ef5ea",
+   "written": "2026-12-25T07:17:56Z"
+  },
+  "p3-artifacts/runs/build-5/prod/pp-prod-rhel9.json": {
+   "sha256": "a5634995693fbad21e92d730d3c9c8ea2eb5f80da3b9768a74787e3af9690c06",
+   "written": "2026-12-25T08:08:22Z"
+  },
+  "p3-artifacts/runs/build-5/prod/pp-prod-ubuntu22.json": {
+   "sha256": "d492efdb62484550f33d783b4d3086750f8b3b83922053e13fd922c1d3f431ac",
+   "written": "2026-12-25T08:41:11Z"
+  },
+  "p3-artifacts/runs/build-6/prod/pp-prod-ubuntu22.json": {
+   "sha256": "1cac9dbddb86f376a7c9eb01c5995992b8a16ea11e507a7d43ca0aa8ed1b6108",
+   "written": "2026-12-25T16:07:50Z"
+  },
+  "p1-bootstrap-apply.log": {
+   "sha256": "52bc9e54c2f9aea21dcc7690d247bccf568ea079e5897d5b0df9404fc0bddc3f",
+   "written": "2026-12-24T06:42:06Z"
+  }
+ }
+}

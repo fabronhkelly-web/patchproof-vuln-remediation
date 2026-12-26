@@ -406,6 +406,82 @@ SERVICE_GROUP = {
 }
 
 
+# Cost Explorer usage types: what the model prices, what PatchProof used but the model does not price, and
+# what belongs to the account's other projects (PatchProof never had a NAT gateway, EKS, a load balancer,
+# t3.medium or Spot instances, Secrets Manager, or anything outside us-east-1)
+USAGE_CLASS = [
+    (
+        r"AmazonEKS|NatGateway|BoxUsage:t3\.medium|SpotUsage|LoadBalancer|SecretsManager|^us-west-|^USW2-|Route53|HostedZone|DNS-Queries",
+        "other projects",
+    ),
+    (
+        r"^BoxUsage:t3\.(micro|small)$|PublicIPv4:InUseAddress|EBS:VolumeUsage\.gp3|EBS:SnapshotUsage|EC2-Scanning$|container-image-(initial-scan|re-scan)$|^us-east-1-KMS-Keys$|^CW:(MetricMonitorUsage|Requests|GMD-Metrics)$",
+        "modeled",
+    ),
+    (
+        r"RequestUnits|Requests-Tier|TimedStorage|Lambda|Request$|Events|DataProcessing|TimedStorage-ByteHrs|-Bytes$|CPUCredits|KMS-Requests|APIRequest",
+        "PatchProof or shared, not modeled",
+    ),
+]
+
+
+def usage_class(usage):
+    for rx, cls in USAGE_CLASS:
+        if re.search(rx, usage):
+            return cls
+    return "unclassified"
+
+
+def usage_of(row):
+    g, item = row["group"], row["item"]
+    if g == "EC2 instances":
+        return "BoxUsage:" + item.split()[0]
+    return {
+        "Public IPv4": "USE1-PublicIPv4:InUseAddress",
+        "KMS": "us-east-1-KMS-Keys",
+    }.get(g) or (
+        "EBS:VolumeUsage.gp3"
+        if item.startswith("gp3")
+        else "EBS:SnapshotUsage"
+        if "snapshot" in item
+        else "USE1-EC2-Scanning"
+        if item.startswith("EC2 scanning")
+        else "USE1-container-image-initial-scan"
+        if item.startswith("ECR initial")
+        else "CW:MetricMonitorUsage"
+        if "custom metrics" in item
+        else "CW:Requests"
+        if item.startswith("PutMetricData")
+        else "CW:GMD-Metrics"
+        if item.startswith("GetMetricData")
+        else None
+    )
+
+
+def usage_view(m, ce):
+    """Expected against actual by Cost Explorer usage type, with each usage type's class (pure)."""
+    act = {}
+    for r in ce["by_usage_type"]["ResultsByTime"]:
+        for g in r.get("Groups", []):
+            act[g["Keys"][0]] = act.get(g["Keys"][0], 0.0) + float(g["Metrics"]["UnblendedCost"]["Amount"])
+    exp = {}
+    for r in m["rows"]:
+        exp[r["usage"]] = exp.get(r["usage"], 0.0) + r["usd"]
+    rows = [
+        {
+            "usage": u,
+            "class": usage_class(u),
+            "expected": round(exp[u], 4) if u in exp else None,
+            "actual": round(act.get(u, 0.0), 4),
+        }
+        for u in sorted(set(exp) | set(act))
+    ]
+    tot = {}
+    for r in rows:
+        tot[r["class"]] = round(tot.get(r["class"], 0.0) + r["actual"], 4)
+    return {"rows": rows, "actual_by_class": tot, "expected_modeled": round(sum(exp.values()), 2)}
+
+
 def load(rel, evid=EVID):
     return json.loads((Path(evid) / rel).read_text(encoding="utf-8"))
 
@@ -552,6 +628,7 @@ def model(inputs, prices, publish=None, dash_check=None, dashboards=None):
         )
     for r in rows:
         r["usd"] = round(r["usd"], 4)
+        r["usage"] = usage_of(r)
     total = round(sum(r["usd"] for r in rows), 2)
     dash = None
     if dashboards is not None:
@@ -570,7 +647,7 @@ def model(inputs, prices, publish=None, dash_check=None, dashboards=None):
 def actual(ce):
     """Cost Explorer totals by model group and by day (pure)."""
     src = ce["by_service_daily_tagged"] or ce["by_service_daily"]
-    groups, days, unmapped = {}, {}, {}
+    groups, days, unmapped, by_service = {}, {}, {}, {}
     for r in src["ResultsByTime"]:
         day = r["TimePeriod"]["Start"]
         for g in r.get("Groups", []):
@@ -581,12 +658,14 @@ def actual(ce):
                 unmapped[svc] = unmapped.get(svc, 0.0) + usd
                 grp = "Other services"
             groups[grp] = groups.get(grp, 0.0) + usd
+            by_service[svc] = by_service.get(svc, 0.0) + usd
             days[day] = days.get(day, 0.0) + usd
     estimated = [r["TimePeriod"]["Start"] for r in src["ResultsByTime"] if r.get("Estimated")]
     return {
         "by_group": {k: round(v, 4) for k, v in sorted(groups.items())},
         "by_day": {k: round(v, 4) for k, v in sorted(days.items())},
         "unmapped_services": {k: round(v, 4) for k, v in sorted(unmapped.items())},
+        "by_service": {k: round(v, 4) for k, v in sorted(by_service.items(), key=lambda x: -x[1])},
         "total_usd": round(sum(groups.values()), 2),
         "estimated_days": estimated,
     }
@@ -611,30 +690,51 @@ def markdown(m, a, inputs, prices, ce):
         "",
         f"- **Actual (Cost Explorer), {ce['period']['start']} to {ce['period']['end_exclusive']} (end exclusive): {money(a['total_usd'])}**, scope: {ce['scope']}.",
         f"- **Expected (model): {money(m['total_usd'])}.**",
-        f"- Cost Explorer requests: **{ce['requests']}** (${ce['request_cost_usd']:.2f}; they bill at $0.01 each, so they show up in a later report, not this one).",
-        "- Cost Explorer can lag by up to 24 hours: the last day is incomplete"
-        + (f" (days marked estimated: {', '.join(a['estimated_days'])})." if a["estimated_days"] else "."),
+        f"- Cost Explorer requests made for this report: **{ce['requests']}** (${ce['request_cost_usd']:.2f} at $0.01 each). They are dated {ce['fetched_at'][:10]} (UTC),"
+        " so they are not in these figures yet; the Cost Explorer line below is earlier requests.",
+        "- Cost Explorer can lag by up to 24 hours, so the most recent day (Phase 3's teardown day) is incomplete and"
+        " the actual is low there"
+        + (
+            f" (Cost Explorer marks these days estimated: {', '.join(a['estimated_days'])})."
+            if a["estimated_days"]
+            else "."
+        ),
+        f"- {START} is before PatchProof's bootstrap ({inputs['bootstrap_since']}): that day's {money(a['by_day'].get(START, 0))} is other projects'.",
     ]
     if not ce["project_tag_active"]:
         lines.append(
             "- The `Project` tag is not an active cost allocation tag, so these are **account-level** costs for those days."
             " They also include other projects' bootstrap stacks in the same account (state buckets, KMS keys)."
         )
-    lines += ["", "| Group | Expected | Actual |", "|---|---:|---:|"]
-    for g in sorted(set(exp) | set(a["by_group"])):
-        lines.append(
-            f"| {g} | {money(exp[g]) if g in exp else 'not modeled'} | {money(a['by_group'][g]) if g in a['by_group'] else '-'} |"
-        )
-    lines.append(f"| **Total** | **{money(m['total_usd'])}** | **{money(a['total_usd'])}** |")
-    if a["unmapped_services"]:
-        lines += [
-            "",
-            "Other services: " + ", ".join(f"{k} {money(v)}" for k, v in a["unmapped_services"].items()) + ".",
-        ]
+    u = usage_view(m, ce)
+    c = u["actual_by_class"]
     lines += [
         "",
+        f"Of the actual, **{money(c.get('other projects', 0))} is other projects'** (usage PatchProof never had: NAT gateway, EKS,"
+        f" t3.medium and Spot nodes, a load balancer, Secrets Manager, us-west-2), **{money(c.get('modeled', 0))} is in usage types the"
+        f" model prices** ({money(u['expected_modeled'])} expected), and **{money(c.get('PatchProof or shared, not modeled', 0))} is"
+        " PatchProof's or shared usage the model does not price** (DynamoDB, S3 requests, data transfer, CPU credits, KMS requests,"
+        " Cost Explorer)" + (f", plus {money(c['unclassified'])} unclassified." if c.get("unclassified") else "."),
+        "",
+        "| Usage type | Class | Expected | Actual |",
+        "|---|---|---:|---:|",
+        *[
+            f"| `{r['usage']}` | {r['class']} | {money(r['expected']) if r['expected'] is not None else '-'} | {money(r['actual'])} |"
+            for r in u["rows"]
+            if r["expected"] is not None or r["actual"] >= 0.005
+        ],
+        f"| **Total** | | **{money(m['total_usd'])}** | **{money(a['total_usd'])}** |",
+        "",
+        "Usage types under $0.005 with nothing expected are left out of the table; they are in the total.",
+        "",
         "Not modeled (no usage counts were saved, so no number is claimed): Lambda, DynamoDB, EventBridge, S3 requests and"
-        " storage, ECR storage, CloudWatch Logs, Inspector rescans. Cost Explorer's figure for them is the actual.",
+        " storage, ECR storage, CloudWatch Logs, Inspector rescans, data transfer. Cost Explorer's figure for them is the actual.",
+        "",
+        "### By service (Cost Explorer's names)",
+        "",
+        "| Service | Actual |",
+        "|---|---:|",
+        *[f"| {k} | {money(v)} |" for k, v in a["by_service"].items() if v >= 0.005],
         "",
         "## Actual by day",
         "",
@@ -705,7 +805,13 @@ def cmd_report(args):
     }
     m = model(inputs, prices, **opt)
     a = actual(ce)
-    doc = {"expected": m, "actual": a, "requests": ce["requests"], "scope": ce["scope"]}
+    doc = {
+        "expected": m,
+        "actual": a,
+        "by_usage_type": usage_view(m, ce),
+        "requests": ce["requests"],
+        "scope": ce["scope"],
+    }
     (evid / "cost.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
     (docs / "cost-report.md").write_text(markdown(m, a, inputs, prices, ce), encoding="utf-8")
     print(

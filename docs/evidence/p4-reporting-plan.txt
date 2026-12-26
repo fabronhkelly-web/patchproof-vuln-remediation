@@ -1,0 +1,701 @@
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # aws_cloudwatch_dashboard.sla will be created
+  + resource "aws_cloudwatch_dashboard" "sla" {
+      + dashboard_arn  = (known after apply)
+      + dashboard_body = jsonencode(
+            {
+              + end            = "2026-12-26T00:00:00.000Z"
+              + periodOverride = "inherit"
+              + start          = "2026-12-24T00:00:00.000Z"
+              + widgets        = [
+                  + {
+                      + height     = 3
+                      + properties = {
+                          + markdown = <<-EOT
+                                # PatchProof SLA (rule 2026-12-24.1)
+                                Every point comes from [docs/evidence/sla.json](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/evidence/sla.json), published by `scripts/sla.py publish` at the run's real time. The fleet was torn down on 2026-12-25; the last point is the after-build-#6 scan (2026-12-25T20:35:49Z).
+                                Evidence: [POA&M](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/poam.md) · [poam.csv](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/poam.csv) · [OSCAL POA&M](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/oscal/poam.json) · [OSCAL assessment results](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/oscal/assessment-results.json) · [SLA report](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/sla-report.md) · [evidence index](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/evidence/README.md)
+                            EOT
+                        }
+                      + type       = "text"
+                      + width      = 24
+                      + x          = 0
+                      + y          = 0
+                    },
+                  + {
+                      + height     = 6
+                      + properties = {
+                          + metrics = [
+                              + [
+                                  + "PatchProof/SLA",
+                                  + "KEVOpen",
+                                  + "Tier",
+                                  + "ALL",
+                                  + "PatchGroup",
+                                  + "ALL",
+                                  + {
+                                      + label = "KEV findings open"
+                                    },
+                                ],
+                              + [
+                                  + "PatchProof/SLA",
+                                  + "KEVOpenCVEs",
+                                  + "Tier",
+                                  + "ALL",
+                                  + "PatchGroup",
+                                  + "ALL",
+                                  + {
+                                      + label = "KEV CVEs open"
+                                    },
+                                ],
+                            ]
+                          + period  = 300
+                          + region  = "us-east-1"
+                          + stat    = "Maximum"
+                          + title   = "KEV open (latest run)"
+                          + view    = "singleValue"
+                        }
+                      + type       = "metric"
+                      + width      = 6
+                      + x          = 0
+                      + y          = 3
+                    },
+                  + {
+                      + height     = 6
+                      + properties = {
+                          + metrics = [
+                              + [
+                                  + "PatchProof/SLA",
+                                  + "OpenFindings",
+                                  + "Tier",
+                                  + "ALL",
+                                  + "PatchGroup",
+                                  + "ALL",
+                                  + {
+                                      + label = "All tiers"
+                                    },
+                                ],
+                              + [
+                                  + "PatchProof/SLA",
+                                  + "OpenFindings",
+                                  + "Tier",
+                                  + "P1",
+                                  + "PatchGroup",
+                                  + "ALL",
+                                  + {
+                                      + label = "P1"
+                                    },
+                                ],
+                              + [
+                                  + "PatchProof/SLA",
+                                  + "OpenFindings",
+                                  + "Tier",
+                                  + "P2",
+                                  + "PatchGroup",
+                                  + "ALL",
+                                  + {
+                                      + label = "P2"
+                                    },
+                                ],
+                              + [
+                                  + "PatchProof/SLA",
+                                  + "OpenFindings",
+                                  + "Tier",
+                                  + "P3",
+                                  + "PatchGroup",
+                                  + "ALL",
+                                  + {
+                                      + label = "P3"
+                                    },
+                                ],
+                              + [
+                                  + "PatchProof/SLA",
+                                  + "OpenFindings",
+                                  + "Tier",
+                                  + "P4",
+                                  + "PatchGroup",
+                                  + "ALL",
+                                  + {
+                                      + label = "P4"
+                                    },
+                                ],
+                            ]
+                          + period  = 3600
+                          + region  = "us-east-1"
+                          + stacked = false
+                          + stat    = "Maximum"
+                          + title   = "Open findings by tier, per run (Phase 1 baseline is untiered: total only)"
+                          + view    = "timeSeries"
+                          + yAxis   = {
+                              + left = {
+                                  + min       = 0
+                                  + showUnits = false
+                                }
+                            }
+                        }
+                      + type       = "metric"
+                      + width      = 18
+                      + x          = 6
+                      + y          = 3
+                    },
+                  + {
+                      + height     = 6
+                      + properties = {
+                          + metrics              = [
+                              + [
+                                  + "PatchProof/SLA",
+                                  + "OpenUnits",
+                                  + "Tier",
+                                  + "P1",
+                                  + "PatchGroup",
+                                  + "ALL",
+                                  + {
+                                      + label = "P1"
+                                    },
+                                ],
+                              + [
+                                  + "PatchProof/SLA",
+                                  + "OpenUnits",
+                                  + "Tier",
+                                  + "P2",
+                                  + "PatchGroup",
+                                  + "ALL",
+                                  + {
+                                      + label = "P2"
+                                    },
+                                ],
+                              + [
+                                  + "PatchProof/SLA",
+                                  + "OpenUnits",
+                                  + "Tier",
+                                  + "P3",
+                                  + "PatchGroup",
+                                  + "ALL",
+                                  + {
+                                      + label = "P3"
+                                    },
+                                ],
+                              + [
+                                  + "PatchProof/SLA",
+                                  + "OpenUnits",
+                                  + "Tier",
+                                  + "P4",
+                                  + "PatchGroup",
+                                  + "ALL",
+                                  + {
+                                      + label = "P4"
+                                    },
+                                ],
+                              + [
+                                  + "PatchProof/SLA",
+                                  + "OpenUnits",
+                                  + "Tier",
+                                  + "ALL",
+                                  + "PatchGroup",
+                                  + "canary",
+                                  + {
+                                      + label = "canary"
+                                    },
+                                ],
+                              + [
+                                  + "PatchProof/SLA",
+                                  + "OpenUnits",
+                                  + "Tier",
+                                  + "ALL",
+                                  + "PatchGroup",
+                                  + "prod",
+                                  + {
+                                      + label = "prod"
+                                    },
+                                ],
+                              + [
+                                  + "PatchProof/SLA",
+                                  + "OpenUnits",
+                                  + "Tier",
+                                  + "ALL",
+                                  + "PatchGroup",
+                                  + "image-rebuild",
+                                  + {
+                                      + label = "image-rebuild"
+                                    },
+                                ],
+                              + [
+                                  + "PatchProof/SLA",
+                                  + "OpenUnits",
+                                  + "Tier",
+                                  + "ALL",
+                                  + "PatchGroup",
+                                  + "image-rebuild-jenkins",
+                                  + {
+                                      + label = "image-rebuild-jenkins"
+                                    },
+                                ],
+                            ]
+                          + period               = 3600
+                          + region               = "us-east-1"
+                          + setPeriodToTimeRange = true
+                          + stacked              = false
+                          + stat                 = "Maximum"
+                          + title                = "Open units, after build #6 (by tier, by patch group)"
+                          + view                 = "bar"
+                        }
+                      + type       = "metric"
+                      + width      = 8
+                      + x          = 0
+                      + y          = 9
+                    },
+                  + {
+                      + height     = 6
+                      + properties = {
+                          + metrics              = [
+                              + [
+                                  + "PatchProof/SLA",
+                                  + "OverdueUnits",
+                                  + "Tier",
+                                  + "ALL",
+                                  + "PatchGroup",
+                                  + "ALL",
+                                  + "Clock",
+                                  + "Policy",
+                                  + {
+                                      + label = "Policy clock"
+                                    },
+                                ],
+                              + [
+                                  + "PatchProof/SLA",
+                                  + "OverdueUnits",
+                                  + "Tier",
+                                  + "ALL",
+                                  + "PatchGroup",
+                                  + "ALL",
+                                  + "Clock",
+                                  + "Detection",
+                                  + {
+                                      + label = "Detection clock"
+                                    },
+                                ],
+                            ]
+                          + period               = 3600
+                          + region               = "us-east-1"
+                          + setPeriodToTimeRange = true
+                          + stacked              = false
+                          + stat                 = "Maximum"
+                          + title                = "Overdue open units, after build #6"
+                          + view                 = "bar"
+                        }
+                      + type       = "metric"
+                      + width      = 6
+                      + x          = 8
+                      + y          = 9
+                    },
+                  + {
+                      + height     = 6
+                      + properties = {
+                          + metrics              = [
+                              + [
+                                  + "PatchProof/SLA",
+                                  + "MTTRHours",
+                                  + "Tier",
+                                  + "P1",
+                                  + "PatchGroup",
+                                  + "ALL",
+                                  + "Measure",
+                                  + "Mean",
+                                  + {
+                                      + label = "P1 Mean"
+                                    },
+                                ],
+                              + [
+                                  + "PatchProof/SLA",
+                                  + "MTTRHours",
+                                  + "Tier",
+                                  + "P1",
+                                  + "PatchGroup",
+                                  + "ALL",
+                                  + "Measure",
+                                  + "Median",
+                                  + {
+                                      + label = "P1 Median"
+                                    },
+                                ],
+                              + [
+                                  + "PatchProof/SLA",
+                                  + "MTTRHours",
+                                  + "Tier",
+                                  + "P1",
+                                  + "PatchGroup",
+                                  + "ALL",
+                                  + "Measure",
+                                  + "P90",
+                                  + {
+                                      + label = "P1 P90"
+                                    },
+                                ],
+                              + [
+                                  + "PatchProof/SLA",
+                                  + "MTTRHours",
+                                  + "Tier",
+                                  + "P2",
+                                  + "PatchGroup",
+                                  + "ALL",
+                                  + "Measure",
+                                  + "Mean",
+                                  + {
+                                      + label = "P2 Mean"
+                                    },
+                                ],
+                              + [
+                                  + "PatchProof/SLA",
+                                  + "MTTRHours",
+                                  + "Tier",
+                                  + "P2",
+                                  + "PatchGroup",
+                                  + "ALL",
+                                  + "Measure",
+                                  + "Median",
+                                  + {
+                                      + label = "P2 Median"
+                                    },
+                                ],
+                              + [
+                                  + "PatchProof/SLA",
+                                  + "MTTRHours",
+                                  + "Tier",
+                                  + "P2",
+                                  + "PatchGroup",
+                                  + "ALL",
+                                  + "Measure",
+                                  + "P90",
+                                  + {
+                                      + label = "P2 P90"
+                                    },
+                                ],
+                              + [
+                                  + "PatchProof/SLA",
+                                  + "MTTRHours",
+                                  + "Tier",
+                                  + "P3",
+                                  + "PatchGroup",
+                                  + "ALL",
+                                  + "Measure",
+                                  + "Mean",
+                                  + {
+                                      + label = "P3 Mean"
+                                    },
+                                ],
+                              + [
+                                  + "PatchProof/SLA",
+                                  + "MTTRHours",
+                                  + "Tier",
+                                  + "P3",
+                                  + "PatchGroup",
+                                  + "ALL",
+                                  + "Measure",
+                                  + "Median",
+                                  + {
+                                      + label = "P3 Median"
+                                    },
+                                ],
+                              + [
+                                  + "PatchProof/SLA",
+                                  + "MTTRHours",
+                                  + "Tier",
+                                  + "P3",
+                                  + "PatchGroup",
+                                  + "ALL",
+                                  + "Measure",
+                                  + "P90",
+                                  + {
+                                      + label = "P3 P90"
+                                    },
+                                ],
+                              + [
+                                  + "PatchProof/SLA",
+                                  + "MTTRHours",
+                                  + "Tier",
+                                  + "P4",
+                                  + "PatchGroup",
+                                  + "ALL",
+                                  + "Measure",
+                                  + "Mean",
+                                  + {
+                                      + label = "P4 Mean"
+                                    },
+                                ],
+                              + [
+                                  + "PatchProof/SLA",
+                                  + "MTTRHours",
+                                  + "Tier",
+                                  + "P4",
+                                  + "PatchGroup",
+                                  + "ALL",
+                                  + "Measure",
+                                  + "Median",
+                                  + {
+                                      + label = "P4 Median"
+                                    },
+                                ],
+                              + [
+                                  + "PatchProof/SLA",
+                                  + "MTTRHours",
+                                  + "Tier",
+                                  + "P4",
+                                  + "PatchGroup",
+                                  + "ALL",
+                                  + "Measure",
+                                  + "P90",
+                                  + {
+                                      + label = "P4 P90"
+                                    },
+                                ],
+                              + [
+                                  + "PatchProof/SLA",
+                                  + "MTTRHours",
+                                  + "Tier",
+                                  + "ALL",
+                                  + "PatchGroup",
+                                  + "ALL",
+                                  + "Measure",
+                                  + "Mean",
+                                  + {
+                                      + label = "Overall Mean"
+                                    },
+                                ],
+                              + [
+                                  + "PatchProof/SLA",
+                                  + "MTTRHours",
+                                  + "Tier",
+                                  + "ALL",
+                                  + "PatchGroup",
+                                  + "ALL",
+                                  + "Measure",
+                                  + "Median",
+                                  + {
+                                      + label = "Overall Median"
+                                    },
+                                ],
+                              + [
+                                  + "PatchProof/SLA",
+                                  + "MTTRHours",
+                                  + "Tier",
+                                  + "ALL",
+                                  + "PatchGroup",
+                                  + "ALL",
+                                  + "Measure",
+                                  + "P90",
+                                  + {
+                                      + label = "Overall P90"
+                                    },
+                                ],
+                            ]
+                          + period               = 3600
+                          + region               = "us-east-1"
+                          + setPeriodToTimeRange = true
+                          + stacked              = false
+                          + stat                 = "Maximum"
+                          + title                = "MTTR by tier, hours (393 closed units)"
+                          + view                 = "bar"
+                        }
+                      + type       = "metric"
+                      + width      = 10
+                      + x          = 14
+                      + y          = 9
+                    },
+                  + {
+                      + height     = 6
+                      + properties = {
+                          + metrics              = [
+                              + [
+                                  + "PatchProof/SLA",
+                                  + "PctWithinSLA",
+                                  + "Tier",
+                                  + "P1",
+                                  + "PatchGroup",
+                                  + "ALL",
+                                  + "Clock",
+                                  + "Policy",
+                                  + {
+                                      + label = "P1 Policy"
+                                    },
+                                ],
+                              + [
+                                  + "PatchProof/SLA",
+                                  + "PctWithinSLA",
+                                  + "Tier",
+                                  + "P1",
+                                  + "PatchGroup",
+                                  + "ALL",
+                                  + "Clock",
+                                  + "Detection",
+                                  + {
+                                      + label = "P1 Detection"
+                                    },
+                                ],
+                              + [
+                                  + "PatchProof/SLA",
+                                  + "PctWithinSLA",
+                                  + "Tier",
+                                  + "P2",
+                                  + "PatchGroup",
+                                  + "ALL",
+                                  + "Clock",
+                                  + "Policy",
+                                  + {
+                                      + label = "P2 Policy"
+                                    },
+                                ],
+                              + [
+                                  + "PatchProof/SLA",
+                                  + "PctWithinSLA",
+                                  + "Tier",
+                                  + "P2",
+                                  + "PatchGroup",
+                                  + "ALL",
+                                  + "Clock",
+                                  + "Detection",
+                                  + {
+                                      + label = "P2 Detection"
+                                    },
+                                ],
+                              + [
+                                  + "PatchProof/SLA",
+                                  + "PctWithinSLA",
+                                  + "Tier",
+                                  + "P3",
+                                  + "PatchGroup",
+                                  + "ALL",
+                                  + "Clock",
+                                  + "Policy",
+                                  + {
+                                      + label = "P3 Policy"
+                                    },
+                                ],
+                              + [
+                                  + "PatchProof/SLA",
+                                  + "PctWithinSLA",
+                                  + "Tier",
+                                  + "P3",
+                                  + "PatchGroup",
+                                  + "ALL",
+                                  + "Clock",
+                                  + "Detection",
+                                  + {
+                                      + label = "P3 Detection"
+                                    },
+                                ],
+                              + [
+                                  + "PatchProof/SLA",
+                                  + "PctWithinSLA",
+                                  + "Tier",
+                                  + "P4",
+                                  + "PatchGroup",
+                                  + "ALL",
+                                  + "Clock",
+                                  + "Policy",
+                                  + {
+                                      + label = "P4 Policy"
+                                    },
+                                ],
+                              + [
+                                  + "PatchProof/SLA",
+                                  + "PctWithinSLA",
+                                  + "Tier",
+                                  + "P4",
+                                  + "PatchGroup",
+                                  + "ALL",
+                                  + "Clock",
+                                  + "Detection",
+                                  + {
+                                      + label = "P4 Detection"
+                                    },
+                                ],
+                              + [
+                                  + "PatchProof/SLA",
+                                  + "PctWithinSLA",
+                                  + "Tier",
+                                  + "ALL",
+                                  + "PatchGroup",
+                                  + "ALL",
+                                  + "Clock",
+                                  + "Policy",
+                                  + {
+                                      + label = "Overall Policy"
+                                    },
+                                ],
+                              + [
+                                  + "PatchProof/SLA",
+                                  + "PctWithinSLA",
+                                  + "Tier",
+                                  + "ALL",
+                                  + "PatchGroup",
+                                  + "ALL",
+                                  + "Clock",
+                                  + "Detection",
+                                  + {
+                                      + label = "Overall Detection"
+                                    },
+                                ],
+                            ]
+                          + period               = 3600
+                          + region               = "us-east-1"
+                          + setPeriodToTimeRange = true
+                          + stacked              = false
+                          + stat                 = "Maximum"
+                          + title                = "% of closed units within SLA, both clocks"
+                          + view                 = "bar"
+                          + yAxis                = {
+                              + left = {
+                                  + max = 100
+                                  + min = 0
+                                }
+                            }
+                        }
+                      + type       = "metric"
+                      + width      = 14
+                      + x          = 0
+                      + y          = 15
+                    },
+                  + {
+                      + height     = 6
+                      + properties = {
+                          + markdown = <<-EOT
+                                ## Two SLA clocks (never mixed)
+                                **Policy clock:** the unit's due date from the scoring rule. For KEV that is CISA's due date, set when CISA listed the CVE, which in this lab is before the fleet existed. So all 6 closed KEV units missed it (P1 policy 17/23).
+                                
+                                **Detection clock:** when PatchProof first saw the unit, plus the tier's SLA days (P1 7, P2 14; P3 90 and P4 180, FedRAMP Moderate and Low). It measures how fast PatchProof acts once it can see a finding.
+                                
+                                Details: [SLA report](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/sla-report.md) · [scoring rule](https://github.com/fabronhkelly-web/patchproof-vuln-remediation/blob/main/docs/scoring.md)
+                            EOT
+                        }
+                      + type       = "text"
+                      + width      = 10
+                      + x          = 14
+                      + y          = 15
+                    },
+                ]
+            }
+        )
+      + dashboard_name = "patchproof-sla"
+      + id             = (known after apply)
+      + region         = "us-east-1"
+    }
+
+Plan: 1 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + dashboard_name = "patchproof-sla"
+  + dashboard_url  = "https://us-east-1.console.aws.amazon.com/cloudwatch/home?region=us-east-1#dashboards/dashboard/patchproof-sla"
+  + metric_count   = 42
+
+─────────────────────────────────────────────────────────────────────────────
+
+Saved the plan to: tfplan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "tfplan"

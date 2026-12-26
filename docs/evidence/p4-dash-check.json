@@ -1,0 +1,511 @@
+{
+ "checked_at": "2026-12-26T00:41:24Z",
+ "get_metric_data_calls": 1,
+ "metrics_requested": 42,
+ "dashboard": "patchproof-sla",
+ "dashboard_metrics": 42,
+ "dashboard_metrics_not_published": [],
+ "counts": {
+  "matched": 15,
+  "mismatched": 0,
+  "pending": 47
+ },
+ "rows": [
+  {
+   "MetricName": "OpenFindings",
+   "Timestamp": "2026-12-24T08:40:56Z",
+   "Value": 15263.0,
+   "dims": "PatchGroup=ALL, Tier=ALL",
+   "read": null,
+   "state": "pending"
+  },
+  {
+   "MetricName": "OpenFindings",
+   "Timestamp": "2026-12-24T19:57:36Z",
+   "Value": 15261.0,
+   "dims": "PatchGroup=ALL, Tier=ALL",
+   "read": null,
+   "state": "pending"
+  },
+  {
+   "MetricName": "OpenFindings",
+   "Timestamp": "2026-12-24T19:57:36Z",
+   "Value": 367.0,
+   "dims": "PatchGroup=ALL, Tier=P1",
+   "read": 367.0,
+   "state": "matched"
+  },
+  {
+   "MetricName": "OpenFindings",
+   "Timestamp": "2026-12-24T19:57:36Z",
+   "Value": 6010.0,
+   "dims": "PatchGroup=ALL, Tier=P2",
+   "read": 6010.0,
+   "state": "matched"
+  },
+  {
+   "MetricName": "OpenFindings",
+   "Timestamp": "2026-12-24T19:57:36Z",
+   "Value": 5865.0,
+   "dims": "PatchGroup=ALL, Tier=P3",
+   "read": null,
+   "state": "pending"
+  },
+  {
+   "MetricName": "OpenFindings",
+   "Timestamp": "2026-12-24T19:57:36Z",
+   "Value": 3019.0,
+   "dims": "PatchGroup=ALL, Tier=P4",
+   "read": null,
+   "state": "pending"
+  },
+  {
+   "MetricName": "OpenFindings",
+   "Timestamp": "2026-12-25T02:49:02Z",
+   "Value": 15369.0,
+   "dims": "PatchGroup=ALL, Tier=ALL",
+   "read": null,
+   "state": "pending"
+  },
+  {
+   "MetricName": "OpenFindings",
+   "Timestamp": "2026-12-25T02:49:02Z",
+   "Value": 367.0,
+   "dims": "PatchGroup=ALL, Tier=P1",
+   "read": 367.0,
+   "state": "matched"
+  },
+  {
+   "MetricName": "OpenFindings",
+   "Timestamp": "2026-12-25T02:49:02Z",
+   "Value": 6028.0,
+   "dims": "PatchGroup=ALL, Tier=P2",
+   "read": 6028.0,
+   "state": "matched"
+  },
+  {
+   "MetricName": "OpenFindings",
+   "Timestamp": "2026-12-25T02:49:02Z",
+   "Value": 5944.0,
+   "dims": "PatchGroup=ALL, Tier=P3",
+   "read": null,
+   "state": "pending"
+  },
+  {
+   "MetricName": "OpenFindings",
+   "Timestamp": "2026-12-25T02:49:02Z",
+   "Value": 3030.0,
+   "dims": "PatchGroup=ALL, Tier=P4",
+   "read": null,
+   "state": "pending"
+  },
+  {
+   "MetricName": "KEVOpen",
+   "Timestamp": "2026-12-25T02:49:02Z",
+   "Value": 12.0,
+   "dims": "PatchGroup=ALL, Tier=ALL",
+   "read": null,
+   "state": "pending"
+  },
+  {
+   "MetricName": "KEVOpenCVEs",
+   "Timestamp": "2026-12-25T02:49:02Z",
+   "Value": 8.0,
+   "dims": "PatchGroup=ALL, Tier=ALL",
+   "read": null,
+   "state": "pending"
+  },
+  {
+   "MetricName": "OpenFindings",
+   "Timestamp": "2026-12-25T15:12:38Z",
+   "Value": 4996.0,
+   "dims": "PatchGroup=ALL, Tier=ALL",
+   "read": null,
+   "state": "pending"
+  },
+  {
+   "MetricName": "OpenFindings",
+   "Timestamp": "2026-12-25T15:12:38Z",
+   "Value": 11.0,
+   "dims": "PatchGroup=ALL, Tier=P1",
+   "read": 11.0,
+   "state": "matched"
+  },
+  {
+   "MetricName": "OpenFindings",
+   "Timestamp": "2026-12-25T15:12:38Z",
+   "Value": 260.0,
+   "dims": "PatchGroup=ALL, Tier=P2",
+   "read": 260.0,
+   "state": "matched"
+  },
+  {
+   "MetricName": "OpenFindings",
+   "Timestamp": "2026-12-25T15:12:38Z",
+   "Value": 2568.0,
+   "dims": "PatchGroup=ALL, Tier=P3",
+   "read": null,
+   "state": "pending"
+  },
+  {
+   "MetricName": "OpenFindings",
+   "Timestamp": "2026-12-25T15:12:38Z",
+   "Value": 2157.0,
+   "dims": "PatchGroup=ALL, Tier=P4",
+   "read": null,
+   "state": "pending"
+  },
+  {
+   "MetricName": "KEVOpen",
+   "Timestamp": "2026-12-25T15:12:38Z",
+   "Value": 3.0,
+   "dims": "PatchGroup=ALL, Tier=ALL",
+   "read": null,
+   "state": "pending"
+  },
+  {
+   "MetricName": "KEVOpenCVEs",
+   "Timestamp": "2026-12-25T15:12:38Z",
+   "Value": 3.0,
+   "dims": "PatchGroup=ALL, Tier=ALL",
+   "read": null,
+   "state": "pending"
+  },
+  {
+   "MetricName": "OpenFindings",
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 344.0,
+   "dims": "PatchGroup=ALL, Tier=ALL",
+   "read": null,
+   "state": "pending"
+  },
+  {
+   "MetricName": "OpenFindings",
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 6.0,
+   "dims": "PatchGroup=ALL, Tier=P1",
+   "read": 6.0,
+   "state": "matched"
+  },
+  {
+   "MetricName": "OpenFindings",
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 190.0,
+   "dims": "PatchGroup=ALL, Tier=P2",
+   "read": 190.0,
+   "state": "matched"
+  },
+  {
+   "MetricName": "OpenFindings",
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 134.0,
+   "dims": "PatchGroup=ALL, Tier=P3",
+   "read": null,
+   "state": "pending"
+  },
+  {
+   "MetricName": "OpenFindings",
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 14.0,
+   "dims": "PatchGroup=ALL, Tier=P4",
+   "read": null,
+   "state": "pending"
+  },
+  {
+   "MetricName": "KEVOpen",
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 0.0,
+   "dims": "PatchGroup=ALL, Tier=ALL",
+   "read": null,
+   "state": "pending"
+  },
+  {
+   "MetricName": "KEVOpenCVEs",
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 0.0,
+   "dims": "PatchGroup=ALL, Tier=ALL",
+   "read": null,
+   "state": "pending"
+  },
+  {
+   "MetricName": "OpenUnits",
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 2.0,
+   "dims": "PatchGroup=ALL, Tier=P1",
+   "read": null,
+   "state": "pending"
+  },
+  {
+   "MetricName": "OpenUnits",
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 12.0,
+   "dims": "PatchGroup=ALL, Tier=P2",
+   "read": null,
+   "state": "pending"
+  },
+  {
+   "MetricName": "OpenUnits",
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 32.0,
+   "dims": "PatchGroup=ALL, Tier=P3",
+   "read": 32.0,
+   "state": "matched"
+  },
+  {
+   "MetricName": "OpenUnits",
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 1.0,
+   "dims": "PatchGroup=ALL, Tier=P4",
+   "read": null,
+   "state": "pending"
+  },
+  {
+   "MetricName": "OpenUnits",
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 10.0,
+   "dims": "PatchGroup=canary, Tier=ALL",
+   "read": null,
+   "state": "pending"
+  },
+  {
+   "MetricName": "OpenUnits",
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 9.0,
+   "dims": "PatchGroup=prod, Tier=ALL",
+   "read": 9.0,
+   "state": "matched"
+  },
+  {
+   "MetricName": "OpenUnits",
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 4.0,
+   "dims": "PatchGroup=image-rebuild, Tier=ALL",
+   "read": null,
+   "state": "pending"
+  },
+  {
+   "MetricName": "OpenUnits",
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 24.0,
+   "dims": "PatchGroup=image-rebuild-jenkins, Tier=ALL",
+   "read": 24.0,
+   "state": "matched"
+  },
+  {
+   "MetricName": "OverdueUnits",
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 0.0,
+   "dims": "Clock=Policy, PatchGroup=ALL, Tier=ALL",
+   "read": null,
+   "state": "pending"
+  },
+  {
+   "MetricName": "OverdueUnits",
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 0.0,
+   "dims": "Clock=Detection, PatchGroup=ALL, Tier=ALL",
+   "read": null,
+   "state": "pending"
+  },
+  {
+   "MetricName": "MTTRHours",
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 6.01,
+   "dims": "Measure=Mean, PatchGroup=ALL, Tier=P1",
+   "read": null,
+   "state": "pending"
+  },
+  {
+   "MetricName": "MTTRHours",
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 5.56,
+   "dims": "Measure=Median, PatchGroup=ALL, Tier=P1",
+   "read": null,
+   "state": "pending"
+  },
+  {
+   "MetricName": "MTTRHours",
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 6.22,
+   "dims": "Measure=P90, PatchGroup=ALL, Tier=P1",
+   "read": null,
+   "state": "pending"
+  },
+  {
+   "MetricName": "PctWithinSLA",
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 73.9,
+   "dims": "Clock=Policy, PatchGroup=ALL, Tier=P1",
+   "read": null,
+   "state": "pending"
+  },
+  {
+   "MetricName": "PctWithinSLA",
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 100.0,
+   "dims": "Clock=Detection, PatchGroup=ALL, Tier=P1",
+   "read": null,
+   "state": "pending"
+  },
+  {
+   "MetricName": "MTTRHours",
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 6.67,
+   "dims": "Measure=Mean, PatchGroup=ALL, Tier=P2",
+   "read": null,
+   "state": "pending"
+  },
+  {
+   "MetricName": "MTTRHours",
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 5.56,
+   "dims": "Measure=Median, PatchGroup=ALL, Tier=P2",
+   "read": null,
+   "state": "pending"
+  },
+  {
+   "MetricName": "MTTRHours",
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 6.88,
+   "dims": "Measure=P90, PatchGroup=ALL, Tier=P2",
+   "read": 6.88,
+   "state": "matched"
+  },
+  {
+   "MetricName": "PctWithinSLA",
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 100.0,
+   "dims": "Clock=Policy, PatchGroup=ALL, Tier=P2",
+   "read": 100.0,
+   "state": "matched"
+  },
+  {
+   "MetricName": "PctWithinSLA",
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 100.0,
+   "dims": "Clock=Detection, PatchGroup=ALL, Tier=P2",
+   "read": null,
+   "state": "pending"
+  },
+  {
+   "MetricName": "MTTRHours",
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 5.9,
+   "dims": "Measure=Mean, PatchGroup=ALL, Tier=P3",
+   "read": 5.9,
+   "state": "matched"
+  },
+  {
+   "MetricName": "MTTRHours",
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 6.21,
+   "dims": "Measure=Median, PatchGroup=ALL, Tier=P3",
+   "read": null,
+   "state": "pending"
+  },
+  {
+   "MetricName": "MTTRHours",
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 6.88,
+   "dims": "Measure=P90, PatchGroup=ALL, Tier=P3",
+   "read": null,
+   "state": "pending"
+  },
+  {
+   "MetricName": "PctWithinSLA",
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 100.0,
+   "dims": "Clock=Policy, PatchGroup=ALL, Tier=P3",
+   "read": null,
+   "state": "pending"
+  },
+  {
+   "MetricName": "PctWithinSLA",
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 100.0,
+   "dims": "Clock=Detection, PatchGroup=ALL, Tier=P3",
+   "read": null,
+   "state": "pending"
+  },
+  {
+   "MetricName": "MTTRHours",
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 6.32,
+   "dims": "Measure=Mean, PatchGroup=ALL, Tier=P4",
+   "read": null,
+   "state": "pending"
+  },
+  {
+   "MetricName": "MTTRHours",
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 6.88,
+   "dims": "Measure=Median, PatchGroup=ALL, Tier=P4",
+   "read": null,
+   "state": "pending"
+  },
+  {
+   "MetricName": "MTTRHours",
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 6.88,
+   "dims": "Measure=P90, PatchGroup=ALL, Tier=P4",
+   "read": null,
+   "state": "pending"
+  },
+  {
+   "MetricName": "PctWithinSLA",
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 100.0,
+   "dims": "Clock=Policy, PatchGroup=ALL, Tier=P4",
+   "read": null,
+   "state": "pending"
+  },
+  {
+   "MetricName": "PctWithinSLA",
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 100.0,
+   "dims": "Clock=Detection, PatchGroup=ALL, Tier=P4",
+   "read": 100.0,
+   "state": "matched"
+  },
+  {
+   "MetricName": "MTTRHours",
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 6.26,
+   "dims": "Measure=Mean, PatchGroup=ALL, Tier=ALL",
+   "read": null,
+   "state": "pending"
+  },
+  {
+   "MetricName": "MTTRHours",
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 5.56,
+   "dims": "Measure=Median, PatchGroup=ALL, Tier=ALL",
+   "read": null,
+   "state": "pending"
+  },
+  {
+   "MetricName": "MTTRHours",
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 6.88,
+   "dims": "Measure=P90, PatchGroup=ALL, Tier=ALL",
+   "read": null,
+   "state": "pending"
+  },
+  {
+   "MetricName": "PctWithinSLA",
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 98.5,
+   "dims": "Clock=Policy, PatchGroup=ALL, Tier=ALL",
+   "read": null,
+   "state": "pending"
+  },
+  {
+   "MetricName": "PctWithinSLA",
+   "Timestamp": "2026-12-25T20:35:49Z",
+   "Value": 100.0,
+   "dims": "Clock=Detection, PatchGroup=ALL, Tier=ALL",
+   "read": null,
+   "state": "pending"
+  }
+ ]
+}

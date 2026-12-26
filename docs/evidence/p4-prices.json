@@ -1,0 +1,510 @@
+{
+ "fetched_at": "2026-12-26T00:29:30Z",
+ "region": "us-east-1",
+ "prices": {
+  "cw_metric_month": {
+   "usd": 0.3,
+   "unit": "Metrics",
+   "begin": "0",
+   "end": "10000",
+   "description": "$0.30 per metric-month for the first 10,000 metrics - US East (Northern Virginia)",
+   "effective": "2026-12-01T00:00:00Z",
+   "tiers": [
+    {
+     "usd": 0.3,
+     "unit": "Metrics",
+     "begin": "0",
+     "end": "10000",
+     "description": "$0.30 per metric-month for the first 10,000 metrics - US East (Northern Virginia)",
+     "effective": "2026-12-01T00:00:00Z"
+    },
+    {
+     "usd": 0.1,
+     "unit": "Metrics",
+     "begin": "10000",
+     "end": "250000",
+     "description": "$0.10 per metric-month for the next 240,000 metrics - US East (Northern Virginia)",
+     "effective": "2026-12-01T00:00:00Z"
+    },
+    {
+     "usd": 0.05,
+     "unit": "Metrics",
+     "begin": "250000",
+     "end": "1000000",
+     "description": "$0.05 per metric-month for the next 750,000 metrics - US East (Northern Virginia)",
+     "effective": "2026-12-01T00:00:00Z"
+    },
+    {
+     "usd": 0.02,
+     "unit": "Metrics",
+     "begin": "1000000",
+     "end": "Inf",
+     "description": "$0.02 per metric-month  for over 1,000,000 metrics - US East (Northern Virginia)",
+     "effective": "2026-12-01T00:00:00Z"
+    }
+   ],
+   "source": "offer file AmazonCloudWatch/us-east-1",
+   "publication": "2026-12-17T17:17:58Z",
+   "sku": "KG586CTNGQ4VRZKZ",
+   "usagetype": "CW:MetricMonitorUsage"
+  },
+  "cw_requests": {
+   "usd": 1e-05,
+   "unit": "Requests",
+   "begin": "0",
+   "end": "Inf",
+   "description": "$0.01 per 1,000 requests",
+   "effective": "2026-12-01T00:00:00Z",
+   "tiers": [
+    {
+     "usd": 1e-05,
+     "unit": "Requests",
+     "begin": "0",
+     "end": "Inf",
+     "description": "$0.01 per 1,000 requests",
+     "effective": "2026-12-01T00:00:00Z"
+    }
+   ],
+   "source": "offer file AmazonCloudWatch/us-east-1",
+   "publication": "2026-12-17T17:17:58Z",
+   "sku": "UTXVGKBT732UDP5N",
+   "usagetype": "CW:Requests"
+  },
+  "cw_gmd_metrics": {
+   "usd": 1e-05,
+   "unit": "Metrics",
+   "begin": "0",
+   "end": "Inf",
+   "description": "$0.01 per 1,000 metrics requested using GetMetricData API - US East (Northern Virginia)",
+   "effective": "2026-12-01T00:00:00Z",
+   "tiers": [
+    {
+     "usd": 1e-05,
+     "unit": "Metrics",
+     "begin": "0",
+     "end": "Inf",
+     "description": "$0.01 per 1,000 metrics requested using GetMetricData API - US East (Northern Virginia)",
+     "effective": "2026-12-01T00:00:00Z"
+    }
+   ],
+   "source": "offer file AmazonCloudWatch/us-east-1",
+   "publication": "2026-12-17T17:17:58Z",
+   "sku": "ST83NCNZMVRKWEVJ",
+   "usagetype": "CW:GMD-Metrics"
+  },
+  "cw_free_metrics": {
+   "usd": 0.0,
+   "unit": "Metrics",
+   "begin": "0",
+   "end": "10",
+   "description": "Global",
+   "effective": "2026-12-01T00:00:00Z",
+   "tiers": [
+    {
+     "usd": 0.0,
+     "unit": "Metrics",
+     "begin": "0",
+     "end": "10",
+     "description": "Global",
+     "effective": "2026-12-01T00:00:00Z"
+    }
+   ],
+   "source": "offer file AmazonCloudWatch/us-east-1",
+   "publication": "2026-12-17T17:17:58Z",
+   "sku": "3ZJZSGX8K87XPW4R",
+   "usagetype": "Global-CW:MetricMonitorUsage"
+  },
+  "cw_free_requests": {
+   "usd": 0.0,
+   "unit": "Requests",
+   "begin": "0",
+   "end": "1000000",
+   "description": "Global",
+   "effective": "2026-12-01T00:00:00Z",
+   "tiers": [
+    {
+     "usd": 0.0,
+     "unit": "Requests",
+     "begin": "0",
+     "end": "1000000",
+     "description": "Global",
+     "effective": "2026-12-01T00:00:00Z"
+    }
+   ],
+   "source": "offer file AmazonCloudWatch/us-east-1",
+   "publication": "2026-12-17T17:17:58Z",
+   "sku": "VE63M6QDRWUAS2VN",
+   "usagetype": "Global-CW:Requests"
+  },
+  "cw_dashboard_month": {
+   "usd": 3.0,
+   "unit": "Dashboards",
+   "begin": "0",
+   "end": "Inf",
+   "description": "$3.00 per Dashboard per Month",
+   "effective": "2026-12-01T00:00:00Z",
+   "tiers": [
+    {
+     "usd": 3.0,
+     "unit": "Dashboards",
+     "begin": "0",
+     "end": "Inf",
+     "description": "$3.00 per Dashboard per Month",
+     "effective": "2026-12-01T00:00:00Z"
+    }
+   ],
+   "source": "offer file AmazonCloudWatch/aws-other",
+   "publication": "2026-12-17T17:17:58Z",
+   "sku": "5P8PBB6MXV325TDC",
+   "usagetype": "DashboardsUsageHour-Basic"
+  },
+  "cw_free_dashboards": {
+   "usd": 0.0,
+   "unit": "Dashboards",
+   "begin": "0",
+   "end": "3",
+   "description": "Global",
+   "effective": "2026-12-01T00:00:00Z",
+   "tiers": [
+    {
+     "usd": 0.0,
+     "unit": "Dashboards",
+     "begin": "0",
+     "end": "3",
+     "description": "Global",
+     "effective": "2026-12-01T00:00:00Z"
+    }
+   ],
+   "source": "offer file AmazonCloudWatch/aws-other",
+   "publication": "2026-12-17T17:17:58Z",
+   "sku": "ZXHCNVUBD6E8UPH8",
+   "usagetype": "Global-DashboardsUsageHour-Basic"
+  },
+  "public_ipv4_hour": {
+   "usd": 0.005,
+   "unit": "Hrs",
+   "begin": "0",
+   "end": "Inf",
+   "description": "$0.005 per In-use public IPv4 address per hour",
+   "effective": "2026-12-01T00:00:00Z",
+   "tiers": [
+    {
+     "usd": 0.005,
+     "unit": "Hrs",
+     "begin": "0",
+     "end": "Inf",
+     "description": "$0.005 per In-use public IPv4 address per hour",
+     "effective": "2026-12-01T00:00:00Z"
+    }
+   ],
+   "source": "offer file AmazonVPC/us-east-1",
+   "publication": "2026-12-14T17:14:13Z",
+   "sku": "4GQUNXTFWVSGPUZK",
+   "usagetype": "USE1-PublicIPv4:InUseAddress"
+  },
+  "inspector_ec2_hour": {
+   "usd": 0.00174,
+   "unit": "Instance-hrs",
+   "begin": "0",
+   "end": "Inf",
+   "description": "$0.00174 per Instance-hrs for EC2-Scanning in US East (N. Virginia)",
+   "effective": "2026-11-01T00:00:00Z",
+   "tiers": [
+    {
+     "usd": 0.00174,
+     "unit": "Instance-hrs",
+     "begin": "0",
+     "end": "Inf",
+     "description": "$0.00174 per Instance-hrs for EC2-Scanning in US East (N. Virginia)",
+     "effective": "2026-11-01T00:00:00Z"
+    }
+   ],
+   "source": "offer file AmazonInspectorV2/us-east-1",
+   "publication": "2026-12-10T17:55:14Z",
+   "sku": "G9G7KPAMSWEQPFST",
+   "usagetype": "USE1-EC2-Scanning"
+  },
+  "inspector_ecr_initial": {
+   "usd": 0.09,
+   "unit": "Resource-assessment",
+   "begin": "0",
+   "end": "Inf",
+   "description": "$0.09 per Resource-assessment for container-image-initial-scan in US East (N. Virginia)",
+   "effective": "2026-11-01T00:00:00Z",
+   "tiers": [
+    {
+     "usd": 0.09,
+     "unit": "Resource-assessment",
+     "begin": "0",
+     "end": "Inf",
+     "description": "$0.09 per Resource-assessment for container-image-initial-scan in US East (N. Virginia)",
+     "effective": "2026-11-01T00:00:00Z"
+    }
+   ],
+   "source": "offer file AmazonInspectorV2/us-east-1",
+   "publication": "2026-12-10T17:55:14Z",
+   "sku": "Y7CM555ZJ4UJKDNZ",
+   "usagetype": "USE1-container-image-initial-scan"
+  },
+  "inspector_ecr_rescan": {
+   "usd": 0.01,
+   "unit": "Resource-assessment",
+   "begin": "0",
+   "end": "Inf",
+   "description": "$0.01 per Resource-assessment for container-image-re-scan in US East (N. Virginia)",
+   "effective": "2026-11-01T00:00:00Z",
+   "tiers": [
+    {
+     "usd": 0.01,
+     "unit": "Resource-assessment",
+     "begin": "0",
+     "end": "Inf",
+     "description": "$0.01 per Resource-assessment for container-image-re-scan in US East (N. Virginia)",
+     "effective": "2026-11-01T00:00:00Z"
+    }
+   ],
+   "source": "offer file AmazonInspectorV2/us-east-1",
+   "publication": "2026-12-10T17:55:14Z",
+   "sku": "TYJBDM7FPG7HK2SJ",
+   "usagetype": "USE1-container-image-re-scan"
+  },
+  "ecr_gb_month": {
+   "usd": 0.1,
+   "unit": "GB-Mo",
+   "begin": "0",
+   "end": "Inf",
+   "description": "$0.10 per GB-month of data storage",
+   "effective": "2026-12-01T00:00:00Z",
+   "tiers": [
+    {
+     "usd": 0.1,
+     "unit": "GB-Mo",
+     "begin": "0",
+     "end": "Inf",
+     "description": "$0.10 per GB-month of data storage",
+     "effective": "2026-12-01T00:00:00Z"
+    }
+   ],
+   "source": "offer file AmazonECR/us-east-1",
+   "publication": "2026-12-10T17:54:57Z",
+   "sku": "KJC988R4J65BDMTQ",
+   "usagetype": "TimedStorage-ByteHrs"
+  },
+  "kms_key_month": {
+   "usd": 1.0,
+   "unit": "Keys",
+   "begin": "0",
+   "end": "Inf",
+   "description": "$1 per customer managed KMS key version in US East (N. Virginia)",
+   "effective": "2026-11-01T00:00:00Z",
+   "tiers": [
+    {
+     "usd": 1.0,
+     "unit": "Keys",
+     "begin": "0",
+     "end": "Inf",
+     "description": "$1 per customer managed KMS key version in US East (N. Virginia)",
+     "effective": "2026-11-01T00:00:00Z"
+    }
+   ],
+   "source": "offer file awskms/us-east-1",
+   "publication": "2026-12-10T17:55:52Z",
+   "sku": "U553K98XGDXCYHWS",
+   "usagetype": "us-east-1-KMS-Keys"
+  },
+  "ce_request": {
+   "usd": 0.01,
+   "unit": "Request",
+   "begin": "0",
+   "end": "Inf",
+   "description": "$0.01 per API Request",
+   "effective": "2025-09-01T00:00:00Z",
+   "tiers": [
+    {
+     "usd": 0.01,
+     "unit": "Request",
+     "begin": "0",
+     "end": "Inf",
+     "description": "$0.01 per API Request",
+     "effective": "2025-09-01T00:00:00Z"
+    }
+   ],
+   "source": "offer file AWSCostExplorer/us-east-1",
+   "publication": "2026-09-11T12:45:38Z",
+   "sku": "BX68HKNBJP73AFBV",
+   "usagetype": "USE1-APIRequest"
+  },
+  "ec2_t3.micro_Linux": {
+   "usd": 0.0104,
+   "unit": "Hrs",
+   "begin": "0",
+   "end": "Inf",
+   "description": "$0.0104 per On Demand Linux t3.micro Instance Hour",
+   "effective": "2026-12-01T00:00:00Z",
+   "tiers": [
+    {
+     "usd": 0.0104,
+     "unit": "Hrs",
+     "begin": "0",
+     "end": "Inf",
+     "description": "$0.0104 per On Demand Linux t3.micro Instance Hour",
+     "effective": "2026-12-01T00:00:00Z"
+    }
+   ],
+   "source": "Price List Query API, AmazonEC2",
+   "publication": "2026-12-24T17:23:08Z",
+   "sku": "CRAJUW7BTXFMT2UJ",
+   "usagetype": "BoxUsage:t3.micro",
+   "filters": {
+    "regionCode": "us-east-1",
+    "tenancy": "Shared",
+    "preInstalledSw": "NA",
+    "capacitystatus": "Used",
+    "usagetype": "BoxUsage:t3.micro",
+    "operatingSystem": "Linux"
+   }
+  },
+  "ec2_t3.small_Linux": {
+   "usd": 0.0208,
+   "unit": "Hrs",
+   "begin": "0",
+   "end": "Inf",
+   "description": "$0.0208 per On Demand Linux t3.small Instance Hour",
+   "effective": "2026-12-01T00:00:00Z",
+   "tiers": [
+    {
+     "usd": 0.0208,
+     "unit": "Hrs",
+     "begin": "0",
+     "end": "Inf",
+     "description": "$0.0208 per On Demand Linux t3.small Instance Hour",
+     "effective": "2026-12-01T00:00:00Z"
+    }
+   ],
+   "source": "Price List Query API, AmazonEC2",
+   "publication": "2026-12-24T17:23:08Z",
+   "sku": "QA3NBPZEQKZ2K9AR",
+   "usagetype": "BoxUsage:t3.small",
+   "filters": {
+    "regionCode": "us-east-1",
+    "tenancy": "Shared",
+    "preInstalledSw": "NA",
+    "capacitystatus": "Used",
+    "usagetype": "BoxUsage:t3.small",
+    "operatingSystem": "Linux"
+   }
+  },
+  "ec2_t3.micro_RHEL": {
+   "usd": 0.0392,
+   "unit": "Hrs",
+   "begin": "0",
+   "end": "Inf",
+   "description": "$0.0392 per On Demand RHEL t3.micro Instance Hour",
+   "effective": "2026-12-01T00:00:00Z",
+   "tiers": [
+    {
+     "usd": 0.0392,
+     "unit": "Hrs",
+     "begin": "0",
+     "end": "Inf",
+     "description": "$0.0392 per On Demand RHEL t3.micro Instance Hour",
+     "effective": "2026-12-01T00:00:00Z"
+    }
+   ],
+   "source": "Price List Query API, AmazonEC2",
+   "publication": "2026-12-24T17:23:08Z",
+   "sku": "C56T3T7ZH59D2JAT",
+   "usagetype": "BoxUsage:t3.micro",
+   "filters": {
+    "regionCode": "us-east-1",
+    "tenancy": "Shared",
+    "preInstalledSw": "NA",
+    "capacitystatus": "Used",
+    "usagetype": "BoxUsage:t3.micro",
+    "operatingSystem": "RHEL"
+   }
+  },
+  "ec2_t3.small_RHEL": {
+   "usd": 0.0496,
+   "unit": "Hrs",
+   "begin": "0",
+   "end": "Inf",
+   "description": "$0.0496 per On Demand RHEL t3.small Instance Hour",
+   "effective": "2026-12-01T00:00:00Z",
+   "tiers": [
+    {
+     "usd": 0.0496,
+     "unit": "Hrs",
+     "begin": "0",
+     "end": "Inf",
+     "description": "$0.0496 per On Demand RHEL t3.small Instance Hour",
+     "effective": "2026-12-01T00:00:00Z"
+    }
+   ],
+   "source": "Price List Query API, AmazonEC2",
+   "publication": "2026-12-24T17:23:08Z",
+   "sku": "V76SR4FPXMMVHVXA",
+   "usagetype": "BoxUsage:t3.small",
+   "filters": {
+    "regionCode": "us-east-1",
+    "tenancy": "Shared",
+    "preInstalledSw": "NA",
+    "capacitystatus": "Used",
+    "usagetype": "BoxUsage:t3.small",
+    "operatingSystem": "RHEL"
+   }
+  },
+  "ebs_gp3_gb_month": {
+   "usd": 0.08,
+   "unit": "GB-Mo",
+   "begin": "0",
+   "end": "Inf",
+   "description": "$0.08 per GB-month of General Purpose (gp3) provisioned storage - US East (N. Virginia)",
+   "effective": "2026-12-01T00:00:00Z",
+   "tiers": [
+    {
+     "usd": 0.08,
+     "unit": "GB-Mo",
+     "begin": "0",
+     "end": "Inf",
+     "description": "$0.08 per GB-month of General Purpose (gp3) provisioned storage - US East (N. Virginia)",
+     "effective": "2026-12-01T00:00:00Z"
+    }
+   ],
+   "source": "Price List Query API, AmazonEC2",
+   "publication": "2026-12-24T17:23:08Z",
+   "sku": "JG3KUJMBRGHV3N8G",
+   "usagetype": "EBS:VolumeUsage.gp3",
+   "filters": {
+    "regionCode": "us-east-1",
+    "usagetype": "EBS:VolumeUsage.gp3"
+   }
+  },
+  "ebs_snapshot_gb_month": {
+   "usd": 0.05,
+   "unit": "GB-Mo",
+   "begin": "0",
+   "end": "Inf",
+   "description": "$0.05 per GB-Month of snapshot data stored - US East (Northern Virginia)",
+   "effective": "2026-12-01T00:00:00Z",
+   "tiers": [
+    {
+     "usd": 0.05,
+     "unit": "GB-Mo",
+     "begin": "0",
+     "end": "Inf",
+     "description": "$0.05 per GB-Month of snapshot data stored - US East (Northern Virginia)",
+     "effective": "2026-12-01T00:00:00Z"
+    }
+   ],
+   "source": "Price List Query API, AmazonEC2",
+   "publication": "2026-12-24T17:23:08Z",
+   "sku": "7U7TWP44UP36AT3R",
+   "usagetype": "EBS:SnapshotUsage",
+   "filters": {
+    "regionCode": "us-east-1",
+    "usagetype": "EBS:SnapshotUsage"
+   }
+  }
+ }
+}

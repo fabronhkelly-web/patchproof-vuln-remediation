@@ -1,0 +1,804 @@
+{
+ "expected": {
+  "rows": [
+   {
+    "phase": "p1",
+    "group": "EC2 instances",
+    "item": "t3.micro Linux: 40.23 instance-h",
+    "qty": 40.2303,
+    "rate": 0.0104,
+    "usd": 0.4184,
+    "usage": "BoxUsage:t3.micro"
+   },
+   {
+    "phase": "p1",
+    "group": "EC2 instances",
+    "item": "t3.micro RHEL: 9.77 instance-h",
+    "qty": 9.7661,
+    "rate": 0.0392,
+    "usd": 0.3828,
+    "usage": "BoxUsage:t3.micro"
+   },
+   {
+    "phase": "p1",
+    "group": "Public IPv4",
+    "item": "50.00 address-h",
+    "qty": 49.9964,
+    "rate": 0.005,
+    "usd": 0.25,
+    "usage": "USE1-PublicIPv4:InUseAddress"
+   },
+   {
+    "phase": "p1",
+    "group": "EBS volumes and snapshots",
+    "item": "gp3 root volumes: 500.0 GiB-h",
+    "qty": 499.96400000000006,
+    "rate": 0.00010958904109589041,
+    "usd": 0.0548,
+    "usage": "EBS:VolumeUsage.gp3"
+   },
+   {
+    "phase": "p1",
+    "group": "Inspector",
+    "item": "EC2 scanning: 50.00 instance-h",
+    "qty": 49.9964,
+    "rate": 0.00174,
+    "usd": 0.087,
+    "usage": "USE1-EC2-Scanning"
+   },
+   {
+    "phase": "p1",
+    "group": "Inspector",
+    "item": "ECR initial scans: 1 image(s)",
+    "qty": 1,
+    "rate": 0.09,
+    "usd": 0.09,
+    "usage": "USE1-container-image-initial-scan"
+   },
+   {
+    "phase": "p2",
+    "group": "EC2 instances",
+    "item": "t3.micro Linux: 19.36 instance-h",
+    "qty": 19.3632,
+    "rate": 0.0104,
+    "usd": 0.2014,
+    "usage": "BoxUsage:t3.micro"
+   },
+   {
+    "phase": "p2",
+    "group": "EC2 instances",
+    "item": "t3.micro RHEL: 4.84 instance-h",
+    "qty": 4.8408,
+    "rate": 0.0392,
+    "usd": 0.1898,
+    "usage": "BoxUsage:t3.micro"
+   },
+   {
+    "phase": "p2",
+    "group": "Public IPv4",
+    "item": "24.20 address-h",
+    "qty": 24.204,
+    "rate": 0.005,
+    "usd": 0.121,
+    "usage": "USE1-PublicIPv4:InUseAddress"
+   },
+   {
+    "phase": "p2",
+    "group": "EBS volumes and snapshots",
+    "item": "gp3 root volumes: 242.0 GiB-h",
+    "qty": 242.04000000000002,
+    "rate": 0.00010958904109589041,
+    "usd": 0.0265,
+    "usage": "EBS:VolumeUsage.gp3"
+   },
+   {
+    "phase": "p2",
+    "group": "Inspector",
+    "item": "EC2 scanning: 24.20 instance-h",
+    "qty": 24.204,
+    "rate": 0.00174,
+    "usd": 0.0421,
+    "usage": "USE1-EC2-Scanning"
+   },
+   {
+    "phase": "p2",
+    "group": "Inspector",
+    "item": "ECR initial scans: 1 image(s)",
+    "qty": 1,
+    "rate": 0.09,
+    "usd": 0.09,
+    "usage": "USE1-container-image-initial-scan"
+   },
+   {
+    "phase": "p3",
+    "group": "EC2 instances",
+    "item": "t3.micro Linux: 15.54 instance-h",
+    "qty": 15.5412,
+    "rate": 0.0104,
+    "usd": 0.1616,
+    "usage": "BoxUsage:t3.micro"
+   },
+   {
+    "phase": "p3",
+    "group": "EC2 instances",
+    "item": "t3.micro RHEL: 3.89 instance-h",
+    "qty": 3.8853,
+    "rate": 0.0392,
+    "usd": 0.1523,
+    "usage": "BoxUsage:t3.micro"
+   },
+   {
+    "phase": "p3",
+    "group": "EC2 instances",
+    "item": "t3.small Linux: 83.63 instance-h",
+    "qty": 83.63119999999999,
+    "rate": 0.0208,
+    "usd": 1.7395,
+    "usage": "BoxUsage:t3.small"
+   },
+   {
+    "phase": "p3",
+    "group": "EC2 instances",
+    "item": "t3.small RHEL: 15.95 instance-h",
+    "qty": 15.9492,
+    "rate": 0.0496,
+    "usd": 0.7911,
+    "usage": "BoxUsage:t3.small"
+   },
+   {
+    "phase": "p3",
+    "group": "Public IPv4",
+    "item": "119.01 address-h",
+    "qty": 119.0069,
+    "rate": 0.005,
+    "usd": 0.595,
+    "usage": "USE1-PublicIPv4:InUseAddress"
+   },
+   {
+    "phase": "p3",
+    "group": "EBS volumes and snapshots",
+    "item": "gp3 root volumes: 1388.4 GiB-h",
+    "qty": 1388.4129999999998,
+    "rate": 0.00010958904109589041,
+    "usd": 0.1522,
+    "usage": "EBS:VolumeUsage.gp3"
+   },
+   {
+    "phase": "p3",
+    "group": "EBS volumes and snapshots",
+    "item": "8 pre-patch AMI snapshots: 1115.2 GiB-h (upper bound)",
+    "qty": 1115.219,
+    "rate": 6.849315068493152e-05,
+    "usd": 0.0764,
+    "usage": "EBS:SnapshotUsage"
+   },
+   {
+    "phase": "p3",
+    "group": "Inspector",
+    "item": "EC2 scanning: 119.01 instance-h",
+    "qty": 119.0069,
+    "rate": 0.00174,
+    "usd": 0.2071,
+    "usage": "USE1-EC2-Scanning"
+   },
+   {
+    "phase": "p3",
+    "group": "Inspector",
+    "item": "ECR initial scans: 3 image(s)",
+    "qty": 3,
+    "rate": 0.09,
+    "usd": 0.27,
+    "usage": "USE1-container-image-initial-scan"
+   },
+   {
+    "phase": "bootstrap",
+    "group": "KMS",
+    "item": "1 customer managed key: 38.8 h",
+    "qty": 38.8253,
+    "rate": 0.0013698630136986301,
+    "usd": 0.0532,
+    "usage": "us-east-1-KMS-Keys"
+   },
+   {
+    "phase": "p4",
+    "group": "CloudWatch",
+    "item": "42 custom metrics, 1 hour sent (before the 10-metric free tier)",
+    "qty": 42,
+    "rate": 0.000410958904109589,
+    "usd": 0.0173,
+    "usage": "CW:MetricMonitorUsage"
+   },
+   {
+    "phase": "p4",
+    "group": "CloudWatch",
+    "item": "PutMetricData: 1 request(s)",
+    "qty": 1,
+    "rate": 1e-05,
+    "usd": 0.0,
+    "usage": "CW:Requests"
+   },
+   {
+    "phase": "p4",
+    "group": "CloudWatch",
+    "item": "GetMetricData: 42 metrics requested (dash-check)",
+    "qty": 42,
+    "rate": 1e-05,
+    "usd": 0.0004,
+    "usage": "CW:GMD-Metrics"
+   }
+  ],
+  "total_usd": 6.17,
+  "idle_per_hour": {
+   "p1": 0.12,
+   "p2": 0.12,
+   "p3": 0.2017
+  },
+  "idle_instances": {
+   "p1": 5,
+   "p2": 5,
+   "p3": 6
+  },
+  "bootstrap_month_usd": 1.0,
+  "dashboard": {
+   "before": 0,
+   "free": 3,
+   "within_free_tier": true
+  }
+ },
+ "actual": {
+  "by_group": {
+   "CloudWatch": 0.0,
+   "Cost Explorer": 0.03,
+   "DynamoDB": 0.7355,
+   "EBS volumes and snapshots": 1.9434,
+   "EC2 instances": 3.1023,
+   "ECR": 0.001,
+   "Inspector": 0.2292,
+   "KMS": 0.2546,
+   "Lambda": 0.0,
+   "Other services": 0.684,
+   "Public IPv4": 0.7679,
+   "S3": 0.0271,
+   "Tax": 0.0
+  },
+  "by_day": {
+   "2026-12-23": 0.8734,
+   "2026-12-24": 4.7704,
+   "2026-12-25": 2.1312
+  },
+  "unmapped_services": {
+   "AWS Certificate Manager": 0.0,
+   "AWS CloudTrail": 0.0002,
+   "AWS Glue": 0.0,
+   "AWS Secrets Manager": 0.0108,
+   "Amazon Elastic Container Service for Kubernetes": 0.5569,
+   "Amazon Elastic Load Balancing": 0.1126,
+   "Amazon Route 53": 0.0034,
+   "Amazon Simple Notification Service": 0.0,
+   "Amazon Simple Queue Service": 0.0
+  },
+  "by_service": {
+   "Amazon Elastic Compute Cloud - Compute": 3.1023,
+   "EC2 - Other": 1.9434,
+   "Amazon Virtual Private Cloud": 0.7679,
+   "Amazon DynamoDB": 0.7355,
+   "Amazon Elastic Container Service for Kubernetes": 0.5569,
+   "AWS Key Management Service": 0.2546,
+   "Amazon Inspector": 0.2292,
+   "Amazon Elastic Load Balancing": 0.1126,
+   "AWS Cost Explorer": 0.03,
+   "Amazon Simple Storage Service": 0.0271,
+   "AWS Secrets Manager": 0.0108,
+   "Amazon Route 53": 0.0034,
+   "Amazon EC2 Container Registry (ECR)": 0.001,
+   "AWS CloudTrail": 0.0002,
+   "AWS Certificate Manager": 0.0,
+   "AWS Glue": 0.0,
+   "Amazon Simple Notification Service": 0.0,
+   "Amazon Simple Queue Service": 0.0,
+   "AmazonCloudWatch": 0.0,
+   "Tax": 0.0,
+   "AWS Lambda": 0.0
+  },
+  "total_usd": 7.77,
+  "estimated_days": [
+   "2026-12-23",
+   "2026-12-24",
+   "2026-12-25",
+   "2026-12-26"
+  ]
+ },
+ "by_usage_type": {
+  "rows": [
+   {
+    "usage": "BoxUsage:t3.medium",
+    "class": "other projects",
+    "expected": null,
+    "actual": 0.7587
+   },
+   {
+    "usage": "BoxUsage:t3.micro",
+    "class": "modeled",
+    "expected": 1.5063,
+    "actual": 1.4787
+   },
+   {
+    "usage": "BoxUsage:t3.small",
+    "class": "modeled",
+    "expected": 2.5306,
+    "actual": 0.7585
+   },
+   {
+    "usage": "CPUCredits:t3",
+    "class": "PatchProof or shared, not modeled",
+    "expected": null,
+    "actual": 0.0547
+   },
+   {
+    "usage": "CPUCredits:t3a",
+    "class": "PatchProof or shared, not modeled",
+    "expected": null,
+    "actual": 0.0034
+   },
+   {
+    "usage": "CW:GMD-Metrics",
+    "class": "modeled",
+    "expected": 0.0004,
+    "actual": 0.0
+   },
+   {
+    "usage": "CW:MetricMonitorUsage",
+    "class": "modeled",
+    "expected": 0.0173,
+    "actual": 0.0
+   },
+   {
+    "usage": "CW:Requests",
+    "class": "modeled",
+    "expected": 0.0,
+    "actual": 0.0
+   },
+   {
+    "usage": "DNS-Queries",
+    "class": "other projects",
+    "expected": null,
+    "actual": 0.0034
+   },
+   {
+    "usage": "DataTransfer-In-Bytes",
+    "class": "PatchProof or shared, not modeled",
+    "expected": null,
+    "actual": 0.0
+   },
+   {
+    "usage": "DataTransfer-Out-Bytes",
+    "class": "PatchProof or shared, not modeled",
+    "expected": null,
+    "actual": 0.0
+   },
+   {
+    "usage": "DataTransfer-Regional-Bytes",
+    "class": "PatchProof or shared, not modeled",
+    "expected": null,
+    "actual": 0.3428
+   },
+   {
+    "usage": "DeliveryAttempts-SMTP",
+    "class": "unclassified",
+    "expected": null,
+    "actual": 0.0
+   },
+   {
+    "usage": "EBS:SnapshotUsage",
+    "class": "modeled",
+    "expected": 0.0764,
+    "actual": 0.0
+   },
+   {
+    "usage": "EBS:VolumeUsage.gp3",
+    "class": "modeled",
+    "expected": 0.2335,
+    "actual": 0.1758
+   },
+   {
+    "usage": "EBSOptimized:t3.micro",
+    "class": "unclassified",
+    "expected": null,
+    "actual": 0.0
+   },
+   {
+    "usage": "EBSOptimized:t3.small",
+    "class": "unclassified",
+    "expected": null,
+    "actual": 0.0
+   },
+   {
+    "usage": "Global-Bucket-Hrs-FreeTier",
+    "class": "unclassified",
+    "expected": null,
+    "actual": 0.0
+   },
+   {
+    "usage": "Intra-AWS-DNS-Queries",
+    "class": "other projects",
+    "expected": null,
+    "actual": 0.0
+   },
+   {
+    "usage": "LCUUsage",
+    "class": "unclassified",
+    "expected": null,
+    "actual": 0.0001
+   },
+   {
+    "usage": "Lambda-GB-Second",
+    "class": "PatchProof or shared, not modeled",
+    "expected": null,
+    "actual": 0.0
+   },
+   {
+    "usage": "LoadBalancerUsage",
+    "class": "other projects",
+    "expected": null,
+    "actual": 0.1125
+   },
+   {
+    "usage": "NatGateway-Bytes",
+    "class": "other projects",
+    "expected": null,
+    "actual": 1.0067
+   },
+   {
+    "usage": "NatGateway-Hours",
+    "class": "other projects",
+    "expected": null,
+    "actual": 0.36
+   },
+   {
+    "usage": "ReadRequestUnits",
+    "class": "PatchProof or shared, not modeled",
+    "expected": null,
+    "actual": 0.0169
+   },
+   {
+    "usage": "Request",
+    "class": "PatchProof or shared, not modeled",
+    "expected": null,
+    "actual": 0.0
+   },
+   {
+    "usage": "Requests-RBP",
+    "class": "unclassified",
+    "expected": null,
+    "actual": 0.0
+   },
+   {
+    "usage": "Requests-Tier1",
+    "class": "PatchProof or shared, not modeled",
+    "expected": null,
+    "actual": 0.0125
+   },
+   {
+    "usage": "Requests-Tier2",
+    "class": "PatchProof or shared, not modeled",
+    "expected": null,
+    "actual": 0.0138
+   },
+   {
+    "usage": "SpotUsage:t3.medium",
+    "class": "other projects",
+    "expected": null,
+    "actual": 0.0849
+   },
+   {
+    "usage": "SpotUsage:t3a.medium",
+    "class": "other projects",
+    "expected": null,
+    "actual": 0.0215
+   },
+   {
+    "usage": "TimedStorage-ByteHrs",
+    "class": "PatchProof or shared, not modeled",
+    "expected": null,
+    "actual": 0.001
+   },
+   {
+    "usage": "USE1-APIRequest",
+    "class": "PatchProof or shared, not modeled",
+    "expected": null,
+    "actual": 0.03
+   },
+   {
+    "usage": "USE1-APN1-AWS-In-Bytes",
+    "class": "PatchProof or shared, not modeled",
+    "expected": null,
+    "actual": 0.0
+   },
+   {
+    "usage": "USE1-APS1-AWS-In-Bytes",
+    "class": "PatchProof or shared, not modeled",
+    "expected": null,
+    "actual": 0.0
+   },
+   {
+    "usage": "USE1-APS1-AWS-Out-Bytes",
+    "class": "PatchProof or shared, not modeled",
+    "expected": null,
+    "actual": 0.0
+   },
+   {
+    "usage": "USE1-APS2-AWS-In-Bytes",
+    "class": "PatchProof or shared, not modeled",
+    "expected": null,
+    "actual": 0.0
+   },
+   {
+    "usage": "USE1-APS2-AWS-Out-Bytes",
+    "class": "PatchProof or shared, not modeled",
+    "expected": null,
+    "actual": 0.0
+   },
+   {
+    "usage": "USE1-APS3-AWS-In-Bytes",
+    "class": "PatchProof or shared, not modeled",
+    "expected": null,
+    "actual": 0.0
+   },
+   {
+    "usage": "USE1-AWSSecretsManager-Secrets",
+    "class": "other projects",
+    "expected": null,
+    "actual": 0.0088
+   },
+   {
+    "usage": "USE1-AWSSecretsManagerAPIRequest",
+    "class": "other projects",
+    "expected": null,
+    "actual": 0.002
+   },
+   {
+    "usage": "USE1-AmazonEKS-Hours:perCluster",
+    "class": "other projects",
+    "expected": null,
+    "actual": 0.5569
+   },
+   {
+    "usage": "USE1-CAN1-AWS-In-Bytes",
+    "class": "PatchProof or shared, not modeled",
+    "expected": null,
+    "actual": 0.0
+   },
+   {
+    "usage": "USE1-CAN1-AWS-Out-Bytes",
+    "class": "PatchProof or shared, not modeled",
+    "expected": null,
+    "actual": 0.0
+   },
+   {
+    "usage": "USE1-Catalog-Request",
+    "class": "PatchProof or shared, not modeled",
+    "expected": null,
+    "actual": 0.0
+   },
+   {
+    "usage": "USE1-CloudFront-In-Bytes",
+    "class": "PatchProof or shared, not modeled",
+    "expected": null,
+    "actual": 0.0
+   },
+   {
+    "usage": "USE1-CloudFront-Out-Bytes",
+    "class": "PatchProof or shared, not modeled",
+    "expected": null,
+    "actual": 0.0
+   },
+   {
+    "usage": "USE1-DataEventsRecorded",
+    "class": "PatchProof or shared, not modeled",
+    "expected": null,
+    "actual": 0.0002
+   },
+   {
+    "usage": "USE1-DataProcessing-Bytes",
+    "class": "PatchProof or shared, not modeled",
+    "expected": null,
+    "actual": 0.0
+   },
+   {
+    "usage": "USE1-DataScanned-Bytes",
+    "class": "PatchProof or shared, not modeled",
+    "expected": null,
+    "actual": 0.0
+   },
+   {
+    "usage": "USE1-EC2-Scanning",
+    "class": "modeled",
+    "expected": 0.3362,
+    "actual": 0.2292
+   },
+   {
+    "usage": "USE1-EC2-free-metering",
+    "class": "unclassified",
+    "expected": null,
+    "actual": 0.0
+   },
+   {
+    "usage": "USE1-ECR-free-metering",
+    "class": "unclassified",
+    "expected": null,
+    "actual": 0.0
+   },
+   {
+    "usage": "USE1-EU-AWS-In-Bytes",
+    "class": "PatchProof or shared, not modeled",
+    "expected": null,
+    "actual": 0.0
+   },
+   {
+    "usage": "USE1-EU-AWS-Out-Bytes",
+    "class": "PatchProof or shared, not modeled",
+    "expected": null,
+    "actual": 0.0
+   },
+   {
+    "usage": "USE1-IssuePublicCertificateDomain",
+    "class": "unclassified",
+    "expected": null,
+    "actual": 0.0
+   },
+   {
+    "usage": "USE1-PublicIPv4:IdleAddress",
+    "class": "unclassified",
+    "expected": null,
+    "actual": 0.0016
+   },
+   {
+    "usage": "USE1-PublicIPv4:InUseAddress",
+    "class": "modeled",
+    "expected": 0.966,
+    "actual": 0.7663
+   },
+   {
+    "usage": "USE1-TimedPITRStorage-ByteHrs",
+    "class": "unclassified",
+    "expected": null,
+    "actual": 0.0001
+   },
+   {
+    "usage": "USE1-TimedStorage-ByteHrs",
+    "class": "PatchProof or shared, not modeled",
+    "expected": null,
+    "actual": 0.0
+   },
+   {
+    "usage": "USE1-USE2-AWS-In-Bytes",
+    "class": "PatchProof or shared, not modeled",
+    "expected": null,
+    "actual": 0.0
+   },
+   {
+    "usage": "USE1-USW2-AWS-In-Bytes",
+    "class": "PatchProof or shared, not modeled",
+    "expected": null,
+    "actual": 0.0
+   },
+   {
+    "usage": "USE1-USW2-AWS-Out-Bytes",
+    "class": "PatchProof or shared, not modeled",
+    "expected": null,
+    "actual": 0.0001
+   },
+   {
+    "usage": "USE1-VendedLog-Bytes",
+    "class": "PatchProof or shared, not modeled",
+    "expected": null,
+    "actual": 0.0
+   },
+   {
+    "usage": "USE1-container-image-initial-scan",
+    "class": "modeled",
+    "expected": 0.45,
+    "actual": 0.0
+   },
+   {
+    "usage": "USE1-container-image-initial-scan-free-trial",
+    "class": "unclassified",
+    "expected": null,
+    "actual": 0.0
+   },
+   {
+    "usage": "USE2-Catalog-Request",
+    "class": "PatchProof or shared, not modeled",
+    "expected": null,
+    "actual": 0.0
+   },
+   {
+    "usage": "USE2-Requests-Tier1",
+    "class": "PatchProof or shared, not modeled",
+    "expected": null,
+    "actual": 0.0
+   },
+   {
+    "usage": "USW2-AWSSecretsManagerAPIRequest",
+    "class": "other projects",
+    "expected": null,
+    "actual": 0.0
+   },
+   {
+    "usage": "USW2-DataTransfer-In-Bytes",
+    "class": "other projects",
+    "expected": null,
+    "actual": 0.0
+   },
+   {
+    "usage": "USW2-DataTransfer-Out-Bytes",
+    "class": "other projects",
+    "expected": null,
+    "actual": 0.0
+   },
+   {
+    "usage": "USW2-Requests-Tier1",
+    "class": "other projects",
+    "expected": null,
+    "actual": 0.0006
+   },
+   {
+    "usage": "USW2-Requests-Tier2",
+    "class": "other projects",
+    "expected": null,
+    "actual": 0.0
+   },
+   {
+    "usage": "USW2-TimedStorage-ByteHrs",
+    "class": "other projects",
+    "expected": null,
+    "actual": 0.0
+   },
+   {
+    "usage": "USW2-USE1-AWS-In-Bytes",
+    "class": "other projects",
+    "expected": null,
+    "actual": 0.0
+   },
+   {
+    "usage": "WriteRequestUnits",
+    "class": "PatchProof or shared, not modeled",
+    "expected": null,
+    "actual": 0.7184
+   },
+   {
+    "usage": "us-east-1-KMS-Keys",
+    "class": "modeled",
+    "expected": 0.0532,
+    "actual": 0.0766
+   },
+   {
+    "usage": "us-east-1-KMS-Requests",
+    "class": "PatchProof or shared, not modeled",
+    "expected": null,
+    "actual": 0.1699
+   },
+   {
+    "usage": "us-west-2-KMS-Keys",
+    "class": "other projects",
+    "expected": null,
+    "actual": 0.0081
+   },
+   {
+    "usage": "us-west-2-KMS-Requests",
+    "class": "other projects",
+    "expected": null,
+    "actual": 0.0
+   }
+  ],
+  "actual_by_class": {
+   "other projects": 2.9241,
+   "modeled": 3.4851,
+   "PatchProof or shared, not modeled": 1.3637,
+   "unclassified": 0.0018
+  },
+  "expected_modeled": 6.17
+ },
+ "requests": 3,
+ "scope": "account (the Project tag is not an active cost allocation tag)"
+}

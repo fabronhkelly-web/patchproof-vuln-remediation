@@ -1,0 +1,1515 @@
+{
+ "fetched_at": "2026-12-26T00:34:28Z",
+ "period": {
+  "start": "2026-12-23",
+  "end_exclusive": "2026-12-27"
+ },
+ "requests": 3,
+ "request_cost_usd": 0.03,
+ "project_tag_active": false,
+ "scope": "account (the Project tag is not an active cost allocation tag)",
+ "by_service_daily": {
+  "GroupDefinitions": [
+   {
+    "Type": "DIMENSION",
+    "Key": "SERVICE"
+   }
+  ],
+  "ResultsByTime": [
+   {
+    "TimePeriod": {
+     "Start": "2026-12-23",
+     "End": "2026-12-24"
+    },
+    "Total": {},
+    "Groups": [
+     {
+      "Keys": [
+       "AWS Certificate Manager"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "AWS Glue"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "AWS Key Management Service"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.008064516",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "AWS Secrets Manager"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.002081828",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "Amazon EC2 Container Registry (ECR)"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.0000004231",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "EC2 - Other"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.5294330869",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "Amazon Elastic Compute Cloud - Compute"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.16638111",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "Amazon Elastic Container Service for Kubernetes"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.123442056",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "Amazon Elastic Load Balancing"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.0225370029",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "Amazon Route 53"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.0014004",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "Amazon Simple Notification Service"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "Amazon Simple Queue Service"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "Amazon Simple Storage Service"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.0015286666",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "Amazon Virtual Private Cloud"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.018491675",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "AmazonCloudWatch"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "Tax"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0",
+        "Unit": "USD"
+       }
+      }
+     }
+    ],
+    "Estimated": true
+   },
+   {
+    "TimePeriod": {
+     "Start": "2026-12-24",
+     "End": "2026-12-25"
+    },
+    "Total": {},
+    "Groups": [
+     {
+      "Keys": [
+       "AWS Certificate Manager"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "AWS CloudTrail"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.000227",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "AWS Cost Explorer"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.03",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "AWS Glue"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "AWS Key Management Service"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.075594956",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "AWS Lambda"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "AWS Secrets Manager"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.0087619801",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "Amazon DynamoDB"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.389143762",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "Amazon EC2 Container Registry (ECR)"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.000445746",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "EC2 - Other"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "1.3015513692",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "Amazon Elastic Compute Cloud - Compute"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "1.8641444406",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "Amazon Elastic Container Service for Kubernetes"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.433432389",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "Amazon Elastic Load Balancing"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.0900891184",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "Amazon Inspector"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.1218",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "Amazon Route 53"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.0015436",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "Amazon Simple Notification Service"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "Amazon Simple Queue Service"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "Amazon Simple Storage Service"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.0136750051",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "Amazon Virtual Private Cloud"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.43998058",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "AmazonCloudWatch"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0",
+        "Unit": "USD"
+       }
+      }
+     }
+    ],
+    "Estimated": true
+   },
+   {
+    "TimePeriod": {
+     "Start": "2026-12-25",
+     "End": "2026-12-26"
+    },
+    "Total": {},
+    "Groups": [
+     {
+      "Keys": [
+       "AWS Glue"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "AWS Key Management Service"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.170973946",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "AWS Lambda"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "Amazon DynamoDB"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.3463144891",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "Amazon EC2 Container Registry (ECR)"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.000519733",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "EC2 - Other"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.1124427762",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "Amazon Elastic Compute Cloud - Compute"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "1.0717343888",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "Amazon Inspector"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.1073893263",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "Amazon Route 53"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.000476",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "Amazon Simple Queue Service"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "Amazon Simple Storage Service"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.0119122",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "Amazon Virtual Private Cloud"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.309415295",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "AmazonCloudWatch"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0",
+        "Unit": "USD"
+       }
+      }
+     }
+    ],
+    "Estimated": true
+   },
+   {
+    "TimePeriod": {
+     "Start": "2026-12-26",
+     "End": "2026-12-27"
+    },
+    "Total": {
+     "UnblendedCost": {
+      "Amount": "0",
+      "Unit": "USD"
+     }
+    },
+    "Groups": [],
+    "Estimated": true
+   }
+  ],
+  "DimensionValueAttributes": []
+ },
+ "by_service_daily_tagged": null,
+ "by_usage_type": {
+  "GroupDefinitions": [
+   {
+    "Type": "DIMENSION",
+    "Key": "USAGE_TYPE"
+   }
+  ],
+  "ResultsByTime": [
+   {
+    "TimePeriod": {
+     "Start": "2026-12-23",
+     "End": "2026-12-27"
+    },
+    "Total": {},
+    "Groups": [
+     {
+      "Keys": [
+       "BoxUsage:t3.medium"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.7586684768",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "BoxUsage:t3.micro"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "1.4787239688",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "BoxUsage:t3.small"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.7584773136",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "CPUCredits:t3"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.0546906",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "CPUCredits:t3a"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.00339295",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "CW:MetricMonitorUsage"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "CW:Requests"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "DNS-Queries"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.00342",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "DataTransfer-In-Bytes"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "DataTransfer-Out-Bytes"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "DataTransfer-Regional-Bytes"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.3428323817",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "DeliveryAttempts-SMTP"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "EBS:VolumeUsage.gp3"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.1758055527",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "EBSOptimized:t3.micro"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "EBSOptimized:t3.small"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "Global-Bucket-Hrs-FreeTier"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "Intra-AWS-DNS-Queries"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "LCUUsage"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.0001224587",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "Lambda-GB-Second"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "LoadBalancerUsage"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.1125",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "NatGateway-Bytes"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "1.0067048122",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "NatGateway-Hours"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.36",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "ReadRequestUnits"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.0169258125",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "Request"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "Requests-RBP"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "Requests-Tier1"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.012495",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "Requests-Tier2"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.0138496",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "SpotUsage:t3.medium"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.084923802",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "SpotUsage:t3a.medium"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.021457797",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "TimedStorage-ByteHrs"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.0010327278",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "USE1-APIRequest"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.03",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "USE1-APN1-AWS-In-Bytes"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "USE1-APS1-AWS-In-Bytes"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "USE1-APS1-AWS-Out-Bytes"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.000001838",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "USE1-APS2-AWS-In-Bytes"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "USE1-APS2-AWS-Out-Bytes"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.0000002098",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "USE1-APS3-AWS-In-Bytes"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "USE1-AWSSecretsManager-Secrets"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.0088438081",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "USE1-AWSSecretsManagerAPIRequest"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.001995",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "USE1-AmazonEKS-Hours:perCluster"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.556874445",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "USE1-CAN1-AWS-In-Bytes"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "USE1-CAN1-AWS-Out-Bytes"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.0000002098",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "USE1-Catalog-Request"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "USE1-CloudFront-In-Bytes"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "USE1-CloudFront-Out-Bytes"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "USE1-DataEventsRecorded"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.000227",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "USE1-DataProcessing-Bytes"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "USE1-DataScanned-Bytes"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "USE1-EC2-Scanning"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.2291893263",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "USE1-EC2-free-metering"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "USE1-ECR-free-metering"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "USE1-EU-AWS-In-Bytes"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "USE1-EU-AWS-Out-Bytes"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.0000002174",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "USE1-IssuePublicCertificateDomain"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "USE1-PublicIPv4:IdleAddress"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.00160697",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "USE1-PublicIPv4:InUseAddress"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.76628058",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "USE1-TimedPITRStorage-ByteHrs"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.0000849386",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "USE1-TimedStorage-ByteHrs"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "USE1-USE2-AWS-In-Bytes"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "USE1-USW2-AWS-In-Bytes"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "USE1-USW2-AWS-Out-Bytes"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.0000945255",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "USE1-VendedLog-Bytes"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "USE1-container-image-initial-scan-free-trial"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "USE2-Catalog-Request"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "USE2-Requests-Tier1"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.000005",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "USW2-AWSSecretsManagerAPIRequest"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.000005",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "USW2-DataTransfer-In-Bytes"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "USW2-DataTransfer-Out-Bytes"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "USW2-Requests-Tier1"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.000585",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "USW2-Requests-Tier2"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.000028",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "USW2-TimedStorage-ByteHrs"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.000002625",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "USW2-USE1-AWS-In-Bytes"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "WriteRequestUnits"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.7184475",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "us-east-1-KMS-Keys"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.076612902",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "us-east-1-KMS-Requests"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.16992",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "us-west-2-KMS-Keys"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.008064516",
+        "Unit": "USD"
+       }
+      }
+     },
+     {
+      "Keys": [
+       "us-west-2-KMS-Requests"
+      ],
+      "Metrics": {
+       "UnblendedCost": {
+        "Amount": "0.000036",
+        "Unit": "USD"
+       }
+      }
+     }
+    ],
+    "Estimated": true
+   }
+  ],
+  "DimensionValueAttributes": []
+ },
+ "cost_allocation_tags": {
+  "CostAllocationTags": [
+   {
+    "TagKey": "Project",
+    "Type": "UserDefined",
+    "Status": "Inactive",
+    "LastUsedDate": "2026-12-01T00:00:00Z"
+   }
+  ]
+ },
+ "calls": [
+  [
+   "list-cost-allocation-tags",
+   "--tag-keys",
+   "Project",
+   "--type",
+   "UserDefined"
+  ],
+  [
+   "get-cost-and-usage",
+   "--time-period",
+   "Start=2026-12-23,End=2026-12-27",
+   "--metrics",
+   "UnblendedCost",
+   "--granularity",
+   "DAILY",
+   "--group-by",
+   "Type=DIMENSION,Key=SERVICE"
+  ],
+  [
+   "get-cost-and-usage",
+   "--time-period",
+   "Start=2026-12-23,End=2026-12-27",
+   "--metrics",
+   "UnblendedCost",
+   "--granularity",
+   "MONTHLY",
+   "--group-by",
+   "Type=DIMENSION,Key=USAGE_TYPE"
+  ]
+ ]
+}

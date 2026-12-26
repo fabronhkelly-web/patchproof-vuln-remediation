@@ -1,0 +1,15 @@
+{
+ "published_at": "2026-12-26T00:32:21Z",
+ "namespace": "PatchProof/SLA",
+ "requests": 1,
+ "datums": 62,
+ "metrics": 42,
+ "request_file": "p4-publish-request.json",
+ "request_sha256": "cb898fa7504bb475a1b2cfe5a9f6a54e862a0d7fa833efa04153d82faef15957",
+ "oldest": "2026-12-24T08:40:56Z",
+ "newest": "2026-12-25T20:35:49Z",
+ "readable_late": [
+  "2026-12-24T08:40:56Z",
+  "2026-12-24T19:57:36Z"
+ ]
+}
