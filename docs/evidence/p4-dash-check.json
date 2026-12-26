@@ -1,14 +1,14 @@
 {
- "checked_at": "2026-12-26T00:41:24Z",
+ "checked_at": "2026-12-26T00:59:39Z",
  "get_metric_data_calls": 1,
  "metrics_requested": 42,
  "dashboard": "patchproof-sla",
  "dashboard_metrics": 42,
  "dashboard_metrics_not_published": [],
  "counts": {
-  "matched": 15,
+  "matched": 43,
   "mismatched": 0,
-  "pending": 47
+  "pending": 19
  },
  "rows": [
   {
@@ -16,16 +16,16 @@
    "Timestamp": "2026-12-24T08:40:56Z",
    "Value": 15263.0,
    "dims": "PatchGroup=ALL, Tier=ALL",
-   "read": null,
-   "state": "pending"
+   "read": 15263.0,
+   "state": "matched"
   },
   {
    "MetricName": "OpenFindings",
    "Timestamp": "2026-12-24T19:57:36Z",
    "Value": 15261.0,
    "dims": "PatchGroup=ALL, Tier=ALL",
-   "read": null,
-   "state": "pending"
+   "read": 15261.0,
+   "state": "matched"
   },
   {
    "MetricName": "OpenFindings",
@@ -48,24 +48,24 @@
    "Timestamp": "2026-12-24T19:57:36Z",
    "Value": 5865.0,
    "dims": "PatchGroup=ALL, Tier=P3",
-   "read": null,
-   "state": "pending"
+   "read": 5865.0,
+   "state": "matched"
   },
   {
    "MetricName": "OpenFindings",
    "Timestamp": "2026-12-24T19:57:36Z",
    "Value": 3019.0,
    "dims": "PatchGroup=ALL, Tier=P4",
-   "read": null,
-   "state": "pending"
+   "read": 3019.0,
+   "state": "matched"
   },
   {
    "MetricName": "OpenFindings",
    "Timestamp": "2026-12-25T02:49:02Z",
    "Value": 15369.0,
    "dims": "PatchGroup=ALL, Tier=ALL",
-   "read": null,
-   "state": "pending"
+   "read": 15369.0,
+   "state": "matched"
   },
   {
    "MetricName": "OpenFindings",
@@ -88,16 +88,16 @@
    "Timestamp": "2026-12-25T02:49:02Z",
    "Value": 5944.0,
    "dims": "PatchGroup=ALL, Tier=P3",
-   "read": null,
-   "state": "pending"
+   "read": 5944.0,
+   "state": "matched"
   },
   {
    "MetricName": "OpenFindings",
    "Timestamp": "2026-12-25T02:49:02Z",
    "Value": 3030.0,
    "dims": "PatchGroup=ALL, Tier=P4",
-   "read": null,
-   "state": "pending"
+   "read": 3030.0,
+   "state": "matched"
   },
   {
    "MetricName": "KEVOpen",
@@ -112,16 +112,16 @@
    "Timestamp": "2026-12-25T02:49:02Z",
    "Value": 8.0,
    "dims": "PatchGroup=ALL, Tier=ALL",
-   "read": null,
-   "state": "pending"
+   "read": 8.0,
+   "state": "matched"
   },
   {
    "MetricName": "OpenFindings",
    "Timestamp": "2026-12-25T15:12:38Z",
    "Value": 4996.0,
    "dims": "PatchGroup=ALL, Tier=ALL",
-   "read": null,
-   "state": "pending"
+   "read": 4996.0,
+   "state": "matched"
   },
   {
    "MetricName": "OpenFindings",
@@ -144,16 +144,16 @@
    "Timestamp": "2026-12-25T15:12:38Z",
    "Value": 2568.0,
    "dims": "PatchGroup=ALL, Tier=P3",
-   "read": null,
-   "state": "pending"
+   "read": 2568.0,
+   "state": "matched"
   },
   {
    "MetricName": "OpenFindings",
    "Timestamp": "2026-12-25T15:12:38Z",
    "Value": 2157.0,
    "dims": "PatchGroup=ALL, Tier=P4",
-   "read": null,
-   "state": "pending"
+   "read": 2157.0,
+   "state": "matched"
   },
   {
    "MetricName": "KEVOpen",
@@ -168,16 +168,16 @@
    "Timestamp": "2026-12-25T15:12:38Z",
    "Value": 3.0,
    "dims": "PatchGroup=ALL, Tier=ALL",
-   "read": null,
-   "state": "pending"
+   "read": 3.0,
+   "state": "matched"
   },
   {
    "MetricName": "OpenFindings",
    "Timestamp": "2026-12-25T20:35:49Z",
    "Value": 344.0,
    "dims": "PatchGroup=ALL, Tier=ALL",
-   "read": null,
-   "state": "pending"
+   "read": 344.0,
+   "state": "matched"
   },
   {
    "MetricName": "OpenFindings",
@@ -200,16 +200,16 @@
    "Timestamp": "2026-12-25T20:35:49Z",
    "Value": 134.0,
    "dims": "PatchGroup=ALL, Tier=P3",
-   "read": null,
-   "state": "pending"
+   "read": 134.0,
+   "state": "matched"
   },
   {
    "MetricName": "OpenFindings",
    "Timestamp": "2026-12-25T20:35:49Z",
    "Value": 14.0,
    "dims": "PatchGroup=ALL, Tier=P4",
-   "read": null,
-   "state": "pending"
+   "read": 14.0,
+   "state": "matched"
   },
   {
    "MetricName": "KEVOpen",
@@ -224,8 +224,8 @@
    "Timestamp": "2026-12-25T20:35:49Z",
    "Value": 0.0,
    "dims": "PatchGroup=ALL, Tier=ALL",
-   "read": null,
-   "state": "pending"
+   "read": 0.0,
+   "state": "matched"
   },
   {
    "MetricName": "OpenUnits",
@@ -304,24 +304,24 @@
    "Timestamp": "2026-12-25T20:35:49Z",
    "Value": 0.0,
    "dims": "Clock=Detection, PatchGroup=ALL, Tier=ALL",
-   "read": null,
-   "state": "pending"
+   "read": 0.0,
+   "state": "matched"
   },
   {
    "MetricName": "MTTRHours",
    "Timestamp": "2026-12-25T20:35:49Z",
    "Value": 6.01,
    "dims": "Measure=Mean, PatchGroup=ALL, Tier=P1",
-   "read": null,
-   "state": "pending"
+   "read": 6.01,
+   "state": "matched"
   },
   {
    "MetricName": "MTTRHours",
    "Timestamp": "2026-12-25T20:35:49Z",
    "Value": 5.56,
    "dims": "Measure=Median, PatchGroup=ALL, Tier=P1",
-   "read": null,
-   "state": "pending"
+   "read": 5.56,
+   "state": "matched"
   },
   {
    "MetricName": "MTTRHours",
@@ -336,16 +336,16 @@
    "Timestamp": "2026-12-25T20:35:49Z",
    "Value": 73.9,
    "dims": "Clock=Policy, PatchGroup=ALL, Tier=P1",
-   "read": null,
-   "state": "pending"
+   "read": 73.9,
+   "state": "matched"
   },
   {
    "MetricName": "PctWithinSLA",
    "Timestamp": "2026-12-25T20:35:49Z",
    "Value": 100.0,
    "dims": "Clock=Detection, PatchGroup=ALL, Tier=P1",
-   "read": null,
-   "state": "pending"
+   "read": 100.0,
+   "state": "matched"
   },
   {
    "MetricName": "MTTRHours",
@@ -360,8 +360,8 @@
    "Timestamp": "2026-12-25T20:35:49Z",
    "Value": 5.56,
    "dims": "Measure=Median, PatchGroup=ALL, Tier=P2",
-   "read": null,
-   "state": "pending"
+   "read": 5.56,
+   "state": "matched"
   },
   {
    "MetricName": "MTTRHours",
@@ -384,8 +384,8 @@
    "Timestamp": "2026-12-25T20:35:49Z",
    "Value": 100.0,
    "dims": "Clock=Detection, PatchGroup=ALL, Tier=P2",
-   "read": null,
-   "state": "pending"
+   "read": 100.0,
+   "state": "matched"
   },
   {
    "MetricName": "MTTRHours",
@@ -440,24 +440,24 @@
    "Timestamp": "2026-12-25T20:35:49Z",
    "Value": 6.88,
    "dims": "Measure=Median, PatchGroup=ALL, Tier=P4",
-   "read": null,
-   "state": "pending"
+   "read": 6.88,
+   "state": "matched"
   },
   {
    "MetricName": "MTTRHours",
    "Timestamp": "2026-12-25T20:35:49Z",
    "Value": 6.88,
    "dims": "Measure=P90, PatchGroup=ALL, Tier=P4",
-   "read": null,
-   "state": "pending"
+   "read": 6.88,
+   "state": "matched"
   },
   {
    "MetricName": "PctWithinSLA",
    "Timestamp": "2026-12-25T20:35:49Z",
    "Value": 100.0,
    "dims": "Clock=Policy, PatchGroup=ALL, Tier=P4",
-   "read": null,
-   "state": "pending"
+   "read": 100.0,
+   "state": "matched"
   },
   {
    "MetricName": "PctWithinSLA",
@@ -480,16 +480,16 @@
    "Timestamp": "2026-12-25T20:35:49Z",
    "Value": 5.56,
    "dims": "Measure=Median, PatchGroup=ALL, Tier=ALL",
-   "read": null,
-   "state": "pending"
+   "read": 5.56,
+   "state": "matched"
   },
   {
    "MetricName": "MTTRHours",
    "Timestamp": "2026-12-25T20:35:49Z",
    "Value": 6.88,
    "dims": "Measure=P90, PatchGroup=ALL, Tier=ALL",
-   "read": null,
-   "state": "pending"
+   "read": 6.88,
+   "state": "matched"
   },
   {
    "MetricName": "PctWithinSLA",

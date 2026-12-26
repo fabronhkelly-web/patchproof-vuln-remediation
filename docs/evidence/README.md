@@ -91,7 +91,7 @@ sha256sum ../.pp-logs/p3-compare-run-followup.json   # = .sha256 in the manifest
 | [`p4-reporting-plan.txt`](p4-reporting-plan.txt) | The reporting stack's plan (Plan: line) | Dashboard plan | `c7460ff59081e19f…` |
 | [`p4-publish-request.json`](p4-publish-request.json) | The exact PutMetricData request: every SLA data point and its timestamp | Dashboard data | `8ca5cbd91f27b06d…` |
 | [`p4-publish.json`](p4-publish.json) | When the SLA metrics were published, and how many | Dashboard data | `1b090925d4c3528b…` |
-| [`p4-dash-check.json`](p4-dash-check.json) | GetMetricData read-back of every published point against sla.json | Dashboard = sla.json | `5ce2eb510f93e8b1…` |
+| [`p4-dash-check.json`](p4-dash-check.json) | GetMetricData read-back of every published point against sla.json | Dashboard = sla.json | `9a6fc1ac1bd1b233…` |
 | [`p4-cost-inputs.json`](p4-cost-inputs.json) | Fleet hours, sizes, images and AMIs per phase, from the run logs | Expected cost | `cb083ed472fda1e5…` |
 | [`p4-prices.json`](p4-prices.json) | us-east-1 on-demand prices from the AWS Price List (offer files and Query API) | Expected cost | `029aaa6924cf3536…` |
 | [`p4-cost-ce.json`](p4-cost-ce.json) | Cost Explorer responses (actual cost) and the request count | Actual cost | `58453a3fe77d01fd…` |

@@ -731,3 +731,14 @@ def test_cost_actual_groups_services():
     assert a["by_group"] == {"EBS volumes and snapshots": 0.5, "EC2 instances": 1.5, "Other services": 0.25}
     assert a["unmapped_services"] == {"Something New": 0.25} and a["estimated_days"] == ["2026-12-25"]
     assert a["total_usd"] == 2.25 and a["by_day"] == {"2026-12-24": 1.75, "2026-12-25": 0.5}
+
+
+def test_controls_md_is_generated_from_the_ssp_and_its_links_exist():
+    ssp_doc = json.loads((ROOT / "oscal" / "ssp.json").read_text(encoding="utf-8"))
+    md = (ROOT / "docs" / "controls.md").read_text(encoding="utf-8")
+    assert md == oscal.controls_md(ssp_doc)
+    reqs = ssp_doc["system-security-plan"]["control-implementation"]["implemented-requirements"]
+    assert set(oscal.CONTROL_SHOTS) == {r["control-id"] for r in reqs}
+    for target in re.findall(r"\]\(([^)#]+)\)", md):
+        assert (ROOT / "docs" / target).resolve().exists(), target
+    assert oscal.control_label("ra-5.2") == "RA-5(2)" and oscal.control_label("si-2") == "SI-2"

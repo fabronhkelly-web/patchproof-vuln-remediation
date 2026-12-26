@@ -4,6 +4,16 @@ Find vulnerabilities across a small AWS fleet and its container image, rank them
 
 Everything is Terraform, every instance is managed only through AWS Systems Manager (no SSH, no inbound rules), and every number in this README comes from a run log.
 
+## Project summary
+
+- **What it proves:** risk-based remediation with the evidence an assessor asks for. Findings are ranked by CISA KEV, EPSS and exposure, not by severity alone, and fixed through an approval-gated, canary-first pipeline with automatic rollback. Every claim traces to a hashed run log.
+- **Findings:** 15,369 → 344 open (−97.8%). KEV: 8 CVEs in 12 findings → 0. A KEV High ranked 5th by risk and 959th by severity.
+- **Guardrail drill:** a bad change on the canary halted the rollout. Prod was not touched, and the canary was rolled back from its pre-patch AMI in 51 s.
+- **SLA:** 393 units closed, MTTR mean 6.26 h, median 5.56 h, p90 6.88 h. Within SLA: 100% on the detection clock, 98.5% on the policy clock (6 KEV units whose CISA due dates had passed before the fleet existed). 0 open units overdue.
+- **POA&M:** 29 items, each with a written reason. **OSCAL 1.2.3:** SSP extract, assessment plan, assessment results and POA&M, each valid against NIST's schemas and `oscal-cli` in CI.
+- **Cost:** about $6 for the three build phases (model $6.17; Cost Explorer $7.77 account-wide, $2.92 of it other projects'). $0.12–0.20 per hour with the fleet up; $1/month idle.
+- **Read:** [POA&M](docs/poam.md) · [OSCAL](oscal/) · [SLA report](docs/sla-report.md) · [cost report](docs/cost-report.md) · [control mapping](docs/controls.md) · [evidence index](docs/evidence/README.md)
+
 ## Roadmap
 
 | Phase | What it proves | Status |
@@ -11,7 +21,7 @@ Everything is Terraform, every instance is managed only through AWS Systems Mana
 | 1. Fleet and finding | A mixed EC2 fleet and a container image, scanned by Amazon Inspector (and Syft + Grype in CI), with every finding normalized into one table. Baseline numbers. | Done (2026-12-24) |
 | 2. Risk-based prioritization | Each finding enriched with CISA KEV, FIRST EPSS, exposure and asset criticality; a written, tested scoring rule; due dates by tier; a GitHub Issue per finding group. A KEV "Medium" outranks a non-exploited "Critical". | Done (2026-12-24). Rule: [docs/scoring.md](docs/scoring.md) |
 | 3. Remediation with guardrails | SSM Patch Manager with canary then prod, health checks, automatic halt and rollback (pre-patch AMI); Ansible playbooks run through SSM; Jenkins as the remediation pipeline with a change-control approval gate; container rebuilt on a patched base. Drills: a planted KEV package and a patch that breaks the app. | Done (2026-12-25). Builds #4–#6; 15,369 → 344 open findings, KEV 12 → 0 |
-| 4. Evidence and reporting | Before/after scans, SLA dashboard (open, overdue, MTTR, % within SLA), POA&M, OSCAL validated against the NIST schema, cost report. | Planned |
+| 4. Evidence and reporting | Before/after scans, SLA dashboard (open, overdue, MTTR, % within SLA), POA&M, OSCAL validated against the NIST schema, cost report. | Built and validated (2026-12-25); teardown of the dashboard next |
 | 5. Kubernetes workloads (optional) | EKS with Trivy Operator feeding the same findings table, scoring and SLAs; fix by rebuilding, signing (cosign) and rolling out through Argo CD with Kyverno enforcing signatures. | Optional |
 
 ## Phase 1 design
@@ -664,6 +674,141 @@ Build #4, `INJECT_BAD_CHANGE=true`. Builds #1–#3 failed for reasons fixed in i
   - Phase 2's `lab-torn-down` labels are gone from the closed issues. That is correct: the daily sync on 2026-12-25 reopened those issues, because the rebuilt fleet had the same vulnerabilities, and reopening removes the label. Phase 3 then closed them as fixed.
 - `tickets.yml` still runs daily. With the intel bucket gone, it skips and makes no changes.
 
+## Phase 4: evidence and reporting
+
+The fleet is gone, so Phase 4 builds the assessor's package from the evidence Phases 1–3 saved. The only thing it runs in AWS is a short-lived CloudWatch dashboard.
+
+### The evidence model ([32-evidence-manifest](docs/screenshots/32-evidence-manifest.png))
+
+```
+../.pp-logs/  (462 run logs, never edited; outside the repo)
+     │  scripts/evidence.py inventory
+     ├─► docs/evidence/manifest.json   one row per file: path, phase, step, size, written, SHA-256
+     └─► docs/evidence/<file>          74 masked copies (account ID, IPs, SSO id, hosted zone hidden);
+            │                          the manifest holds both the original's and the copy's SHA-256
+            │  sla.py · poam.py · oscal.py · cost.py   read ONLY these copies, so CI reruns every report
+            ├─► docs/sla-report.md, docs/poam.md + poam.csv, docs/cost-report.md, docs/controls.md
+            └─► oscal/*.json   back-matter: one resource per evidence file, with its SHA-256
+```
+
+- **Files:** p1 26 files (4 copied), p2 64 (5), p3 358 (54), p4 14 (11). The leak scan finds 0 account IDs, IPv4 addresses, SSO ids or hosted zone ids in `docs/evidence/`, and a test repeats it in CI.
+- **Units still open after build #6:** Phase 3 saved only the top 15 locally, so the full list (47 units) was rebuilt from the GitHub issues plus one P4 unit from `p3-compare-run-followup.json`. The counts per tier match exactly (issue 45).
+- **Change control:** the `plan_sha256` in each approval (builds #3–#6) equals the SHA-256 of the committed plan copy. A test checks this.
+
+### How to run Phase 4
+
+```bash
+# offline: rerun every report from docs/evidence (no AWS, no network)
+bash scripts/p4.sh reports      # inventory, sla, poam, oscal, validate
+# AWS (owner's SSO): the dashboard and the cost report
+bash scripts/p4.sh dash-plan    # prices (free Price List), Plan line, plan-check, existing dashboards: STOP
+bash scripts/p4.sh dash-apply   # create patchproof-sla
+bash scripts/p4.sh publish      # 1 PutMetricData request: the SLA series at each run's real time
+bash scripts/p4.sh dash-check   # GetMetricData: every point against sla.json
+bash scripts/p4.sh cost         # Cost Explorer (at most 5 requests at $0.01), then docs/cost-report.md
+bash scripts/p4.sh ui           # dashboard URL and GitHub links
+bash scripts/p4.sh down         # destroy the dashboard (the metrics cannot be deleted; they expire)
+bash scripts/p4.sh leftovers    # Phase 1-3 checks plus the dashboard; saved to ../.pp-logs/p4-teardown.txt
+```
+
+### SLA on two clocks ([33-sla-report](docs/screenshots/33-sla-report.png))
+
+The two clocks are never mixed ([docs/sla-report.md](docs/sla-report.md)):
+
+- **Policy clock:** the unit's due date from scoring rule 2026-12-24.1. For KEV, that is CISA's due date.
+- **Detection clock:** when PatchProof first saw the unit, plus the tier's SLA days: P1 7, P2 14, P3 90, P4 180. The rule sets no days for P3 and P4, so those are FedRAMP's Moderate and Low SLAs. This clock measures how fast PatchProof acts once it can see a finding.
+
+| Scope | Closed | MTTR mean | Median | p90 | Within SLA (policy) | Within SLA (detection) |
+|---|---:|---:|---:|---:|---:|---:|
+| Overall | 393 | 6.26 h | 5.56 h | 6.88 h | 387/393 (98.5%) | 393/393 (100%) |
+| P1 | 23 | 6.01 h | 5.56 h | 6.22 h | 17/23 (73.9%) | 23/23 |
+| P2 | 173 | 6.67 h | 5.56 h | 6.88 h | 173/173 | 173/173 |
+| P3 | 182 | 5.90 h | 6.21 h | 6.88 h | 182/182 | 182/182 |
+| P4 | 15 | 6.32 h | 6.88 h | 6.88 h | 15/15 | 15/15 |
+
+- **Policy misses:** all 6 are KEV units. Their CISA due dates (2025-02-13 to 2026-11-10) had passed before Inspector first saw them on this fleet (2026-12-25T01:42:09Z).
+- **Open after build #6:** 47 units, 0 overdue on either clock. The earliest due date is 2026-12-28.
+- **KEV timeline:** 12 rows, each running detected → ranked → approved → patched → Inspector CLOSED. 0 KEV CVEs are open after build #6.
+
+### POA&M ([34-poam](docs/screenshots/34-poam.png))
+
+[`docs/poam.md`](docs/poam.md), [`docs/poam.csv`](docs/poam.csv) (FedRAMP template column names) and [`oscal/poam.json`](oscal/poam.json) all list the same **29 items**, as of the after-build-#6 scan on 2026-12-25. The fleet no longer exists, and the POA&M header says so.
+
+- **Items:**
+  - 14 single units (every open P1 and P2 unit);
+  - 11 groups of P3 and P4 units, by asset and package family;
+  - 4 asset roll-ups (the Jenkins image, canary-ubuntu24, prod-ubuntu22 and the app image).
+  
+  All 15 open `lab-torn-down` GitHub issues are linked.
+- **Reasons:** generation stops if an item has none.
+
+| Reason | Items | Rule |
+|---|---:|---|
+| Vendor dependency | 18 | Fix `(pending)` or `NotAvailable`, or bundled in `jenkins.war`. Names the vendor tracker (Ubuntu, Debian, Jenkins advisories, PyPI) and the date checked |
+| Operational requirement | 9 | Fix available in the Jenkins image. Waits on the image rebuild plan, whose 4 steps are the milestones |
+| Risk accepted | 2 | Fixed only in Ubuntu Pro ESM, which is out of scope: `ansible` (canary-ubuntu24) and `python3-xmltodict` (prod-ubuntu22). **Accepted by the system owner on 2026-12-25** ([`p4-risk-acceptance.json`](docs/evidence/p4-risk-acceptance.json)), expiring 2027-02-23. Compensating controls: no inbound rules, SSM only, IMDSv2 |
+| False positive | 0 | Allowed only with proof. None claimed |
+
+- **Closed:** 393 units and 48 issues: 46 completed, and 2 not planned (rescored to P3 and moved into the tracking issue, issue 47).
+
+### OSCAL ([35-oscal-validate](docs/screenshots/35-oscal-validate.png), [36-oscal-poam-item](docs/screenshots/36-oscal-poam-item.png))
+
+- **Version:** OSCAL **1.2.3** (NIST release v1.2.3, 2026-08-07).
+  - The 4 JSON schemas are stored in [`oscal/schemas/`](oscal/schemas/), with `SHA256SUMS` that match NIST's published asset digests. Nothing is fetched at run time.
+  - UUIDs are UUIDv5 from a fixed PatchProof namespace, so a rerun changes only `last-modified`.
+- **Documents:** all generated by `scripts/oscal.py`, never hand-edited.
+  - [`ssp.json`](oscal/ssp.json): an SSP **extract** for the remediation controls. It has 10 implemented requirements (RA-5, RA-5(2), SI-2, SI-2(2), CM-3, CM-4, CM-6, CA-5, CA-7 and SA-11) and 8 inventory items.
+  - [`assessment-plan.json`](oscal/assessment-plan.json): what was assessed and how (Inspector, Grype, the drills, the approval gate).
+  - [`assessment-results.json`](oscal/assessment-results.json): 3 results (baseline, after build #5, after build #6), 36 observations, and 29 risks. The 2 accepted risks are `deviation-approved`.
+  - [`poam.json`](oscal/poam.json): 29 items. Each points to its risk and observation, with 21 back-matter resources carrying the evidence hashes.
+- **Validation:** all 4 documents pass both checks, locally (`bash scripts/p4.sh validate`) and in CI on every push.
+  - `check-jsonschema` 0.40.0 (hash-pinned) against the vendored schemas: `ok`.
+  - NIST's `oscal-cli` 3.2.0 (SHA-256 checked, run in a digest-pinned JRE): `valid`, schema and Metaschema constraints.
+- **Own reference check:** `oscal-cli` does not check POA&M-to-observation references, so a test checks every UUID reference (issue 48).
+- **Control mapping:** [`docs/controls.md`](docs/controls.md) is generated from `ssp.json`. It gives each control, what PatchProof does, the evidence file and the screenshots.
+
+### SLA dashboard ([37-sla-dashboard](docs/screenshots/37-sla-dashboard.png))
+
+- **Stack:** `terraform/reporting/` holds one `aws_cloudwatch_dashboard`, with its state in the bootstrap bucket. No IAM role: the owner's SSO role publishes.
+  - **Plan and apply:** `Plan: 1 to add, 0 to change, 0 to destroy`, applied.
+  - **Plan check:** `sla.py plan-check` confirmed the planned dashboard reads exactly the 42 published metrics (issue 51).
+  - **Free tier:** the account had 0 dashboards, so `patchproof-sla` was within the free 3.
+- **Metrics:** namespace `PatchProof/SLA`, with dimensions Tier and PatchGroup, plus Clock or Measure where needed.
+  - Series: OpenFindings, KEVOpen, KEVOpenCVEs, OpenUnits, OverdueUnits, MTTRHours, PctWithinSLA.
+  - 42 metrics and 62 points went out in 1 PutMetricData request at 2026-12-26T00:32:21Z.
+  - Each point carries its run's real time, 2026-12-24T08:40:56Z to 2026-12-25T20:35:49Z. PutMetricData accepts time stamps up to 2 weeks old (API reference, checked 2026-12-25).
+- **Read-back (`dash-check`):** 0 points readable right after publishing. 33 of 62 matched `sla.json` at 00:58:04Z and 43 of 62 at 00:59:39Z, always with 0 mismatched.
+  - The back-dated points became readable a few at a time (43 within 27 minutes of publishing), not all at once (issue 53).
+- **Screenshot 37 was taken while points were still arriving:**
+  - the KEV-open single value shows `--`;
+  - the open-findings trend is partial;
+  - at the 00:58Z check, none of the 6 KEV points could be read yet.
+  
+  The numbers the dashboard does show match `sla.json`; `p4-dash-check.json` has the point-by-point comparison (issue 54).
+- **Cost:** 42 metrics × $0.30 per metric-month, billed only in the hour they were sent, comes to about $0.02. GetMetricData costs $0.01 per 1,000 metrics; the dashboard is free.
+  - The custom metrics cannot be deleted. With no new data they bill nothing, leave the console list after 2 weeks and expire after 15 months.
+
+### Cost report ([38-cost-report](docs/screenshots/38-cost-report.png))
+
+[`docs/cost-report.md`](docs/cost-report.md), from `scripts/cost.py`:
+
+- **Expected: $6.17.** Fleet hours from the run logs, priced from the AWS Price List (public offer files plus the free Query API for EC2 and EBS; issue 52).
+  - p1 50.0 instance-h (t3.micro; 1 RHEL), p2 24.2, p3 119.0 (resized to t3.small; Jenkins t3.small).
+  - Public IPv4 addresses, gp3 root volumes, 8 pre-patch AMI snapshots (upper bound), Inspector EC2 hours, 5 ECR initial scans, and the bootstrap KMS key.
+- **Actual (Cost Explorer, 2026-12-23 to 2026-12-26): $7.77, account-wide.** The `Project` tag is not an active cost allocation tag (3 requests, $0.03).
+  - **$2.92 is other projects'** (usage PatchProof never had: NAT gateway, EKS, t3.medium and Spot nodes, a load balancer). All of 2026-12-23 ($0.87) is before PatchProof's bootstrap.
+  - **$3.49 falls in the usage types the model prices.** t3.micro is $1.48 against $1.51 expected. t3.small is $0.76 against $2.53, because Cost Explorer had not yet received all of 2026-12-25 (Phase 3).
+  - **$1.36 is PatchProof's or shared usage the model does not price** (DynamoDB writes $0.72, data transfer, KMS requests; issue 55).
+- **Idle cost per hour, fleet up:** p1 $0.12, p2 $0.12, p3 $0.20. **The bootstrap stack between phases: about $1.00/month** (its KMS key).
+
+### How an assessor checks this
+
+1. **Pick a claim.** For example, "KEV 8 CVEs → 0" in the summary above, or a row in [`docs/sla-report.md`](docs/sla-report.md). The report names its source file (`p3-kev-after-run-followup.json`).
+2. **Open the masked copy** in [`docs/evidence/`](docs/evidence/README.md). The index says what each file proves and which README claim it supports.
+3. **Check its hash:** `sha256sum docs/evidence/p3-kev-after-run-followup.json` must equal `masked_sha256` in [`manifest.json`](docs/evidence/manifest.json). The same hash is in the OSCAL back-matter (`oscal/poam.json`, `oscal/assessment-results.json`).
+4. **Rerun the report offline:** `bash scripts/p4.sh reports` regenerates the SLA report, POA&M and OSCAL from those copies; `git diff` shows only `last-modified`. CI does the same on every push (pytest reproduces each report).
+5. **Follow it to the control:** [`docs/controls.md`](docs/controls.md) maps the claim to its control (here RA-5 and SI-2), its evidence file and its screenshot. For change control, compare `plan_sha256` in `p3-artifacts/runs/build-5/approval.json` with the SHA-256 of `build-5/plan.json`.
+
 ## Issues hit and fixes
 
 | # | Phase | Issue | Fix |
@@ -721,3 +866,5 @@ Build #4, `INJECT_BAD_CHANGE=true`. Builds #1–#3 failed for reasons fixed in i
 | 51 | 4 | The dashboard's MTTR and %-within-SLA widgets came out as one long list of strings, not metric lines. Terraform's `flatten()` flattens recursively, so it also flattened each `[namespace, metric, dimension, value, ...]` line. `terraform validate` passed; rendering the body (`terraform console`) and comparing it with the published metrics found it | `setproduct()` builds the lines. `sla.py plan-check` runs in `dash-plan` and fails unless the planned dashboard reads exactly the 42 metrics that `publish` writes; a test keeps `flatten(` out of `terraform/reporting/main.tf` |
 | 52 | 4 | AWS's pricing pages did not render their price tables to a fetch (EC2, EBS, S3, PrivateLink, CloudWatch dashboards), and the EC2 offer file is 485 MB | `cost.py prices` takes every price from the AWS Price List: the public offer files for CloudWatch, VPC, Inspector, ECR, KMS and Cost Explorer, and the free Query API for EC2 and EBS. It saves each price with its SKU and publication date (`p4-prices.json`). Dashboards are priced in the `aws-other` offer file, not `us-east-1` |
 | 53 | 4 | The SLA points are back-dated (2026-12-24 to 2026-12-25). PutMetricData takes time stamps up to 2 weeks old, but AWS documents that "data points with time stamps from 24 hours ago or longer can take at least 48 hours to become available for GetMetricData" | `publish` lists the run times that are 24 h old or more, and `dash-check` reports each point as matched, mismatched or pending; only a mismatch fails it |
+| 54 | 4 | Screenshot 37 shows `--` in the KEV-open widget and only part of the open-findings trend. It was taken while the back-dated points were still becoming readable: at the 00:58:04Z `dash-check`, 33 of 62 points were readable and none of the 6 KEV points | Not a data error: every readable point matched `sla.json` (0 mismatched), and 43 of 62 were readable at 00:59:39Z. Noted here, and `p4-dash-check.json` keeps the point-by-point read-back. Next time: publish, wait until `dash-check` shows every point matched, then take the screenshot |
+| 55 | 4 | Cost Explorer's actual ($7.77) is account-level: the `Project` tag is not an active cost-allocation tag, so the figure includes another project's NAT gateway, EKS cluster and nodes, and its 2026-12-23 costs | `cost.py report` compares expected and actual by usage type and puts each usage type in a class: modeled, PatchProof or shared but not modeled, or other projects. Other projects come to $2.92. Activating the `Project` tag would let Cost Explorer filter by project, but only for costs from the day it is activated |

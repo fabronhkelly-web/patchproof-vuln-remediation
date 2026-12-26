@@ -5,7 +5,7 @@
  "accounts_masked": 1,
  "totals": {
   "files": 462,
-  "bytes": 34112686,
+  "bytes": 34112710,
   "copied": 74
  },
  "by_phase": {
@@ -26,7 +26,7 @@
   },
   "p4": {
    "files": 14,
-   "bytes": 394929,
+   "bytes": 394953,
    "copied": 11
   }
  },
@@ -3694,18 +3694,18 @@
    "phase": "p4",
    "step": "dash-check-request",
    "size": 18144,
-   "sha256": "e2d3d51e0271ed864ea9cc53e32d1e144528964f03c8b0b04643f3a234c20ae6",
-   "written": "2026-12-26T00:41:24Z"
+   "sha256": "5bcd939f036bd1c4c95823e84c4d337103f10e1c14e411f8d47750467a9aaa00",
+   "written": "2026-12-26T00:59:39Z"
   },
   {
    "path": "p4-dash-check.json",
    "phase": "p4",
    "step": "dash-check",
-   "size": 12166,
-   "sha256": "5ce2eb510f93e8b1560db23090ede47883b12fe479a8de2813f277dd3bd8d248",
-   "written": "2026-12-26T00:41:26Z",
+   "size": 12190,
+   "sha256": "9a6fc1ac1bd1b233461e6f558315d21cc0e235de1a99670a704441e70f9bde98",
+   "written": "2026-12-26T00:59:41Z",
    "masked_copy": "docs/evidence/p4-dash-check.json",
-   "masked_sha256": "5ce2eb510f93e8b1560db23090ede47883b12fe479a8de2813f277dd3bd8d248"
+   "masked_sha256": "9a6fc1ac1bd1b233461e6f558315d21cc0e235de1a99670a704441e70f9bde98"
   },
   {
    "path": "p4-dashboards.json",
