@@ -117,6 +117,18 @@ pr_checks() {
   c "gh pr checks $1 --repo $REPO --watch --interval 20" || die "checks failed on PR #$1"
 }
 
+# docker and cosign log in to ECR through a throwaway Docker config: the Windows credential store
+# refuses ECR's long tokens ("The stub received bad data"), and the 12-hour token is never kept
+ecr_login() {
+  local d; d=$(mktemp -d)
+  # shellcheck disable=SC2064 # expand now: the token file goes when the step ends
+  trap "rm -rf '$d'" EXIT
+  DOCKER_CONFIG=$(cygpath -m "$d" 2> /dev/null || echo "$d"); export DOCKER_CONFIG
+  # With no auth entry at all, docker on Windows picks the credential store anyway: a placeholder stops it
+  echo '{"auths": {"placeholder.invalid": {}}}' > "$d/config.json"
+  c "aws ecr get-login-password | docker login --username AWS --password-stdin $1 > /dev/null && echo 'docker login: OK (temporary config, removed when the step ends)'" || die "ECR login failed"
+}
+
 # An open digest PR from an earlier run of this step is reused (no second build)
 open_pr() {
   local f="$LOGDIR/p5-$1-pr.txt" n
@@ -310,12 +322,17 @@ scan-wait)
 
 deploy-old)
   hdr "deploy-old: base-old (CVE-2023-4911) built, signed and attested in CI, rolled out by Argo CD"; login; kube_ok; venv
-  pr_setting
-  open_pr deploy-old || build_pr old deploy-old
-  PR=$(cat "$LOGDIR/p5-deploy-old-pr.txt")
-  pr_checks "$PR"
-  echo "Drill setup, not a remediation: this script merges the base-old PR itself (the fix PR is the owner's to merge)."
-  c "gh pr merge $PR --repo $REPO --squash --delete-branch" || die "could not merge PR #$PR"
+  PR=$(cat "$LOGDIR/p5-deploy-old-pr.txt" 2> /dev/null)
+  if [ -n "$PR" ] && [ "$(gh pr view "$PR" --repo "$REPO" --json state -q .state)" = MERGED ]; then
+    echo "PR #$PR is already merged: checking the deployment and the signature only"
+  else
+    pr_setting
+    open_pr deploy-old || build_pr old deploy-old
+    PR=$(cat "$LOGDIR/p5-deploy-old-pr.txt")
+    pr_checks "$PR"
+    echo "Drill setup, not a remediation: this script merges the base-old PR itself (the fix PR is the owner's to merge)."
+    c "gh pr merge $PR --repo $REPO --squash --delete-branch" || die "could not merge PR #$PR"
+  fi
   OLD=$(values_digest main); [ -n "$OLD" ] || die "no digest in $VALUES on main"
   echo "$OLD" > "$LOGDIR/p5-old-digest.txt"; echo "Old (planted) digest: $OLD"
   REG=$(reg_host)
@@ -325,7 +342,7 @@ deploy-old)
   c "kubectl -n $NS get pods -o custom-columns=POD:.metadata.name,READY:.status.containerStatuses[0].ready,STARTED:.status.containerStatuses[0].state.running.startedAt,IMAGE:.status.containerStatuses[0].imageID"
   c "kubectl -n $NS get deploy,rs,pdb,networkpolicy,svc"
   c "kubectl get ns $NS --show-labels"
-  c "aws ecr get-login-password | docker login --username AWS --password-stdin $REG > /dev/null && echo 'docker login: OK'" || die "ECR login failed"
+  ecr_login "$REG"
   c "cosign verify --key awskms:///alias/$CLUSTER-cosign --insecure-ignore-tlog=true $REG/$APP@$OLD > $LOGDIR/p5-cosign-verify-old.json 2> $LOGDIR/p5-cosign-verify-old.txt; cat $LOGDIR/p5-cosign-verify-old.txt" || die "cosign verify failed"
   c "cosign verify-attestation --key awskms:///alias/$CLUSTER-cosign --insecure-ignore-tlog=true --type spdxjson $REG/$APP@$OLD > /dev/null && echo 'SBOM attestation: verified'" || die "attestation verify failed"
   ok "The signed base-old image runs (2 pods). Next: bash scripts/p5.sh detect"
@@ -372,7 +389,7 @@ rank)
 unsigned-test)
   hdr "unsigned-test: an image with no signature must be refused; the pods stay as they are"; login; kube_ok; venv
   REG=$(reg_host); TAG="unsigned-$(date +%Y%m%d-%H%M%S)"
-  c "aws ecr get-login-password | docker login --username AWS --password-stdin $REG > /dev/null && echo 'docker login: OK'" || die "ECR login failed"
+  ecr_login "$REG"
   c "docker build --provenance=false --sbom=false --build-arg BASE=patched -t $REG/$APP:$TAG app/k8s -q" || die "build failed"
   c "docker push -q $REG/$APP:$TAG" || die "push failed"
   DIG=$(aws ecr describe-images --repository-name "$APP" --image-ids imageTag="$TAG" --query 'imageDetails[0].imageDigest' --output text | strip)
