@@ -147,3 +147,30 @@ The fleet as it stood at the end of each phase (EC2, public IPv4, gp3 root volum
 - Instance start = the apply file's write time (the apply finished minutes after the instances started); end = the destroy file's write time. Phase 1 uses Inspector's launch times.
 - Pre-patch AMI snapshots are counted at the full root volume size from the instance step's start to the Phase 3 teardown: an upper bound (EBS snapshots bill only the blocks written).
 - A month is 730 hours for prices quoted per month.
+
+## Phase 5 (EKS)
+
+From [`p5-cost-estimate.json`](evidence/p5-cost-estimate.json) (the rates, priced before the plan), [`p5-cost-inputs.json`](evidence/p5-cost-inputs.json) (measured hours) and [`p5-cost-ce.json`](evidence/p5-cost-ce.json) (Cost Explorer, fetched 2026-12-26T05:55:42Z).
+
+- **Cluster window:** 2026-12-26T02:47:21Z to 2026-12-26T05:40:15Z, **2.8817 h** (estimate before the plan: 7 h expected, 11 h worst).
+- **Expected (model): $1.49** = 2.8817 h x $0.25/h plus one-time items (estimate before the plan: $2.54 expected, $3.55 worst).
+- **Actual (Cost Explorer), 2026-12-26 to 2026-12-27 (end exclusive): $0.00**, account-level, so it includes the bootstrap stacks and anything else that ran those days. EKS control plane $0.00, t3.medium nodes $0.00. Cost Explorer marks 2026-12-26 estimated: it can lag by up to 24 hours.
+
+| Item | Rate | Expected |
+|---|---:|---:|
+| EKS control plane (1.37, standard support) | $0.10/h | $0.29 |
+| EC2 nodes: 2 x t3.medium | $0.08/h | $0.24 |
+| EBS gp3: 2 x 20 GiB | $0.0044/h | $0.01 |
+| Public IPv4: one per node | $0.01/h | $0.03 |
+| NAT gateway / VPC endpoints: none (public subnets, S3 gateway endpoint free) | $0.00/h | $0.00 |
+| Load balancer: none (kubectl port-forward) | $0.00/h | $0.00 |
+| KMS keys: EKS secrets + cosign signing ($1/month each, prorated) | $0.0027/h | $0.0079 |
+| Inspector EC2 scanning of the nodes | $0.0035/h | $0.01 |
+| Control-plane logs: about 0.1 GB/h ingested (estimate) | $0.05/h | $0.14 |
+| Inspector ECR initial scans: 3 images (measured) | | $0.27 |
+| Inspector ECR rescans (new CVEs): up to 3 | | $0.03 |
+| KMS keys while pending deletion: 2 x up to 7 days (upper bound) | | $0.46 |
+| **Total** | **$0.25/h** | **$1.49** |
+
+| Service (Cost Explorer) | Actual |
+|---|---:|

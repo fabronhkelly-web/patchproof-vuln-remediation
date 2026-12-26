@@ -1,0 +1,115 @@
+PatchProof Phase 5 teardown check, 2026-12-25 22:47:24 MST
+
+--- EC2 instances (not terminated)
+
+--- VPCs
+
+--- Network interfaces
+
+--- Elastic IPs (whole account)
+
+--- EBS volumes
+
+--- ECR repositories
+
+--- ECR registry scanning (expect BASIC, no rules)
+BASIC	0
+
+--- Inspector (expect DISABLED)
+DISABLED	DISABLED	DISABLED
+
+--- DynamoDB tables
+
+--- Lambda functions
+
+--- EventBridge rules
+
+--- Log groups
+
+--- S3 intel bucket (Phase 2)
+
+--- IAM roles (expect only patchproof-github-ci and, from Phase 2, patchproof-github-tickets: bootstrap)
+patchproof-github-ci	patchproof-github-tickets
+
+--- Instance profiles
+
+--- SSM managed nodes still registered (Online)
+
+--- Kept on purpose: bootstrap stack
+2026-12-19 12:42:55 orbitwatch-tfstate-<acct>
+2026-12-23 23:41:01 patchproof-tfstate-<acct>
+2026-11-09 08:00:54 portfolio-tfstate-<acct>
+
+--- Kept on purpose: Inspector service-linked roles (existed before PatchProof, 2026-11-30)
+AWSServiceRoleForAmazonInspector2
+PatchProof Phase 3 additions, 2026-12-25 22:47:43 MST
+
+--- Pre-patch AMIs (self, Project tag)
+
+--- EBS snapshots (self, Project tag)
+
+--- Replace-root-volume tasks still running (records of finished ones stay; they cost nothing)
+
+--- ECR repositories
+
+--- Patch baselines (custom)
+
+--- Patch groups
+
+--- SSM parameters /patchproof/
+
+--- S3 artifacts bucket
+
+--- IAM role patchproof-jenkins
+
+--- Evidence kept locally
+199
+
+PatchProof Phase 4 and 5 additions, 2026-12-25 22:48:08 MST
+
+--- CloudWatch dashboard patchproof-sla
+
+--- EKS clusters
+
+--- EKS node groups of patchproof-k8s
+none (the cluster does not exist)
+
+--- EC2 instances tagged for the cluster (not terminated)
+
+--- ENIs tagged for the cluster
+
+--- VPCs named patchproof-k8s*
+
+--- Load balancers (ELBv2) tagged for the cluster
+0
+
+--- Classic load balancers
+
+--- EBS volumes left by PVCs
+
+--- EBS volumes tagged for the cluster
+
+--- KMS key of the cluster (alias/eks/patchproof-k8s): state and deletion date (7-day waiting period)
+alias gone (deleted with the key schedule)
+
+--- KMS cosign signing key (alias/patchproof-k8s-cosign)
+alias gone
+
+--- GitHub Actions may open pull requests (should be false)
+false
+
+--- KMS keys pending deletion with an EKS or PatchProof description
+PendingDeletion	2027-01-01T22:18:20.419000-07:00	patchproof-k8s cluster encryption key
+PendingDeletion	2027-01-01T22:06:24.632000-07:00	PatchProof Phase 5: cosign image signing (k8s-image workflow)
+Enabled	None	PatchProof Terraform state
+
+--- Log groups /aws/eks/patchproof-k8s and /aws/lambda/patchproof-*
+
+--- IAM roles patchproof-k8s*
+
+--- Inspector EC2/ECR scanning
+DISABLED	DISABLED
+
+--- eks stack resources in state
+
+--- Local kubeconfig

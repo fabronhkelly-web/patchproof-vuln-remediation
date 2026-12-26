@@ -1,0 +1,13 @@
+{
+ "start": "2026-12-26T02:47:21Z",
+ "start_basis": "p5-apply.log header (the apply step started: bootstrap, then the eks stack)",
+ "end": "2026-12-26T05:40:15Z",
+ "end_basis": "p5-destroy2.txt written (destroy finished)",
+ "hours": 2.8817,
+ "images_scanned": 3,
+ "images": {
+  "old": "sha256:3562a44af519f495fa273632c1606cf26c6f79e405e899b2c1e3012b340d6099",
+  "patched": "sha256:58fefb58f045c89ba10cd30979a0e0014150decea3f4bcd33f96649bdebbcb73",
+  "unsigned": "sha256:b1794079280e1095a1300d7b76a37daa2668b6ecbe6650a09d3087a59ce259c9"
+ }
+}

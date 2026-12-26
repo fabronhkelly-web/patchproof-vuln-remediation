@@ -1,0 +1,60 @@
+{
+ "fetched_at": "2026-12-26T05:55:42Z",
+ "period": {
+  "start": "2026-12-26",
+  "end_exclusive": "2026-12-27"
+ },
+ "requests": 2,
+ "request_cost_usd": 0.02,
+ "scope": "account, the Phase 5 days (UTC); the Project tag is not an active cost allocation tag",
+ "by_service_daily": {
+  "GroupDefinitions": [
+   {
+    "Type": "DIMENSION",
+    "Key": "SERVICE"
+   }
+  ],
+  "ResultsByTime": [
+   {
+    "TimePeriod": {
+     "Start": "2026-12-26",
+     "End": "2026-12-27"
+    },
+    "Total": {
+     "UnblendedCost": {
+      "Amount": "0",
+      "Unit": "USD"
+     }
+    },
+    "Groups": [],
+    "Estimated": true
+   }
+  ],
+  "DimensionValueAttributes": []
+ },
+ "by_usage_daily": {
+  "GroupDefinitions": [
+   {
+    "Type": "DIMENSION",
+    "Key": "USAGE_TYPE"
+   }
+  ],
+  "ResultsByTime": [
+   {
+    "TimePeriod": {
+     "Start": "2026-12-26",
+     "End": "2026-12-27"
+    },
+    "Total": {
+     "UnblendedCost": {
+      "Amount": "0",
+      "Unit": "USD"
+     }
+    },
+    "Groups": [],
+    "Estimated": true
+   }
+  ],
+  "DimensionValueAttributes": []
+ }
+}

@@ -4,9 +4,9 @@
  "masking": "account IDs, IPv4 addresses, SSO ids (d-xxxxxxxxxx), hosted zone ids; see scripts/evidence.py",
  "accounts_masked": 1,
  "totals": {
-  "files": 552,
-  "bytes": 36251243,
-  "copied": 105
+  "files": 568,
+  "bytes": 36335323,
+  "copied": 110
  },
  "by_phase": {
   "p1": {
@@ -30,9 +30,9 @@
    "copied": 13
   },
   "p5": {
-   "files": 87,
-   "bytes": 2104044,
-   "copied": 29
+   "files": 103,
+   "bytes": 2188124,
+   "copied": 34
   }
  },
  "files": [
@@ -3935,6 +3935,16 @@
    "written": "2026-12-26T03:34:04Z"
   },
   {
+   "path": "p5-cost-ce.json",
+   "phase": "p5",
+   "step": "cost-ce",
+   "size": 1109,
+   "sha256": "b14d2d21af97c953b4035a53ee3d817741ebc5b7a64b48bb24aeaca0143d2103",
+   "written": "2026-12-26T05:55:42Z",
+   "masked_copy": "docs/evidence/p5-cost-ce.json",
+   "masked_sha256": "b14d2d21af97c953b4035a53ee3d817741ebc5b7a64b48bb24aeaca0143d2103"
+  },
+  {
    "path": "p5-cost-estimate.json",
    "phase": "p5",
    "step": "cost-estimate",
@@ -3943,6 +3953,16 @@
    "written": "2026-12-26T02:31:46Z",
    "masked_copy": "docs/evidence/p5-cost-estimate.json",
    "masked_sha256": "088dfcc6b187903a44586927cdf2538799d2b11de6bf17c7f322a1afae42b18e"
+  },
+  {
+   "path": "p5-cost-inputs.json",
+   "phase": "p5",
+   "step": "cost-inputs",
+   "size": 554,
+   "sha256": "a1e402e69a5053142e8af846495e6304a4397f13dff92742e958e8369e8f3827",
+   "written": "2026-12-26T05:55:40Z",
+   "masked_copy": "docs/evidence/p5-cost-inputs.json",
+   "masked_sha256": "a1e402e69a5053142e8af846495e6304a4397f13dff92742e958e8369e8f3827"
   },
   {
    "path": "p5-cost.20261225-191123.log",
@@ -4037,6 +4057,42 @@
    "written": "2026-12-26T03:34:07Z"
   },
   {
+   "path": "p5-destroy-plan.txt",
+   "phase": "p5",
+   "step": "destroy-plan",
+   "size": 278,
+   "sha256": "2101f05fdd07f97a9ba6d57f59901fe3a5f249585ef68beeede7a5c007901560",
+   "written": "2026-12-26T05:41:35Z"
+  },
+  {
+   "path": "p5-destroy-plan2.txt",
+   "phase": "p5",
+   "step": "destroy-plan2",
+   "size": 7950,
+   "sha256": "2b58f0a420fbce7c484a651714b3a9f1daaa84fb42a918fb3d84324b144a5386",
+   "written": "2026-12-26T05:38:33Z"
+  },
+  {
+   "path": "p5-destroy.txt",
+   "phase": "p5",
+   "step": "destroy",
+   "size": 50183,
+   "sha256": "a44606ff32ba667c8bf81d37bbb5546ae43b6a21910f664017ecabee3078687e",
+   "written": "2026-12-26T05:38:20Z",
+   "masked_copy": "docs/evidence/p5-destroy.txt",
+   "masked_sha256": "d1478bac4b503df25b61e6c8937d809d71984d7e780aa363b06b006163a532d8"
+  },
+  {
+   "path": "p5-destroy2.txt",
+   "phase": "p5",
+   "step": "destroy2",
+   "size": 1374,
+   "sha256": "ee6d0ed7cefc22518166ade46b00b5e853c5cc7839326aa76bf9d245b2f9d2f3",
+   "written": "2026-12-26T05:40:15Z",
+   "masked_copy": "docs/evidence/p5-destroy2.txt",
+   "masked_sha256": "4b3984d6ebf5ae4f82845939c040b992f31df9aabb334ba2ac527eb0cc931a32"
+  },
+  {
    "path": "p5-detect.json",
    "phase": "p5",
    "step": "detect",
@@ -4053,6 +4109,14 @@
    "size": 627,
    "sha256": "e7d3f316f04fbe67c109db550cddcfe05e3684bba29d068eddac204755701772",
    "written": "2026-12-26T03:34:20Z"
+  },
+  {
+   "path": "p5-down-rerun.txt",
+   "phase": "p5",
+   "step": "down-rerun",
+   "size": 1121,
+   "sha256": "96addebb53f6e2c5235bd1121a6500fe7f5bea6d4680b854035dc2f105a1a050",
+   "written": "2026-12-26T05:44:58Z"
   },
   {
    "path": "p5-eks-apply.txt",
@@ -4195,6 +4259,70 @@
    "size": 4482,
    "sha256": "ba4b67909475a4d554e8271c974aa47a650fbfe632ed9e1d8e0d623d8ec5ba1a",
    "written": "2026-12-26T03:03:08Z"
+  },
+  {
+   "path": "p5-leftovers.20261225-224506.log",
+   "phase": "p5",
+   "step": "leftovers",
+   "size": 3942,
+   "sha256": "e92d9f54cf83dad8e739b736911a08dbd1c067140f1cb7c1b8e2c65f5b44b8b4",
+   "written": "2026-12-26T05:46:48Z"
+  },
+  {
+   "path": "p5-leftovers.20261225-224508.log",
+   "phase": "p5",
+   "step": "leftovers",
+   "size": 2483,
+   "sha256": "867e0600670b38814f4b89fc9277c93bf2b45b36fc3558cd866073952f695639",
+   "written": "2026-12-26T05:45:58Z"
+  },
+  {
+   "path": "p5-leftovers.20261225-224510.log",
+   "phase": "p5",
+   "step": "leftovers",
+   "size": 1866,
+   "sha256": "551a6b4ae2480e89c6e62d4de661d637f610279452b8dca07e6b1576fa9a04fd",
+   "written": "2026-12-26T05:45:33Z"
+  },
+  {
+   "path": "p5-leftovers.20261225-224532.log",
+   "phase": "p5",
+   "step": "leftovers",
+   "size": 1144,
+   "sha256": "0077cf47547fb6cd931c7978b380accc0f98535fc254b0dbc7dd361777434246",
+   "written": "2026-12-26T05:45:32Z"
+  },
+  {
+   "path": "p5-leftovers.20261225-224715.log",
+   "phase": "p5",
+   "step": "leftovers",
+   "size": 3920,
+   "sha256": "0dfde48db31ad2e3b9c399f083566b72ffc056e701fbb29f99753b929a3027ed",
+   "written": "2026-12-26T05:48:56Z"
+  },
+  {
+   "path": "p5-leftovers.20261225-224718.log",
+   "phase": "p5",
+   "step": "leftovers",
+   "size": 2483,
+   "sha256": "7b9d7ac57019bd84ffe28f73f8599f82f1d4df96fb6da0a219d2496afe5921f3",
+   "written": "2026-12-26T05:48:07Z"
+  },
+  {
+   "path": "p5-leftovers.20261225-224720.log",
+   "phase": "p5",
+   "step": "leftovers",
+   "size": 1866,
+   "sha256": "11830d810fe8e4776f15f367173c114947d6ed6ba9964563a2c0cb3045361c8e",
+   "written": "2026-12-26T05:47:43Z"
+  },
+  {
+   "path": "p5-leftovers.log",
+   "phase": "p5",
+   "step": "leftovers",
+   "size": 1144,
+   "sha256": "a313a6b386921247bf3c534035bee13abe2f8b433292f582eac462529984fcea",
+   "written": "2026-12-26T05:47:42Z"
   },
   {
    "path": "p5-local-trivy-precheck.txt",
@@ -4409,6 +4537,16 @@
    "size": 3812,
    "sha256": "2870d203eef33120fb628e667fedf5ce45cfc9f7c5ec8d4ab3c2657f15a46c5d",
    "written": "2026-12-26T04:09:49Z"
+  },
+  {
+   "path": "p5-teardown.txt",
+   "phase": "p5",
+   "step": "teardown",
+   "size": 2663,
+   "sha256": "93d8999924f1c9137283fcb0e363f14201b8a76f69f3674d53f1a9d426dfad15",
+   "written": "2026-12-26T05:48:56Z",
+   "masked_copy": "docs/evidence/p5-teardown.txt",
+   "masked_sha256": "a8f3eee66e5187cb3863b096ec947db866a3116783f7595d468fe252b52af1df"
   },
   {
    "path": "p5-tickets-closed-raw.json",

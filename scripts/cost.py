@@ -499,12 +499,13 @@ def cmd_p5_inputs(args):
         "patched": (logs / "p5-new-digest.txt").read_text().strip(),
         "unsigned": json.loads((logs / "p5-unsigned-test.json").read_text())["unsigned_digest"],
     }
+    start_s, end_s = start.strftime("%Y-%m-%dT%H:%M:%SZ"), end.strftime("%Y-%m-%dT%H:%M:%SZ")
     doc = {
-        "start": start.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "start": start_s,
         "start_basis": "p5-apply.log header (the apply step started: bootstrap, then the eks stack)",
-        "end": end.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "end": end_s,
         "end_basis": f"{end_file.name} written (destroy finished)",
-        "hours": hours(start, end),
+        "hours": hours(start_s, end_s),
         "images_scanned": len(set(images.values())),
         "images": images,
     }

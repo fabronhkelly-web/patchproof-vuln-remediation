@@ -1,0 +1,19 @@
+aws_subnet.public[0]: Destroying... [id=subnet-06603feb0db5bc2b0]
+module.eks.aws_security_group.node[0]: Destroying... [id=sg-05b882935fc96e51a]
+aws_subnet.public[0]: Destruction complete after 1s
+module.eks.aws_security_group.node[0]: Destruction complete after 1s
+aws_inspector2_enabler.this: Destroying... [id=<acct>-EC2:ECR]
+aws_vpc.eks: Destroying... [id=vpc-01549ce9c5420054a]
+aws_vpc.eks: Destruction complete after 1s
+aws_inspector2_enabler.this: Still destroying... [id=<acct>-EC2:ECR, 00m10s elapsed]
+aws_inspector2_enabler.this: Still destroying... [id=<acct>-EC2:ECR, 00m20s elapsed]
+aws_inspector2_enabler.this: Still destroying... [id=<acct>-EC2:ECR, 00m30s elapsed]
+aws_inspector2_enabler.this: Still destroying... [id=<acct>-EC2:ECR, 00m40s elapsed]
+aws_inspector2_enabler.this: Still destroying... [id=<acct>-EC2:ECR, 00m50s elapsed]
+aws_inspector2_enabler.this: Still destroying... [id=<acct>-EC2:ECR, 01m00s elapsed]
+aws_inspector2_enabler.this: Still destroying... [id=<acct>-EC2:ECR, 01m10s elapsed]
+aws_inspector2_enabler.this: Still destroying... [id=<acct>-EC2:ECR, 01m20s elapsed]
+aws_inspector2_enabler.this: Still destroying... [id=<acct>-EC2:ECR, 01m30s elapsed]
+aws_inspector2_enabler.this: Destruction complete after 1m35s
+
+Apply complete! Resources: 0 added, 0 changed, 4 destroyed.

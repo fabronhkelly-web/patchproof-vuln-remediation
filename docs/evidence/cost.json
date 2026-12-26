@@ -800,5 +800,122 @@
   "expected_modeled": 6.17
  },
  "requests": 3,
- "scope": "account (the Project tag is not an active cost allocation tag)"
+ "scope": "account (the Project tag is not an active cost allocation tag)",
+ "phase5": {
+  "expected": {
+   "hours": 2.8817,
+   "window": {
+    "start": "2026-12-26T02:47:21Z",
+    "end": "2026-12-26T05:40:15Z"
+   },
+   "usd_per_hour": 0.2538,
+   "hourly": [
+    {
+     "item": "EKS control plane (1.37, standard support)",
+     "qty": 1,
+     "rate": 0.1,
+     "usd_per_hour": 0.1,
+     "usd": 0.2882
+    },
+    {
+     "item": "EC2 nodes: 2 x t3.medium",
+     "qty": 2,
+     "rate": 0.0416,
+     "usd_per_hour": 0.0832,
+     "usd": 0.2398
+    },
+    {
+     "item": "EBS gp3: 2 x 20 GiB",
+     "qty": 40,
+     "rate": 0.00010958904109589041,
+     "usd_per_hour": 0.00438,
+     "usd": 0.0126
+    },
+    {
+     "item": "Public IPv4: one per node",
+     "qty": 2,
+     "rate": 0.005,
+     "usd_per_hour": 0.01,
+     "usd": 0.0288
+    },
+    {
+     "item": "NAT gateway / VPC endpoints: none (public subnets, S3 gateway endpoint free)",
+     "qty": 0,
+     "rate": 0.0,
+     "usd_per_hour": 0.0,
+     "usd": 0.0
+    },
+    {
+     "item": "Load balancer: none (kubectl port-forward)",
+     "qty": 0,
+     "rate": 0.0,
+     "usd_per_hour": 0.0,
+     "usd": 0.0
+    },
+    {
+     "item": "KMS keys: EKS secrets + cosign signing ($1/month each, prorated)",
+     "qty": 2,
+     "rate": 0.0013698630136986301,
+     "usd_per_hour": 0.00274,
+     "usd": 0.0079
+    },
+    {
+     "item": "Inspector EC2 scanning of the nodes",
+     "qty": 2,
+     "rate": 0.00174,
+     "usd_per_hour": 0.00348,
+     "usd": 0.01
+    },
+    {
+     "item": "Control-plane logs: about 0.1 GB/h ingested (estimate)",
+     "qty": 0.1,
+     "rate": 0.5,
+     "usd_per_hour": 0.05,
+     "usd": 0.1441
+    }
+   ],
+   "one_time": [
+    {
+     "item": "Inspector ECR initial scans: 3 images (measured)",
+     "qty": 3,
+     "rate": 0.09,
+     "usd": 0.27
+    },
+    {
+     "item": "Inspector ECR rescans (new CVEs): up to 3",
+     "qty": 3,
+     "rate": 0.01,
+     "usd": 0.03
+    },
+    {
+     "item": "KMS keys while pending deletion: 2 x up to 7 days (upper bound)",
+     "qty": 336,
+     "rate": 0.0013698630136986301,
+     "usd": 0.4603
+    }
+   ],
+   "total_usd": 1.49,
+   "estimate_before": {
+    "expected": {
+     "hours": 7,
+     "usd": 2.54
+    },
+    "worst": {
+     "hours": 11,
+     "usd": 3.55
+    }
+   }
+  },
+  "actual": {
+   "by_service": {},
+   "by_usage_type": {},
+   "by_day": {},
+   "eks_usd": 0,
+   "t3_medium_usd": 0,
+   "total_usd": 0,
+   "estimated_days": [
+    "2026-12-26"
+   ]
+  }
+ }
 }

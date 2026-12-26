@@ -12,7 +12,7 @@ Everything is Terraform, every EC2 instance is managed only through AWS Systems 
 - **SLA:** 393 units closed, MTTR mean 6.26 h, median 5.56 h, p90 6.88 h. Within SLA: 100% on the detection clock, 98.5% on the policy clock (6 KEV units whose CISA due dates had passed before the fleet existed). 0 open units overdue.
 - **Kubernetes (Phase 5):** a signed image with a KEV glibc ran on EKS. Trivy Operator saw it in 0.4 min, and the shared rule ranked it 3rd by risk against 71st by severity, above the top non-exploited Critical (35th). Kyverno refused an unsigned image. The fix was rebuilt, signed with an AWS KMS key, approved as a merged PR and rolled out by Argo CD with no pod unavailable, and the issue closed by itself: **43.1 min** from pod running to issue closed. k8s SLA: 25 units closed, MTTR 0.69 h.
 - **POA&M:** 29 items for the EC2 fleet and images, plus 16 k8s items, each with a written reason. **OSCAL 1.2.3:** SSP extract, assessment plan, assessment results and POA&M, each valid against NIST's schemas and `oscal-cli` in CI. Phase 5 adds SI-7, and CM-7(5) and SR-11 as partial.
-- **Cost:** about $6 for the three fleet phases (model $6.17; Cost Explorer $7.77 account-wide, $2.92 of it other projects'). $0.12–0.20 per hour with the fleet up. The EKS cluster cost $0.25 per hour while up (Phase 5 expected $2.54 for 7 h). $1/month idle.
+- **Cost:** about $6 for the three fleet phases (model $6.17; Cost Explorer $7.77 account-wide, $2.92 of it other projects'). $0.12–0.20 per hour with the fleet up. The EKS cluster cost $0.25 per hour while up: 2.88 h, $1.49 expected for Phase 5. $1/month idle.
 - **Read:** [POA&M](docs/poam.md) · [OSCAL](oscal/) · [SLA report](docs/sla-report.md) · [cost report](docs/cost-report.md) · [control mapping](docs/controls.md) · [evidence index](docs/evidence/README.md)
 
 ## Roadmap
@@ -869,7 +869,8 @@ Priced before the plan from the AWS Price List ([`p5-cost-estimate.json`](docs/e
 
 - **One-time:** Inspector ECR initial scans of 3 images, up to 3 rescans, and the 2 KMS keys during their 7-day deletion wait: $0.76 at most.
 - **Expected for the phase: $2.54** (7 h); worst case $3.55 (11 h). An EKS version in extended support would cost $0.60/h for the control plane alone.
-- **Measured hours and Cost Explorer:** filled in after teardown (`cost.py p5-inputs`, `p5-actual`); see [docs/cost-report.md](docs/cost-report.md).
+- **Measured ([`p5-cost-inputs.json`](docs/evidence/p5-cost-inputs.json)):** the cluster stack ran **2.88 h**, from the apply's start (02:47:21Z) to the end of the destroy (05:40:15Z), with 3 images scanned. **Expected (model) for Phase 5: $1.49**: $0.73 for the hours, plus at most $0.76 one-time (scans and the KMS keys' 7-day deletion wait).
+- **Cost Explorer ([`p5-cost-ce.json`](docs/evidence/p5-cost-ce.json), 2 requests, $0.02):** queried at 05:55Z, it had no Phase 5 costs yet: $0.00 for 2026-12-26, marked estimated (it can lag by up to 24 hours, as in Phase 4). To update it after 2026-12-27: `python scripts/cost.py p5-actual --refresh`, then `python scripts/cost.py report`. See [docs/cost-report.md](docs/cost-report.md#phase-5-eks).
 
 ### How to run Phase 5
 
@@ -942,11 +943,22 @@ The 14.6 minutes between PR and merge are the human approval. Two times to read 
   - **SR-11, partial:** the SBOM attestation is signed and verified, but Kyverno only audits it, and vendor images are authenticated by digest only.
 
   The assessment results add a fourth result, the k8s drill, with 5 observations and the k8s POA&M items as risks. All 4 documents are valid against the NIST 1.2.3 schemas and `oscal-cli` 3.2.0, locally and in CI.
-- **Evidence:** 87 Phase 5 run logs are in the manifest, and 29 masked copies are in `docs/evidence/`. The leak scan is clean.
+- **Evidence:** 103 Phase 5 run logs are in the manifest, and 34 masked copies are in `docs/evidence/`. The leak scan is clean.
 
 ### Teardown ([50-teardown](docs/screenshots/50-teardown.png))
 
-Pending: `bash scripts/p5.sh down` and `leftovers`. `down` deletes the Argo CD apps first (so no load balancer or volume is orphaned), removes Kyverno's webhooks, uninstalls Argo CD, destroys the eks stack (ECR repository, findings table, intel bucket and both KMS keys, which wait 7 days) and turns the repository's "Actions may create and approve pull requests" setting back off.
+- **`bash scripts/p5.sh down`:** it deleted the Argo CD apps first (so no load balancer or volume was orphaned), removed Kyverno's webhooks and uninstalled Argo CD. Then it destroyed the eks stack: 86 resources, the same number the apply created.
+  - The first destroy stopped after 82 ([`p5-destroy.txt`](docs/evidence/p5-destroy.txt)). A leftover VPC CNI ENI held the public subnet and the node security group (issue 73).
+  - The retry destroyed the last 4: subnet, node security group, VPC and the Inspector enabler ([`p5-destroy2.txt`](docs/evidence/p5-destroy2.txt)).
+  - A rerun of `down` needed issue 74's fix; it found the state empty.
+  - The repository setting "Allow GitHub Actions to create and approve pull requests" is off again.
+- **`bash scripts/p5.sh leftovers` found everything empty ([`p5-teardown.txt`](docs/evidence/p5-teardown.txt)):**
+  - the Phase 1–4 checks;
+  - no EKS cluster or node group, no ENIs, VPC, load balancers, PVC or cluster volumes, log groups or `patchproof-k8s` roles, and nothing in the eks state;
+  - Inspector `DISABLED`, ECR scanning `BASIC`, and no local kubeconfig.
+- **KMS:** both Phase 5 keys are `PendingDeletion`: the cluster's secrets key and the cosign signing key both go on 2027-01-01 MST (2027-01-02 UTC, after the 7-day wait).
+- **Only the bootstrap stack is left:** the state bucket, its KMS key, `patchproof-github-ci` and `patchproof-github-tickets`, at about $1/month.
+- **GitHub Issues stay as evidence:** 25 k8s issues, 14 closed and 11 open (POA&M items).
 
 ## Issues hit and fixes
 
@@ -1027,3 +1039,4 @@ Pending: `bash scripts/p5.sh down` and `leftovers`. `down` deletes the Argo CD a
 | 73 | 5 | The first `down` destroyed 82 of the 86 resources, then waited 20 minutes on `aws_subnet.public[0]` and ended with `DependencyViolation` on that subnet and the node security group. An ENI the VPC CNI had created for a node (`aws-K8S-i-0c05572f10a49f675`, status `available`) outlived the node and still held both. It was gone when the retry ran, and the retry destroyed the last 4 (`p5-destroy2.txt`: subnet, node security group, VPC, Inspector enabler) | `down` now destroys in three parts: `module.eks` first (the cluster and nodes); then `cni_enis` waits up to 10 minutes while any `aws-K8S-*` ENI in the VPC is still attached and deletes the available ones (`p5-destroy-enis.txt`); then everything else. The retry after a stop stays as a second guard |
 | 74 | 5 | A rerun of `down` failed at plan: `No value for required variable "api_allowed_cidrs"`. The first run had in fact finished (state empty, 82 + 4 = 86 destroyed, repository setting off) and removed `p5.auto.tfvars`. The failed rerun also overwrote `p5-destroy-plan.txt`, so the first destroy's Plan line is lost; the count comes from the two destroy outputs | When `p5.auto.tfvars` is missing, `down` passes a placeholder `api_allowed_cidrs=["127.0.0.1/32"]` (it passes the /32 validation and a destroy doesn't use it; tested: `No changes. No objects need to be destroyed.`). With nothing in state, it says so and skips the destroy, leaving the earlier files alone. Before a destroy, it keeps the earlier destroy files with their timestamp (`keep`). The rerun then passed |
 | 75 | 5 | `leftovers`' node-group check wrote the CLI's error detail (`Additional error details: clusterName: …`) into `p5-teardown.txt` when the cluster no longer existed | stderr goes to `/dev/null`, and the check prints `none (the cluster does not exist)` |
+| 76 | 5 | `cost.py p5-inputs` failed on its first run: `TypeError: 'str' object cannot be interpreted as an integer`. It passed datetimes to `hours()`, which takes ISO strings | It passes the ISO strings it saves: 2.8817 h (02:47:21Z to 05:40:15Z) |
