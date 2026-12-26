@@ -295,7 +295,8 @@ P5 = [
     ("p5-github-issues.json", "The k8s GitHub Issues: state, unit, times", "k8s POA&M"),
     ("p5-cost-inputs.json", "Measured Phase 5 hours (apply start to destroy end) and images scanned", "Phase 5 cost"),
     ("p5-cost-ce.json", "Cost Explorer responses for the Phase 5 days", "Phase 5 actual cost"),
-    ("p5-destroy.txt", "Phase 5 destroy output", "Phase 5 teardown"),
+    ("p5-destroy.txt", "Phase 5 destroy, first try: 82 destroyed, then DependencyViolation (README issue 73)", "Phase 5 teardown"),
+    ("p5-destroy2.txt", "Phase 5 destroy, the retry after the ENI cleanup: the last 4 destroyed", "Phase 5 teardown"),
     ("p5-teardown.txt", "Phase 5 leftovers: Phase 1-4 checks plus EKS, KMS, logs, repo setting", "Only bootstrap left"),
 ]
 LATER += P5

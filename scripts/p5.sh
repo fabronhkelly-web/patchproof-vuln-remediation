@@ -190,6 +190,27 @@ tickets_sync() {  # passes until not capped, then an idempotence check
 }
 
 run() {
+# ENIs the VPC CNI created (description aws-K8S-...) still in the VPC after the nodes are gone: wait up to
+# 10 min while any is attached (detaching from a terminated node), then delete the available ones.
+cni_enis() {
+  local vpc=$1 i n e
+  for i in $(seq 1 20); do
+    n=$(aws ec2 describe-network-interfaces --filters Name=vpc-id,Values="$vpc" Name=description,Values='aws-K8S-*' \
+      Name=status,Values=in-use,attaching,detaching --query 'length(NetworkInterfaces)' --output json | strip)
+    [ "${n:-0}" = 0 ] && break
+    echo "$(date +%T)  $n aws-K8S ENI(s) still attached; waiting 30 s ($i of 20)"
+    sleep 30
+  done
+  echo "aws-K8S ENIs in $vpc (available, to delete):"
+  aws ec2 describe-network-interfaces --filters Name=vpc-id,Values="$vpc" Name=description,Values='aws-K8S-*' Name=status,Values=available \
+    --query 'NetworkInterfaces[].[NetworkInterfaceId,Description,Status]' --output text | strip
+  for e in $(aws ec2 describe-network-interfaces --filters Name=vpc-id,Values="$vpc" Name=description,Values='aws-K8S-*' Name=status,Values=available \
+    --query 'NetworkInterfaces[].NetworkInterfaceId' --output text | strip); do
+    aws ec2 delete-network-interface --network-interface-id "$e" && echo "deleted $e"
+  done
+  echo "done: $(aws ec2 describe-network-interfaces --filters Name=vpc-id,Values="$vpc" Name=description,Values='aws-K8S-*' --query 'length(NetworkInterfaces)' --output json | strip) aws-K8S ENI(s) left"
+}
+
 case "$STEP" in
 
 cost)
@@ -613,22 +634,41 @@ down)
     echo "The cluster does not answer (expired IP or already gone): Terraform destroys it anyway."
   fi
   VPC=$(tf eks output -raw vpc_id 2> /dev/null | strip)
-  tfplan eks tfdestroy "$LOGDIR/p5-destroy-plan.txt" -destroy
-  echo "This destroys the cluster, nodes, VPC, ECR repository (with its images), the findings table, the intel"
-  echo "bucket, the Lambdas and turns Inspector EC2 and ECR scanning off. The two KMS keys (EKS secrets, cosign)"
-  echo "wait 7 days, then go. Then GitHub Actions is no longer allowed to open pull requests."
-  read -r -p "Type yes to destroy: " A; [ "$A" = yes ] || die "cancelled"
-  c "terraform -chdir=terraform/eks apply -input=false -no-color tfdestroy 2>&1 | tee $LOGDIR/p5-destroy.txt | grep -E 'Destruction complete|Error|Apply complete'"
-  rm -f terraform/eks/tfdestroy
-  if ! grep -q 'Apply complete' "$LOGDIR/p5-destroy.txt" && [ -n "$VPC" ]; then
-    echo "Destroy stopped: deleting ENIs the VPC CNI left in $VPC, then destroying again"
-    for e in $(aws ec2 describe-network-interfaces --filters Name=vpc-id,Values="$VPC" Name=status,Values=available --query 'NetworkInterfaces[].NetworkInterfaceId' --output text); do
-      c "aws ec2 delete-network-interface --network-interface-id $e"
-    done
-    tfplan eks tfdestroy "$LOGDIR/p5-destroy-plan2.txt" -destroy
-    c "terraform -chdir=terraform/eks apply -input=false -no-color tfdestroy 2>&1 | tee $LOGDIR/p5-destroy2.txt | grep -E 'Destruction complete|Error|Apply complete'"
+  # A rerun after a destroy has no p5.auto.tfvars (removed below): the variable is required but unused by a
+  # destroy, so pass a placeholder. Earlier destroy files are kept with their timestamp, not overwritten.
+  DVAR=()
+  [ -f terraform/eks/p5.auto.tfvars ] || DVAR=(-var 'api_allowed_cidrs=["127.0.0.1/32"]')
+  if [ -z "$(tf eks state list 2> /dev/null)" ]; then
+    echo "The eks stack has no resources in state: already destroyed (its destroy files are left as they are)."
+  else
+    keep "$LOGDIR"/p5-destroy-plan.txt "$LOGDIR"/p5-destroy.txt "$LOGDIR"/p5-destroy-plan2.txt "$LOGDIR"/p5-destroy2.txt \
+      "$LOGDIR"/p5-destroy-plan-eks.txt "$LOGDIR"/p5-destroy-eks.txt "$LOGDIR"/p5-destroy-enis.txt "$LOGDIR"/p5-destroy-plan3.txt
+    tfplan eks tfdestroy "$LOGDIR/p5-destroy-plan.txt" -destroy "${DVAR[@]}"
+    rm -f terraform/eks/tfdestroy # the full plan is shown for the record; the destroy runs in two parts below
+    echo "This destroys the cluster, nodes, VPC, ECR repository (with its images), the findings table, the intel"
+    echo "bucket, the Lambdas and turns Inspector EC2 and ECR scanning off. The two KMS keys (EKS secrets, cosign)"
+    echo "wait 7 days, then go. Then GitHub Actions is no longer allowed to open pull requests."
+    read -r -p "Type yes to destroy: " A; [ "$A" = yes ] || die "cancelled"
+    # 1) the cluster and nodes first (module.eks and what depends on it)
+    tfplan eks tfdestroy "$LOGDIR/p5-destroy-plan-eks.txt" -destroy -target=module.eks "${DVAR[@]}"
+    c "terraform -chdir=terraform/eks apply -input=false -no-color tfdestroy 2>&1 | tee $LOGDIR/p5-destroy-eks.txt | grep -E 'Error|Apply complete'"
     rm -f terraform/eks/tfdestroy
-    grep -q 'Apply complete' "$LOGDIR/p5-destroy2.txt" || die "destroy did not finish: see $LOGDIR/p5-destroy2.txt"
+    grep -q 'Apply complete' "$LOGDIR/p5-destroy-eks.txt" || die "cluster destroy did not finish: see $LOGDIR/p5-destroy-eks.txt"
+    # 2) ENIs the VPC CNI left behind (description aws-K8S-<instance>): they hold the subnets and the node
+    #    security group (README issue 73). Wait while they detach from the terminated nodes, then delete them.
+    [ -n "$VPC" ] && cni_enis "$VPC" | tee "$LOGDIR/p5-destroy-enis.txt"
+    # 3) everything else
+    tfplan eks tfdestroy "$LOGDIR/p5-destroy-plan2.txt" -destroy "${DVAR[@]}"
+    c "terraform -chdir=terraform/eks apply -input=false -no-color tfdestroy 2>&1 | tee $LOGDIR/p5-destroy.txt | grep -E 'Destruction complete|Error|Apply complete'"
+    rm -f terraform/eks/tfdestroy
+    if ! grep -q 'Apply complete' "$LOGDIR/p5-destroy.txt" && [ -n "$VPC" ]; then
+      echo "Destroy stopped: deleting ENIs left in $VPC again, then destroying again"
+      cni_enis "$VPC" | tee -a "$LOGDIR/p5-destroy-enis.txt"
+      tfplan eks tfdestroy "$LOGDIR/p5-destroy-plan3.txt" -destroy "${DVAR[@]}"
+      c "terraform -chdir=terraform/eks apply -input=false -no-color tfdestroy 2>&1 | tee $LOGDIR/p5-destroy2.txt | grep -E 'Destruction complete|Error|Apply complete'"
+      rm -f terraform/eks/tfdestroy
+      grep -q 'Apply complete' "$LOGDIR/p5-destroy2.txt" || die "destroy did not finish: see $LOGDIR/p5-destroy2.txt"
+    fi
   fi
   rm -f "$KUBECONFIG" terraform/eks/p5.auto.tfvars
   # Turned on for the digest PRs only (Phase 5): off again, as before the phase
@@ -645,7 +685,7 @@ leftovers)
     q() { printf '\n%s\n' "--- $1"; shift; "$@" 2>&1 | strip; }
     q "CloudWatch dashboard patchproof-sla" aws cloudwatch list-dashboards --dashboard-name-prefix patchproof --query 'DashboardEntries[].DashboardName' --output text
     q "EKS clusters" aws eks list-clusters --query 'clusters' --output text
-    q "EKS node groups of $CLUSTER" sh -c "aws eks list-nodegroups --cluster-name $CLUSTER --query nodegroups --output text 2>&1 | grep -v ResourceNotFound || true"
+    q "EKS node groups of $CLUSTER" sh -c "aws eks list-nodegroups --cluster-name $CLUSTER --query nodegroups --output text 2> /dev/null || echo 'none (the cluster does not exist)'"
     q "EC2 instances tagged for the cluster (not terminated)" aws ec2 describe-instances --filters "Name=tag:eks:cluster-name,Values=$CLUSTER" "Name=instance-state-name,Values=pending,running,stopping,stopped" --query 'Reservations[].Instances[].InstanceId' --output text
     q "ENIs tagged for the cluster" aws ec2 describe-network-interfaces --filters "Name=tag:cluster.k8s.amazonaws.com/name,Values=$CLUSTER" --query 'NetworkInterfaces[].NetworkInterfaceId' --output text
     q "VPCs named patchproof-k8s*" aws ec2 describe-vpcs --filters "Name=tag:Name,Values=patchproof-k8s*" --query 'Vpcs[].VpcId' --output text
